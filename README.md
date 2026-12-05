@@ -2,7 +2,7 @@
 
 Web app (PWA) quản lý và nhắc lịch **giỗ, sinh nhật, lễ Tết theo Âm lịch Việt Nam và Dương lịch**, có tích hợp AI. Giao diện tiếng Việt mặc định.
 
-> Trạng thái: **Phase 1 – Nền tảng** (project, Prisma schema, auth). Xem lộ trình ở cuối.
+> Trạng thái: **Phase 2 hoàn tất** (nền tảng + `core/lunar`). Xem lộ trình ở cuối.
 
 ## Công nghệ
 
@@ -45,4 +45,10 @@ pnpm exec prisma migrate deploy
 
 ## Lộ trình
 
-1. Nền tảng ✅ · 2. `core/lunar` · 3. Events & recurrence · 4. UI lịch + PWA · 5. Reminders & worker · 6. AI · 7. Gia đình & gia phả · 8. AI ảnh, ICS, import/export, Telegram · 9. E2E, Docker, deploy.
+1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence · 4. UI lịch + PWA · 5. Reminders & worker · 6. AI · 7. Gia đình & gia phả · 8. AI ảnh, ICS, import/export, Telegram · 9. E2E, Docker, deploy.
+
+## Lịch âm (`src/core/lunar`)
+
+Thuật toán thiên văn của Hồ Ngọc Đức, tính theo **UTC+7** (khác lịch Trung Quốc UTC+8: Tết 1985, 2007, 2030… lệch ngày). Hỗ trợ 1900–2100: đổi âm↔dương, tháng nhuận, Can Chi (năm/tháng/ngày), con giáp, 24 tiết khí.
+
+Test (`pnpm test`) gồm: các mốc Tết, round-trip mọi ngày 1900–2100, tính liên tục của tháng/năm âm, và đối chiếu độc lập với thư viện thiên văn `ephem` (fixture sinh bằng `python3 scripts/gen-lunar-fixture.py`).
