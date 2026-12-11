@@ -31,7 +31,7 @@ export default async function EventsPage() {
         <h1 className="text-2xl font-bold">Sự kiện</h1>
         <Link
           href="/events/new"
-          className="bg-son inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-son px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
         >
           <Plus className="size-4" aria-hidden />
           Thêm
@@ -39,14 +39,14 @@ export default async function EventsPage() {
       </div>
 
       {rows.length === 0 ? (
-        <div className="bg-surface rounded-xl p-8 text-center">
+        <div className="rounded-xl bg-surface p-8 text-center">
           <p className="font-semibold">Chưa có sự kiện nào</p>
-          <p className="text-muted mt-1 text-sm">
+          <p className="mt-1 text-sm text-muted">
             Thêm ngày giỗ, sinh nhật hay ngày cưới. KOTES tự tính ngày âm mỗi năm và nhắc bạn trước.
           </p>
         </div>
       ) : (
-        <ul className="divide-line bg-surface divide-y rounded-xl">
+        <ul className="divide-y divide-line rounded-xl bg-surface">
           {rows.map(({ e, next }) => {
             const origin =
               e.calendar === "lunar"
@@ -59,14 +59,14 @@ export default async function EventsPage() {
               <li key={e.id}>
                 <Link
                   href={`/events/${e.id}`}
-                  className="hover:bg-paper/60 flex items-center gap-4 px-4 py-3"
+                  className="flex items-center gap-4 px-4 py-3 hover:bg-paper/60"
                 >
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">
                       {e.priority >= 2 ? <span className="text-son">● </span> : null}
                       {e.title}
                     </p>
-                    <p className="text-muted text-sm">
+                    <p className="text-sm text-muted">
                       {KIND_LABELS[e.kind] ?? e.kind}, {origin}
                       {e.year ? ` (${e.year})` : ""},{" "}
                       {RECURRENCE_LABELS[e.recurrence]?.toLowerCase()}
@@ -82,7 +82,7 @@ export default async function EventsPage() {
                           : ""}
                       </p>
                     ) : (
-                      <p className="text-muted text-sm">Đã qua</p>
+                      <p className="text-sm text-muted">Đã qua</p>
                     )}
                   </div>
                   {days !== null ? (

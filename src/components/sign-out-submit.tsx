@@ -9,7 +9,7 @@ export function SignOutSubmit() {
     <button
       type="submit"
       onClick={() => void clearPageCache()}
-      className="hover:bg-surface hover:text-ink inline-flex items-center gap-1.5 rounded-md px-2 py-1"
+      className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 hover:bg-surface hover:text-ink"
     >
       <LogOut className="size-4" aria-hidden />
       Đăng xuất

@@ -36,10 +36,10 @@ export function PushSetup({ vapidPublicKey }: { vapidPublicKey: string | null })
     () => true,
     () => false,
   );
-  if (!isClient) return <p className="text-muted text-sm">Đang kiểm tra thiết bị…</p>;
+  if (!isClient) return <p className="text-sm text-muted">Đang kiểm tra thiết bị…</p>;
   if (!vapidPublicKey) {
     return (
-      <p className="text-muted text-sm">
+      <p className="text-sm text-muted">
         Máy chủ chưa cấu hình Web Push. Đặt <code>VAPID_PUBLIC_KEY</code> và{" "}
         <code>VAPID_PRIVATE_KEY</code> trong <code>.env</code> (tạo bằng{" "}
         <code>npx web-push generate-vapid-keys</code>).
@@ -151,14 +151,14 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
   }
   if (status === "unsupported") {
     return (
-      <p className="text-muted text-sm">
+      <p className="text-sm text-muted">
         Trình duyệt này không hỗ trợ thông báo đẩy. Hãy dùng Chrome, Edge, Firefox hoặc Safari mới.
       </p>
     );
   }
   if (status === "no-sw") {
     return (
-      <p className="text-muted text-sm">
+      <p className="text-sm text-muted">
         Service worker chưa chạy. Thông báo chỉ hoạt động ở bản production (<code>pnpm build</code>{" "}
         rồi <code>pnpm start</code>), qua HTTPS hoặc localhost.
       </p>
@@ -166,7 +166,7 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
   }
   if (status === "denied") {
     return (
-      <p className="text-muted text-sm">
+      <p className="text-sm text-muted">
         Thông báo đang bị chặn. Mở cài đặt trang web của trình duyệt, cho phép Thông báo cho KOTES
         rồi tải lại trang.
       </p>
@@ -182,7 +182,7 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
               type="button"
               onClick={test}
               disabled={busy}
-              className="bg-son rounded-lg px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-lg bg-son px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
             >
               Gửi thông báo thử
             </button>
@@ -190,7 +190,7 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
               type="button"
               onClick={disable}
               disabled={busy}
-              className="border-line inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-sm disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line px-4 py-2 text-sm disabled:opacity-50"
             >
               <BellOff className="size-4" aria-hidden />
               Tắt trên thiết bị này
@@ -201,7 +201,7 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
             type="button"
             onClick={enable}
             disabled={busy || status === "checking"}
-            className="bg-son inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-son px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
           >
             <Bell className="size-4" aria-hidden />
             Bật thông báo trên thiết bị này
@@ -209,7 +209,7 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
         )}
       </div>
       {message ? (
-        <p role="status" className="text-muted text-sm">
+        <p role="status" className="text-sm text-muted">
           {message}
         </p>
       ) : null}

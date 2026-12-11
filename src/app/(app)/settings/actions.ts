@@ -35,3 +35,9 @@ export async function toggleHolidayAction(fd: FormData): Promise<void> {
   await setHolidayPref(userId, key, fd.get("enabled") === "1");
   revalidatePath("/", "layout");
 }
+
+export async function toggleAiAction(fd: FormData): Promise<void> {
+  const userId = await requireUserId();
+  await db.user.update({ where: { id: userId }, data: { aiEnabled: fd.get("enabled") === "1" } });
+  revalidatePath("/", "layout");
+}

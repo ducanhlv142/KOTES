@@ -9,6 +9,11 @@ const schema = z.object({
   EMAIL_FROM: z.string().default("KOTES <no-reply@localhost>"),
   /** URL gốc để tạo link trong email, vd https://kotes.example.com */
   AUTH_URL: z.string().default("http://localhost:3000"),
+  ANTHROPIC_API_KEY: z.string().optional(),
+  AI_MODEL: z.string().default("claude-sonnet-5-5"),
+  /** Giới hạn mỗi người dùng: số lần gọi AI mỗi giờ / mỗi ngày. */
+  AI_LIMIT_HOUR: z.coerce.number().int().positive().default(30),
+  AI_LIMIT_DAY: z.coerce.number().int().positive().default(200),
   VAPID_PUBLIC_KEY: z.string().optional(),
   VAPID_PRIVATE_KEY: z.string().optional(),
   VAPID_SUBJECT: z.string().default("mailto:admin@example.com"),
@@ -18,4 +23,5 @@ const schema = z.object({
 const raw = Object.fromEntries(Object.entries(process.env).filter(([, v]) => v !== ""));
 export const env = schema.parse(raw);
 
+export const aiConfigured = Boolean(env.ANTHROPIC_API_KEY);
 export const pushConfigured = Boolean(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY);

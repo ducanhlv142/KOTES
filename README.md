@@ -2,7 +2,7 @@
 
 Web app (PWA) quản lý và nhắc lịch **giỗ, sinh nhật, lễ Tết theo Âm lịch Việt Nam và Dương lịch**, có tích hợp AI. Giao diện tiếng Việt mặc định.
 
-> Trạng thái: **Phase 5 hoàn tất** (lịch âm, sự kiện, ngày lễ, giao diện lịch, PWA, nhắc nhở qua Web Push và email). Xem lộ trình ở cuối.
+> Trạng thái: **Phase 6 hoàn tất** (lịch âm, sự kiện, ngày lễ, giao diện lịch, PWA, nhắc nhở, trợ lý AI). Xem lộ trình ở cuối.
 
 ## Công nghệ
 
@@ -47,7 +47,7 @@ pnpm exec prisma migrate deploy
 
 ## Lộ trình
 
-1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI · 7. Gia đình & gia phả · 8. AI ảnh, ICS, import/export, Telegram · 9. E2E, Docker, deploy.
+1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI ✅ · 7. Gia đình & gia phả · 8. AI ảnh, ICS, import/export, Telegram · 9. E2E, Docker, deploy.
 
 ## Lịch âm (`src/core/lunar`)
 
@@ -92,3 +92,12 @@ Phân quyền: sự kiện cá nhân chỉ chủ sở hữu thấy; sự kiện 
 - Bản tin 7 giờ sáng: hằng ngày và/hoặc sáng thứ hai; không có gì thì không gửi.
 - Bật Web Push: `npx web-push generate-vapid-keys`, điền `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` vào `.env`, chạy bản production (`pnpm build && pnpm start`), rồi vào **Cài đặt → Bật thông báo**. Trên iPhone phải "Thêm vào Màn hình chính" trước (iOS 16.4+), trang Cài đặt có hướng dẫn.
 - Email: đặt `EMAIL_SERVER`; khi dev chưa đặt thì nội dung email in ra console của worker.
+
+## Trợ lý AI (`src/modules/ai`)
+
+Bật bằng `ANTHROPIC_API_KEY` (mô hình đặt ở `AI_MODEL`). Mọi lệnh gọi AI đi qua `AIProvider`, đổi nhà cung cấp chỉ cần implement interface này.
+
+- **Nhập nhanh bằng câu** (trang Thêm sự kiện): AI chỉ hiểu câu và trả bản nháp; việc đổi âm ↔ dương luôn do `core/lunar` làm. Bản nháp được validate rồi điền vào form để người dùng xem lại.
+- **Trợ lý** (`/assistant`): AI dùng công cụ `get_agenda`, `convert_date`, `day_info`, `list_events` để tra dữ liệu thật của người dùng thay vì tự đoán ngày.
+- **Theo sự kiện**: checklist chuẩn bị (lưu theo năm), 3 lời nhắn theo giọng văn, gợi ý quà theo người nhận và ngân sách.
+- An toàn: nội dung người dùng được bọc trong thẻ dữ liệu, chỉ gửi thông tin cần cho từng yêu cầu, giới hạn lượt theo giờ/ngày (`AI_LIMIT_HOUR`, `AI_LIMIT_DAY`), người dùng tắt được AI trong Cài đặt.

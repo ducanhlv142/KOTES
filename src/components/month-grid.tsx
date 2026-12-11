@@ -21,7 +21,7 @@ export function MonthGrid({ weeks, itemsByIso, selectedIso, todayIso, hrefFor }:
             <th
               key={w}
               scope="col"
-              className={cn("text-muted pb-2 text-xs font-medium", i === 6 && "text-son")}
+              className={cn("pb-2 text-xs font-medium text-muted", i === 6 && "text-son")}
             >
               {w}
             </th>
@@ -48,8 +48,8 @@ export function MonthGrid({ weeks, itemsByIso, selectedIso, todayIso, hrefFor }:
                     className={cn(
                       "flex h-16 flex-col rounded-md px-1.5 py-1 md:h-24",
                       cell.inMonth ? "bg-surface" : "opacity-40",
-                      selected && "ring-son ring-2",
-                      cell.iso === todayIso && !selected && "ring-ink/40 ring-1",
+                      selected && "ring-2 ring-son",
+                      cell.iso === todayIso && !selected && "ring-1 ring-ink/40",
                     )}
                   >
                     <span className="flex flex-col md:flex-row md:items-baseline md:justify-between">
@@ -64,20 +64,20 @@ export function MonthGrid({ weeks, itemsByIso, selectedIso, todayIso, hrefFor }:
                       <span
                         className={cn(
                           "text-[11px] leading-none",
-                          special ? "text-kim font-bold" : "text-muted",
+                          special ? "font-bold text-kim" : "text-muted",
                         )}
                       >
                         {lunarShort(cell.lunar)}
                       </span>
                     </span>
-                    <span className="text-muted mt-auto hidden truncate text-[11px] leading-tight md:block">
+                    <span className="mt-auto hidden truncate text-[11px] leading-tight text-muted md:block">
                       {events[0]?.title ?? named[0]?.title ?? ""}
                     </span>
                     <span className="mt-auto flex gap-0.5 md:hidden" aria-hidden>
                       {events.slice(0, 3).map((e) => (
-                        <span key={e.ref} className="bg-son size-1.5 rounded-full" />
+                        <span key={e.ref} className="size-1.5 rounded-full bg-son" />
                       ))}
-                      {named.length > 0 ? <span className="bg-kim size-1.5 rounded-full" /> : null}
+                      {named.length > 0 ? <span className="size-1.5 rounded-full bg-kim" /> : null}
                     </span>
                   </Link>
                 </td>

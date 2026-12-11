@@ -38,7 +38,7 @@ function ConvertToolInner() {
   const [mode, setMode] = useState<"toLunar" | "toSolar">("toLunar");
   return (
     <div>
-      <div className="bg-surface mb-5 inline-flex rounded-lg p-1" role="tablist">
+      <div className="mb-5 inline-flex rounded-lg bg-surface p-1" role="tablist">
         {(
           [
             ["toLunar", "Dương sang âm"],
@@ -83,7 +83,7 @@ function SolarToLunar() {
       );
     } else
       result = (
-        <p className="text-son text-sm">
+        <p className="text-sm text-son">
           Chỉ hỗ trợ năm {MIN_YEAR}–{MAX_YEAR}.
         </p>
       );
@@ -163,7 +163,7 @@ function LunarToSolar() {
         </label>
       ) : null}
       {!validYear ? (
-        <p className="text-son text-sm">
+        <p className="text-sm text-son">
           Nhập năm trong khoảng {MIN_YEAR}–{MAX_YEAR}.
         </p>
       ) : solar ? (
@@ -172,7 +172,7 @@ function LunarToSolar() {
           lines={[`${lunarMonthName(m, isLeap)} năm ${y} có ${len} ngày`]}
         />
       ) : (
-        <p className="text-son text-sm">
+        <p className="text-sm text-son">
           {lunarMonthName(m, isLeap)} năm {y} chỉ có {len} ngày, không có ngày {d}.
         </p>
       )}
@@ -182,10 +182,10 @@ function LunarToSolar() {
 
 function Result({ big, lines }: { big: string; lines: string[] }) {
   return (
-    <div className="bg-surface rounded-xl p-5" aria-live="polite">
+    <div className="rounded-xl bg-surface p-5" aria-live="polite">
       <p className="text-2xl font-extrabold first-letter:uppercase">{big}</p>
       {lines.map((l) => (
-        <p key={l} className="text-muted mt-1 text-sm">
+        <p key={l} className="mt-1 text-sm text-muted">
           {l}
         </p>
       ))}

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { solarToLunar } from "@/core/lunar";
 import { currentUser } from "@/lib/session";
 import { parseDayParam } from "@/lib/params";
-import { EventForm } from "@/components/event-form";
+import { NewEventClient } from "@/components/new-event-client";
+
 import { emptyFormValues } from "@/modules/events/form-values";
 import { saveEventAction } from "../actions";
 
@@ -20,11 +21,16 @@ export default async function NewEventPage({ searchParams }: PageProps<"/events/
 
   return (
     <div className="mx-auto max-w-xl">
-      <Link href="/events" className="text-muted hover:text-ink text-sm">
+      <Link href="/events" className="text-sm text-muted hover:text-ink">
         ‹ Sự kiện
       </Link>
       <h1 className="mt-2 mb-6 text-2xl font-bold">Thêm sự kiện</h1>
-      <EventForm action={saveEventAction} initial={initial} today={user.today} />
+      <NewEventClient
+        action={saveEventAction}
+        initial={initial}
+        today={user.today}
+        aiEnabled={user.ai}
+      />
     </div>
   );
 }

@@ -196,7 +196,7 @@ export function EventForm({ action, initial, id, today }: Props) {
       <fieldset>
         <legend className={labelCls}>Ngày</legend>
         <div
-          className="bg-paper mb-3 inline-flex rounded-lg p-1"
+          className="mb-3 inline-flex rounded-lg bg-paper p-1"
           role="radiogroup"
           aria-label="Loại lịch"
         >
@@ -231,7 +231,7 @@ export function EventForm({ action, initial, id, today }: Props) {
             ))}
           </select>
           {v.recurrence === "monthly" ? (
-            <div className="text-muted flex items-center px-1 text-sm">hằng tháng</div>
+            <div className="flex items-center px-1 text-sm text-muted">hằng tháng</div>
           ) : (
             <select
               aria-label="Tháng"
@@ -258,7 +258,7 @@ export function EventForm({ action, initial, id, today }: Props) {
             }}
           />
         </div>
-        <p className="text-muted mt-1 text-xs">
+        <p className="mt-1 text-xs text-muted">
           {v.kind === "memorial"
             ? "Năm mất (không bắt buộc) để tính giỗ lần thứ mấy."
             : v.kind === "birthday"
@@ -303,7 +303,7 @@ export function EventForm({ action, initial, id, today }: Props) {
                 }
                 className={cn(
                   "rounded-full border px-3 py-1.5 text-sm",
-                  on ? "border-son bg-son-soft text-son font-semibold" : "border-line text-muted",
+                  on ? "border-son bg-son-soft font-semibold text-son" : "border-line text-muted",
                 )}
               >
                 {c.label}
@@ -316,7 +316,7 @@ export function EventForm({ action, initial, id, today }: Props) {
             lúc
             <input
               type="time"
-              className="border-line bg-surface rounded-md border px-2 py-1"
+              className="rounded-md border border-line bg-surface px-2 py-1"
               value={v.reminderTime}
               onChange={(e) => set("reminderTime", e.target.value || "07:00")}
             />
@@ -370,14 +370,14 @@ export function EventForm({ action, initial, id, today }: Props) {
       </label>
 
       {preview ? (
-        <p className="bg-kim-soft rounded-lg p-3 text-sm" aria-live="polite">
+        <p className="rounded-lg bg-kim-soft p-3 text-sm" aria-live="polite">
           <span className="font-semibold">Lần tới: </span>
           {preview}
         </p>
       ) : null}
 
       {state.error ? (
-        <p role="alert" className="bg-son-soft text-son rounded-lg p-3 text-sm">
+        <p role="alert" className="rounded-lg bg-son-soft p-3 text-sm text-son">
           {state.error}
         </p>
       ) : null}
@@ -385,7 +385,7 @@ export function EventForm({ action, initial, id, today }: Props) {
       <button
         type="submit"
         disabled={pending || (v.reminderDays.length > 0 && v.channels.length === 0)}
-        className="bg-son w-full rounded-lg py-3 font-semibold text-white disabled:opacity-50 sm:w-auto sm:px-8"
+        className="w-full rounded-lg bg-son py-3 font-semibold text-white disabled:opacity-50 sm:w-auto sm:px-8"
       >
         {pending ? "Đang lưu…" : id ? "Lưu thay đổi" : "Tạo sự kiện"}
       </button>
@@ -406,7 +406,7 @@ function PolicyOptions({
     v.calendar === "solar" && v.day === 29 && v.month === 2 && v.recurrence === "yearly";
   if (!showLeap && !show30 && !showFeb29) return null;
   return (
-    <fieldset className="border-line space-y-3 rounded-lg border p-4 text-sm">
+    <fieldset className="space-y-3 rounded-lg border border-line p-4 text-sm">
       <legend className="px-1 font-medium">Khi ngày này không có trong năm</legend>
       {showLeap ? (
         <Choice
@@ -464,7 +464,7 @@ function Choice<T extends string>({
 }) {
   return (
     <div role="radiogroup" aria-label={label}>
-      <p className="text-muted mb-1">{label}</p>
+      <p className="mb-1 text-muted">{label}</p>
       {options.map(([val, text]) => (
         <label key={val} className="flex items-start gap-2 py-0.5">
           <input
@@ -482,5 +482,5 @@ function Choice<T extends string>({
 }
 
 function FieldError({ msg }: { msg?: string }) {
-  return msg ? <p className="text-son mt-1 text-sm">{msg}</p> : null;
+  return msg ? <p className="mt-1 text-sm text-son">{msg}</p> : null;
 }

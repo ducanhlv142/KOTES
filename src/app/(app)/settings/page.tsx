@@ -1,12 +1,17 @@
 import { db } from "@/lib/db";
-import { env, pushConfigured } from "@/lib/env";
+import { aiConfigured, env, pushConfigured } from "@/lib/env";
 import { currentUser } from "@/lib/session";
 import { HOLIDAYS, type Holiday } from "@/core/holidays";
 import { getHolidayPrefs } from "@/modules/events/service";
 import { PushSetup } from "@/components/push-setup";
 import { SignOutButton } from "@/components/sign-out-button";
 import { cn } from "@/lib/utils";
-import { saveDigestAction, saveTimezoneAction, toggleHolidayAction } from "./actions";
+import {
+  saveDigestAction,
+  saveTimezoneAction,
+  toggleAiAction,
+  toggleHolidayAction,
+} from "./actions";
 
 export const metadata = { title: "Cài đặt" };
 
@@ -36,10 +41,10 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="bg-surface rounded-xl p-5">
+    <section className="rounded-xl bg-surface p-5">
       <h2 className="text-lg font-bold">{title}</h2>
       {description ? (
-        <p className="text-muted mt-0.5 mb-4 text-sm">{description}</p>
+        <p className="mt-0.5 mb-4 text-sm text-muted">{description}</p>
       ) : (
         <div className="mb-4" />
       )}
@@ -104,7 +109,7 @@ export default async function SettingsPage() {
               Email
             </label>
           </fieldset>
-          <button className="border-line hover:border-ink/40 rounded-lg border px-4 py-2 font-medium">
+          <button className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40">
             Lưu bản tin
           </button>
         </form>
@@ -115,7 +120,7 @@ export default async function SettingsPage() {
           <select
             name="timezone"
             defaultValue={user.timezone}
-            className="border-line bg-surface min-w-0 flex-1 rounded-md border px-3 py-2"
+            className="min-w-0 flex-1 rounded-md border border-line bg-surface px-3 py-2"
           >
             <optgroup label="Hay dùng">
               {COMMON_ZONES.map((z) => (
@@ -132,7 +137,7 @@ export default async function SettingsPage() {
               ))}
             </optgroup>
           </select>
-          <button className="border-line hover:border-ink/40 rounded-lg border px-4 py-2 font-medium">
+          <button className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40">
             Lưu múi giờ
           </button>
         </form>
@@ -145,7 +150,7 @@ export default async function SettingsPage() {
         <div className="space-y-4">
           {groups.map((cat) => (
             <div key={cat}>
-              <p className="text-muted mb-2 text-sm font-medium">{CATEGORY_LABELS[cat]}</p>
+              <p className="mb-2 text-sm font-medium text-muted">{CATEGORY_LABELS[cat]}</p>
               <div className="flex flex-wrap gap-2">
                 {HOLIDAYS.filter((h) => h.category === cat).map((h) => {
                   const on = holidayPrefs[h.key] ?? h.defaultEnabled;
@@ -159,7 +164,7 @@ export default async function SettingsPage() {
                           "rounded-full border px-3 py-1.5 text-sm",
                           on
                             ? "border-kim bg-kim-soft font-medium"
-                            : "border-line text-muted decoration-muted/50 line-through",
+                            : "border-line text-muted line-through decoration-muted/50",
                         )}
                       >
                         {h.name}
@@ -171,6 +176,25 @@ export default async function SettingsPage() {
             </div>
           ))}
         </div>
+      </Section>
+
+      <Section
+        title="Trợ lý AI"
+        description="Nhập sự kiện bằng câu nói, hỏi lịch, gợi ý chuẩn bị và lời nhắn. Chỉ gửi cho AI phần thông tin cần cho từng yêu cầu."
+      >
+        {aiConfigured ? (
+          <form action={toggleAiAction} className="flex items-center justify-between gap-4 text-sm">
+            <span>{user.aiEnabled ? "Đang bật" : "Đang tắt"}</span>
+            <input type="hidden" name="enabled" value={user.aiEnabled ? "0" : "1"} />
+            <button className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40">
+              {user.aiEnabled ? "Tắt AI" : "Bật AI"}
+            </button>
+          </form>
+        ) : (
+          <p className="text-sm text-muted">
+            Máy chủ chưa cấu hình AI. Đặt <code>ANTHROPIC_API_KEY</code> trong <code>.env</code>.
+          </p>
+        )}
       </Section>
 
       <Section title="Tài khoản">

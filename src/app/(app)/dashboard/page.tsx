@@ -37,11 +37,19 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         />
         <Link
           href={`/events/new?date=${toIso(day)}`}
-          className="border-line text-muted hover:border-son hover:text-son mt-4 flex items-center justify-center gap-2 rounded-lg border border-dashed py-3 text-sm font-medium"
+          className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-dashed border-line py-3 text-sm font-medium text-muted hover:border-son hover:text-son"
         >
           <Plus className="size-4" aria-hidden />
           Thêm sự kiện vào ngày {day.day}/{day.month}
         </Link>
+        {user.ai ? (
+          <Link
+            href="/assistant"
+            className="mt-2 block text-center text-sm text-muted underline underline-offset-4 hover:text-ink"
+          >
+            Hỏi trợ lý về lịch và phong tục
+          </Link>
+        ) : null}
       </div>
 
       <section aria-labelledby="soon-title">
@@ -49,7 +57,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
           <h2 id="soon-title" className="text-xl font-bold">
             Sắp tới
           </h2>
-          <span className="text-muted text-sm">60 ngày tới</span>
+          <span className="text-sm text-muted">60 ngày tới</span>
         </div>
         <AgendaList
           items={soon}
@@ -62,7 +70,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             </>
           }
         />
-        <div className="border-line text-muted mt-10 flex items-center justify-between border-t pt-4 text-sm">
+        <div className="mt-10 flex items-center justify-between border-t border-line pt-4 text-sm text-muted">
           <span>{user.name ?? user.email}</span>
           <SignOutButton />
         </div>

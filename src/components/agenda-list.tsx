@@ -13,9 +13,9 @@ export function AgendaList({
   emptyText: React.ReactNode;
 }) {
   if (items.length === 0)
-    return <div className="text-muted py-8 text-center text-sm">{emptyText}</div>;
+    return <div className="py-8 text-center text-sm text-muted">{emptyText}</div>;
   return (
-    <ol className="divide-line divide-y">
+    <ol className="divide-y divide-line">
       {items.map((i) => {
         const weekday = WEEKDAYS[(solarToJd(i.date) + 1) % 7];
         const body = (
@@ -31,16 +31,16 @@ export function AgendaList({
               ) : (
                 <>
                   <p className="text-3xl leading-none font-extrabold">{i.daysUntil}</p>
-                  <p className="text-muted text-xs">ngày nữa</p>
+                  <p className="text-xs text-muted">ngày nữa</p>
                 </>
               )}
             </div>
             <div className="min-w-0 flex-1">
               <p className="font-semibold">
                 {i.title}
-                {i.label ? <span className="text-muted font-normal"> — {i.label}</span> : null}
+                {i.label ? <span className="font-normal text-muted"> — {i.label}</span> : null}
               </p>
-              <p className="text-muted text-sm">
+              <p className="text-sm text-muted">
                 {weekday}, {formatSolar(i.date)},{" "}
                 <span className="text-kim">{formatLunar(i.lunar)} âm lịch</span>
                 {i.adjusted ? " (đã dời)" : null}
@@ -51,7 +51,7 @@ export function AgendaList({
         return (
           <li key={`${i.source}-${i.ref}-${i.iso}`}>
             {i.source === "event" ? (
-              <Link href={`/events/${i.ref}`} className="hover:bg-paper/60 flex gap-4 py-3">
+              <Link href={`/events/${i.ref}`} className="flex gap-4 py-3 hover:bg-paper/60">
                 {body}
               </Link>
             ) : (

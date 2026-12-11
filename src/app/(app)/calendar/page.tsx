@@ -43,7 +43,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
         <div className="mb-3 flex items-center gap-2">
           <Link
             href={`/calendar?m=${mKey(prev.year, prev.month)}`}
-            className="text-muted hover:bg-surface hover:text-ink rounded-full p-2"
+            className="rounded-full p-2 text-muted hover:bg-surface hover:text-ink"
             aria-label="Tháng trước"
           >
             <ChevronLeft className="size-5" />
@@ -52,11 +52,11 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
             <h1 id="month-title" className="text-xl font-bold">
               {solarMonthTitle(year, month)}
             </h1>
-            <p className="text-muted text-xs">{lunarSpan}</p>
+            <p className="text-xs text-muted">{lunarSpan}</p>
           </div>
           <Link
             href={`/calendar?m=${mKey(next.year, next.month)}`}
-            className="text-muted hover:bg-surface hover:text-ink rounded-full p-2"
+            className="rounded-full p-2 text-muted hover:bg-surface hover:text-ink"
             aria-label="Tháng sau"
           >
             <ChevronRight className="size-5" />
@@ -73,7 +73,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
           <p className="mt-3 text-center">
             <Link
               href="/calendar"
-              className="text-muted hover:text-ink text-sm underline underline-offset-4"
+              className="text-sm text-muted underline underline-offset-4 hover:text-ink"
             >
               Về tháng hiện tại
             </Link>
@@ -81,29 +81,29 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
         ) : null}
       </section>
 
-      <aside className="bg-surface rounded-xl p-5" aria-live="polite">
-        <p className="text-muted text-sm">{WEEKDAYS[info.weekday]}</p>
+      <aside className="rounded-xl bg-surface p-5" aria-live="polite">
+        <p className="text-sm text-muted">{WEEKDAYS[info.weekday]}</p>
         <p className="text-3xl font-extrabold">
           {selected.day}/{selected.month}/{selected.year}
         </p>
         <p className="mt-1 text-sm">
-          <span className="text-kim font-semibold">{formatLunar(info.lunar)}</span>, năm{" "}
+          <span className="font-semibold text-kim">{formatLunar(info.lunar)}</span>, năm{" "}
           {info.yearCanChi.name}
         </p>
-        <p className="text-muted text-sm">
+        <p className="text-sm text-muted">
           Ngày {info.dayCanChi.name}, tiết {info.solarTerm}
         </p>
-        <ul className="border-line mt-4 space-y-2 border-t pt-4 text-sm">
+        <ul className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
           {dayItems.length === 0 ? <li className="text-muted">Không có sự kiện.</li> : null}
           {dayItems.map((i) => (
             <li key={`${i.source}-${i.ref}`}>
               {i.source === "event" ? (
-                <Link href={`/events/${i.ref}`} className="hover:text-son font-semibold">
+                <Link href={`/events/${i.ref}`} className="font-semibold hover:text-son">
                   {i.title}
                 </Link>
               ) : (
                 <span
-                  className={i.category === "public" ? "text-son font-semibold" : "font-semibold"}
+                  className={i.category === "public" ? "font-semibold text-son" : "font-semibold"}
                 >
                   {i.title}
                 </span>
@@ -114,7 +114,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
         </ul>
         <Link
           href={`/events/new?date=${selectedIso}`}
-          className="bg-son mt-4 flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold text-white hover:opacity-90"
+          className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-son py-2.5 text-sm font-semibold text-white hover:opacity-90"
         >
           <Plus className="size-4" aria-hidden />
           Thêm sự kiện

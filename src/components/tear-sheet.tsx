@@ -23,23 +23,23 @@ export function TearSheet({ info, items, isToday, prevHref, nextHref, todayHref 
   return (
     <article
       key={info.jd}
-      className="sheet-in perforated bg-surface relative overflow-hidden rounded-b-xl pt-5 shadow-[0_1px_0_var(--line),0_12px_30px_-18px_rgb(30_42_74/0.45)]"
+      className="sheet-in perforated relative overflow-hidden rounded-b-xl bg-surface pt-5 shadow-[0_1px_0_var(--line),0_12px_30px_-18px_rgb(30_42_74/0.45)]"
       aria-label={`${WEEKDAYS[info.weekday]}, ngày ${info.solar.day} tháng ${info.solar.month} năm ${info.solar.year}`}
     >
       <div className="flex items-center justify-between px-3 pt-2">
         <Link
           href={prevHref}
-          className="text-muted hover:bg-paper hover:text-ink rounded-full p-2"
+          className="rounded-full p-2 text-muted hover:bg-paper hover:text-ink"
           aria-label="Ngày trước"
         >
           <ChevronLeft className="size-5" />
         </Link>
-        <p className="text-muted text-sm font-medium">
+        <p className="text-sm font-medium text-muted">
           Tháng {info.solar.month}, {info.solar.year}
         </p>
         <Link
           href={nextHref}
-          className="text-muted hover:bg-paper hover:text-ink rounded-full p-2"
+          className="rounded-full p-2 text-muted hover:bg-paper hover:text-ink"
           aria-label="Ngày sau"
         >
           <ChevronRight className="size-5" />
@@ -54,7 +54,7 @@ export function TearSheet({ info, items, isToday, prevHref, nextHref, todayHref 
         {!isToday ? (
           <Link
             href={todayHref}
-            className="text-muted hover:text-ink mt-1 inline-block text-sm underline underline-offset-4"
+            className="mt-1 inline-block text-sm text-muted underline underline-offset-4 hover:text-ink"
           >
             Về hôm nay
           </Link>
@@ -65,7 +65,7 @@ export function TearSheet({ info, items, isToday, prevHref, nextHref, todayHref 
 
       <div className="grid grid-cols-[auto_1fr] gap-x-6 px-6 py-5">
         <div className="text-center">
-          <p className="text-muted text-xs">Âm lịch</p>
+          <p className="text-xs text-muted">Âm lịch</p>
           <p
             className={cn(
               "text-5xl leading-none font-extrabold",
@@ -97,7 +97,7 @@ export function TearSheet({ info, items, isToday, prevHref, nextHref, todayHref 
 
       {items.length > 0 ? (
         <ul
-          className={cn("border-line border-t px-6 py-4 text-sm", publicHoliday && "bg-son-soft")}
+          className={cn("border-t border-line px-6 py-4 text-sm", publicHoliday && "bg-son-soft")}
         >
           {items.map((i) => (
             <li key={`${i.source}-${i.ref}`} className="flex items-baseline gap-2 py-0.5">
