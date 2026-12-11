@@ -2,11 +2,11 @@
 
 Web app (PWA) quản lý và nhắc lịch **giỗ, sinh nhật, lễ Tết theo Âm lịch Việt Nam và Dương lịch**, có tích hợp AI. Giao diện tiếng Việt mặc định.
 
-> Trạng thái: **Phase 8 hoàn tất** (lịch âm, sự kiện, ngày lễ, giao diện, PWA, nhắc nhở, AI, gia đình & gia phả, nhập/xuất, ICS, Telegram). Xem lộ trình ở cuối.
+> Trạng thái: **Phase 9 hoàn tất**: đủ tính năng lõi, có E2E, Docker và hướng dẫn triển khai ([DEPLOY.md](DEPLOY.md)). Xem lộ trình ở cuối.
 
 ## Công nghệ
 
-Next.js (App Router) · TypeScript strict · Tailwind CSS · Prisma 7 (SQLite dev / PostgreSQL deploy) · Auth.js (magic link + Google) · Zod · Vitest.
+Next.js (App Router) · TypeScript strict · Tailwind CSS · Prisma 7 (SQLite qua libSQL / PostgreSQL) · Auth.js (magic link + Google) · Zod · Vitest.
 
 ## Chạy local
 
@@ -21,7 +21,7 @@ pnpm worker                 # tiến trình gửi nhắc nhở (terminal thứ h
 
 Khi dev không cần SMTP: link đăng nhập được in ra console của server.
 
-Lệnh hữu ích: `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm format`.
+Lệnh hữu ích: `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm e2e` (sau `pnpm build`) · `pnpm format`. Triển khai: xem [DEPLOY.md](DEPLOY.md).
 
 ## Cấu trúc
 
@@ -47,7 +47,7 @@ pnpm exec prisma migrate deploy
 
 ## Lộ trình
 
-1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI ✅ · 7. Gia đình & gia phả ✅ · 8. AI ảnh, ICS, import/export, Telegram ✅ · 9. E2E, Docker, deploy.
+1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI ✅ · 7. Gia đình & gia phả ✅ · 8. AI ảnh, ICS, import/export, Telegram ✅ · 9. E2E, Docker, deploy ✅.
 
 ## Lịch âm (`src/core/lunar`)
 

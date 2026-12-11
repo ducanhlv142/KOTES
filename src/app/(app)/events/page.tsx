@@ -8,6 +8,7 @@ import {
   formatLunar,
   formatSolar,
   KIND_LABELS,
+  lunarDayName,
   lunarMonthName,
   RECURRENCE_LABELS,
 } from "@/lib/vi";
@@ -68,7 +69,7 @@ export default async function EventsPage() {
           {rows.map(({ e, next }) => {
             const origin =
               e.calendar === "lunar"
-                ? `${e.recurrence === "monthly" ? `Ngày ${e.day}` : `${e.day} ${lunarMonthName(e.month, e.isLeapMonth)}`} âm lịch`
+                ? `${e.recurrence === "monthly" ? `Ngày ${e.day}` : `${lunarDayName(e.day)} ${lunarMonthName(e.month, e.isLeapMonth)}`} âm lịch`
                 : e.recurrence === "monthly"
                   ? `Ngày ${e.day} dương lịch`
                   : `${formatSolar({ day: e.day, month: e.month, year: e.year ?? 0 }, false)} dương lịch`;

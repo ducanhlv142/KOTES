@@ -1,0 +1,75 @@
+# Chạy: cp .env.example .env (điền AUTH_SECRET, AUTH_URL, DOMAIN…) rồi
+#   docker compose up -d --build                 # web + worker + postgres
+#   docker compose --profile https up -d --build # thêm Caddy tự cấp HTTPS cho DOMAIN
+name: kotes
+
+x-app: &app
+  build: .
+  image: kotes:latest
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql://kotes:${POSTGRES_PASSWORD:-kotes}@db:5432/kotes
+  depends_on:
+    db:
+      condition: service_healthy
+    migrate:
+      condition: service_completed_successfully
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kotes
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kotes}
+      POSTGRES_DB: kotes
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kotes"]
+      interval: 5s
+      retries: 10
+
+  # Đồng bộ bảng với schema rồi thoát. Không tự xóa dữ liệu: nếu thay đổi gây mất dữ liệu, lệnh dừng và báo lỗi.
+  migrate:
+    build: .
+    image: kotes:latest
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://kotes:${POSTGRES_PASSWORD:-kotes}@db:5432/kotes
+    command: ["node_modules/.bin/prisma", "db", "push"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  web:
+    <<: *app
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+
+  worker:
+    <<: *app
+    command: ["node_modules/.bin/tsx", "src/worker/index.ts"]
+    healthcheck:
+      disable: true
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["https"]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - web
+
+volumes:
+  pgdata:
+  caddy_data:

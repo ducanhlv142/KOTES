@@ -1,0 +1,107 @@
+import { expect, test } from "@playwright/test";
+
+test.describe.configure({ mode: "serial" });
+
+// Hai project (mobile, desktop) dùng chung CSDL: gắn tên project để dữ liệu không đụng nhau.
+const tag = () => test.info().project.name;
+
+test("trang Hôm nay hiện tờ lịch với ngày âm và Can Chi", async ({ page }) => {
+  await page.goto("/dashboard");
+  await expect(page.getByText("Âm lịch").first()).toBeVisible();
+  await expect(page.getByText("Năm", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sắp tới" })).toBeVisible();
+});
+
+test("tạo ngày giỗ âm lịch rồi thấy lần tới và giỗ lần thứ N", async ({ page }) => {
+  await page.goto("/events/new");
+  await page.getByLabel("Tên sự kiện").fill(`Giỗ ông nội E2E ${tag()}`);
+  await page.getByLabel("Ngày", { exact: true }).selectOption("10");
+  await page.getByLabel("Tháng", { exact: true }).selectOption("3");
+  await page.getByLabel("Năm", { exact: true }).fill("2005");
+  await expect(page.locator("p", { hasText: "Lần tới:" })).toContainText("Giỗ lần thứ");
+  await page.getByRole("button", { name: "Tạo sự kiện" }).click();
+  await expect(page.getByRole("status")).toHaveText("Đã lưu sự kiện.");
+  await page.goto("/events");
+  await expect(
+    page.getByRole("link", { name: new RegExp(`Giỗ ông nội E2E ${tag()}`) }),
+  ).toContainText("mùng 10 tháng Ba âm lịch");
+});
+
+test("lịch tháng 4/2026 có ngày giỗ 26/04 và Giỗ Tổ", async ({ page }) => {
+  await page.goto("/calendar?m=2026-04&d=2026-04-26");
+  await expect(page.getByRole("heading", { name: "Tháng 4, 2026" })).toBeVisible();
+  const aside = page.locator("aside");
+  await expect(aside).toContainText("mùng 10 tháng Ba");
+  await expect(aside.getByRole("link", { name: `Giỗ ông nội E2E ${tag()}` })).toBeVisible();
+  await expect(aside).toContainText("Giỗ Tổ Hùng Vương");
+});
+
+test("đổi ngày âm sang dương", async ({ page }) => {
+  await page.goto("/convert");
+  await page.getByRole("tab", { name: "Âm sang dương" }).click();
+  await page.getByLabel("Ngày âm").selectOption("10");
+  await page.getByLabel("Tháng âm").selectOption("3");
+  await page.getByLabel("Năm âm").fill("2026");
+  await expect(page.getByText("Chủ nhật, 26/04/2026")).toBeVisible();
+});
+
+test("gia phả: người đã mất tự sinh ngày giỗ", async ({ page }) => {
+  await page.goto("/people/new");
+  await page.getByLabel("Họ tên").fill("Lê Thị Bà");
+  await page.getByLabel("Cách gọi trong nhà").fill(`bà nội E2E ${tag()}`);
+  await page.getByLabel("Đã mất").check();
+  const death = page.locator("fieldset").filter({ hasText: "Đã mất" });
+  await death.getByLabel("Ngày", { exact: true }).selectOption("5");
+  await death.getByLabel("Tháng", { exact: true }).selectOption("7");
+  await page.getByRole("button", { name: "Thêm người" }).click();
+  await expect(page).toHaveURL(/\/people$/);
+  await expect(
+    page.getByRole("link", { name: new RegExp(`bà nội E2E ${tag()}`) }).first(),
+  ).toBeVisible();
+  await page.goto("/events");
+  await expect(
+    page.getByRole("link", { name: new RegExp(`Giỗ bà nội E2E ${tag()}`) }),
+  ).toBeVisible();
+});
+
+test("tạo nhóm gia đình và link mời", async ({ page }) => {
+  await page.goto("/family");
+  await page.getByLabel("Tên nhóm").last().fill(`Nhà E2E ${tag()}`);
+  await page.getByRole("button", { name: "Tạo nhóm" }).click();
+  await expect(page.getByRole("heading", { name: `Nhà E2E ${tag()}` })).toBeVisible();
+  await page
+    .locator("section", { has: page.getByRole("heading", { name: `Nhà E2E ${tag()}` }) })
+    .getByRole("button", { name: "Mời" })
+    .click();
+  await expect(page.getByText(/\/join\//)).toBeVisible();
+});
+
+test("link ICS trả về lịch (không cần đăng nhập)", async ({ page, playwright }) => {
+  await page.goto("/settings");
+  await page.getByRole("button", { name: /Tạo (thêm )?link/ }).click();
+  const url = await page.locator("code").filter({ hasText: "/api/ics/" }).first().textContent();
+  const anon = await playwright.request.newContext({ storageState: { cookies: [], origins: [] } });
+  const res = await anon.get(url!.trim());
+  expect(res.headers()["content-type"]).toContain("text/calendar");
+  expect(await res.text()).toContain("SUMMARY:Giỗ ông nội E2E");
+  await anon.dispose();
+});
+
+test("tắt một ngày lễ trong Cài đặt", async ({ page }) => {
+  await page.goto("/settings");
+  const btn = page.getByRole("button", { name: "Lễ Giáng sinh" });
+  const before = await btn.getAttribute("aria-pressed");
+  await btn.click();
+  await expect(page.getByRole("button", { name: "Lễ Giáng sinh" })).toHaveAttribute(
+    "aria-pressed",
+    before === "true" ? "false" : "true",
+  );
+});
+
+test("chưa đăng nhập thì về trang đăng nhập", async ({ browser }) => {
+  const ctx = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+  const page = await ctx.newPage();
+  await page.goto("/events");
+  await expect(page).toHaveURL(/\/signin/);
+  await ctx.close();
+});

@@ -46,3 +46,8 @@ next-env.d.ts
 *.db-journal
 .env
 !.env.example
+
+# e2e
+/e2e/.data
+/test-results
+/playwright-report

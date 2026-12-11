@@ -1,11 +1,13 @@
 import { PrismaClient } from "@/generated/prisma/client";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { PrismaLibSql } from "@prisma/adapter-libsql";
 import { PrismaPg } from "@prisma/adapter-pg";
 
+// SQLite qua libSQL (có sẵn bản dựng cho Windows/macOS/Linux, không cần build tools);
+// URL postgresql:// thì dùng driver pg.
 function createClient() {
   const url = process.env.DATABASE_URL ?? "file:./dev.db";
   const adapter = url.startsWith("file:")
-    ? new PrismaBetterSqlite3({ url })
+    ? new PrismaLibSql({ url })
     : new PrismaPg({ connectionString: url });
   return new PrismaClient({ adapter });
 }
