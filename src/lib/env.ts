@@ -19,6 +19,8 @@ const schema = z.object({
   TELEGRAM_BOT_USERNAME: z.string().optional(),
   /** Chuỗi bí mật Telegram gửi kèm mỗi webhook (header X-Telegram-Bot-Api-Secret-Token). */
   TELEGRAM_WEBHOOK_SECRET: z.string().optional(),
+  /** Thư mục chứa gói Huyền học JSON */
+  DIVINATION_PACKS_DIR: z.string().default("divination-packs"),
   VAPID_PUBLIC_KEY: z.string().optional(),
   VAPID_PRIVATE_KEY: z.string().optional(),
   VAPID_SUBJECT: z.string().default("mailto:admin@example.com"),

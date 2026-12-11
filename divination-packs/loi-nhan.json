@@ -1,0 +1,43 @@
+{
+  "format": "kotes-divination-pack",
+  "version": 1,
+  "id": "loi-nhan",
+  "name": "Lá nhắn mỗi ngày",
+  "nameEn": "Daily message cards",
+  "origin": "KOTES (bộ thẻ tự soạn, kiểu oracle card)",
+  "category": "cards",
+  "purposes": ["self", "general"],
+  "summary": "Rút một lời nhắn nhẹ nhàng cho ngày hôm nay.",
+  "dataSource": "Nội dung do KOTES soạn",
+  "type": "draw",
+  "spreads": [
+    { "label": "1 lá", "positions": ["Hôm nay"] },
+    { "label": "3 lá: thân, tâm, việc", "positions": ["Thân", "Tâm", "Việc"] }
+  ],
+  "items": [
+    { "id": "1", "name": "Chậm lại", "meaning": "Làm ít đi một chút, làm kỹ hơn một chút." },
+    {
+      "id": "2",
+      "name": "Gọi về nhà",
+      "meaning": "Một cuộc gọi ngắn cho người thân sẽ làm cả hai vui."
+    },
+    { "id": "3", "name": "Bắt đầu nhỏ", "meaning": "Việc đang ngại, hãy làm năm phút đầu tiên." },
+    { "id": "4", "name": "Nói thật", "meaning": "Một lời thẳng thắn, nhẹ nhàng gỡ được nút thắt." },
+    { "id": "5", "name": "Dọn một góc", "meaning": "Gọn một góc nhà, đầu óc nhẹ theo." },
+    { "id": "6", "name": "Cảm ơn", "meaning": "Nhớ tới một người đã giúp mình và nói lời cảm ơn." },
+    {
+      "id": "7",
+      "name": "Ra ngoài",
+      "meaning": "Mười phút đi bộ ngoài trời đáng hơn một giờ lướt điện thoại."
+    },
+    { "id": "8", "name": "Học một điều", "meaning": "Hỏi một câu bạn vẫn ngại hỏi." },
+    { "id": "9", "name": "Tha thứ", "meaning": "Buông một chuyện cũ không còn giúp gì cho bạn." },
+    { "id": "10", "name": "Giữ lời", "meaning": "Làm đúng một việc nhỏ đã hứa." },
+    { "id": "11", "name": "Ngủ sớm", "meaning": "Ngày mai sẽ dễ hơn nếu đêm nay ngủ đủ." },
+    {
+      "id": "12",
+      "name": "Tiết kiệm",
+      "meaning": "Bỏ qua một món chưa cần, để dành cho việc quan trọng."
+    }
+  ]
+}

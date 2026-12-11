@@ -1,0 +1,93 @@
+{
+  "format": "kotes-divination-pack",
+  "version": 1,
+  "id": "cay-celtic",
+  "name": "Cây bản mệnh Celtic",
+  "nameEn": "Celtic tree calendar",
+  "origin": "Lịch cây Celtic theo bảng chữ Ogham (bản phổ biến thế kỷ 20)",
+  "category": "astrology",
+  "purposes": ["self"],
+  "summary": "Mười ba loài cây ứng với mười ba tháng của năm; tìm cây của bạn theo ngày sinh.",
+  "dataSource": "Bảng ngày phổ biến hiện đại (dựa trên Robert Graves), không phải ghi chép cổ của người Celt",
+  "type": "dateTable",
+  "entries": [
+    {
+      "from": "12-24",
+      "to": "01-20",
+      "name": "Bạch dương (Birch)",
+      "meaning": "Khởi đầu, kiên định, thích dẫn đường."
+    },
+    {
+      "from": "01-21",
+      "to": "02-17",
+      "name": "Thanh lương trà (Rowan)",
+      "meaning": "Nhạy bén, có chính kiến, giàu ý tưởng."
+    },
+    {
+      "from": "02-18",
+      "to": "03-17",
+      "name": "Tần bì (Ash)",
+      "meaning": "Sáng tạo, mơ mộng, kết nối nhiều thế giới."
+    },
+    {
+      "from": "03-18",
+      "to": "04-14",
+      "name": "Tống quán sủi (Alder)",
+      "meaning": "Dũng cảm, hướng ngoại, hay đi đầu."
+    },
+    {
+      "from": "04-15",
+      "to": "05-12",
+      "name": "Liễu (Willow)",
+      "meaning": "Trực giác, cảm xúc sâu, kiên nhẫn."
+    },
+    {
+      "from": "05-13",
+      "to": "06-09",
+      "name": "Táo gai (Hawthorn)",
+      "meaning": "Bề ngoài bình thản, bên trong nhiều năng lượng."
+    },
+    {
+      "from": "06-10",
+      "to": "07-07",
+      "name": "Sồi (Oak)",
+      "meaning": "Vững chãi, che chở, đáng tin."
+    },
+    {
+      "from": "07-08",
+      "to": "08-04",
+      "name": "Ô rô (Holly)",
+      "meaning": "Có khí chất lãnh đạo, giữ lời."
+    },
+    {
+      "from": "08-05",
+      "to": "09-01",
+      "name": "Phỉ (Hazel)",
+      "meaning": "Ham hiểu biết, sắc sảo, tổ chức tốt."
+    },
+    {
+      "from": "09-02",
+      "to": "09-29",
+      "name": "Nho (Vine)",
+      "meaning": "Tinh tế, cân nhắc, yêu cái đẹp."
+    },
+    {
+      "from": "09-30",
+      "to": "10-27",
+      "name": "Thường xuân (Ivy)",
+      "meaning": "Bền bỉ, gắn bó, vượt khó."
+    },
+    {
+      "from": "10-28",
+      "to": "11-24",
+      "name": "Sậy (Reed)",
+      "meaning": "Thích đào sâu, giữ bí mật, sâu sắc."
+    },
+    {
+      "from": "11-25",
+      "to": "12-23",
+      "name": "Cơm cháy (Elder)",
+      "meaning": "Tự do, nhiệt tình, thích khám phá."
+    }
+  ]
+}

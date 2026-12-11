@@ -13,7 +13,7 @@ const ITEMS = [
   { href: "/settings", label: "Cài đặt", icon: Settings },
 ];
 
-export function AppNav() {
+export function AppNav({ divination = true }: { divination?: boolean }) {
   const path = usePathname();
   const active = (href: string) => path === href || path.startsWith(`${href}/`);
   return (
@@ -27,6 +27,7 @@ export function AppNav() {
           {[
             ...ITEMS.slice(0, 3),
             { href: "/family", label: "Gia đình" },
+            ...(divination ? [{ href: "/divination", label: "Huyền học" }] : []),
             ITEMS[3],
             { href: "/assistant", label: "Trợ lý" },
             ITEMS[4],

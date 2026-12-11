@@ -105,3 +105,39 @@ test("chưa đăng nhập thì về trang đăng nhập", async ({ browser }) =>
   await expect(page).toHaveURL(/\/signin/);
   await ctx.close();
 });
+
+test("Huyền học: rút Tarot 3 lá rồi thấy trong lịch sử", async ({ page }) => {
+  await page.goto("/divination");
+  await expect(page.getByText("Lá bài hôm nay của bạn")).toBeVisible();
+  await page.getByRole("link", { name: /^Tarot/ }).click();
+  await page.getByLabel("Kiểu trải").selectOption("three");
+  await page.getByRole("button", { name: "Rút" }).click();
+  await expect(page.locator("#ket-qua li")).toHaveCount(3);
+  const share = page.getByRole("link", { name: /Lưu ảnh để chia sẻ/ });
+  await expect(share).toBeVisible();
+  const img = await page.request.get((await share.getAttribute("href"))!);
+  expect(img.headers()["content-type"]).toBe("image/png");
+  await page.goto("/divination/history");
+  await expect(page.getByText("Tarot").first()).toBeVisible();
+});
+
+test("Huyền học: xem ngày 26/04/2026 và tuổi hạn", async ({ page }) => {
+  await page.goto("/divination/ngay-tot-xau");
+  await page.getByLabel("Ngày cần xem").fill("2026-04-26");
+  await page.getByRole("button", { name: "Xem" }).click();
+  await expect(page.locator("#ket-qua")).toContainText("mùng 10 tháng Ba");
+  await expect(page.locator("#ket-qua")).toContainText("Giờ hoàng đạo");
+  await page.goto("/divination/tuoi-han");
+  await page.getByLabel("Ngày sinh (dương lịch)").fill("1996-08-20");
+  await page.getByLabel("Giới tính").selectOption("male");
+  await page.getByRole("button", { name: "Xem" }).click();
+  await expect(page.locator("#ket-qua")).toContainText("Bính Tý");
+  await expect(page.locator("#ket-qua")).toContainText("Sao chiếu mệnh");
+});
+
+test("Huyền học: gói JSON được nạp", async ({ page }) => {
+  await page.goto("/divination/pack-cay-celtic");
+  await page.getByLabel("Ngày sinh").fill("1990-01-05");
+  await page.getByRole("button", { name: "Xem" }).click();
+  await expect(page.locator("#ket-qua")).toContainText("Bạch dương (Birch)");
+});

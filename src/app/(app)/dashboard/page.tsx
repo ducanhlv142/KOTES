@@ -8,6 +8,8 @@ import { getAgenda } from "@/modules/events/service";
 import { TearSheet } from "@/components/tear-sheet";
 import { AgendaList } from "@/components/agenda-list";
 import { SignOutButton } from "@/components/sign-out-button";
+import { dailyCard } from "@/modules/divination/service";
+import { divinationEnabled } from "@/modules/divination/page-data";
 
 export const metadata = { title: "Hôm nay" };
 
@@ -22,6 +24,8 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
     getAgenda(user.id, user.today, addDays(user.today, 59)),
   ]);
   // Mùng 1/Rằm không cần chiếm chỗ trong danh sách sắp tới.
+  const showDivination = await divinationEnabled(user.id);
+  const todayCard = dailyCard(user.id, toIso(user.today));
   const soon = upcoming.filter((i) => i.category !== "monthly").slice(0, 12);
 
   return (
@@ -42,6 +46,16 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
           <Plus className="size-4" aria-hidden />
           Thêm sự kiện vào ngày {day.day}/{day.month}
         </Link>
+        {showDivination ? (
+          <Link href="/divination" className="mt-4 block rounded-xl bg-ink p-4 text-paper">
+            <span className="block text-xs opacity-70">Lá bài hôm nay</span>
+            <span className="font-bold">
+              {todayCard.name}
+              {todayCard.reversed ? " (ngược)" : ""}
+            </span>
+            <span className="block text-sm opacity-90">{todayCard.keywords}</span>
+          </Link>
+        ) : null}
         {user.ai ? (
           <Link
             href="/assistant"

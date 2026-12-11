@@ -5,7 +5,8 @@ import { quotaExceeded } from "./limits";
 
 export { quotaExceeded };
 
-export type AIFeature = "parse" | "vision" | "chat" | "suggest" | "greeting" | "gift";
+export type AIFeature =
+  "parse" | "vision" | "chat" | "suggest" | "greeting" | "gift" | "divination";
 
 /** Kiểm tra AI đã cấu hình, người dùng chưa tắt AI, còn lượt; trả provider để dùng. */
 export async function guardAI(userId: string): Promise<AIProvider> {

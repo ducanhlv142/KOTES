@@ -47,7 +47,7 @@ pnpm exec prisma migrate deploy
 
 ## Lộ trình
 
-1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI ✅ · 7. Gia đình & gia phả ✅ · 8. AI ảnh, ICS, import/export, Telegram ✅ · 9. E2E, Docker, deploy ✅.
+1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI ✅ · 7. Gia đình & gia phả ✅ · 8. AI ảnh, ICS, import/export, Telegram ✅ · 9. E2E, Docker, deploy ✅ · 10–13. Huyền học ✅ (còn: giao diện đa ngôn ngữ zh/ja/ko, Tử Vi Đẩu Số, xin xăm, Bói Kiều).
 
 ## Lịch âm (`src/core/lunar`)
 
@@ -115,3 +115,18 @@ Bật bằng `ANTHROPIC_API_KEY` (mô hình đặt ở `AI_MODEL`). Mọi lệnh
 - **CSV/JSON**: tải về ở Cài đặt → Dữ liệu; nhập lại qua `/events/import`. CSV có BOM cho Excel, chặn công thức; cột `title, kind, calendar, day, month, year, isLeapMonth, recurrence, note`, chấp nhận chữ Việt (giỗ, âm, hằng năm…).
 - **Đồng bộ lịch (ICS)**: Cài đặt → tạo link `/api/ics/<token>.ics`, dán vào Google Calendar / lịch iPhone. Mỗi lần xảy ra của giỗ âm lịch được quy ra ngày dương (30 ngày trước → 2 năm tới); thêm `?holidays=1` để kèm ngày lễ. Thu hồi link bất cứ lúc nào.
 - **Telegram**: tạo bot với @BotFather, đặt `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET`, `AUTH_URL` (https) rồi `pnpm telegram:webhook`. Người dùng bấm "Kết nối Telegram" trong Cài đặt (link ký HMAC, hạn 30 phút). Lệnh: `/homnay`, `/saptoi`, `/huy`. Chỉ trả lời chat riêng.
+
+## Huyền học (`src/modules/divination`)
+
+Mỗi hệ là một plugin `DivinationSystem` (khai báo field, `compute`, nguồn dữ liệu). Phần tính (rút bài, gieo quẻ, lập lá số, tra bảng) do code làm, có test và seed để xem lại; AI chỉ diễn giải kết quả đã tính, theo quy tắc an toàn chung (`safety.ts`): nhãn giải trí/tham khảo, không phán bệnh tật/tai nạn, không khuyên đầu tư, **không bao giờ đưa số lô đề/xổ số** (chặn cả trước khi gọi AI).
+
+| Đợt | Hệ |
+| --- | --- |
+| Việt Nam | Ngày giờ tốt xấu (12 thần hoàng/hắc đạo, 12 trực, giờ hoàng đạo, Lý Thuần Phong), Tuổi & hạn (nạp âm, Cửu Diệu, Tam Tai, Kim Lâu, Hoang Ốc), Xem tuổi hợp, Thần số học, Tarot, Kinh Dịch (xu, Mai Hoa), Giải mộng |
+| Quốc tế | Chiêm tinh phương Tây (hành tinh, cung Mọc), Bát tự/Saju, Cửu Tinh, Jyotish (cung Trăng, nakshatra), Maya Tzolk'in, Chaldean, Lenormand, Rune, Omikuji |
+| Qua ảnh (AI) | Chỉ tay, bã trà/cà phê, tướng mặt (phải bật đồng ý riêng); ảnh không được lưu |
+| Gói JSON | Thả file vào `divination-packs/` (hoặc `DIVINATION_PACKS_DIR`), app tự nạp trong 1 phút, không cần build. Hai kiểu: `draw` (rút thẻ) và `dateTable` (tra theo ngày sinh). Xem 2 gói mẫu. |
+
+Vị trí thiên thể tính bằng `astronomy-engine` (MIT), không dùng Swiss Ephemeris (AGPL). Hồ sơ ngày sinh nhập một lần ở `/divination/profile`, có nút tắt cả mục. Kết quả rút bài tải được thành ảnh 1080×1350 để chia sẻ (không kèm câu hỏi hay dữ liệu cá nhân).
+
+Chưa làm vì cần văn bản gốc đáng tin: Quan Âm linh xăm, Bói Kiều; Tử Vi Đẩu Số (an sao đầy đủ) để sau. Có thể nạp bằng gói JSON khi có dữ liệu chuẩn.
