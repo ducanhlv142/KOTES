@@ -21,6 +21,8 @@ export interface AgendaItem {
   ref: string;
   title: string;
   kind: string;
+  /** Loại ngày lễ (public, traditional, observance, monthly); null với sự kiện riêng. */
+  category: string | null;
   iso: string;
   date: SolarDate;
   lunar: LunarDate;
@@ -67,6 +69,7 @@ export function buildAgenda(
         ref: e.id,
         title: e.title,
         kind: e.kind,
+        category: null,
         iso: o.iso,
         date: o.date,
         lunar: o.lunar,
@@ -89,6 +92,7 @@ export function buildAgenda(
         ref: h.holiday.key,
         title: h.holiday.name,
         kind: "holiday",
+        category: h.holiday.category,
         iso: h.iso,
         date: h.date,
         lunar: h.lunar,

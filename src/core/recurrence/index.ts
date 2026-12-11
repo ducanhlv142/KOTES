@@ -103,7 +103,8 @@ function lunarYearlyMonths(
   const hasLeap = leapMonthOfYear(year) === spec.month;
   switch (spec.leapMonthPolicy ?? "regular_month") {
     case "regular_month":
-      return [{ isLeap: false, adjusted: !hasLeap }];
+      // Cúng tháng thường là cách làm mặc định, không coi là dời ngày.
+      return [{ isLeap: false, adjusted: false }];
     case "leap_month":
       return hasLeap ? [{ isLeap: true, adjusted: false }] : [{ isLeap: false, adjusted: true }];
     case "both":

@@ -1,0 +1,64 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowLeftRight, CalendarDays, ListTodo, Sun } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const ITEMS = [
+  { href: "/dashboard", label: "Hôm nay", icon: Sun },
+  { href: "/calendar", label: "Lịch tháng", icon: CalendarDays },
+  { href: "/events", label: "Sự kiện", icon: ListTodo },
+  { href: "/convert", label: "Đổi ngày", icon: ArrowLeftRight },
+];
+
+export function AppNav() {
+  const path = usePathname();
+  const active = (href: string) => path === href || path.startsWith(`${href}/`);
+  return (
+    <>
+      {/* Desktop: thanh trên */}
+      <header className="border-line bg-paper/90 sticky top-0 z-20 hidden border-b backdrop-blur md:block">
+        <nav className="mx-auto flex max-w-5xl items-center gap-1 px-6 py-3">
+          <Link href="/dashboard" className="text-son mr-6 text-lg font-extrabold tracking-tight">
+            KOTES
+          </Link>
+          {ITEMS.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active(href) ? "page" : undefined}
+              className={cn(
+                "text-muted hover:text-ink rounded-md px-3 py-1.5 text-sm font-medium",
+                active(href) && "bg-surface text-ink shadow-[inset_0_-2px_0_var(--son)]",
+              )}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </header>
+
+      {/* Mobile: thanh dưới, chừa vùng an toàn của iPhone */}
+      <nav
+        className="border-line bg-surface/95 fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+        aria-label="Điều hướng chính"
+      >
+        {ITEMS.map(({ href, label, icon: Icon }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={active(href) ? "page" : undefined}
+            className={cn(
+              "text-muted flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium",
+              active(href) && "text-son",
+            )}
+          >
+            <Icon className="size-5" aria-hidden strokeWidth={active(href) ? 2.4 : 1.8} />
+            {label}
+          </Link>
+        ))}
+      </nav>
+    </>
+  );
+}

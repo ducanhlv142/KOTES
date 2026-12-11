@@ -2,7 +2,7 @@
 
 Web app (PWA) quản lý và nhắc lịch **giỗ, sinh nhật, lễ Tết theo Âm lịch Việt Nam và Dương lịch**, có tích hợp AI. Giao diện tiếng Việt mặc định.
 
-> Trạng thái: **Phase 3 hoàn tất** (nền tảng, `core/lunar`, sự kiện & lặp lại, ngày lễ, API). Xem lộ trình ở cuối.
+> Trạng thái: **Phase 4 hoàn tất** (lịch âm, sự kiện & lặp lại, ngày lễ, API, giao diện lịch, PWA). Xem lộ trình ở cuối.
 
 ## Công nghệ
 
@@ -46,7 +46,7 @@ pnpm exec prisma migrate deploy
 
 ## Lộ trình
 
-1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA · 5. Reminders & worker · 6. AI · 7. Gia đình & gia phả · 8. AI ảnh, ICS, import/export, Telegram · 9. E2E, Docker, deploy.
+1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker · 6. AI · 7. Gia đình & gia phả · 8. AI ảnh, ICS, import/export, Telegram · 9. E2E, Docker, deploy.
 
 ## Lịch âm (`src/core/lunar`)
 
@@ -72,3 +72,12 @@ API (cần đăng nhập, trừ `GET /api/holidays`):
 | PUT | `/api/holidays/prefs` | `{ key, enabled }` bật/tắt một ngày lễ |
 
 Phân quyền: sự kiện cá nhân chỉ chủ sở hữu thấy; sự kiện nhóm gia đình theo vai trò owner / editor / viewer.
+
+## Giao diện & PWA
+
+- **Hôm nay** (`/dashboard`): tờ lịch xé với ngày dương, âm, Can Chi, tiết khí; lật ngày trước/sau; danh sách 60 ngày tới.
+- **Lịch tháng** (`/calendar`): ngày dương và âm song song, mùng 1/Rằm tô vàng, Chủ nhật và lễ nghỉ tô đỏ; bấm ngày để xem và thêm sự kiện.
+- **Sự kiện** (`/events`): thêm/sửa/xóa, xem trước "lần tới" ngay khi nhập, tùy chọn tháng nhuận/ngày 30/29-02 chỉ hiện khi cần.
+- **Đổi ngày** (`/convert`): tính hoàn toàn trên máy, dùng được khi offline, không cần đăng nhập.
+- PWA: `manifest.webmanifest`, icon (sinh lại bằng `python3 scripts/gen-icons.py`), service worker `public/sw.js` (chỉ đăng ký ở bản production). Trang đã mở được lưu để xem lại khi mất mạng; đăng xuất sẽ xóa bản lưu.
+- Font Be Vietnam Pro tự host qua `@fontsource`, không gọi Google Fonts.

@@ -1,8 +1,7 @@
-import { redirect } from "next/navigation";
-import { auth } from "@/auth";
+import { currentUser } from "@/lib/session";
+import { Shell } from "@/components/shell";
 
-export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const session = await auth();
-  if (!session?.user) redirect("/signin");
-  return <>{children}</>;
+export default async function AppLayout({ children }: LayoutProps<"/">) {
+  await currentUser(); // chuyển sang /signin nếu chưa đăng nhập
+  return <Shell>{children}</Shell>;
 }

@@ -13,12 +13,12 @@ export default async function SignInPage({
 
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-6 p-6">
-      <h1 className="text-3xl font-semibold text-amber-900 dark:text-amber-200">KOTES</h1>
-      <p className="text-sm text-neutral-600 dark:text-neutral-400">
+      <h1 className="text-son text-5xl font-extrabold tracking-tight">KOTES</h1>
+      <p className="text-muted">
         Nhắc lịch âm – dương cho ngày giỗ, sinh nhật và các dịp quan trọng.
       </p>
       {sent ? (
-        <p className="rounded-md bg-amber-100 p-3 text-sm text-amber-900">
+        <p role="status" className="bg-kim-soft rounded-lg p-3 text-sm">
           Đã gửi link đăng nhập. Hãy kiểm tra email của bạn.
         </p>
       ) : null}
@@ -34,9 +34,10 @@ export default async function SignInPage({
           type="email"
           required
           placeholder="email@vidu.com"
-          className="rounded-md border border-neutral-300 bg-transparent px-3 py-2"
+          aria-label="Email"
+          className="border-line bg-surface rounded-md border px-3 py-2.5 text-base"
         />
-        <button className="rounded-md bg-amber-800 px-3 py-2 text-white hover:bg-amber-900">
+        <button className="bg-son rounded-lg px-3 py-2.5 font-semibold text-white hover:opacity-90">
           Gửi link đăng nhập
         </button>
       </form>
@@ -47,7 +48,7 @@ export default async function SignInPage({
             await signIn("google", { redirectTo: "/dashboard" });
           }}
         >
-          <button className="w-full rounded-md border border-neutral-300 px-3 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+          <button className="border-line bg-surface hover:border-ink/40 w-full rounded-lg border px-3 py-2.5 font-medium">
             Đăng nhập với Google
           </button>
         </form>
