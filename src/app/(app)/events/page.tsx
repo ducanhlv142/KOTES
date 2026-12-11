@@ -28,7 +28,18 @@ export default async function EventsPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Sự kiện</h1>
+        <div>
+          <h1 className="text-2xl font-bold">Sự kiện</h1>
+          <p className="text-sm">
+            <Link href="/family" className="text-muted underline underline-offset-4 hover:text-ink">
+              Gia đình
+            </Link>
+            {" · "}
+            <Link href="/people" className="text-muted underline underline-offset-4 hover:text-ink">
+              Gia phả
+            </Link>
+          </p>
+        </div>
         <Link
           href="/events/new"
           className="inline-flex items-center gap-1.5 rounded-lg bg-son px-4 py-2 text-sm font-semibold text-white hover:opacity-90"

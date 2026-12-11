@@ -19,6 +19,7 @@ export interface EventFormValues {
   reminderDays: number[];
   reminderTime: string;
   channels: Channel[];
+  familyId: string | null;
 }
 
 export function emptyFormValues(): EventFormValues {
@@ -39,6 +40,7 @@ export function emptyFormValues(): EventFormValues {
     reminderDays: [3, 1, 0],
     reminderTime: "07:00",
     channels: ["push"],
+    familyId: null,
   };
 }
 
@@ -63,5 +65,6 @@ export function eventToFormValues(e: EventWithRules): EventFormValues {
     reminderDays: rules.map((r) => r.daysBefore),
     reminderTime: rules[0]?.timeOfDay ?? "07:00",
     channels: channels.size ? [...channels] : ["push"],
+    familyId: e.familyId,
   };
 }

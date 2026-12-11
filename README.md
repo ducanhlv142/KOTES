@@ -2,7 +2,7 @@
 
 Web app (PWA) quản lý và nhắc lịch **giỗ, sinh nhật, lễ Tết theo Âm lịch Việt Nam và Dương lịch**, có tích hợp AI. Giao diện tiếng Việt mặc định.
 
-> Trạng thái: **Phase 6 hoàn tất** (lịch âm, sự kiện, ngày lễ, giao diện lịch, PWA, nhắc nhở, trợ lý AI). Xem lộ trình ở cuối.
+> Trạng thái: **Phase 7 hoàn tất** (lịch âm, sự kiện, ngày lễ, giao diện lịch, PWA, nhắc nhở, trợ lý AI, gia đình & gia phả). Xem lộ trình ở cuối.
 
 ## Công nghệ
 
@@ -47,7 +47,7 @@ pnpm exec prisma migrate deploy
 
 ## Lộ trình
 
-1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI ✅ · 7. Gia đình & gia phả · 8. AI ảnh, ICS, import/export, Telegram · 9. E2E, Docker, deploy.
+1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI ✅ · 7. Gia đình & gia phả ✅ · 8. AI ảnh, ICS, import/export, Telegram · 9. E2E, Docker, deploy.
 
 ## Lịch âm (`src/core/lunar`)
 
@@ -101,3 +101,10 @@ Bật bằng `ANTHROPIC_API_KEY` (mô hình đặt ở `AI_MODEL`). Mọi lệnh
 - **Trợ lý** (`/assistant`): AI dùng công cụ `get_agenda`, `convert_date`, `day_info`, `list_events` để tra dữ liệu thật của người dùng thay vì tự đoán ngày.
 - **Theo sự kiện**: checklist chuẩn bị (lưu theo năm), 3 lời nhắn theo giọng văn, gợi ý quà theo người nhận và ngân sách.
 - An toàn: nội dung người dùng được bọc trong thẻ dữ liệu, chỉ gửi thông tin cần cho từng yêu cầu, giới hạn lượt theo giờ/ngày (`AI_LIMIT_HOUR`, `AI_LIMIT_DAY`), người dùng tắt được AI trong Cài đặt.
+
+## Gia đình & gia phả (`src/modules/family`, `src/modules/people`)
+
+- **Nhóm gia đình** (`/family`): tạo nhóm, mời bằng link chung hoặc email đích danh (hạn 7 ngày), vai trò chủ nhóm / được sửa / chỉ xem; nhóm luôn còn ít nhất một chủ nhóm.
+- Sự kiện chọn "Thuộc về" một nhóm thì cả nhà cùng thấy và cùng được nhắc, mỗi người theo múi giờ riêng.
+- **Phân công** trên trang sự kiện nhóm: giao việc cho từng người theo năm hoặc mọi năm; lời nhắc gửi cho người đó kèm "Phần việc của bạn".
+- **Gia phả** (`/people`): người thân với ngày sinh/ngày mất (âm hoặc dương, có tháng nhuận), cha, mẹ, vợ/chồng; cây hiển thị theo thế hệ. KOTES tự tạo sinh nhật (người còn sống) hoặc ngày giỗ (người đã mất) và cập nhật khi sửa thông tin.

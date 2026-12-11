@@ -13,6 +13,7 @@ import { getHolidayPrefs, getMemberships, toAgendaEvent } from "@/modules/events
 import { daysUntil, dueReminders, nextRetryAt, type RuleInput } from "@/modules/reminders/schedule";
 import { digestMessage, reminderMessage } from "@/modules/notifications/message";
 import { PermanentSendError, send } from "@/modules/notifications/channels";
+import { pendingTasksFor } from "@/modules/events/assignments";
 
 const LEASE_MS = 10 * 60_000;
 const BATCH = 100;
@@ -132,6 +133,7 @@ export async function deliver(now: Date): Promise<{ sent: number; failed: number
       lunar: occ?.lunar ?? solarToLunar(occDate),
       anniversary: occ?.anniversary ?? null,
       daysUntil: days,
+      tasks: event.familyId ? await pendingTasksFor(d.userId, event.id, occDate.year) : [],
     });
 
     try {

@@ -24,21 +24,25 @@ export function AppNav() {
           <Link href="/dashboard" className="mr-6 text-lg font-extrabold tracking-tight text-son">
             KOTES
           </Link>
-          {[...ITEMS.slice(0, 4), { href: "/assistant", label: "Trợ lý" }, ITEMS[4]].map(
-            ({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={active(href) ? "page" : undefined}
-                className={cn(
-                  "rounded-md px-3 py-1.5 text-sm font-medium text-muted hover:text-ink",
-                  active(href) && "bg-surface text-ink shadow-[inset_0_-2px_0_var(--son)]",
-                )}
-              >
-                {label}
-              </Link>
-            ),
-          )}
+          {[
+            ...ITEMS.slice(0, 3),
+            { href: "/family", label: "Gia đình" },
+            ITEMS[3],
+            { href: "/assistant", label: "Trợ lý" },
+            ITEMS[4],
+          ].map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active(href) ? "page" : undefined}
+              className={cn(
+                "rounded-md px-3 py-1.5 text-sm font-medium text-muted hover:text-ink",
+                active(href) && "bg-surface text-ink shadow-[inset_0_-2px_0_var(--son)]",
+              )}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
       </header>
 

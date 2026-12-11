@@ -5,10 +5,15 @@ import { env } from "@/lib/env";
 export default async function SignInPage({
   searchParams,
 }: {
-  searchParams: Promise<{ sent?: string }>;
+  searchParams: Promise<{ sent?: string; next?: string }>;
 }) {
-  if ((await auth())?.user) redirect("/dashboard");
-  const { sent } = await searchParams;
+  const { sent, next } = await searchParams;
+  // Chỉ cho phép quay lại đường dẫn nội bộ.
+  const target =
+    next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\")
+      ? next
+      : "/dashboard";
+  if ((await auth())?.user) redirect(target);
   const hasGoogle = Boolean(env.AUTH_GOOGLE_ID && env.AUTH_GOOGLE_SECRET);
 
   return (
@@ -25,7 +30,7 @@ export default async function SignInPage({
       <form
         action={async (fd) => {
           "use server";
-          await signIn("nodemailer", { email: String(fd.get("email")), redirectTo: "/dashboard" });
+          await signIn("nodemailer", { email: String(fd.get("email")), redirectTo: target });
         }}
         className="flex flex-col gap-3"
       >
@@ -45,7 +50,7 @@ export default async function SignInPage({
         <form
           action={async () => {
             "use server";
-            await signIn("google", { redirectTo: "/dashboard" });
+            await signIn("google", { redirectTo: target });
           }}
         >
           <button className="w-full rounded-lg border border-line bg-surface px-3 py-2.5 font-medium hover:border-ink/40">

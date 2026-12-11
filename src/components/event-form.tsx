@@ -38,9 +38,11 @@ interface Props {
   initial: EventFormValues;
   id?: string;
   today: SolarDate;
+  /** Nhóm gia đình người dùng được thêm sự kiện (owner/editor). */
+  families?: { id: string; name: string }[];
 }
 
-export function EventForm({ action, initial, id, today }: Props) {
+export function EventForm({ action, initial, id, today, families = [] }: Props) {
   const [v, setV] = useState(initial);
   const [state, formAction, pending] = useActionState(action, {});
   const set = <K extends keyof EventFormValues>(k: K, val: EventFormValues[K]) =>
@@ -67,6 +69,7 @@ export function EventForm({ action, initial, id, today }: Props) {
     feb29Policy: v.feb29Policy,
     note: v.note.trim() || null,
     priority: v.priority,
+    familyId: v.familyId,
     reminders: [...v.reminderDays]
       .sort((a, b) => b - a)
       .map((daysBefore) => ({
@@ -345,6 +348,27 @@ export function EventForm({ action, initial, id, today }: Props) {
           }
         />
       </fieldset>
+
+      {families.length > 0 ? (
+        <div>
+          <label htmlFor="family" className={labelCls}>
+            Thuộc về
+          </label>
+          <select
+            id="family"
+            className={field}
+            value={v.familyId ?? ""}
+            onChange={(e) => set("familyId", e.target.value || null)}
+          >
+            <option value="">Chỉ mình tôi</option>
+            {families.map((f) => (
+              <option key={f.id} value={f.id}>
+                Nhóm {f.name} (cả nhà cùng thấy và được nhắc)
+              </option>
+            ))}
+          </select>
+        </div>
+      ) : null}
 
       <div>
         <label htmlFor="note" className={labelCls}>

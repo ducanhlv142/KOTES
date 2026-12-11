@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { solarToLunar } from "@/core/lunar";
 import { currentUser } from "@/lib/session";
+import { writableFamilies } from "@/modules/family/queries";
 import { parseDayParam } from "@/lib/params";
 import { NewEventClient } from "@/components/new-event-client";
 
@@ -29,6 +30,7 @@ export default async function NewEventPage({ searchParams }: PageProps<"/events/
         action={saveEventAction}
         initial={initial}
         today={user.today}
+        families={await writableFamilies(user.id)}
         aiEnabled={user.ai}
       />
     </div>

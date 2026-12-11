@@ -28,12 +28,16 @@ export function reminderMessage(input: {
   lunar: LunarDate;
   anniversary: number | null;
   daysUntil: number;
+  /** Việc được phân công cho người nhận (chưa xong). */
+  tasks?: string[];
 }): NotificationMessage {
   const weekday = WEEKDAYS[(solarToJd(input.date) + 1) % 7];
   const label = anniversaryLabel(input.kind, input.anniversary);
   return {
     title: `${input.title}, ${whenText(input.daysUntil)}`,
-    body: `${weekday}, ${formatSolar(input.date)} (${formatLunar(input.lunar)} âm lịch)${label ? `. ${label}.` : "."}`,
+    body: `${weekday}, ${formatSolar(input.date)} (${formatLunar(input.lunar)} âm lịch)${label ? `. ${label}.` : "."}${
+      input.tasks?.length ? `\nPhần việc của bạn: ${input.tasks.join("; ")}.` : ""
+    }`,
     url: `/events/${input.eventId}`,
     tag: `event-${input.eventId}-${formatSolar(input.date)}`,
   };

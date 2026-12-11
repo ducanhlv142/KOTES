@@ -12,10 +12,11 @@ interface Props {
   initial: EventFormValues;
   today: SolarDate;
   aiEnabled: boolean;
+  families?: { id: string; name: string }[];
 }
 
 /** Trang thêm sự kiện: ô "nhập nhanh bằng câu" (AI) điền sẵn form, người dùng xem lại rồi mới lưu. */
-export function NewEventClient({ action, initial, today, aiEnabled }: Props) {
+export function NewEventClient({ action, initial, today, aiEnabled, families }: Props) {
   const [values, setValues] = useState(initial);
   const [version, setVersion] = useState(0);
   const [text, setText] = useState("");
@@ -106,7 +107,7 @@ export function NewEventClient({ action, initial, today, aiEnabled }: Props) {
           ) : null}
         </div>
       ) : null}
-      <EventForm key={version} action={action} initial={values} today={today} />
+      <EventForm key={version} action={action} initial={values} today={today} families={families} />
     </>
   );
 }

@@ -1,0 +1,66 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { ZodError } from "zod";
+import { HttpError, requireUserId } from "@/lib/http";
+import { personInputSchema } from "@/modules/people/schema";
+import { createPerson, deletePerson, updatePerson } from "@/modules/people/service";
+
+export interface PersonFormState {
+  error?: string;
+  fieldErrors?: Record<string, string>;
+}
+
+const num = (v: FormDataEntryValue | null) => (v && String(v).trim() ? Number(v) : null);
+const str = (v: FormDataEntryValue | null) => (v && String(v).trim() ? String(v).trim() : null);
+
+function fromForm(fd: FormData) {
+  const dead = fd.get("dead") === "on";
+  return {
+    fullName: String(fd.get("fullName") ?? ""),
+    nickname: str(fd.get("nickname")),
+    gender: str(fd.get("gender")),
+    familyId: str(fd.get("familyId")),
+    birthCalendar: str(fd.get("birthCalendar")),
+    birthDay: num(fd.get("birthDay")),
+    birthMonth: num(fd.get("birthMonth")),
+    birthYear: num(fd.get("birthYear")),
+    birthIsLeap: fd.get("birthIsLeap") === "on",
+    deathCalendar: dead ? str(fd.get("deathCalendar")) : null,
+    deathDay: dead ? num(fd.get("deathDay")) : null,
+    deathMonth: dead ? num(fd.get("deathMonth")) : null,
+    deathYear: dead ? num(fd.get("deathYear")) : null,
+    deathIsLeap: dead && fd.get("deathIsLeap") === "on",
+    fatherId: str(fd.get("fatherId")),
+    motherId: str(fd.get("motherId")),
+    spouseId: str(fd.get("spouseId")),
+  };
+}
+
+export async function savePersonAction(_: PersonFormState, fd: FormData): Promise<PersonFormState> {
+  try {
+    const userId = await requireUserId();
+    const input = personInputSchema.parse(fromForm(fd));
+    const id = str(fd.get("id"));
+    if (id) await updatePerson(userId, id, input);
+    else await createPerson(userId, input);
+  } catch (err) {
+    if (err instanceof ZodError) {
+      const fieldErrors: Record<string, string> = {};
+      for (const i of err.issues) fieldErrors[String(i.path[0] ?? "form")] ??= i.message;
+      return { error: "Kiểm tra lại các trường được đánh dấu.", fieldErrors };
+    }
+    if (err instanceof HttpError) return { error: err.message };
+    console.error(err);
+    return { error: "Không lưu được. Thử lại sau." };
+  }
+  revalidatePath("/", "layout");
+  redirect("/people");
+}
+
+export async function deletePersonAction(id: string) {
+  await deletePerson(await requireUserId(), id);
+  revalidatePath("/", "layout");
+  redirect("/people");
+}
