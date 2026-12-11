@@ -40,9 +40,11 @@ interface Props {
   today: SolarDate;
   /** Nhóm gia đình người dùng được thêm sự kiện (owner/editor). */
   families?: { id: string; name: string }[];
+  /** Người dùng đã kết nối Telegram thì cho chọn kênh này. */
+  telegram?: boolean;
 }
 
-export function EventForm({ action, initial, id, today, families = [] }: Props) {
+export function EventForm({ action, initial, id, today, families = [], telegram = false }: Props) {
   const [v, setV] = useState(initial);
   const [state, formAction, pending] = useActionState(action, {});
   const set = <K extends keyof EventFormValues>(k: K, val: EventFormValues[K]) =>
@@ -324,21 +326,23 @@ export function EventForm({ action, initial, id, today, families = [] }: Props) 
               onChange={(e) => set("reminderTime", e.target.value || "07:00")}
             />
           </label>
-          {(["push", "email"] as const).map((ch) => (
-            <label key={ch} className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked={v.channels.includes(ch)}
-                onChange={(e) =>
-                  set(
-                    "channels",
-                    e.target.checked ? [...v.channels, ch] : v.channels.filter((c) => c !== ch),
-                  )
-                }
-              />
-              {ch === "push" ? "Thông báo trên máy" : "Email"}
-            </label>
-          ))}
+          {(telegram ? (["push", "email", "telegram"] as const) : (["push", "email"] as const)).map(
+            (ch) => (
+              <label key={ch} className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={v.channels.includes(ch)}
+                  onChange={(e) =>
+                    set(
+                      "channels",
+                      e.target.checked ? [...v.channels, ch] : v.channels.filter((c) => c !== ch),
+                    )
+                  }
+                />
+                {ch === "push" ? "Thông báo trên máy" : ch === "email" ? "Email" : "Telegram"}
+              </label>
+            ),
+          )}
         </div>
         <FieldError
           msg={

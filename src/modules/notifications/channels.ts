@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { env, pushConfigured } from "@/lib/env";
 import type { Channel } from "@/modules/events/schema";
 import type { NotificationMessage } from "./message";
+import { sendTelegramText } from "./telegram";
 
 export class PermanentSendError extends Error {}
 
@@ -82,6 +83,25 @@ export async function send(
     case "email":
       return sendEmail(ctx, msg);
     case "telegram":
-      throw new PermanentSendError("Telegram sẽ có ở Phase 8");
+      return sendTelegram(ctx, msg);
+  }
+}
+
+export async function sendTelegram(ctx: SendContext, msg: NotificationMessage): Promise<void> {
+  if (!env.TELEGRAM_BOT_TOKEN) throw new PermanentSendError("Chưa cấu hình Telegram");
+  const link = await db.telegramLink.findUnique({ where: { userId: ctx.userId } });
+  if (!link) throw new PermanentSendError("Chưa kết nối Telegram");
+  try {
+    await sendTelegramText(
+      link.chatId,
+      `${msg.title}\n${msg.body}\n${new URL(msg.url, env.AUTH_URL)}`,
+    );
+  } catch (err) {
+    // 403: người dùng đã chặn bot → gỡ liên kết, không thử lại.
+    if ((err as { code?: number }).code === 403) {
+      await db.telegramLink.delete({ where: { userId: ctx.userId } }).catch(() => {});
+      throw new PermanentSendError("Người dùng đã chặn bot Telegram");
+    }
+    throw err;
   }
 }

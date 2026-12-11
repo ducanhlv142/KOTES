@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { db } from "@/lib/db";
-import { aiConfigured, env, pushConfigured } from "@/lib/env";
+import { aiConfigured, env, pushConfigured, telegramConfigured } from "@/lib/env";
+import { makeLinkCode } from "@/modules/notifications/telegram-link";
 import { currentUser } from "@/lib/session";
 import { HOLIDAYS, type Holiday } from "@/core/holidays";
 import { getHolidayPrefs } from "@/modules/events/service";
@@ -7,10 +9,13 @@ import { PushSetup } from "@/components/push-setup";
 import { SignOutButton } from "@/components/sign-out-button";
 import { cn } from "@/lib/utils";
 import {
+  createIcsTokenAction,
+  revokeIcsTokenAction,
   saveDigestAction,
   saveTimezoneAction,
   toggleAiAction,
   toggleHolidayAction,
+  unlinkTelegramAction,
 } from "./actions";
 
 export const metadata = { title: "Cài đặt" };
@@ -55,10 +60,17 @@ function Section({
 
 export default async function SettingsPage() {
   const user = await currentUser();
-  const [digest, holidayPrefs] = await Promise.all([
+  const [digest, holidayPrefs, icsTokens, telegram] = await Promise.all([
     db.digestPref.findUnique({ where: { userId: user.id } }),
     getHolidayPrefs(user.id),
+    db.icsToken.findMany({ where: { userId: user.id } }),
+    db.telegramLink.findUnique({ where: { userId: user.id } }),
   ]);
+  const base = new URL(env.AUTH_URL);
+  const tgLink =
+    telegramConfigured && env.AUTH_SECRET && !telegram
+      ? `https://t.me/${env.TELEGRAM_BOT_USERNAME}?start=${makeLinkCode(user.id, env.AUTH_SECRET)}`
+      : null;
   const digestChannels: string[] = digest ? JSON.parse(digest.channels) : ["push"];
   const zones = Intl.supportedValuesOf("timeZone");
   const groups = Object.keys(CATEGORY_LABELS) as Holiday["category"][];
@@ -175,6 +187,100 @@ export default async function SettingsPage() {
               </div>
             </div>
           ))}
+        </div>
+      </Section>
+
+      <Section
+        title="Telegram"
+        description="Nhận lời nhắc qua bot Telegram, tra nhanh /homnay, /saptoi."
+      >
+        {!telegramConfigured ? (
+          <p className="text-sm text-muted">
+            Máy chủ chưa cấu hình bot (TELEGRAM_BOT_TOKEN, TELEGRAM_BOT_USERNAME,
+            TELEGRAM_WEBHOOK_SECRET).
+          </p>
+        ) : telegram ? (
+          <form
+            action={unlinkTelegramAction}
+            className="flex items-center justify-between gap-4 text-sm"
+          >
+            <span>Đã kết nối. Chọn kênh Telegram trong phần nhắc của từng sự kiện.</span>
+            <button className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40">
+              Ngắt kết nối
+            </button>
+          </form>
+        ) : (
+          <div className="space-y-2 text-sm">
+            <a
+              href={tgLink ?? "#"}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block rounded-lg bg-son px-4 py-2 font-semibold text-white"
+            >
+              Kết nối Telegram
+            </a>
+            <p className="text-muted">
+              Mở bot rồi bấm Start. Link có hạn 30 phút; tải lại trang để lấy link mới.
+            </p>
+          </div>
+        )}
+      </Section>
+
+      <Section
+        title="Đồng bộ sang lịch khác"
+        description="Dán link vào Google Calendar (Thêm lịch → Từ URL) hoặc lịch iPhone (Thêm lịch đăng ký). Giỗ âm lịch được quy ra ngày dương cho 2 năm tới."
+      >
+        <ul className="space-y-3 text-sm">
+          {icsTokens.map((t) => {
+            const https = new URL(`/api/ics/${t.token}.ics`, base).toString();
+            return (
+              <li key={t.id} className="space-y-1">
+                <code className="block rounded bg-paper p-2 text-xs break-all">{https}</code>
+                <div className="flex gap-4">
+                  <a
+                    href={https.replace(/^https?:/, "webcal:")}
+                    className="text-son underline underline-offset-4"
+                  >
+                    Mở bằng ứng dụng Lịch
+                  </a>
+                  <form action={revokeIcsTokenAction.bind(null, t.id)}>
+                    <button className="text-muted hover:text-son">Thu hồi link</button>
+                  </form>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <form action={createIcsTokenAction} className="mt-3">
+          <button className="rounded-lg border border-line px-4 py-2 text-sm font-medium hover:border-ink/40">
+            {icsTokens.length ? "Tạo thêm link" : "Tạo link đồng bộ"}
+          </button>
+        </form>
+        <p className="mt-2 text-xs text-muted">
+          Ai có link đều xem được lịch của bạn. Lộ link thì thu hồi và tạo link mới.
+        </p>
+      </Section>
+
+      <Section title="Dữ liệu" description="Tải toàn bộ sự kiện về máy hoặc nhập từ file, từ ảnh.">
+        <div className="flex flex-wrap gap-2 text-sm">
+          <a
+            href="/api/export?format=json"
+            className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40"
+          >
+            Tải JSON
+          </a>
+          <a
+            href="/api/export?format=csv"
+            className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40"
+          >
+            Tải CSV (Excel)
+          </a>
+          <Link
+            href="/events/import"
+            className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40"
+          >
+            Nhập sự kiện
+          </Link>
         </div>
       </Section>
 

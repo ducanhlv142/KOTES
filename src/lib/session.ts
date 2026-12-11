@@ -12,8 +12,20 @@ export const currentUser = cache(async () => {
   if (!id) redirect("/signin");
   const user = await db.user.findUnique({
     where: { id },
-    select: { id: true, name: true, email: true, timezone: true, aiEnabled: true },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      timezone: true,
+      aiEnabled: true,
+      telegram: { select: { userId: true } },
+    },
   });
   if (!user) redirect("/signin");
-  return { ...user, today: todayIn(user.timezone), ai: aiConfigured && user.aiEnabled };
+  return {
+    ...user,
+    today: todayIn(user.timezone),
+    ai: aiConfigured && user.aiEnabled,
+    telegramLinked: Boolean(user.telegram),
+  };
 });

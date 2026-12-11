@@ -44,6 +44,7 @@ export default async function EditEventPage({ params, searchParams }: PageProps<
         action={saveEventAction}
         initial={eventToFormValues(event)}
         families={await writableFamilies(user.id)}
+        telegram={user.telegramLinked}
         id={event.id}
         today={user.today}
       />

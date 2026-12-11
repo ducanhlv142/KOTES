@@ -13,10 +13,11 @@ interface Props {
   today: SolarDate;
   aiEnabled: boolean;
   families?: { id: string; name: string }[];
+  telegram?: boolean;
 }
 
 /** Trang thêm sự kiện: ô "nhập nhanh bằng câu" (AI) điền sẵn form, người dùng xem lại rồi mới lưu. */
-export function NewEventClient({ action, initial, today, aiEnabled, families }: Props) {
+export function NewEventClient({ action, initial, today, aiEnabled, families, telegram }: Props) {
   const [values, setValues] = useState(initial);
   const [version, setVersion] = useState(0);
   const [text, setText] = useState("");
@@ -107,7 +108,14 @@ export function NewEventClient({ action, initial, today, aiEnabled, families }: 
           ) : null}
         </div>
       ) : null}
-      <EventForm key={version} action={action} initial={values} today={today} families={families} />
+      <EventForm
+        key={version}
+        action={action}
+        initial={values}
+        today={today}
+        families={families}
+        telegram={telegram}
+      />
     </>
   );
 }

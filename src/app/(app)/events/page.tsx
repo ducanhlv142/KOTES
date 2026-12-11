@@ -38,6 +38,13 @@ export default async function EventsPage() {
             <Link href="/people" className="text-muted underline underline-offset-4 hover:text-ink">
               Gia phả
             </Link>
+            {" · "}
+            <Link
+              href="/events/import"
+              className="text-muted underline underline-offset-4 hover:text-ink"
+            >
+              Nhập từ ảnh/file
+            </Link>
           </p>
         </div>
         <Link

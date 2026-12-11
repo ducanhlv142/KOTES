@@ -31,6 +31,7 @@ export default async function NewEventPage({ searchParams }: PageProps<"/events/
         initial={initial}
         today={user.today}
         families={await writableFamilies(user.id)}
+        telegram={user.telegramLinked}
         aiEnabled={user.ai}
       />
     </div>

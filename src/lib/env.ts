@@ -14,6 +14,11 @@ const schema = z.object({
   /** Giới hạn mỗi người dùng: số lần gọi AI mỗi giờ / mỗi ngày. */
   AI_LIMIT_HOUR: z.coerce.number().int().positive().default(30),
   AI_LIMIT_DAY: z.coerce.number().int().positive().default(200),
+  TELEGRAM_BOT_TOKEN: z.string().optional(),
+  /** Tên bot không có @, để tạo link t.me/<bot>?start=… */
+  TELEGRAM_BOT_USERNAME: z.string().optional(),
+  /** Chuỗi bí mật Telegram gửi kèm mỗi webhook (header X-Telegram-Bot-Api-Secret-Token). */
+  TELEGRAM_WEBHOOK_SECRET: z.string().optional(),
   VAPID_PUBLIC_KEY: z.string().optional(),
   VAPID_PRIVATE_KEY: z.string().optional(),
   VAPID_SUBJECT: z.string().default("mailto:admin@example.com"),
@@ -24,4 +29,7 @@ const raw = Object.fromEntries(Object.entries(process.env).filter(([, v]) => v !
 export const env = schema.parse(raw);
 
 export const aiConfigured = Boolean(env.ANTHROPIC_API_KEY);
+export const telegramConfigured = Boolean(
+  env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_BOT_USERNAME && env.TELEGRAM_WEBHOOK_SECRET,
+);
 export const pushConfigured = Boolean(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY);

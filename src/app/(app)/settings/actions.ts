@@ -41,3 +41,22 @@ export async function toggleAiAction(fd: FormData): Promise<void> {
   await db.user.update({ where: { id: userId }, data: { aiEnabled: fd.get("enabled") === "1" } });
   revalidatePath("/", "layout");
 }
+
+export async function createIcsTokenAction(): Promise<void> {
+  const userId = await requireUserId();
+  const { randomBytes } = await import("node:crypto");
+  await db.icsToken.create({ data: { userId, token: randomBytes(24).toString("base64url") } });
+  revalidatePath("/settings");
+}
+
+export async function revokeIcsTokenAction(id: string): Promise<void> {
+  const userId = await requireUserId();
+  await db.icsToken.deleteMany({ where: { id, userId } });
+  revalidatePath("/settings");
+}
+
+export async function unlinkTelegramAction(): Promise<void> {
+  const userId = await requireUserId();
+  await db.telegramLink.deleteMany({ where: { userId } });
+  revalidatePath("/", "layout");
+}

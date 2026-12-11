@@ -2,7 +2,7 @@
 
 Web app (PWA) quản lý và nhắc lịch **giỗ, sinh nhật, lễ Tết theo Âm lịch Việt Nam và Dương lịch**, có tích hợp AI. Giao diện tiếng Việt mặc định.
 
-> Trạng thái: **Phase 7 hoàn tất** (lịch âm, sự kiện, ngày lễ, giao diện lịch, PWA, nhắc nhở, trợ lý AI, gia đình & gia phả). Xem lộ trình ở cuối.
+> Trạng thái: **Phase 8 hoàn tất** (lịch âm, sự kiện, ngày lễ, giao diện, PWA, nhắc nhở, AI, gia đình & gia phả, nhập/xuất, ICS, Telegram). Xem lộ trình ở cuối.
 
 ## Công nghệ
 
@@ -47,7 +47,7 @@ pnpm exec prisma migrate deploy
 
 ## Lộ trình
 
-1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI ✅ · 7. Gia đình & gia phả ✅ · 8. AI ảnh, ICS, import/export, Telegram · 9. E2E, Docker, deploy.
+1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI ✅ · 7. Gia đình & gia phả ✅ · 8. AI ảnh, ICS, import/export, Telegram ✅ · 9. E2E, Docker, deploy.
 
 ## Lịch âm (`src/core/lunar`)
 
@@ -108,3 +108,10 @@ Bật bằng `ANTHROPIC_API_KEY` (mô hình đặt ở `AI_MODEL`). Mọi lệnh
 - Sự kiện chọn "Thuộc về" một nhóm thì cả nhà cùng thấy và cùng được nhắc, mỗi người theo múi giờ riêng.
 - **Phân công** trên trang sự kiện nhóm: giao việc cho từng người theo năm hoặc mọi năm; lời nhắc gửi cho người đó kèm "Phần việc của bạn".
 - **Gia phả** (`/people`): người thân với ngày sinh/ngày mất (âm hoặc dương, có tháng nhuận), cha, mẹ, vợ/chồng; cây hiển thị theo thế hệ. KOTES tự tạo sinh nhật (người còn sống) hoặc ngày giỗ (người đã mất) và cập nhật khi sửa thông tin.
+
+## Nhập/xuất & tích hợp (`src/modules/interop`, Telegram)
+
+- **Nhập từ ảnh** (`/events/import`): chụp sổ ghi ngày giỗ, AI đọc thành danh sách để duyệt từng dòng; ảnh không được lưu.
+- **CSV/JSON**: tải về ở Cài đặt → Dữ liệu; nhập lại qua `/events/import`. CSV có BOM cho Excel, chặn công thức; cột `title, kind, calendar, day, month, year, isLeapMonth, recurrence, note`, chấp nhận chữ Việt (giỗ, âm, hằng năm…).
+- **Đồng bộ lịch (ICS)**: Cài đặt → tạo link `/api/ics/<token>.ics`, dán vào Google Calendar / lịch iPhone. Mỗi lần xảy ra của giỗ âm lịch được quy ra ngày dương (30 ngày trước → 2 năm tới); thêm `?holidays=1` để kèm ngày lễ. Thu hồi link bất cứ lúc nào.
+- **Telegram**: tạo bot với @BotFather, đặt `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET`, `AUTH_URL` (https) rồi `pnpm telegram:webhook`. Người dùng bấm "Kết nối Telegram" trong Cài đặt (link ký HMAC, hạn 30 phút). Lệnh: `/homnay`, `/saptoi`, `/huy`. Chỉ trả lời chat riêng.
