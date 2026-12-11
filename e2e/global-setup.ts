@@ -1,19 +1,12 @@
-import { execSync } from "node:child_process";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";
 import { createClient } from "@libsql/client";
 import { E2E_DB } from "../playwright.config";
 
-/** Tạo CSDL sạch, một người dùng và phiên đăng nhập sẵn (cookie Auth.js) cho mọi test. */
+/** Tạo một người dùng và phiên đăng nhập sẵn (cookie Auth.js) cho mọi test. */
 export default async function globalSetup() {
+  // CSDL đã được e2e/prepare.mjs tạo và migrate trước khi server chạy.
   mkdirSync("e2e/.data", { recursive: true });
-  if (!process.env.E2E_SKIP_MIGRATE) {
-    rmSync("e2e/.data/e2e.db", { force: true });
-    execSync("pnpm exec prisma migrate deploy", {
-      stdio: "inherit",
-      env: { ...process.env, DATABASE_URL: E2E_DB },
-    });
-  }
   // SQL thuần (Prisma client sinh ra là ESM, Playwright nạp setup dạng CJS).
   const db = createClient({ url: E2E_DB });
   const userId = `e2e${randomBytes(8).toString("hex")}`;
