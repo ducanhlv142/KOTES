@@ -1,0 +1,259 @@
+[
+  {
+    "key": "tet-duong-lich",
+    "name": "Tết Dương lịch",
+    "calendar": "solar",
+    "month": 1,
+    "day": 1,
+    "category": "public",
+    "defaultEnabled": true
+  },
+  {
+    "key": "thanh-lap-dang",
+    "name": "Ngày thành lập Đảng Cộng sản Việt Nam",
+    "calendar": "solar",
+    "month": 2,
+    "day": 3,
+    "category": "observance",
+    "defaultEnabled": false
+  },
+  {
+    "key": "valentine",
+    "name": "Lễ Tình nhân",
+    "calendar": "solar",
+    "month": 2,
+    "day": 14,
+    "category": "observance",
+    "defaultEnabled": false
+  },
+  {
+    "key": "quoc-te-phu-nu",
+    "name": "Quốc tế Phụ nữ",
+    "calendar": "solar",
+    "month": 3,
+    "day": 8,
+    "category": "observance",
+    "defaultEnabled": true
+  },
+  {
+    "key": "giai-phong-mien-nam",
+    "name": "Ngày Giải phóng miền Nam, thống nhất đất nước",
+    "calendar": "solar",
+    "month": 4,
+    "day": 30,
+    "category": "public",
+    "defaultEnabled": true
+  },
+  {
+    "key": "quoc-te-lao-dong",
+    "name": "Ngày Quốc tế Lao động",
+    "calendar": "solar",
+    "month": 5,
+    "day": 1,
+    "category": "public",
+    "defaultEnabled": true
+  },
+  {
+    "key": "sinh-nhat-bac",
+    "name": "Ngày sinh Chủ tịch Hồ Chí Minh",
+    "calendar": "solar",
+    "month": 5,
+    "day": 19,
+    "category": "observance",
+    "defaultEnabled": false
+  },
+  {
+    "key": "quoc-te-thieu-nhi",
+    "name": "Quốc tế Thiếu nhi",
+    "calendar": "solar",
+    "month": 6,
+    "day": 1,
+    "category": "observance",
+    "defaultEnabled": true
+  },
+  {
+    "key": "thuong-binh-liet-si",
+    "name": "Ngày Thương binh – Liệt sĩ",
+    "calendar": "solar",
+    "month": 7,
+    "day": 27,
+    "category": "observance",
+    "defaultEnabled": false
+  },
+  {
+    "key": "quoc-khanh",
+    "name": "Quốc khánh",
+    "calendar": "solar",
+    "month": 9,
+    "day": 2,
+    "category": "public",
+    "defaultEnabled": true
+  },
+  {
+    "key": "phu-nu-viet-nam",
+    "name": "Ngày Phụ nữ Việt Nam",
+    "calendar": "solar",
+    "month": 10,
+    "day": 20,
+    "category": "observance",
+    "defaultEnabled": true
+  },
+  {
+    "key": "nha-giao-viet-nam",
+    "name": "Ngày Nhà giáo Việt Nam",
+    "calendar": "solar",
+    "month": 11,
+    "day": 20,
+    "category": "observance",
+    "defaultEnabled": true
+  },
+  {
+    "key": "quan-doi-nhan-dan",
+    "name": "Ngày thành lập Quân đội Nhân dân Việt Nam",
+    "calendar": "solar",
+    "month": 12,
+    "day": 22,
+    "category": "observance",
+    "defaultEnabled": false
+  },
+  {
+    "key": "giang-sinh",
+    "name": "Lễ Giáng sinh",
+    "calendar": "solar",
+    "month": 12,
+    "day": 25,
+    "category": "observance",
+    "defaultEnabled": true
+  },
+
+  {
+    "key": "giao-thua",
+    "name": "Giao thừa",
+    "calendar": "lunar",
+    "month": 1,
+    "day": 1,
+    "offsetDays": -1,
+    "category": "traditional",
+    "defaultEnabled": true
+  },
+  {
+    "key": "tet-nguyen-dan",
+    "name": "Tết Nguyên Đán",
+    "calendar": "lunar",
+    "month": 1,
+    "day": 1,
+    "category": "public",
+    "defaultEnabled": true
+  },
+  {
+    "key": "ram-thang-gieng",
+    "name": "Rằm tháng Giêng (Tết Nguyên Tiêu)",
+    "calendar": "lunar",
+    "month": 1,
+    "day": 15,
+    "category": "traditional",
+    "defaultEnabled": true
+  },
+  {
+    "key": "tet-han-thuc",
+    "name": "Tết Hàn thực",
+    "calendar": "lunar",
+    "month": 3,
+    "day": 3,
+    "category": "traditional",
+    "defaultEnabled": true
+  },
+  {
+    "key": "gio-to-hung-vuong",
+    "name": "Giỗ Tổ Hùng Vương",
+    "calendar": "lunar",
+    "month": 3,
+    "day": 10,
+    "category": "public",
+    "defaultEnabled": true
+  },
+  {
+    "key": "phat-dan",
+    "name": "Lễ Phật đản",
+    "calendar": "lunar",
+    "month": 4,
+    "day": 15,
+    "category": "traditional",
+    "defaultEnabled": true
+  },
+  {
+    "key": "doan-ngo",
+    "name": "Tết Đoan Ngọ",
+    "calendar": "lunar",
+    "month": 5,
+    "day": 5,
+    "category": "traditional",
+    "defaultEnabled": true
+  },
+  {
+    "key": "vu-lan",
+    "name": "Lễ Vu Lan (Rằm tháng Bảy)",
+    "calendar": "lunar",
+    "month": 7,
+    "day": 15,
+    "category": "traditional",
+    "defaultEnabled": true
+  },
+  {
+    "key": "trung-thu",
+    "name": "Tết Trung Thu",
+    "calendar": "lunar",
+    "month": 8,
+    "day": 15,
+    "category": "traditional",
+    "defaultEnabled": true
+  },
+  {
+    "key": "trung-cuu",
+    "name": "Tết Trùng Cửu",
+    "calendar": "lunar",
+    "month": 9,
+    "day": 9,
+    "category": "traditional",
+    "defaultEnabled": false
+  },
+  {
+    "key": "trung-thap",
+    "name": "Tết Trùng Thập",
+    "calendar": "lunar",
+    "month": 10,
+    "day": 10,
+    "category": "traditional",
+    "defaultEnabled": false
+  },
+  {
+    "key": "ong-cong-ong-tao",
+    "name": "Ông Công Ông Táo",
+    "calendar": "lunar",
+    "month": 12,
+    "day": 23,
+    "category": "traditional",
+    "defaultEnabled": true
+  },
+
+  {
+    "key": "mung-1",
+    "name": "Mùng 1",
+    "calendar": "lunar",
+    "recurrence": "monthly",
+    "month": 1,
+    "day": 1,
+    "category": "monthly",
+    "defaultEnabled": true
+  },
+  {
+    "key": "ram",
+    "name": "Rằm",
+    "calendar": "lunar",
+    "recurrence": "monthly",
+    "month": 1,
+    "day": 15,
+    "category": "monthly",
+    "defaultEnabled": true
+  }
+]

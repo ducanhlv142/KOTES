@@ -2,7 +2,7 @@
 
 Web app (PWA) quản lý và nhắc lịch **giỗ, sinh nhật, lễ Tết theo Âm lịch Việt Nam và Dương lịch**, có tích hợp AI. Giao diện tiếng Việt mặc định.
 
-> Trạng thái: **Phase 2 hoàn tất** (nền tảng + `core/lunar`). Xem lộ trình ở cuối.
+> Trạng thái: **Phase 3 hoàn tất** (nền tảng, `core/lunar`, sự kiện & lặp lại, ngày lễ, API). Xem lộ trình ở cuối.
 
 ## Công nghệ
 
@@ -14,6 +14,7 @@ Next.js (App Router) · TypeScript strict · Tailwind CSS · Prisma 7 (SQLite de
 pnpm install
 cp .env.example .env        # điền AUTH_SECRET (openssl rand -base64 32)
 pnpm exec prisma migrate dev
+pnpm db:seed                # dữ liệu mẫu, tài khoản demo@kotes.local
 pnpm dev                    # http://localhost:3000
 ```
 
@@ -45,10 +46,29 @@ pnpm exec prisma migrate deploy
 
 ## Lộ trình
 
-1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence · 4. UI lịch + PWA · 5. Reminders & worker · 6. AI · 7. Gia đình & gia phả · 8. AI ảnh, ICS, import/export, Telegram · 9. E2E, Docker, deploy.
+1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA · 5. Reminders & worker · 6. AI · 7. Gia đình & gia phả · 8. AI ảnh, ICS, import/export, Telegram · 9. E2E, Docker, deploy.
 
 ## Lịch âm (`src/core/lunar`)
 
 Thuật toán thiên văn của Hồ Ngọc Đức, tính theo **UTC+7** (khác lịch Trung Quốc UTC+8: Tết 1985, 2007, 2030… lệch ngày). Hỗ trợ 1900–2100: đổi âm↔dương, tháng nhuận, Can Chi (năm/tháng/ngày), con giáp, 24 tiết khí.
 
 Test (`pnpm test`) gồm: các mốc Tết, round-trip mọi ngày 1900–2100, tính liên tục của tháng/năm âm, và đối chiếu độc lập với thư viện thiên văn `ephem` (fixture sinh bằng `python3 scripts/gen-lunar-fixture.py`).
+
+## Sự kiện & lặp lại (`src/core/recurrence`, `src/modules/events`)
+
+- Lặp hằng năm / hằng tháng / một lần, theo âm hoặc dương; tính "giỗ lần thứ N", "N tuổi".
+- Giỗ rơi vào **tháng nhuận**: cúng tháng thường (mặc định), tháng nhuận nếu năm đó có, hoặc cả hai.
+- **Ngày 30 âm** gặp tháng thiếu: lùi về 29 (mặc định) hoặc sang mùng 1 tháng sau. **29/02**: 28/02 hoặc 01/03.
+- Ngày lễ Việt Nam ở `src/core/holidays/vn-holidays.json` (lễ nghỉ theo luật, lễ truyền thống, mùng 1/Rằm); người dùng bật/tắt từng ngày.
+
+API (cần đăng nhập, trừ `GET /api/holidays`):
+
+| Method | Đường dẫn | Mô tả |
+| --- | --- | --- |
+| GET / POST | `/api/events` | Danh sách / tạo sự kiện (kèm `reminders`, mặc định nhắc trước 3, 1 ngày và đúng ngày lúc 07:00) |
+| GET / PATCH / DELETE | `/api/events/:id` | Xem / sửa một phần / xóa |
+| GET | `/api/agenda?from=YYYY-MM-DD&days=30&holidays=1` | Sự kiện + ngày lễ sắp tới |
+| GET | `/api/holidays?year=2026` | Danh mục ngày lễ và ngày dương của năm |
+| PUT | `/api/holidays/prefs` | `{ key, enabled }` bật/tắt một ngày lễ |
+
+Phân quyền: sự kiện cá nhân chỉ chủ sở hữu thấy; sự kiện nhóm gia đình theo vai trò owner / editor / viewer.
