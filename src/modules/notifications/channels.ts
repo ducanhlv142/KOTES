@@ -1,0 +1,87 @@
+// Gửi thông báo qua từng kênh. Lỗi vĩnh viễn (không có thiết bị, chưa cấu hình) thì không thử lại.
+
+import * as webpush from "web-push";
+import nodemailer, { type Transporter } from "nodemailer";
+import { db } from "@/lib/db";
+import { env, pushConfigured } from "@/lib/env";
+import type { Channel } from "@/modules/events/schema";
+import type { NotificationMessage } from "./message";
+
+export class PermanentSendError extends Error {}
+
+export interface SendContext {
+  userId: string;
+  email: string | null;
+  /** id bản ghi dispatch, gắn vào push để nút "Để sau"/"Đã chuẩn bị" gọi lại API. */
+  dispatchId?: string;
+}
+
+if (pushConfigured) {
+  webpush.setVapidDetails(env.VAPID_SUBJECT, env.VAPID_PUBLIC_KEY!, env.VAPID_PRIVATE_KEY!);
+}
+
+export async function sendPush(ctx: SendContext, msg: NotificationMessage): Promise<void> {
+  if (!pushConfigured) throw new PermanentSendError("Chưa cấu hình VAPID");
+  const subs = await db.pushSubscription.findMany({ where: { userId: ctx.userId } });
+  if (subs.length === 0) throw new PermanentSendError("Chưa bật thông báo trên thiết bị nào");
+  const payload = JSON.stringify({ ...msg, dispatchId: ctx.dispatchId });
+  let delivered = 0;
+  const errors: string[] = [];
+  await Promise.all(
+    subs.map(async (s) => {
+      try {
+        await webpush.sendNotification(
+          { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+          payload,
+          { TTL: 24 * 3600, urgency: "high" },
+        );
+        delivered++;
+      } catch (err) {
+        const status = (err as { statusCode?: number }).statusCode;
+        // 404/410: thiết bị đã hủy đăng ký → xóa.
+        if (status === 404 || status === 410)
+          await db.pushSubscription.delete({ where: { id: s.id } }).catch(() => {});
+        else errors.push(String(status ?? (err as Error).message));
+      }
+    }),
+  );
+  if (delivered === 0) {
+    if (errors.length === 0) throw new PermanentSendError("Mọi thiết bị đã hủy đăng ký thông báo");
+    throw new Error(`Push lỗi: ${errors.join(", ")}`);
+  }
+}
+
+let transport: Transporter | null = null;
+
+export async function sendEmail(ctx: SendContext, msg: NotificationMessage): Promise<void> {
+  if (!ctx.email) throw new PermanentSendError("Tài khoản không có email");
+  const link = new URL(msg.url, env.AUTH_URL).toString();
+  if (!env.EMAIL_SERVER) {
+    if (process.env.NODE_ENV === "production")
+      throw new PermanentSendError("Chưa cấu hình EMAIL_SERVER");
+    console.log(`[KOTES dev] Email tới ${ctx.email}: ${msg.title}\n${msg.body}\n${link}`);
+    return;
+  }
+  transport ??= nodemailer.createTransport(env.EMAIL_SERVER);
+  await transport.sendMail({
+    from: env.EMAIL_FROM,
+    to: ctx.email,
+    subject: msg.title,
+    text: `${msg.body}\n\nXem trong KOTES: ${link}`,
+  });
+}
+
+export async function send(
+  channel: Channel,
+  ctx: SendContext,
+  msg: NotificationMessage,
+): Promise<void> {
+  switch (channel) {
+    case "push":
+      return sendPush(ctx, msg);
+    case "email":
+      return sendEmail(ctx, msg);
+    case "telegram":
+      throw new PermanentSendError("Telegram sẽ có ở Phase 8");
+  }
+}

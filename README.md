@@ -2,7 +2,7 @@
 
 Web app (PWA) quản lý và nhắc lịch **giỗ, sinh nhật, lễ Tết theo Âm lịch Việt Nam và Dương lịch**, có tích hợp AI. Giao diện tiếng Việt mặc định.
 
-> Trạng thái: **Phase 4 hoàn tất** (lịch âm, sự kiện & lặp lại, ngày lễ, API, giao diện lịch, PWA). Xem lộ trình ở cuối.
+> Trạng thái: **Phase 5 hoàn tất** (lịch âm, sự kiện, ngày lễ, giao diện lịch, PWA, nhắc nhở qua Web Push và email). Xem lộ trình ở cuối.
 
 ## Công nghệ
 
@@ -16,6 +16,7 @@ cp .env.example .env        # điền AUTH_SECRET (openssl rand -base64 32)
 pnpm exec prisma migrate dev
 pnpm db:seed                # dữ liệu mẫu, tài khoản demo@kotes.local
 pnpm dev                    # http://localhost:3000
+pnpm worker                 # tiến trình gửi nhắc nhở (terminal thứ hai)
 ```
 
 Khi dev không cần SMTP: link đăng nhập được in ra console của server.
@@ -46,7 +47,7 @@ pnpm exec prisma migrate deploy
 
 ## Lộ trình
 
-1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker · 6. AI · 7. Gia đình & gia phả · 8. AI ảnh, ICS, import/export, Telegram · 9. E2E, Docker, deploy.
+1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI · 7. Gia đình & gia phả · 8. AI ảnh, ICS, import/export, Telegram · 9. E2E, Docker, deploy.
 
 ## Lịch âm (`src/core/lunar`)
 
@@ -81,3 +82,13 @@ Phân quyền: sự kiện cá nhân chỉ chủ sở hữu thấy; sự kiện 
 - **Đổi ngày** (`/convert`): tính hoàn toàn trên máy, dùng được khi offline, không cần đăng nhập.
 - PWA: `manifest.webmanifest`, icon (sinh lại bằng `python3 scripts/gen-icons.py`), service worker `public/sw.js` (chỉ đăng ký ở bản production). Trang đã mở được lưu để xem lại khi mất mạng; đăng xuất sẽ xóa bản lưu.
 - Font Be Vietnam Pro tự host qua `@fontsource`, không gọi Google Fonts.
+
+## Nhắc nhở (`src/worker`, `src/modules/reminders`, `src/modules/notifications`)
+
+- `pnpm worker` chạy mỗi đầu phút: tìm lời nhắc đến hạn theo **múi giờ của từng người** (sự kiện nhóm thì nhắc mọi thành viên), gửi qua Web Push / email, ghi log vào `ReminderDispatch`.
+- Không gửi trùng: khóa duy nhất (rule, người nhận, ngày xảy ra, kênh) và "nhận việc" bằng cập nhật có điều kiện, chạy nhiều worker cùng lúc vẫn an toàn. Worker tắt quá 6 giờ thì bỏ lời nhắc cũ thay vì nhắc muộn.
+- Lỗi tạm thời thử lại sau 1, 5, 30, 120 phút; lỗi vĩnh viễn (chưa bật thông báo, chưa cấu hình) thì dừng.
+- Thông báo có nút **Nhắc lại sau 1 giờ** và **Đã chuẩn bị xong** (dừng mọi lời nhắc còn lại của lần đó).
+- Bản tin 7 giờ sáng: hằng ngày và/hoặc sáng thứ hai; không có gì thì không gửi.
+- Bật Web Push: `npx web-push generate-vapid-keys`, điền `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` vào `.env`, chạy bản production (`pnpm build && pnpm start`), rồi vào **Cài đặt → Bật thông báo**. Trên iPhone phải "Thêm vào Màn hình chính" trước (iOS 16.4+), trang Cài đặt có hướng dẫn.
+- Email: đặt `EMAIL_SERVER`; khi dev chưa đặt thì nội dung email in ra console của worker.

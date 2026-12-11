@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeftRight, CalendarDays, ListTodo, Sun } from "lucide-react";
+import { ArrowLeftRight, CalendarDays, ListTodo, Settings, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
@@ -10,6 +10,7 @@ const ITEMS = [
   { href: "/calendar", label: "Lịch tháng", icon: CalendarDays },
   { href: "/events", label: "Sự kiện", icon: ListTodo },
   { href: "/convert", label: "Đổi ngày", icon: ArrowLeftRight },
+  { href: "/settings", label: "Cài đặt", icon: Settings },
 ];
 
 export function AppNav() {
@@ -41,7 +42,7 @@ export function AppNav() {
 
       {/* Mobile: thanh dưới, chừa vùng an toàn của iPhone */}
       <nav
-        className="border-line bg-surface/95 fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+        className="border-line bg-surface/95 fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
         aria-label="Điều hướng chính"
       >
         {ITEMS.map(({ href, label, icon: Icon }) => (

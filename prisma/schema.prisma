@@ -36,6 +36,7 @@ model User {
   assignments  Assignment[]
   dispatches   ReminderDispatch[]
   aiUsage      AIUsage[]
+  digests      DigestDispatch[]
 }
 
 model Account {
@@ -231,6 +232,21 @@ model ReminderDispatch {
 
   @@unique([ruleId, userId, occurrenceDate, channel])
   @@index([status, nextAttemptAt])
+}
+
+// Bản tin tóm tắt ngày/tuần — một bản ghi mỗi kỳ để không gửi trùng.
+model DigestDispatch {
+  id        String   @id @default(cuid())
+  userId    String
+  kind      String // daily | weekly
+  periodKey String // YYYY-MM-DD (ngày đầu kỳ, giờ địa phương)
+  channel   String
+  status    String // sending | sent | failed
+  error     String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, kind, periodKey, channel])
 }
 
 model PushSubscription {

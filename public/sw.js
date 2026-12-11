@@ -2,7 +2,7 @@
 // - Trang (navigate): mạng trước, lưu bản sao; mất mạng thì trả bản đã lưu hoặc /offline.
 // - Tài nguyên tĩnh /_next/static, /icons, font: cache trước (tên file đã có hash).
 // - API đọc (/api/agenda, /api/holidays): mạng trước, mất mạng dùng bản đã lưu.
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC = `kotes-static-${VERSION}`;
 const PAGES = `kotes-pages-${VERSION}`;
 const DATA = `kotes-data-${VERSION}`;
@@ -96,4 +96,61 @@ self.addEventListener("message", (event) => {
   if (event.data === "clear-user-cache") {
     event.waitUntil(caches.delete(PAGES).then(() => caches.delete(DATA)));
   }
+});
+
+// ───── Web Push ─────
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = { title: "KOTES", body: event.data ? event.data.text() : "" };
+  }
+  const actions = data.dispatchId
+    ? [
+        { action: "snooze", title: "Nhắc lại sau 1 giờ" },
+        { action: "done", title: "Đã chuẩn bị xong" },
+      ]
+    : [];
+  event.waitUntil(
+    self.registration.showNotification(data.title || "KOTES", {
+      body: data.body || "",
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      tag: data.tag,
+      renotify: Boolean(data.tag),
+      lang: "vi",
+      data: { url: data.url || "/dashboard", dispatchId: data.dispatchId },
+      actions,
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  const { url, dispatchId } = event.notification.data || {};
+  event.notification.close();
+  if (dispatchId && (event.action === "snooze" || event.action === "done")) {
+    const body = event.action === "snooze" ? { action: "snooze", minutes: 60 } : { action: "done" };
+    event.waitUntil(
+      fetch(`/api/dispatches/${encodeURIComponent(dispatchId)}`, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }).catch(() => {}),
+    );
+    return;
+  }
+  // Mở app: dùng lại cửa sổ KOTES đang mở nếu có.
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((wins) => {
+      const target = new URL(url || "/dashboard", self.location.origin).href;
+      for (const w of wins) {
+        if (new URL(w.url).origin === self.location.origin && "focus" in w) {
+          return w.navigate(target).then((c) => (c || w).focus());
+        }
+      }
+      return self.clients.openWindow(target);
+    }),
+  );
 });
