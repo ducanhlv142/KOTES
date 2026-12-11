@@ -13,9 +13,11 @@ COPY . .
 # postgresql (mặc định) hoặc sqlite
 ARG DB_PROVIDER=postgresql
 # Cài đủ script để Prisma tải engine vào node_modules (cần cho `prisma db push` lúc chạy).
+# Lúc build chưa có CSDL thật: chỉ cần URL đúng loại để Prisma chọn đúng driver (không kết nối).
 RUN pnpm install --frozen-lockfile \
   && node scripts/db-provider.mjs "$DB_PROVIDER" \
   && pnpm exec prisma generate \
+  && if [ "$DB_PROVIDER" = "postgresql" ]; then export DATABASE_URL=postgresql://build:build@localhost:5432/build; fi \
   && AUTH_SECRET=build-only pnpm build
 
 FROM base AS runner
