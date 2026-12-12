@@ -7,6 +7,7 @@ import { env, pushConfigured } from "@/lib/env";
 import type { Channel } from "@/modules/events/schema";
 import type { NotificationMessage } from "./message";
 import { sendTelegramText } from "./telegram";
+import { sendExpo } from "./expo";
 
 export class PermanentSendError extends Error {}
 
@@ -21,10 +22,21 @@ if (pushConfigured) {
   webpush.setVapidDetails(env.VAPID_SUBJECT, env.VAPID_PUBLIC_KEY!, env.VAPID_PRIVATE_KEY!);
 }
 
+/** Thông báo đẩy tới mọi thiết bị: trình duyệt (Web Push) và app iOS/Android (Expo). */
 export async function sendPush(ctx: SendContext, msg: NotificationMessage): Promise<void> {
-  if (!pushConfigured) throw new PermanentSendError("Chưa cấu hình VAPID");
-  const subs = await db.pushSubscription.findMany({ where: { userId: ctx.userId } });
-  if (subs.length === 0) throw new PermanentSendError("Chưa bật thông báo trên thiết bị nào");
+  const [subs, devices] = await Promise.all([
+    pushConfigured
+      ? db.pushSubscription.findMany({ where: { userId: ctx.userId } })
+      : Promise.resolve([]),
+    db.devicePushToken.findMany({ where: { userId: ctx.userId } }),
+  ]);
+  if (subs.length === 0 && devices.length === 0) {
+    throw new PermanentSendError(
+      pushConfigured
+        ? "Chưa bật thông báo trên thiết bị nào"
+        : "Chưa cấu hình VAPID và chưa có app nào đăng ký",
+    );
+  }
   const payload = JSON.stringify({ ...msg, dispatchId: ctx.dispatchId });
   let delivered = 0;
   const errors: string[] = [];
@@ -46,6 +58,29 @@ export async function sendPush(ctx: SendContext, msg: NotificationMessage): Prom
       }
     }),
   );
+  if (devices.length) {
+    try {
+      const tickets = await sendExpo(
+        devices.map((d) => ({
+          to: d.token,
+          title: msg.title,
+          body: msg.body,
+          sound: "default" as const,
+          data: { url: msg.url, dispatchId: ctx.dispatchId },
+          ...(ctx.dispatchId ? { categoryId: "reminder" } : {}),
+        })),
+        env.EXPO_ACCESS_TOKEN,
+      );
+      for (const [i, t] of tickets.entries()) {
+        if (t.status === "ok") delivered++;
+        else if (t.details?.error === "DeviceNotRegistered")
+          await db.devicePushToken.delete({ where: { id: devices[i].id } }).catch(() => {});
+        else errors.push(t.details?.error ?? t.message ?? "expo");
+      }
+    } catch (err) {
+      errors.push((err as Error).message);
+    }
+  }
   if (delivered === 0) {
     if (errors.length === 0) throw new PermanentSendError("Mọi thiết bị đã hủy đăng ký thông báo");
     throw new Error(`Push lỗi: ${errors.join(", ")}`);

@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // App mobile/desktop có công cụ lint riêng (expo lint, cargo).
+    "apps/**",
+    "src/generated/**",
   ]),
 ]);
 

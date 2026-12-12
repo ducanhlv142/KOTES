@@ -26,7 +26,9 @@ Lệnh hữu ích: `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm e2e` 
 ## Cấu trúc
 
 ```
-src/core        lịch âm, recurrence, ngày lễ (TS thuần, dùng được cả client)
+packages/core   lõi dùng chung web/mobile/desktop: lịch âm, lặp sự kiện, ngày lễ, múi giờ, định dạng tiếng Việt
+apps/mobile     app iOS/Android (Expo)
+apps/desktop    app Windows/macOS (Tauri 2)
 src/modules     events, people, families, reminders, notifications, ai, calendar-export
 src/worker      scheduler nhắc nhở (tiến trình riêng)
 src/app         routes & UI
@@ -130,3 +132,12 @@ Mỗi hệ là một plugin `DivinationSystem` (khai báo field, `compute`, ngu�
 Vị trí thiên thể tính bằng `astronomy-engine` (MIT), không dùng Swiss Ephemeris (AGPL). Hồ sơ ngày sinh nhập một lần ở `/divination/profile`, có nút tắt cả mục. Kết quả rút bài tải được thành ảnh 1080×1350 để chia sẻ (không kèm câu hỏi hay dữ liệu cá nhân).
 
 Chưa làm vì cần văn bản gốc đáng tin: Quan Âm linh xăm, Bói Kiều; Tử Vi Đẩu Số (an sao đầy đủ) để sau. Có thể nạp bằng gói JSON khi có dữ liệu chuẩn.
+
+## App điện thoại & máy tính
+
+Repo là pnpm workspace: web ở gốc, `packages/core` dùng chung, `apps/mobile` (Expo, iOS + Android) và `apps/desktop` (Tauri 2, Windows + macOS). Xem README trong từng thư mục.
+
+- App đăng nhập qua trang `/connect` của máy chủ (người dùng đăng nhập web rồi bấm "Cho phép"); máy chủ cấp token `kt_…` (chỉ lưu bản băm), app gửi `Authorization: Bearer`. Thu hồi ở Cài đặt → Ứng dụng đã kết nối.
+- Thông báo cho app iOS/Android đi qua Expo push (cùng kênh "Thông báo trên máy" với Web Push). Đặt `EXPO_ACCESS_TOKEN` nếu bật bảo mật push của Expo.
+- API cho app: `GET /api/me`, `POST/DELETE /api/devices`, `POST /api/app-logout`, cùng các API sự kiện/agenda sẵn có.
+- GitHub Actions: workflow **Mobile (Expo)** (typecheck, bundle; build EAS khi chạy tay) và **Desktop (Tauri)** (build Windows + macOS khi chạy tay hoặc đẩy tag `v*`).

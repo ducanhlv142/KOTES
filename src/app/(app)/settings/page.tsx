@@ -10,6 +10,7 @@ import { SignOutButton } from "@/components/sign-out-button";
 import { cn } from "@/lib/utils";
 import {
   createIcsTokenAction,
+  revokeAppTokenAction,
   revokeIcsTokenAction,
   saveDigestAction,
   saveTimezoneAction,
@@ -66,6 +67,10 @@ export default async function SettingsPage() {
     db.icsToken.findMany({ where: { userId: user.id } }),
     db.telegramLink.findUnique({ where: { userId: user.id } }),
   ]);
+  const appTokens = await db.apiToken.findMany({
+    where: { userId: user.id },
+    orderBy: { createdAt: "desc" },
+  });
   const base = new URL(env.AUTH_URL);
   const tgLink =
     telegramConfigured && env.AUTH_SECRET && !telegram
@@ -300,6 +305,34 @@ export default async function SettingsPage() {
           <p className="text-sm text-muted">
             Máy chủ chưa cấu hình AI. Đặt <code>ANTHROPIC_API_KEY</code> trong <code>.env</code>.
           </p>
+        )}
+      </Section>
+
+      <Section
+        title="Ứng dụng đã kết nối"
+        description="App KOTES trên điện thoại và máy tính. Thu hồi nếu mất máy hoặc không dùng nữa."
+      >
+        {appTokens.length === 0 ? (
+          <p className="text-sm text-muted">Chưa có app nào.</p>
+        ) : (
+          <ul className="divide-y divide-line text-sm">
+            {appTokens.map((t) => (
+              <li key={t.id} className="flex items-center justify-between gap-3 py-2">
+                <span>
+                  {t.name}
+                  <span className="block text-xs text-muted">
+                    Kết nối {t.createdAt.toLocaleDateString("vi-VN")}
+                    {t.lastUsedAt
+                      ? `, dùng gần nhất ${t.lastUsedAt.toLocaleDateString("vi-VN")}`
+                      : ""}
+                  </span>
+                </span>
+                <form action={revokeAppTokenAction.bind(null, t.id)}>
+                  <button className="text-son hover:underline">Thu hồi</button>
+                </form>
+              </li>
+            ))}
+          </ul>
         )}
       </Section>
 

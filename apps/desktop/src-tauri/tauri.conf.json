@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "KOTES",
+  "version": "0.1.0",
+  "identifier": "com.kolf.kotes.desktop",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "Lịch âm dương và nhắc ngày quan trọng",
+    "longDescription": "KOTES nhắc giỗ, sinh nhật, lễ Tết theo Âm lịch Việt Nam và Dương lịch.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"]
+  }
+}

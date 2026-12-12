@@ -60,3 +60,9 @@ export async function unlinkTelegramAction(): Promise<void> {
   await db.telegramLink.deleteMany({ where: { userId } });
   revalidatePath("/", "layout");
 }
+
+export async function revokeAppTokenAction(id: string): Promise<void> {
+  const userId = await requireUserId();
+  await db.apiToken.deleteMany({ where: { id, userId } });
+  revalidatePath("/settings");
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@kotes/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lõi dùng chung của KOTES: lịch âm Việt Nam, lặp sự kiện, ngày lễ, múi giờ, định dạng tiếng Việt.",
+  "type": "module",
+  "exports": {
+    "./lunar": "./src/lunar/index.ts",
+    "./recurrence": "./src/recurrence/index.ts",
+    "./holidays": "./src/holidays/index.ts",
+    "./time": "./src/time/zone.ts",
+    "./calendar": "./src/calendar/month.ts",
+    "./vi": "./src/vi.ts",
+    "./events/schema": "./src/events/schema.ts",
+    "./events/agenda": "./src/events/agenda.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Lõi dùng chung là mã TypeScript trong workspace.
+  transpilePackages: ["@kotes/core"],
   turbopack: {
     rules: {
       "*.css": {

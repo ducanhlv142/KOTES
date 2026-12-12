@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --filter "kotes..."
       - run: pnpm exec next typegen
       - run: pnpm lint
       - run: pnpm typecheck
@@ -38,7 +38,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --filter "kotes..."
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build
         env:

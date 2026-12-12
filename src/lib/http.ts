@@ -14,7 +14,16 @@ export class HttpError extends Error {
 export const notFound = (what = "Không tìm thấy") => new HttpError(404, what);
 export const forbidden = (what = "Không có quyền") => new HttpError(403, what);
 
+/** Người dùng của request: token app (Authorization: Bearer kt_…) hoặc phiên đăng nhập web. */
 export async function requireUserId(): Promise<string> {
+  const { headers } = await import("next/headers");
+  const authz = (await headers()).get("authorization");
+  if (authz?.startsWith("Bearer ")) {
+    const { userIdFromToken } = await import("@/modules/apps/tokens");
+    const id = await userIdFromToken(authz.slice(7).trim());
+    if (!id) throw new HttpError(401, "Token không hợp lệ hoặc đã bị thu hồi");
+    return id;
+  }
   const session = await auth();
   const id = session?.user?.id;
   if (!id) throw new HttpError(401, "Chưa đăng nhập");

@@ -1,0 +1,53 @@
+name: Mobile (Expo)
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/mobile/**", "packages/core/**", ".github/workflows/mobile.yml"]
+  pull_request:
+    paths: ["apps/mobile/**", "packages/core/**"]
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "Build bằng EAS (cần secret EXPO_TOKEN và đã chạy eas init)"
+        type: choice
+        options: [none, android, ios, all]
+        default: none
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter "@kotes/mobile..." --ignore-scripts
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm exec expo export --platform android --output-dir /tmp/export
+        env:
+          CI: "1"
+
+  eas:
+    if: github.event_name == 'workflow_dispatch' && inputs.platform != 'none'
+    needs: check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter "@kotes/mobile..." --ignore-scripts
+      - run: npx eas-cli@latest build --platform ${{ inputs.platform }} --profile preview --non-interactive --no-wait
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}

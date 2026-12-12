@@ -39,6 +39,8 @@ model User {
   digests      DigestDispatch[]
   divinationProfile DivinationProfile?
   readings     DivinationReading[]
+  apiTokens    ApiToken[]
+  devices      DevicePushToken[]
 }
 
 model Account {
@@ -328,4 +330,30 @@ model DivinationReading {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+}
+
+// ───── App iOS/Android/desktop ─────
+/** Token đăng nhập cho app (gửi qua header Authorization: Bearer). Chỉ lưu bản băm. */
+model ApiToken {
+  id         String    @id @default(cuid())
+  userId     String
+  name       String // "iPhone", "Windows"…
+  tokenHash  String    @unique
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/** Token thông báo đẩy của app (Expo push token). */
+model DevicePushToken {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  platform  String // ios | android
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
