@@ -1,18 +1,22 @@
-import { AppNav } from "@/components/app-nav";
+import { AppNav, type NavFlags } from "@/components/app-nav";
 
 export function Shell({
   children,
-  divination,
+  flags,
+  today,
+  footer,
 }: {
   children: React.ReactNode;
-  divination?: boolean;
+  flags: NavFlags;
+  today: { solar: string; lunar: string };
+  footer?: React.ReactNode;
 }) {
   return (
-    <>
-      <AppNav divination={divination} />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-28 md:px-6 md:pt-8 md:pb-12">
+    <div className="flex min-h-dvh flex-1">
+      <AppNav flags={flags} today={today} footer={footer} />
+      <main className="mx-auto w-full max-w-5xl min-w-0 flex-1 px-4 pt-4 pb-28 md:px-8 md:pt-8 md:pb-12">
         {children}
       </main>
-    </>
+    </div>
   );
 }

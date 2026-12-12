@@ -2,13 +2,41 @@ import { Link } from "expo-router";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { getDayInfo, solarToJd } from "@kotes/core/lunar";
+import { proverbOf } from "@kotes/core/proverbs";
 import { addDays, toIso } from "@kotes/core/recurrence";
-import { countdownText, formatLunar, formatSolar, lunarMonthName, WEEKDAYS } from "@kotes/core/vi";
+import {
+  countdownText,
+  formatLunar,
+  lunarMonthName,
+  solarMonthTitle,
+  WEEKDAY_SHORT,
+  WEEKDAYS,
+} from "@kotes/core/vi";
 import { useAuth } from "@/lib/auth";
 import { useApi } from "@/lib/use-api";
 import type { AgendaItem } from "@/lib/types";
-import { Card, Screen, T } from "@/ui/kit";
-import { useTheme } from "@/ui/theme";
+import { Screen, T } from "@/ui/kit";
+import { useTheme, type Theme } from "@/ui/theme";
+
+/** Gáy lịch: dải son với hàng lỗ ghim. */
+function Binding({ t }: { t: Theme }) {
+  return (
+    <View
+      style={{ height: 12, backgroundColor: t.son, flexDirection: "row", justifyContent: "space-evenly", alignItems: "center" }}
+    >
+      {Array.from({ length: 14 }, (_, i) => (
+        <View key={i} style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: t.paper }} />
+      ))}
+    </View>
+  );
+}
+
+function kindColor(i: AgendaItem, t: Theme) {
+  if (i.source === "holiday") return t.kim;
+  if (i.kind === "memorial") return t.ink;
+  if (["birthday", "wedding", "anniversary"].includes(i.kind)) return t.son;
+  return t.muted;
+}
 
 export default function Today() {
   const t = useTheme();
@@ -21,120 +49,189 @@ export default function Today() {
   const items = data?.items ?? [];
   const dayItems = items.filter((i) => i.iso === toIso(day));
   const red = info.weekday === 0 || dayItems.some((i) => i.category === "public");
+  const highlight = info.lunar.day === 1 || info.lunar.day === 15;
   const soon = items.filter((i) => i.category !== "monthly").slice(0, 12);
+
+  const groups: { key: string; title: string; items: AgendaItem[] }[] = [];
+  for (const i of soon) {
+    const key = `${i.date.year}-${i.date.month}`;
+    const last = groups.at(-1);
+    if (last?.key === key) last.items.push(i);
+    else groups.push({ key, title: solarMonthTitle(i.date.year, i.date.month), items: [i] });
+  }
 
   return (
     <Screen>
-      <Card style={{ padding: 0, overflow: "hidden" }}>
-        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", padding: 12 }}>
-          <Pressable onPress={() => setOffset(offset - 1)} accessibilityLabel="Ngày trước" hitSlop={12}>
-            <T size={22} muted>
-              ‹
-            </T>
-          </Pressable>
-          <T muted>
-            Tháng {day.month}, {day.year}
-          </T>
-          <Pressable onPress={() => setOffset(offset + 1)} accessibilityLabel="Ngày sau" hitSlop={12}>
-            <T size={22} muted>
-              ›
-            </T>
-          </Pressable>
-        </View>
-        <View style={{ alignItems: "center", paddingBottom: 16 }}>
-          <T size={120} bold color={red ? t.son : t.ink} style={{ lineHeight: 124, letterSpacing: -6 }}>
-            {day.day}
-          </T>
-          <T size={20} bold color={red ? t.son : t.ink}>
-            {WEEKDAYS[info.weekday]}
-          </T>
-          {offset !== 0 ? (
-            <Pressable onPress={() => setOffset(0)}>
-              <T muted style={{ textDecorationLine: "underline", marginTop: 4 }}>
-                Về hôm nay
+      {/* Tờ lịch bloc */}
+      <View style={{ paddingBottom: 10 }}>
+        <View
+          style={{
+            backgroundColor: t.surface,
+            borderRadius: 14,
+            overflow: "hidden",
+            shadowColor: "#1b2850",
+            shadowOpacity: 0.18,
+            shadowRadius: 16,
+            shadowOffset: { width: 0, height: 10 },
+            elevation: 4,
+          }}
+        >
+          <Binding t={t} />
+          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 14, paddingTop: 8 }}>
+            <Pressable onPress={() => setOffset(offset - 1)} accessibilityLabel="Ngày trước" hitSlop={12}>
+              <T size={24} muted>
+                ‹
               </T>
             </Pressable>
-          ) : null}
-        </View>
-        <View style={{ borderTopWidth: 1, borderStyle: "dashed", borderColor: t.line, flexDirection: "row", padding: 16, gap: 20 }}>
-          <View style={{ alignItems: "center" }}>
-            <T size={12} muted>
-              Âm lịch
+            <T bold size={15}>
+              Tháng {day.month} năm {day.year}
             </T>
-            <T size={44} bold color={info.lunar.day === 1 || info.lunar.day === 15 ? t.kim : t.ink}>
-              {info.lunar.day}
+            <Pressable onPress={() => setOffset(offset + 1)} accessibilityLabel="Ngày sau" hitSlop={12}>
+              <T size={24} muted>
+                ›
+              </T>
+            </Pressable>
+          </View>
+          <View style={{ alignItems: "center", paddingBottom: 14 }}>
+            <T size={150} bold color={red ? t.son : t.ink} style={{ lineHeight: 150, letterSpacing: -8 }}>
+              {day.day}
             </T>
-            <T size={13}>{lunarMonthName(info.lunar.month, info.lunar.isLeap)}</T>
-          </View>
-          <View style={{ flex: 1, justifyContent: "center", gap: 2 }}>
-            <T size={14}>Năm {info.yearCanChi.name} ({info.zodiac})</T>
-            <T size={14}>Tháng {info.monthCanChi.name}</T>
-            <T size={14}>Ngày {info.dayCanChi.name}</T>
-            <T size={14}>Tiết {info.solarTerm}</T>
-          </View>
-        </View>
-        {dayItems.length ? (
-          <View style={{ backgroundColor: red ? t.sonSoft : t.kimSoft, padding: 16, gap: 4 }}>
+            <T size={24} bold color={red ? t.son : t.ink}>
+              {WEEKDAYS[info.weekday]}
+            </T>
+            {offset !== 0 ? (
+              <Pressable onPress={() => setOffset(0)} hitSlop={8}>
+                <T muted style={{ textDecorationLine: "underline", marginTop: 4 }}>
+                  Về hôm nay
+                </T>
+              </Pressable>
+            ) : null}
             {dayItems.map((i) => (
-              <T key={`${i.source}-${i.ref}`} bold>
+              <T key={`${i.source}-${i.ref}`} bold color={red ? t.son : t.ink} style={{ marginTop: 6, textAlign: "center" }}>
                 {i.title}
-                {i.label ? <T muted> {i.label}</T> : null}
+                {i.label ? <T muted>, {i.label}</T> : null}
               </T>
             ))}
           </View>
-        ) : null}
-      </Card>
+          <View style={{ borderTopWidth: 1.5, borderStyle: "dotted", borderColor: t.line, marginHorizontal: 16 }} />
+          <View style={{ flexDirection: "row", padding: 16, gap: 16, alignItems: "center" }}>
+            <View
+              style={{
+                width: 116,
+                alignItems: "center",
+                borderRadius: 10,
+                paddingVertical: 12,
+                backgroundColor: highlight ? t.kimSoft : t.paper,
+              }}
+            >
+              <T size={52} bold color={highlight ? t.kim : t.ink} style={{ lineHeight: 56 }}>
+                {info.lunar.day}
+              </T>
+              <T size={13} bold color={highlight ? t.kim : t.ink}>
+                {lunarMonthName(info.lunar.month, info.lunar.isLeap).replace(/^t/, "T")}
+              </T>
+            </View>
+            <View style={{ flex: 1, gap: 3 }}>
+              {[
+                ["Năm", `${info.yearCanChi.name} (${info.zodiac})`],
+                ["Tháng", info.monthCanChi.name],
+                ["Ngày", info.dayCanChi.name],
+                ["Tiết", info.solarTerm],
+              ].map(([k, v]) => (
+                <T key={k} size={15}>
+                  <T size={15} muted>
+                    {k}{"  "}
+                  </T>
+                  {v}
+                </T>
+              ))}
+            </View>
+          </View>
+          <View style={{ borderTopWidth: 1, borderColor: t.line, paddingVertical: 14, paddingHorizontal: 20 }}>
+            <T muted style={{ fontStyle: "italic", textAlign: "center" }}>
+              {proverbOf(info.jd)}
+            </T>
+          </View>
+        </View>
+      </View>
 
       <Link href={{ pathname: "/events/new", params: { date: toIso(day) } }} asChild>
-        <Pressable style={{ borderWidth: 1, borderStyle: "dashed", borderColor: t.line, borderRadius: 12, padding: 12, alignItems: "center" }}>
+        <Pressable style={{ borderWidth: 1, borderStyle: "dashed", borderColor: t.line, borderRadius: 12, padding: 13, alignItems: "center" }}>
           <T muted>+ Thêm sự kiện vào ngày {day.day}/{day.month}</T>
         </Pressable>
       </Link>
 
-      <T size={20} bold>
+      <T size={24} bold style={{ marginTop: 8 }}>
         Sắp tới
       </T>
       {error ? <T color={t.son}>{error}</T> : null}
       {soon.length === 0 && !error ? <T muted>Chưa có gì trong 60 ngày tới.</T> : null}
-      {soon.map((i) => {
-        const days = solarToJd(i.date) - solarToJd(today);
-        const row = (
-          <View style={{ flexDirection: "row", gap: 12, paddingVertical: 10, borderBottomWidth: 1, borderColor: t.line }}>
-            <View style={{ width: 64, alignItems: "center" }}>
-              {days <= 2 ? (
-                <T bold color={days === 0 ? t.son : t.ink}>
-                  {countdownText(days)}
-                </T>
+      {groups.map((g) => (
+        <View key={g.key} style={{ gap: 6 }}>
+          <T size={13} bold muted>
+            {g.title}
+          </T>
+          <View style={{ backgroundColor: t.surface, borderRadius: 12, overflow: "hidden" }}>
+            {g.items.map((i, idx) => {
+              const days = solarToJd(i.date) - solarToJd(today);
+              const wd = (solarToJd(i.date) + 1) % 7;
+              const isRed = wd === 0 || i.category === "public";
+              const row = (
+                <View
+                  style={{
+                    flexDirection: "row",
+                    alignItems: "center",
+                    gap: 12,
+                    paddingVertical: 10,
+                    paddingHorizontal: 12,
+                    borderTopWidth: idx ? 1 : 0,
+                    borderColor: t.line,
+                  }}
+                >
+                  <View
+                    style={{
+                      width: 46,
+                      alignItems: "center",
+                      borderRadius: 8,
+                      paddingVertical: 5,
+                      backgroundColor: days === 0 ? t.son : t.paper,
+                    }}
+                  >
+                    <T size={11} color={days === 0 ? "#fff" : isRed ? t.son : t.muted}>
+                      {WEEKDAY_SHORT[(wd + 6) % 7]}
+                    </T>
+                    <T size={19} bold color={days === 0 ? "#fff" : isRed ? t.son : t.ink}>
+                      {i.date.day}
+                    </T>
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
+                      <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: kindColor(i, t) }} />
+                      <T bold numberOfLines={1} style={{ flex: 1 }}>
+                        {i.title}
+                      </T>
+                    </View>
+                    <T size={13} color={t.kim} numberOfLines={1}>
+                      {formatLunar(i.lunar)} âm
+                      {i.label ? <T size={13} muted>, {i.label.toLowerCase()}</T> : null}
+                    </T>
+                  </View>
+                  <T size={13} bold={days <= 2} color={days <= 2 ? t.son : t.muted}>
+                    {countdownText(days)}
+                  </T>
+                </View>
+              );
+              return i.source === "event" ? (
+                <Link key={`${i.ref}-${i.iso}`} href={{ pathname: "/events/[id]", params: { id: i.ref } }} asChild>
+                  <Pressable>{row}</Pressable>
+                </Link>
               ) : (
-                <>
-                  <T size={28} bold>
-                    {days}
-                  </T>
-                  <T size={11} muted>
-                    ngày nữa
-                  </T>
-                </>
-              )}
-            </View>
-            <View style={{ flex: 1 }}>
-              <T bold>
-                {i.title}
-                {i.label ? <T muted> — {i.label}</T> : null}
-              </T>
-              <T size={13} muted>
-                {formatSolar(i.date)}, <T size={13} color={t.kim}>{formatLunar(i.lunar)} âm lịch</T>
-              </T>
-            </View>
+                <View key={`${i.ref}-${i.iso}`}>{row}</View>
+              );
+            })}
           </View>
-        );
-        return i.source === "event" ? (
-          <Link key={`${i.ref}-${i.iso}`} href={{ pathname: "/events/[id]", params: { id: i.ref } }} asChild>
-            <Pressable>{row}</Pressable>
-          </Link>
-        ) : (
-          <View key={`${i.ref}-${i.iso}`}>{row}</View>
-        );
-      })}
+        </View>
+      ))}
     </Screen>
   );
 }

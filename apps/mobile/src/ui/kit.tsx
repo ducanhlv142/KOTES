@@ -17,9 +17,32 @@ export function Screen({ children, scroll = true }: { children: ReactNode; scrol
   );
 }
 
-export function T({ children, style, muted, bold, size = 15, color }: { children: ReactNode; style?: TextStyle; muted?: boolean; bold?: boolean; size?: number; color?: string }) {
+export function T({
+  children,
+  style,
+  muted,
+  bold,
+  size = 15,
+  color,
+  numberOfLines,
+}: {
+  children: ReactNode;
+  style?: TextStyle;
+  muted?: boolean;
+  bold?: boolean;
+  size?: number;
+  color?: string;
+  numberOfLines?: number;
+}) {
   const t = useTheme();
-  return <Text style={[{ color: color ?? (muted ? t.muted : t.ink), fontSize: size, fontWeight: bold ? "700" : "400" }, style]}>{children}</Text>;
+  return (
+    <Text
+      numberOfLines={numberOfLines}
+      style={[{ color: color ?? (muted ? t.muted : t.ink), fontSize: size, fontWeight: bold ? "700" : "400" }, style]}
+    >
+      {children}
+    </Text>
+  );
 }
 
 export function Card({ children, style }: { children: ReactNode; style?: ViewStyle }) {

@@ -1,10 +1,12 @@
 import { Tabs } from "expo-router/js-tabs";
-import { Text, type ColorValue } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import type { ColorValue } from "react-native";
 import { useTheme } from "@/ui/theme";
 
-const icon = (glyph: string) =>
-  function TabIcon({ color }: { color: ColorValue }) {
-    return <Text style={{ color, fontSize: 18 }}>{glyph}</Text>;
+type IconName = keyof typeof Ionicons.glyphMap;
+const icon = (name: IconName) =>
+  function TabIcon({ color, focused }: { color: ColorValue; focused: boolean }) {
+    return <Ionicons name={focused ? (name.replace("-outline", "") as IconName) : name} size={22} color={color as string} />;
   };
 
 export default function TabsLayout() {
@@ -18,11 +20,11 @@ export default function TabsLayout() {
         tabBarStyle: { backgroundColor: t.surface, borderTopColor: t.line },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: "Hôm nay", tabBarIcon: icon("☀") }} />
-      <Tabs.Screen name="calendar" options={{ title: "Lịch", tabBarIcon: icon("▦") }} />
-      <Tabs.Screen name="events" options={{ title: "Sự kiện", tabBarIcon: icon("☰") }} />
-      <Tabs.Screen name="convert" options={{ title: "Đổi ngày", tabBarIcon: icon("⇄") }} />
-      <Tabs.Screen name="settings" options={{ title: "Cài đặt", tabBarIcon: icon("⚙") }} />
+      <Tabs.Screen name="index" options={{ title: "Hôm nay", tabBarIcon: icon("sunny-outline") }} />
+      <Tabs.Screen name="calendar" options={{ title: "Lịch", tabBarIcon: icon("calendar-outline") }} />
+      <Tabs.Screen name="events" options={{ title: "Sự kiện", tabBarIcon: icon("list-outline") }} />
+      <Tabs.Screen name="convert" options={{ title: "Đổi ngày", tabBarIcon: icon("swap-horizontal-outline") }} />
+      <Tabs.Screen name="settings" options={{ title: "Cài đặt", tabBarIcon: icon("settings-outline") }} />
     </Tabs>
   );
 }

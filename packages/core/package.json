@@ -12,7 +12,8 @@
     "./calendar": "./src/calendar/month.ts",
     "./vi": "./src/vi.ts",
     "./events/schema": "./src/events/schema.ts",
-    "./events/agenda": "./src/events/agenda.ts"
+    "./events/agenda": "./src/events/agenda.ts",
+    "./proverbs": "./src/proverbs.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

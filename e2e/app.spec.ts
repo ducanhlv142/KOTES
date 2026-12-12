@@ -7,7 +7,7 @@ const tag = () => test.info().project.name;
 
 test("trang Hôm nay hiện tờ lịch với ngày âm và Can Chi", async ({ page }) => {
   await page.goto("/dashboard");
-  await expect(page.getByText("Âm lịch").first()).toBeVisible();
+  await expect(page.getByText("Tiết", { exact: true })).toBeVisible();
   await expect(page.getByText("Năm", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Sắp tới" })).toBeVisible();
 });
@@ -22,15 +22,15 @@ test("tạo ngày giỗ âm lịch rồi thấy lần tới và giỗ lần th�
   await page.getByRole("button", { name: "Tạo sự kiện" }).click();
   await expect(page.getByRole("status")).toHaveText("Đã lưu sự kiện.");
   await page.goto("/events");
-  await expect(
-    page.getByRole("link", { name: new RegExp(`Giỗ ông nội E2E ${tag()}`) }),
-  ).toContainText("mùng 10 tháng Ba âm lịch");
+  const row = page.getByRole("link", { name: new RegExp(`Giỗ ông nội E2E ${tag()}`) });
+  await expect(row).toContainText("10/3");
+  await expect(row).toContainText("giỗ lần thứ");
 });
 
 test("lịch tháng 4/2026 có ngày giỗ 26/04 và Giỗ Tổ", async ({ page }) => {
   await page.goto("/calendar?m=2026-04&d=2026-04-26");
   await expect(page.getByRole("heading", { name: "Tháng 4, 2026" })).toBeVisible();
-  const aside = page.locator("aside");
+  const aside = page.locator("main aside");
   await expect(aside).toContainText("mùng 10 tháng Ba");
   await expect(aside.getByRole("link", { name: `Giỗ ông nội E2E ${tag()}` })).toBeVisible();
   await expect(aside).toContainText("Giỗ Tổ Hùng Vương");

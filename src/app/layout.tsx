@@ -7,6 +7,8 @@ import "@fontsource/be-vietnam-pro/latin-400.css";
 import "@fontsource/be-vietnam-pro/latin-500.css";
 import "@fontsource/be-vietnam-pro/latin-700.css";
 import "@fontsource/be-vietnam-pro/latin-800.css";
+import "@fontsource/be-vietnam-pro/vietnamese-400-italic.css";
+import "@fontsource/be-vietnam-pro/latin-400-italic.css";
 import "./globals.css";
 import { ServiceWorker } from "@/components/service-worker";
 
@@ -20,8 +22,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f6f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1528" },
+    { media: "(prefers-color-scheme: light)", color: "#eceef2" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c1222" },
   ],
   width: "device-width",
   initialScale: 1,

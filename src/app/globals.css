@@ -2,28 +2,29 @@
 
 /* KOTES — tông lịch bloc Việt: giấy trắng, mực chàm, đỏ son cho Chủ nhật/lễ, vàng kim cho mùng 1/Rằm. */
 :root {
-  --paper: #f6f6f2;
+  /* Bàn giấy xám lạnh, tờ lịch trắng, mực chàm; son cho Chủ nhật, lễ và hành động chính; kim cho âm lịch. */
+  --paper: #eceef2;
   --surface: #ffffff;
-  --ink: #1e2a4a;
-  --muted: #646b80;
-  --line: #dcdad2;
+  --ink: #1b2850;
+  --muted: #5e6579;
+  --line: #d8dbe3;
   --son: #c8102e;
   --kim: #9a6b12;
-  --kim-soft: #f4ead4;
-  --son-soft: #fbe5e8;
+  --kim-soft: #f6eedb;
+  --son-soft: #fbe6e9;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0f1528;
-    --surface: #172039;
-    --ink: #ebe9e2;
-    --muted: #9aa1b8;
-    --line: #2a3454;
+    --paper: #0c1222;
+    --surface: #161e36;
+    --ink: #eceae4;
+    --muted: #9aa2ba;
+    --line: #29324f;
     --son: #ff6b7a;
     --kim: #e3b85c;
-    --kim-soft: #2c2a26;
-    --son-soft: #3a2030;
+    --kim-soft: #2b2819;
+    --son-soft: #3a1f2c;
   }
 }
 
@@ -49,6 +50,12 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-feature-settings: "tnum" 1;
+}
+
+input,
+select,
+textarea {
+  accent-color: var(--son);
 }
 
 :focus-visible {
@@ -88,4 +95,36 @@ body {
   .sheet-in {
     animation: none;
   }
+}
+
+/* Xấp lịch: hai tờ phía sau lộ mép dưới tờ đang xem. */
+.sheet-stack {
+  position: relative;
+  isolation: isolate;
+}
+.sheet-stack::before,
+.sheet-stack::after {
+  content: "";
+  position: absolute;
+  inset-inline: 10px;
+  bottom: -6px;
+  height: 24px;
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--line);
+  z-index: -1;
+}
+.sheet-stack::after {
+  inset-inline: 20px;
+  bottom: -12px;
+  opacity: 0.7;
+}
+
+/* Gáy lịch: dải son có lỗ ghim. */
+.binding {
+  background-color: var(--son);
+  background-image: radial-gradient(circle at center, var(--paper) 3px, transparent 3.5px);
+  background-size: 28px 100%;
+  background-repeat: repeat-x;
+  background-position: 14px center;
 }

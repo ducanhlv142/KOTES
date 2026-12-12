@@ -30,7 +30,8 @@ const REMINDER_CHOICES = [
   { days: 0, label: "Đúng ngày" },
 ];
 
-const field = "w-full rounded-md border border-line bg-surface px-3 py-2 text-base";
+const field =
+  "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-base hover:border-muted focus:border-ink";
 const labelCls = "mb-1 block text-sm font-medium";
 
 interface Props {
@@ -139,7 +140,7 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
   }
 
   return (
-    <form action={formAction} className="space-y-6">
+    <form action={formAction} className="space-y-6 sm:rounded-xl sm:bg-surface sm:p-7">
       {id ? <input type="hidden" name="id" value={id} /> : null}
       <input type="hidden" name="payload" value={JSON.stringify(payload)} />
 

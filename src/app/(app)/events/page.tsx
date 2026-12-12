@@ -1,17 +1,9 @@
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { Plus, Upload } from "lucide-react";
 import { solarToJd } from "@/core/lunar";
 import { nextOccurrence } from "@/core/recurrence";
 import { currentUser } from "@/lib/session";
-import {
-  countdownText,
-  formatLunar,
-  formatSolar,
-  KIND_LABELS,
-  lunarDayName,
-  lunarMonthName,
-  RECURRENCE_LABELS,
-} from "@/lib/vi";
+import { countdownText, formatLunar, formatSolar, KIND_LABELS, RECURRENCE_LABELS } from "@/lib/vi";
 import { anniversaryLabel } from "@/modules/events/agenda";
 import { listEvents, toAgendaEvent } from "@/modules/events/service";
 import { cn } from "@/lib/utils";
@@ -28,33 +20,24 @@ export default async function EventsPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="mb-4 flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold">Sự kiện</h1>
-          <p className="text-sm">
-            <Link href="/family" className="text-muted underline underline-offset-4 hover:text-ink">
-              Gia đình
-            </Link>
-            {" · "}
-            <Link href="/people" className="text-muted underline underline-offset-4 hover:text-ink">
-              Gia phả
-            </Link>
-            {" · "}
-            <Link
-              href="/events/import"
-              className="text-muted underline underline-offset-4 hover:text-ink"
-            >
-              Nhập từ ảnh/file
-            </Link>
-          </p>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">Sự kiện</h1>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/events/import"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium hover:border-ink"
+          >
+            <Upload className="size-4" aria-hidden />
+            Nhập từ ảnh, file
+          </Link>
+          <Link
+            href="/events/new"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-son px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+          >
+            <Plus className="size-4" aria-hidden />
+            Thêm sự kiện
+          </Link>
         </div>
-        <Link
-          href="/events/new"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-son px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
-        >
-          <Plus className="size-4" aria-hidden />
-          Thêm
-        </Link>
       </div>
 
       {rows.length === 0 ? (
@@ -65,39 +48,62 @@ export default async function EventsPage() {
           </p>
         </div>
       ) : (
-        <ul className="divide-y divide-line rounded-xl bg-surface">
+        <ul className="divide-y divide-line overflow-hidden rounded-xl bg-surface">
           {rows.map(({ e, next }) => {
-            const origin =
-              e.calendar === "lunar"
-                ? `${e.recurrence === "monthly" ? `Ngày ${e.day}` : `${lunarDayName(e.day)} ${lunarMonthName(e.month, e.isLeapMonth)}`} âm lịch`
-                : e.recurrence === "monthly"
-                  ? `Ngày ${e.day} dương lịch`
-                  : `${formatSolar({ day: e.day, month: e.month, year: e.year ?? 0 }, false)} dương lịch`;
             const days = next ? next.jd - base : null;
             return (
               <li key={e.id}>
                 <Link
                   href={`/events/${e.id}`}
-                  className="flex items-center gap-4 px-4 py-3 hover:bg-paper/60"
+                  className="flex items-center gap-3 px-3 py-3 hover:bg-paper/60"
                 >
+                  <div
+                    className={cn(
+                      "flex w-14 shrink-0 flex-col items-center rounded-lg py-1.5",
+                      e.calendar === "lunar" ? "bg-kim-soft text-kim" : "bg-paper text-ink",
+                    )}
+                  >
+                    <span className="text-lg leading-tight font-extrabold tabular-nums">
+                      {e.recurrence === "monthly" ? e.day : `${e.day}/${e.month}`}
+                    </span>
+                    <span className="text-[11px] leading-none font-medium">
+                      {e.calendar === "lunar" ? "âm" : "dương"}
+                    </span>
+                  </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold">
-                      {e.priority >= 2 ? <span className="text-son">● </span> : null}
-                      {e.title}
+                    <p className="flex items-baseline gap-2">
+                      <span className="min-w-0 flex-1 truncate font-semibold">
+                        {e.title}
+                        {e.priority >= 2 ? (
+                          <span className="ml-2 rounded bg-son-soft px-1.5 py-0.5 text-xs font-semibold text-son">
+                            Quan trọng
+                          </span>
+                        ) : null}
+                      </span>
+                      {days !== null ? (
+                        <span
+                          className={cn(
+                            "shrink-0 text-xs tabular-nums sm:hidden",
+                            days <= 2 ? "font-semibold text-son" : "text-muted",
+                          )}
+                        >
+                          {countdownText(days)}
+                        </span>
+                      ) : null}
                     </p>
                     <p className="text-sm text-muted">
-                      {KIND_LABELS[e.kind] ?? e.kind}, {origin}
-                      {e.year ? ` (${e.year})` : ""},{" "}
+                      {KIND_LABELS[e.kind] ?? e.kind}
+                      {e.year ? `, từ năm ${e.year}` : ""},{" "}
                       {RECURRENCE_LABELS[e.recurrence]?.toLowerCase()}
                     </p>
                     {next ? (
                       <p className="text-sm">
                         Lần tới {formatSolar(next.date)}
                         {e.calendar === "solar" ? (
-                          <span className="text-kim">, {formatLunar(next.lunar)} âm lịch</span>
+                          <span className="text-kim">, {formatLunar(next.lunar)} âm</span>
                         ) : null}
                         {anniversaryLabel(e.kind, next.anniversary)
-                          ? `. ${anniversaryLabel(e.kind, next.anniversary)}`
+                          ? `, ${anniversaryLabel(e.kind, next.anniversary)?.toLowerCase()}`
                           : ""}
                       </p>
                     ) : (
@@ -107,8 +113,8 @@ export default async function EventsPage() {
                   {days !== null ? (
                     <p
                       className={cn(
-                        "w-20 shrink-0 text-right text-sm font-semibold",
-                        days === 0 ? "text-son" : "text-ink",
+                        "hidden shrink-0 text-right text-sm whitespace-nowrap tabular-nums sm:block",
+                        days <= 2 ? "font-semibold text-son" : "text-muted",
                       )}
                     >
                       {countdownText(days)}

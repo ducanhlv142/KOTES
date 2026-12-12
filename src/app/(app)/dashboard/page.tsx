@@ -7,9 +7,9 @@ import { parseDayParam } from "@/lib/params";
 import { getAgenda } from "@/modules/events/service";
 import { TearSheet } from "@/components/tear-sheet";
 import { AgendaList } from "@/components/agenda-list";
-import { SignOutButton } from "@/components/sign-out-button";
 import { dailyCard } from "@/modules/divination/service";
 import { divinationEnabled } from "@/modules/divination/page-data";
+import { almanacOf } from "@/modules/divination/almanac";
 
 export const metadata = { title: "Hôm nay" };
 
@@ -18,6 +18,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   const { d } = await searchParams;
   const day = parseDayParam(d, user.today);
   const isToday = solarToJd(day) === solarToJd(user.today);
+  const info = getDayInfo(day);
 
   const [dayItems, upcoming] = await Promise.all([
     getAgenda(user.id, day, day),
@@ -29,10 +30,11 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   const soon = upcoming.filter((i) => i.category !== "monthly").slice(0, 12);
 
   return (
-    <div className="grid gap-8 md:grid-cols-[minmax(0,26rem)_1fr] md:items-start">
-      <div className="md:sticky md:top-20">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,25rem)_1fr] lg:items-start">
+      <div className="mx-auto w-full max-w-md lg:sticky lg:top-8">
         <TearSheet
-          info={getDayInfo(day)}
+          info={info}
+          almanac={showDivination ? almanacOf(info) : null}
           items={dayItems}
           isToday={isToday}
           prevHref={`/dashboard?d=${toIso(addDays(day, -1))}`}
@@ -41,19 +43,30 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         />
         <Link
           href={`/events/new?date=${toIso(day)}`}
-          className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-dashed border-line py-3 text-sm font-medium text-muted hover:border-son hover:text-son"
+          className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-dashed border-line py-3 text-[15px] font-medium text-muted hover:border-son hover:text-son"
         >
           <Plus className="size-4" aria-hidden />
           Thêm sự kiện vào ngày {day.day}/{day.month}
         </Link>
         {showDivination ? (
-          <Link href="/divination" className="mt-4 block rounded-xl bg-ink p-4 text-paper">
-            <span className="block text-xs opacity-70">Lá bài hôm nay</span>
-            <span className="font-bold">
-              {todayCard.name}
-              {todayCard.reversed ? " (ngược)" : ""}
+          <Link
+            href="/divination"
+            className="mt-3 flex items-center gap-4 rounded-xl bg-surface p-4 hover:ring-1 hover:ring-line"
+          >
+            <span
+              className={`flex h-14 w-10 shrink-0 items-center justify-center rounded-md border border-kim/60 bg-[#1b2850] text-lg text-[#e3b85c] ${todayCard.reversed ? "rotate-180" : ""}`}
+              aria-hidden
+            >
+              ✦
             </span>
-            <span className="block text-sm opacity-90">{todayCard.keywords}</span>
+            <span className="min-w-0">
+              <span className="block text-sm text-muted">Lá bài hôm nay</span>
+              <span className="block font-semibold">
+                {todayCard.name}
+                {todayCard.reversed ? " (ngược)" : ""}
+              </span>
+              <span className="block truncate text-sm text-muted">{todayCard.keywords}</span>
+            </span>
           </Link>
         ) : null}
         {user.ai ? (
@@ -67,11 +80,13 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
       </div>
 
       <section aria-labelledby="soon-title">
-        <div className="flex items-baseline justify-between">
-          <h2 id="soon-title" className="text-xl font-bold">
+        <div className="mb-4 flex items-baseline justify-between">
+          <h2 id="soon-title" className="text-2xl font-bold">
             Sắp tới
           </h2>
-          <span className="text-sm text-muted">60 ngày tới</span>
+          <Link href="/events" className="text-sm text-muted hover:text-ink">
+            Tất cả sự kiện
+          </Link>
         </div>
         <AgendaList
           items={soon}
@@ -84,10 +99,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             </>
           }
         />
-        <div className="mt-10 flex items-center justify-between border-t border-line pt-4 text-sm text-muted">
-          <span>{user.name ?? user.email}</span>
-          <SignOutButton />
-        </div>
       </section>
     </div>
   );

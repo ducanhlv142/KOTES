@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 const chip = (on: boolean) =>
   cn(
-    "rounded-full border px-3 py-1 text-sm",
+    "shrink-0 rounded-full border px-3 py-1 text-sm whitespace-nowrap",
     on ? "border-son bg-son-soft font-semibold text-son" : "border-line text-muted hover:text-ink",
   );
 
@@ -42,7 +42,11 @@ export function DivinationHub({ systems }: { systems: SystemInfo[] }) {
         aria-label="Tìm hệ"
         className="w-full rounded-md border border-line bg-surface px-3 py-2 text-base"
       />
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Loại">
+      <div
+        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+        role="group"
+        aria-label="Loại"
+      >
         <button type="button" className={chip(cat === null)} onClick={() => setCat(null)}>
           Tất cả
         </button>
@@ -58,7 +62,11 @@ export function DivinationHub({ systems }: { systems: SystemInfo[] }) {
           </button>
         ))}
       </div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Mục đích">
+      <div
+        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+        role="group"
+        aria-label="Mục đích"
+      >
         {(Object.keys(PURPOSE_LABELS) as Purpose[]).map((p) => (
           <button
             key={p}
