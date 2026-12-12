@@ -49,7 +49,7 @@ pnpm exec prisma migrate deploy
 
 ## Lộ trình
 
-1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI ✅ · 7. Gia đình & gia phả ✅ · 8. AI ảnh, ICS, import/export, Telegram ✅ · 9. E2E, Docker, deploy ✅ · 10–13. Huyền học ✅ (còn: giao diện đa ngôn ngữ zh/ja/ko, Tử Vi Đẩu Số, xin xăm, Bói Kiều).
+1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI ✅ · 7. Gia đình & gia phả ✅ · 8. AI ảnh, ICS, import/export, Telegram ✅ · 9. E2E, Docker, deploy ✅ · 10–13. Huyền học ✅ (gồm Tử Vi Đẩu Số, xin xăm, bói Kiều).
 
 ## Lịch âm (`src/core/lunar`)
 
@@ -131,7 +131,7 @@ Mỗi hệ là một plugin `DivinationSystem` (khai báo field, `compute`, ngu�
 
 Vị trí thiên thể tính bằng `astronomy-engine` (MIT), không dùng Swiss Ephemeris (AGPL). Hồ sơ ngày sinh nhập một lần ở `/divination/profile`, có nút tắt cả mục. Kết quả rút bài tải được thành ảnh 1080×1350 để chia sẻ (không kèm câu hỏi hay dữ liệu cá nhân).
 
-Chưa làm vì cần văn bản gốc đáng tin: Quan Âm linh xăm, Bói Kiều; Tử Vi Đẩu Số (an sao đầy đủ) để sau. Có thể nạp bằng gói JSON khi có dữ liệu chuẩn.
+Tử Vi Đẩu Số an Mệnh, Thân, cục, 14 chính tinh, phụ tinh chính, tứ hóa, Tuần Triệt và đại vận; chưa có Hỏa Linh, vòng Tràng Sinh, Thái Tuế và miếu vượng. Xin xăm dùng 36 thẻ KOTES tự soạn (không chép thẻ Quan Âm), kèm xin keo. Bói Kiều dùng hơn 60 cặp lục bát nổi tiếng của Truyện Kiều; muốn đủ 3.254 câu thì nạp bằng gói JSON.
 
 ## App điện thoại & máy tính
 
