@@ -3,15 +3,17 @@ import { Plus, Upload } from "lucide-react";
 import { solarToJd } from "@/core/lunar";
 import { nextOccurrence } from "@/core/recurrence";
 import { currentUser } from "@/lib/session";
-import { countdownText, formatLunar, formatSolar, KIND_LABELS, RECURRENCE_LABELS } from "@/lib/vi";
-import { anniversaryLabel } from "@/modules/events/agenda";
+import { anniversaryText, kindLabel, recurrenceLabel } from "@/core/i18n";
+import { fmt } from "@/i18n/format";
 import { listEvents, toAgendaEvent } from "@/modules/events/service";
 import { cn } from "@/lib/utils";
+import { getI18n, titleOf } from "@/i18n/server";
 
-export const metadata = { title: "Sự kiện" };
+export const generateMetadata = titleOf("events");
 
 export default async function EventsPage() {
   const user = await currentUser();
+  const { t, cal, locale } = await getI18n();
   const events = await listEvents(user.id);
   const base = solarToJd(user.today);
   const rows = events
@@ -21,31 +23,29 @@ export default async function EventsPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Sự kiện</h1>
+        <h1 className="text-2xl font-bold">{t.events.title}</h1>
         <div className="flex items-center gap-2">
           <Link
             href="/events/import"
             className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium hover:border-ink"
           >
             <Upload className="size-4" aria-hidden />
-            Nhập từ ảnh, file
+            {t.events.import}
           </Link>
           <Link
             href="/events/new"
             className="inline-flex items-center gap-1.5 rounded-lg bg-son px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
           >
             <Plus className="size-4" aria-hidden />
-            Thêm sự kiện
+            {t.events.add}
           </Link>
         </div>
       </div>
 
       {rows.length === 0 ? (
         <div className="rounded-xl bg-surface p-8 text-center">
-          <p className="font-semibold">Chưa có sự kiện nào</p>
-          <p className="mt-1 text-sm text-muted">
-            Thêm ngày giỗ, sinh nhật hay ngày cưới. KOTES tự tính ngày âm mỗi năm và nhắc bạn trước.
-          </p>
+          <p className="font-semibold">{t.events.emptyTitle}</p>
+          <p className="mt-1 text-sm text-muted">{t.events.emptyText}</p>
         </div>
       ) : (
         <ul className="divide-y divide-line overflow-hidden rounded-xl bg-surface">
@@ -67,7 +67,7 @@ export default async function EventsPage() {
                       {e.recurrence === "monthly" ? e.day : `${e.day}/${e.month}`}
                     </span>
                     <span className="text-[11px] leading-none font-medium">
-                      {e.calendar === "lunar" ? "âm" : "dương"}
+                      {e.calendar === "lunar" ? cal.lunarTag : t.common.solar.toLowerCase()}
                     </span>
                   </div>
                   <div className="min-w-0 flex-1">
@@ -76,7 +76,7 @@ export default async function EventsPage() {
                         {e.title}
                         {e.priority >= 2 ? (
                           <span className="ml-2 rounded bg-son-soft px-1.5 py-0.5 text-xs font-semibold text-son">
-                            Quan trọng
+                            {t.events.important}
                           </span>
                         ) : null}
                       </span>
@@ -87,27 +87,27 @@ export default async function EventsPage() {
                             days <= 2 ? "font-semibold text-son" : "text-muted",
                           )}
                         >
-                          {countdownText(days)}
+                          {cal.countdown(days)}
                         </span>
                       ) : null}
                     </p>
                     <p className="text-sm text-muted">
-                      {KIND_LABELS[e.kind] ?? e.kind}
-                      {e.year ? `, từ năm ${e.year}` : ""},{" "}
-                      {RECURRENCE_LABELS[e.recurrence]?.toLowerCase()}
+                      {kindLabel(locale, e.kind)}
+                      {e.year ? fmt(t.events.sinceYear, { year: e.year }) : ""},{" "}
+                      {recurrenceLabel(locale, e.recurrence).toLowerCase()}
                     </p>
                     {next ? (
                       <p className="text-sm">
-                        Lần tới {formatSolar(next.date)}
+                        {fmt(t.events.next, { date: cal.solar(next.date) })}
                         {e.calendar === "solar" ? (
-                          <span className="text-kim">, {formatLunar(next.lunar)} âm</span>
+                          <span className="text-kim">, {cal.lunarCompact(next.lunar)}</span>
                         ) : null}
-                        {anniversaryLabel(e.kind, next.anniversary)
-                          ? `, ${anniversaryLabel(e.kind, next.anniversary)?.toLowerCase()}`
+                        {anniversaryText(locale, e.kind, next.anniversary)
+                          ? `, ${anniversaryText(locale, e.kind, next.anniversary)?.toLowerCase()}`
                           : ""}
                       </p>
                     ) : (
-                      <p className="text-sm text-muted">Đã qua</p>
+                      <p className="text-sm text-muted">{t.events.past}</p>
                     )}
                   </div>
                   {days !== null ? (
@@ -117,7 +117,7 @@ export default async function EventsPage() {
                         days <= 2 ? "font-semibold text-son" : "text-muted",
                       )}
                     >
-                      {countdownText(days)}
+                      {cal.countdown(days)}
                     </p>
                   ) : null}
                 </Link>

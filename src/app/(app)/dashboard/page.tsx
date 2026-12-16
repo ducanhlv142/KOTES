@@ -10,11 +10,14 @@ import { AgendaList } from "@/components/agenda-list";
 import { dailyCard } from "@/modules/divination/service";
 import { divinationEnabled } from "@/modules/divination/page-data";
 import { almanacOf } from "@/modules/divination/almanac";
+import { getI18n, titleOf } from "@/i18n/server";
+import { fmt } from "@/i18n/format";
 
-export const metadata = { title: "Hôm nay" };
+export const generateMetadata = titleOf("today");
 
 export default async function DashboardPage({ searchParams }: PageProps<"/dashboard">) {
   const user = await currentUser();
+  const { t } = await getI18n();
   const { d } = await searchParams;
   const day = parseDayParam(d, user.today);
   const isToday = solarToJd(day) === solarToJd(user.today);
@@ -46,7 +49,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
           className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-dashed border-line py-3 text-[15px] font-medium text-muted hover:border-son hover:text-son"
         >
           <Plus className="size-4" aria-hidden />
-          Thêm sự kiện vào ngày {day.day}/{day.month}
+          {fmt(t.dashboard.addOn, { day: day.day, month: day.month })}
         </Link>
         {showDivination ? (
           <Link
@@ -60,10 +63,10 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
               ✦
             </span>
             <span className="min-w-0">
-              <span className="block text-sm text-muted">Lá bài hôm nay</span>
+              <span className="block text-sm text-muted">{t.dashboard.dailyCard}</span>
               <span className="block font-semibold">
                 {todayCard.name}
-                {todayCard.reversed ? " (ngược)" : ""}
+                {todayCard.reversed ? ` ${t.dashboard.reversed}` : ""}
               </span>
               <span className="block truncate text-sm text-muted">{todayCard.keywords}</span>
             </span>
@@ -74,7 +77,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             href="/assistant"
             className="mt-2 block text-center text-sm text-muted underline underline-offset-4 hover:text-ink"
           >
-            Hỏi trợ lý về lịch và phong tục
+            {t.dashboard.askAssistant}
           </Link>
         ) : null}
       </div>
@@ -82,19 +85,19 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
       <section aria-labelledby="soon-title">
         <div className="mb-4 flex items-baseline justify-between">
           <h2 id="soon-title" className="text-2xl font-bold">
-            Sắp tới
+            {t.dashboard.upcoming}
           </h2>
           <Link href="/events" className="text-sm text-muted hover:text-ink">
-            Tất cả sự kiện
+            {t.dashboard.allEvents}
           </Link>
         </div>
         <AgendaList
           items={soon}
           emptyText={
             <>
-              Chưa có gì trong 60 ngày tới.{" "}
+              {t.dashboard.emptyUpcoming}{" "}
               <Link href="/events/new" className="text-son underline underline-offset-4">
-                Thêm ngày giỗ hoặc sinh nhật đầu tiên
+                {t.dashboard.addFirst}
               </Link>
             </>
           }

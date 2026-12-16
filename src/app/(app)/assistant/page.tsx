@@ -1,26 +1,26 @@
 import Link from "next/link";
 import { currentUser } from "@/lib/session";
 import { AssistantChat } from "@/components/assistant-chat";
+import { getI18n, titleOf } from "@/i18n/server";
 
-export const metadata = { title: "Trợ lý" };
+export const generateMetadata = titleOf("assistant");
 
 export default async function AssistantPage() {
+  const { t } = await getI18n();
   const user = await currentUser();
   return (
     <div className="mx-auto flex max-w-2xl flex-col">
-      <h1 className="mb-1 text-2xl font-bold">Trợ lý</h1>
-      <p className="mb-6 text-sm text-muted">
-        Hỏi về lịch của bạn, đổi ngày âm dương, phong tục cúng giỗ, lễ Tết.
-      </p>
+      <h1 className="mb-1 text-2xl font-bold">{t.assistant.title}</h1>
+      <p className="mb-6 text-sm text-muted">{t.assistant.intro}</p>
       {user.ai ? (
         <AssistantChat />
       ) : (
         <p className="rounded-xl bg-surface p-5 text-sm">
-          Trợ lý AI đang tắt. Bật lại trong{" "}
+          {t.assistant.off.split("{link}")[0]}
           <Link href="/settings" className="text-son underline underline-offset-4">
-            Cài đặt
-          </Link>{" "}
-          (máy chủ cũng cần cấu hình ANTHROPIC_API_KEY).
+            {t.assistant.settings}
+          </Link>
+          {t.assistant.off.split("{link}")[1]}
         </p>
       )}
     </div>

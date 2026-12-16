@@ -1,7 +1,10 @@
 import Link from "next/link";
 import type { MonthCell } from "@/core/calendar/month";
 import type { AgendaItem } from "@/modules/events/agenda";
-import { WEEKDAY_SHORT, lunarShort } from "@/lib/vi";
+import { lunarShort } from "@/lib/vi";
+import { holidayName } from "@/core/i18n";
+import { getI18n } from "@/i18n/server";
+import { fmt } from "@/i18n/format";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -12,12 +15,13 @@ interface Props {
   hrefFor: (cell: MonthCell) => string;
 }
 
-export function MonthGrid({ weeks, itemsByIso, selectedIso, todayIso, hrefFor }: Props) {
+export async function MonthGrid({ weeks, itemsByIso, selectedIso, todayIso, hrefFor }: Props) {
+  const { t, cal, locale } = await getI18n();
   return (
     <table className="w-full table-fixed border-collapse">
       <thead>
         <tr>
-          {WEEKDAY_SHORT.map((w, i) => (
+          {cal.weekdayShort.map((w, i) => (
             <th
               key={w}
               scope="col"
@@ -44,7 +48,7 @@ export function MonthGrid({ weeks, itemsByIso, selectedIso, todayIso, hrefFor }:
                     href={hrefFor(cell)}
                     scroll={false}
                     aria-current={selected ? "date" : undefined}
-                    aria-label={`${cell.solar.day}/${cell.solar.month}, âm ${cell.lunar.day}/${cell.lunar.month}${items.length ? `, ${items.length} mục` : ""}`}
+                    aria-label={`${fmt(t.calendar.cellLabel, { solar: `${cell.solar.day}/${cell.solar.month}`, lunar: `${cell.lunar.day}/${cell.lunar.month}` })}${items.length ? `, ${fmt(t.calendar.items, { n: items.length })}` : ""}`}
                     className={cn(
                       "flex h-16 flex-col rounded-md px-1.5 py-1 md:h-24",
                       cell.inMonth ? "bg-surface" : "opacity-40",
@@ -71,7 +75,8 @@ export function MonthGrid({ weeks, itemsByIso, selectedIso, todayIso, hrefFor }:
                       </span>
                     </span>
                     <span className="mt-auto hidden truncate text-[11px] leading-tight text-muted md:block">
-                      {events[0]?.title ?? named[0]?.title ?? ""}
+                      {events[0]?.title ??
+                        (named[0] ? holidayName(locale, named[0].ref, named[0].title) : "")}
                     </span>
                     <span className="mt-auto flex gap-0.5 md:hidden" aria-hidden>
                       {events.slice(0, 3).map((e) => (

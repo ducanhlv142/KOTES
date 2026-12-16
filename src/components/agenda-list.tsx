@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { AgendaItem } from "@/modules/events/agenda";
-import { countdownText, formatLunar, solarMonthTitle, WEEKDAY_SHORT } from "@/lib/vi";
+import { anniversaryText, holidayName } from "@/core/i18n";
+import { getI18n } from "@/i18n/server";
 import { solarToJd } from "@/core/lunar";
 import { cn } from "@/lib/utils";
 
@@ -13,13 +14,14 @@ function kindTone(i: AgendaItem): string {
 }
 
 /** Danh sách sắp tới, chia theo tháng dương: ô ngày bên trái, đếm ngược bên phải. */
-export function AgendaList({
+export async function AgendaList({
   items,
   emptyText,
 }: {
   items: AgendaItem[];
   emptyText: React.ReactNode;
 }) {
+  const { cal, locale, t } = await getI18n();
   if (items.length === 0)
     return (
       <div className="rounded-xl border border-dashed border-line px-6 py-10 text-center text-[15px] text-muted">
@@ -32,7 +34,7 @@ export function AgendaList({
     const key = `${i.date.year}-${i.date.month}`;
     const last = groups.at(-1);
     if (last?.key === key) last.items.push(i);
-    else groups.push({ key, title: solarMonthTitle(i.date.year, i.date.month), items: [i] });
+    else groups.push({ key, title: cal.monthTitle(i.date.year, i.date.month), items: [i] });
   }
 
   return (
@@ -55,7 +57,7 @@ export function AgendaList({
                     )}
                   >
                     <span className="text-[11px] leading-none font-medium opacity-80">
-                      {WEEKDAY_SHORT[(weekdayIdx + 6) % 7]}
+                      {cal.weekdayShort[(weekdayIdx + 6) % 7]}
                     </span>
                     <span className="text-xl leading-tight font-extrabold tabular-nums">
                       {i.date.day}
@@ -67,12 +69,16 @@ export function AgendaList({
                         className={cn("size-2 shrink-0 rounded-full", kindTone(i))}
                         aria-hidden
                       />
-                      <span className="truncate">{i.title}</span>
+                      <span className="truncate">
+                        {i.source === "holiday" ? holidayName(locale, i.ref, i.title) : i.title}
+                      </span>
                     </p>
                     <p className="mt-0.5 truncate text-sm text-muted">
-                      <span className="text-kim">{formatLunar(i.lunar)} âm</span>
-                      {i.label ? `, ${i.label.toLowerCase()}` : null}
-                      {i.adjusted ? ", đã dời" : null}
+                      <span className="text-kim">{cal.lunarCompact(i.lunar)}</span>
+                      {anniversaryText(locale, i.kind, i.anniversary)
+                        ? `, ${anniversaryText(locale, i.kind, i.anniversary)!.toLowerCase()}`
+                        : null}
+                      {i.adjusted ? t.agenda.adjusted : null}
                     </p>
                   </div>
                   <p
@@ -81,7 +87,7 @@ export function AgendaList({
                       i.daysUntil <= 2 ? "font-semibold text-son" : "text-muted",
                     )}
                   >
-                    {countdownText(i.daysUntil)}
+                    {cal.countdown(i.daysUntil)}
                   </p>
                 </>
               );

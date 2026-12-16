@@ -1,15 +1,15 @@
 import { ConvertTool } from "@/components/convert-tool";
+import { getI18n, titleOf } from "@/i18n/server";
 
-export const metadata = { title: "Đổi ngày âm dương" };
+export const generateMetadata = titleOf("convert");
 
 /** Trang tĩnh, tính hoàn toàn trên máy: dùng được cả khi offline. */
-export default function ConvertPage() {
+export default async function ConvertPage() {
+  const { t } = await getI18n();
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="mb-1 text-2xl font-bold">Đổi ngày âm dương</h1>
-      <p className="mb-6 text-sm text-muted">
-        Tính theo giờ Việt Nam (UTC+7), hỗ trợ năm 1900–2100.
-      </p>
+      <h1 className="mb-1 text-2xl font-bold">{t.convert.title}</h1>
+      <p className="mb-6 text-sm text-muted">{t.convert.intro}</p>
       <ConvertTool />
     </div>
   );

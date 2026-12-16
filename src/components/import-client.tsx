@@ -1,13 +1,15 @@
 "use client";
+import { fmt } from "@/i18n/format";
+import { useI18n } from "@/i18n/client";
 
 import { useState } from "react";
 import { Camera, FileUp } from "lucide-react";
 import type { ImportRow } from "@/modules/interop/transfer";
-import { formatLunar } from "@/lib/vi";
 import { cn } from "@/lib/utils";
 
 /** Nhập sự kiện từ ảnh (AI) hoặc file CSV/JSON: xem trước, chọn dòng, rồi mới lưu. */
 export function ImportClient({ ai }: { ai: boolean }) {
+  const { t, cal } = useI18n();
   const [rows, setRows] = useState<ImportRow[]>([]);
   const [picked, setPicked] = useState<Set<number>>(new Set());
   const [busy, setBusy] = useState<string | null>(null);
@@ -15,7 +17,7 @@ export function ImportClient({ ai }: { ai: boolean }) {
   const [error, setError] = useState<string | null>(null);
 
   async function preview(url: string, field: string, file: File) {
-    setBusy(field === "image" ? "Đang đọc ảnh…" : "Đang đọc file…");
+    setBusy(field === "image" ? t.importer.readingImage : t.importer.readingFile);
     setError(null);
     setMessage(null);
     try {
@@ -28,9 +30,9 @@ export function ImportClient({ ai }: { ai: boolean }) {
       setRows(list);
       setPicked(new Set(list.flatMap((r, i) => (r.input ? [i] : []))));
       if (json.note) setMessage(json.note);
-      if (!list.length) setMessage("Không tìm thấy sự kiện nào.");
+      if (!list.length) setMessage(t.importer.notFound);
     } catch (err) {
-      setError((err as Error).message || "Không đọc được.");
+      setError((err as Error).message || t.importer.readFailed);
     } finally {
       setBusy(null);
     }
@@ -38,7 +40,7 @@ export function ImportClient({ ai }: { ai: boolean }) {
 
   async function save() {
     const events = rows.filter((_, i) => picked.has(i)).map((r) => r.input);
-    setBusy("Đang lưu…");
+    setBusy(t.common.saving);
     try {
       const res = await fetch("/api/events/bulk", {
         method: "POST",
@@ -49,7 +51,7 @@ export function ImportClient({ ai }: { ai: boolean }) {
       if (!res.ok) throw new Error(json.error);
       setRows([]);
       setMessage(
-        `Đã thêm ${json.created} sự kiện${json.failed.length ? `, ${json.failed.length} cái lỗi` : ""}.`,
+        `${fmt(t.importer.added, { n: json.created })}${json.failed.length ? fmt(t.importer.failedCount, { n: json.failed.length }) : ""}.`,
       );
     } catch (err) {
       setError((err as Error).message);
@@ -70,8 +72,8 @@ export function ImportClient({ ai }: { ai: boolean }) {
         {ai ? (
           <label className={tile}>
             <Camera className="size-6 text-kim" aria-hidden />
-            <span className="font-semibold">Chụp hoặc chọn ảnh</span>
-            <span className="text-muted">Sổ ghi ngày giỗ, tờ lịch, thiệp… AI đọc giúp</span>
+            <span className="font-semibold">{t.importer.photo}</span>
+            <span className="text-muted">{t.importer.photoHint}</span>
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp,image/gif"
@@ -83,10 +85,8 @@ export function ImportClient({ ai }: { ai: boolean }) {
         ) : null}
         <label className={tile}>
           <FileUp className="size-6 text-kim" aria-hidden />
-          <span className="font-semibold">Chọn file CSV hoặc JSON</span>
-          <span className="text-muted">
-            Cột: title, kind, calendar, day, month, year, isLeapMonth, recurrence, note
-          </span>
+          <span className="font-semibold">{t.importer.file}</span>
+          <span className="text-muted">{t.importer.columns}</span>
           <input
             type="file"
             accept=".csv,.json,text/csv,application/json"
@@ -122,7 +122,7 @@ export function ImportClient({ ai }: { ai: boolean }) {
                   className="mt-1"
                   disabled={!r.input}
                   checked={picked.has(i)}
-                  aria-label={`Chọn ${r.title}`}
+                  aria-label={fmt(t.importer.pick, { title: r.title })}
                   onChange={(e) => {
                     const next = new Set(picked);
                     if (e.target.checked) next.add(i);
@@ -131,13 +131,18 @@ export function ImportClient({ ai }: { ai: boolean }) {
                   }}
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold">{r.title || `Dòng ${r.line}`}</p>
+                  <p className="font-semibold">{r.title || fmt(t.importer.line, { n: r.line })}</p>
                   {r.input ? (
                     <p className="text-muted">
                       {r.input.calendar === "lunar"
-                        ? `${formatLunar({ year: r.input.year ?? 0, month: r.input.month, day: r.input.day, isLeap: r.input.isLeapMonth })} âm lịch`
-                        : `${r.input.day}/${r.input.month} dương lịch`}
-                      {r.input.year ? `, năm ${r.input.year}` : ""}
+                        ? cal.lunarLabeled({
+                            year: r.input.year ?? 0,
+                            month: r.input.month,
+                            day: r.input.day,
+                            isLeap: r.input.isLeapMonth,
+                          })
+                        : fmt(t.importer.solarDate, { day: r.input.day, month: r.input.month })}
+                      {r.input.year ? fmt(t.importer.inYear, { year: r.input.year }) : ""}
                     </p>
                   ) : null}
                   {r.errors.map((e) => (
@@ -155,7 +160,7 @@ export function ImportClient({ ai }: { ai: boolean }) {
             disabled={!picked.size || Boolean(busy)}
             className="mt-3 rounded-lg bg-son px-5 py-2 text-sm font-semibold text-white disabled:opacity-40"
           >
-            Thêm {picked.size} sự kiện
+            {fmt(t.importer.addN, { n: picked.size })}
           </button>
         </div>
       ) : null}

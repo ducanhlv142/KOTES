@@ -3,11 +3,11 @@ import { Shell } from "@/components/shell";
 import { SignOutButton } from "@/components/sign-out-button";
 import { getDayInfo } from "@/core/lunar";
 import { todayIn } from "@/lib/dates";
-import { formatLunar, WEEKDAYS } from "@/lib/vi";
+import { getI18n } from "@/i18n/server";
 import type { SolarDate } from "@/core/lunar";
 
 /** Khung app (thanh bên, thanh dưới) cho cả người đã đăng nhập lẫn khách. */
-export function AppShell({
+export async function AppShell({
   children,
   user,
   divination = true,
@@ -16,10 +16,11 @@ export function AppShell({
   user: { name: string | null; email: string | null; today: SolarDate; ai: boolean } | null;
   divination?: boolean;
 }) {
+  const { t, cal } = await getI18n();
   const info = getDayInfo(user?.today ?? todayIn());
   const today = {
-    solar: `${WEEKDAYS[info.weekday]} ${info.solar.day}/${info.solar.month}`,
-    lunar: `${formatLunar(info.lunar)} âm lịch`,
+    solar: `${cal.weekdays[info.weekday]} ${cal.solar(info.solar, false)}`,
+    lunar: cal.lunarLabeled(info.lunar),
   };
   return (
     <Shell
@@ -34,7 +35,7 @@ export function AppShell({
             </>
           ) : (
             <Link href="/signin" className="py-1 font-medium text-son hover:underline">
-              Đăng nhập
+              {t.common.signIn}
             </Link>
           )}
         </div>

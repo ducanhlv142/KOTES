@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import type { SolarDate } from "@/core/lunar";
@@ -18,6 +19,7 @@ interface Props {
 
 /** Trang thêm sự kiện: ô "nhập nhanh bằng câu" (AI) điền sẵn form, người dùng xem lại rồi mới lưu. */
 export function NewEventClient({ action, initial, today, aiEnabled, families, telegram }: Props) {
+  const { t } = useI18n();
   const [values, setValues] = useState(initial);
   const [version, setVersion] = useState(0);
   const [text, setText] = useState("");
@@ -57,7 +59,7 @@ export function NewEventClient({ action, initial, today, aiEnabled, families, te
       setVersion((n) => n + 1);
       setNotes([...json.issues, ...json.questions]);
     } catch (err) {
-      setError((err as Error).message || "Không điền được.");
+      setError((err as Error).message || t.quick.failed);
     } finally {
       setBusy(false);
     }
@@ -69,7 +71,7 @@ export function NewEventClient({ action, initial, today, aiEnabled, families, te
         <div className="mb-8 rounded-xl bg-surface p-4">
           <label htmlFor="quick" className="mb-2 flex items-center gap-1.5 text-sm font-medium">
             <Sparkles className="size-4 text-kim" aria-hidden />
-            Nhập nhanh bằng một câu
+            {t.quick.label}
           </label>
           <div className="flex gap-2">
             <input
@@ -82,7 +84,7 @@ export function NewEventClient({ action, initial, today, aiEnabled, families, te
                   void fill();
                 }
               }}
-              placeholder="giỗ ông nội 12/3 âm, mất năm 2005, nhắc trước 5 ngày"
+              placeholder={t.quick.placeholder}
               className="min-w-0 flex-1 rounded-md border border-line bg-paper px-3 py-2 text-base"
             />
             <button
@@ -91,7 +93,7 @@ export function NewEventClient({ action, initial, today, aiEnabled, families, te
               disabled={busy || text.trim().length < 3}
               className="shrink-0 rounded-md bg-ink px-4 py-2 text-sm font-semibold text-paper disabled:opacity-50"
             >
-              {busy ? "Đang đọc…" : "Điền giúp"}
+              {busy ? t.quick.reading : t.quick.fill}
             </button>
           </div>
           {error ? <p className="mt-2 text-sm text-son">{error}</p> : null}
@@ -102,9 +104,7 @@ export function NewEventClient({ action, initial, today, aiEnabled, families, te
               ))}
             </ul>
           ) : version > 0 && !error ? (
-            <p className="mt-2 text-sm text-muted">
-              Đã điền bên dưới. Kiểm tra lại rồi bấm Tạo sự kiện.
-            </p>
+            <p className="mt-2 text-sm text-muted">{t.quick.filled}</p>
           ) : null}
         </div>
       ) : null}

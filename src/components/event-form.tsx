@@ -10,25 +10,21 @@ import {
 } from "@/core/lunar";
 import { nextOccurrence } from "@/core/recurrence";
 import { eventInputSchema, type EventKind } from "@/modules/events/schema";
-import { anniversaryLabel } from "@/modules/events/agenda";
-import {
-  formatLunar,
-  formatSolar,
-  KIND_LABELS,
-  lunarMonthName,
-  RECURRENCE_LABELS,
-  WEEKDAYS,
-} from "@/lib/vi";
+import { KIND_LABELS, RECURRENCE_LABELS } from "@/lib/vi";
+import { anniversaryText, kindLabel, recurrenceLabel } from "@/core/i18n";
+import { useI18n } from "@/i18n/client";
+import { fmt } from "@/i18n/format";
+import type { Messages } from "@/i18n/messages";
 import { cn } from "@/lib/utils";
 import type { EventFormState } from "@/app/(app)/events/actions";
 import type { EventFormValues } from "@/modules/events/form-values";
 
 const REMINDER_CHOICES = [
-  { days: 7, label: "Trước 7 ngày" },
-  { days: 3, label: "Trước 3 ngày" },
-  { days: 1, label: "Trước 1 ngày" },
-  { days: 0, label: "Đúng ngày" },
-];
+  { days: 7, key: "before7" },
+  { days: 3, key: "before3" },
+  { days: 1, key: "before1" },
+  { days: 0, key: "onDay" },
+] as const;
 
 const field =
   "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-base hover:border-muted focus:border-ink";
@@ -46,6 +42,7 @@ interface Props {
 }
 
 export function EventForm({ action, initial, id, today, families = [], telegram = false }: Props) {
+  const { t, cal, locale } = useI18n();
   const [v, setV] = useState(initial);
   const [state, formAction, pending] = useActionState(action, {});
   const set = <K extends keyof EventFormValues>(k: K, val: EventFormValues[K]) =>
@@ -93,12 +90,12 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
   const preview = (() => {
     if (!check.success) return null;
     const o = nextOccurrence(check.data, today);
-    if (!o) return "Sự kiện này đã qua.";
+    if (!o) return t.form.passed;
     const days = solarToJd(o.date) - solarToJd(today);
-    const label = anniversaryLabel(v.kind, o.anniversary);
-    return `${WEEKDAYS[(o.jd + 1) % 7]}, ${formatSolar(o.date)} (${formatLunar(o.lunar)} âm lịch)${
-      days === 0 ? ", hôm nay" : `, còn ${days} ngày`
-    }${label ? `. ${label}` : ""}${o.adjusted ? ". Ngày đã được dời theo tùy chọn bên dưới" : ""}.`;
+    const label = anniversaryText(locale, v.kind, o.anniversary);
+    return `${cal.weekdays[(o.jd + 1) % 7]}, ${cal.solar(o.date)} (${cal.lunarLabeled(o.lunar)})${
+      days === 0 ? t.form.previewToday : fmt(t.form.previewDays, { n: days })
+    }${label ? `. ${label}` : ""}${o.adjusted ? t.form.previewAdjusted : ""}.`;
   })();
 
   const maxDay = v.calendar === "lunar" ? 30 : 31;
@@ -146,14 +143,14 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
 
       <div>
         <label htmlFor="title" className={labelCls}>
-          Tên sự kiện
+          {t.form.title}
         </label>
         <input
           id="title"
           className={field}
           value={v.title}
           onChange={(e) => set("title", e.target.value)}
-          placeholder="Giỗ ông nội"
+          placeholder={t.form.titlePlaceholder}
           required
           maxLength={200}
         />
@@ -163,7 +160,7 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="kind" className={labelCls}>
-            Loại
+            {t.form.kind}
           </label>
           <select
             id="kind"
@@ -171,18 +168,18 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
             value={v.kind}
             onChange={(e) => set("kind", e.target.value as EventKind)}
           >
-            {Object.entries(KIND_LABELS)
-              .filter(([k]) => k !== "holiday")
-              .map(([k, label]) => (
+            {Object.keys(KIND_LABELS)
+              .filter((k) => k !== "holiday")
+              .map((k) => (
                 <option key={k} value={k}>
-                  {label}
+                  {kindLabel(locale, k)}
                 </option>
               ))}
           </select>
         </div>
         <div>
           <label htmlFor="recurrence" className={labelCls}>
-            Lặp lại
+            {t.form.recurrence}
           </label>
           <select
             id="recurrence"
@@ -190,9 +187,9 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
             value={v.recurrence}
             onChange={(e) => set("recurrence", e.target.value as EventFormValues["recurrence"])}
           >
-            {Object.entries(RECURRENCE_LABELS).map(([k, label]) => (
+            {Object.keys(RECURRENCE_LABELS).map((k) => (
               <option key={k} value={k}>
-                {label}
+                {recurrenceLabel(locale, k)}
               </option>
             ))}
           </select>
@@ -200,32 +197,32 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
       </div>
 
       <fieldset>
-        <legend className={labelCls}>Ngày</legend>
+        <legend className={labelCls}>{t.form.date}</legend>
         <div
           className="mb-3 inline-flex rounded-lg bg-paper p-1"
           role="radiogroup"
-          aria-label="Loại lịch"
+          aria-label={t.form.calendarType}
         >
-          {(["lunar", "solar"] as const).map((cal) => (
+          {(["lunar", "solar"] as const).map((c) => (
             <button
-              key={cal}
+              key={c}
               type="button"
               role="radio"
-              aria-checked={v.calendar === cal}
-              onClick={() => switchCalendar(cal)}
+              aria-checked={v.calendar === c}
+              onClick={() => switchCalendar(c)}
               className={cn(
                 "rounded-md px-4 py-1.5 text-sm font-semibold",
-                v.calendar === cal ? "bg-surface text-ink shadow-sm" : "text-muted",
+                v.calendar === c ? "bg-surface text-ink shadow-sm" : "text-muted",
               )}
             >
-              {cal === "lunar" ? "Âm lịch" : "Dương lịch"}
+              {c === "lunar" ? t.common.lunar : t.common.solar}
             </button>
           ))}
         </div>
 
         <div className="grid grid-cols-[5rem_1fr_7rem] gap-2">
           <select
-            aria-label="Ngày"
+            aria-label={t.common.day}
             className={field}
             value={v.day}
             onChange={(e) => set("day", Number(e.target.value))}
@@ -237,26 +234,26 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
             ))}
           </select>
           {v.recurrence === "monthly" ? (
-            <div className="flex items-center px-1 text-sm text-muted">hằng tháng</div>
+            <div className="flex items-center px-1 text-sm text-muted">{t.form.monthly}</div>
           ) : (
             <select
-              aria-label="Tháng"
+              aria-label={t.common.month}
               className={field}
               value={v.month}
               onChange={(e) => set("month", Number(e.target.value))}
             >
               {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
                 <option key={m} value={m}>
-                  {v.calendar === "lunar" ? lunarMonthName(m) : `tháng ${m}`}
+                  {v.calendar === "lunar" ? cal.lunarMonth(m) : fmt(t.form.solarMonth, { m })}
                 </option>
               ))}
             </select>
           )}
           <input
-            aria-label="Năm"
+            aria-label={t.common.year}
             inputMode="numeric"
             className={field}
-            placeholder="Năm"
+            placeholder={t.form.yearPlaceholder}
             value={v.year ?? ""}
             onChange={(e) => {
               const n = Number(e.target.value.replace(/\D/g, "").slice(0, 4));
@@ -266,10 +263,10 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
         </div>
         <p className="mt-1 text-xs text-muted">
           {v.kind === "memorial"
-            ? "Năm mất (không bắt buộc) để tính giỗ lần thứ mấy."
+            ? t.form.yearHintMemorial
             : v.kind === "birthday"
-              ? "Năm sinh (không bắt buộc) để tính tuổi."
-              : "Năm gốc, bắt buộc với sự kiện một lần."}
+              ? t.form.yearHintBirthday
+              : t.form.yearHintOther}
         </p>
 
         {v.calendar === "lunar" &&
@@ -282,17 +279,17 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
               onChange={(e) => set("isLeapMonth", e.target.checked)}
             />
             {v.year
-              ? `Năm ${v.year} có tháng ${v.month} nhuận, ngày này thuộc tháng nhuận`
-              : "Ngày này thuộc tháng nhuận"}
+              ? fmt(t.form.leapWithYear, { year: v.year, month: v.month })
+              : t.form.leapNoYear}
           </label>
         ) : null}
         <FieldError msg={issue("day") ?? issue("year") ?? issue("isLeapMonth")} />
       </fieldset>
 
-      <PolicyOptions v={v} set={set} />
+      <PolicyOptions v={v} set={set} t={t} />
 
       <fieldset>
-        <legend className={labelCls}>Nhắc tôi</legend>
+        <legend className={labelCls}>{t.form.remind}</legend>
         <div className="flex flex-wrap gap-2">
           {REMINDER_CHOICES.map((c) => {
             const on = v.reminderDays.includes(c.days);
@@ -312,14 +309,14 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
                   on ? "border-son bg-son-soft font-semibold text-son" : "border-line text-muted",
                 )}
               >
-                {c.label}
+                {t.form[c.key]}
               </button>
             );
           })}
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
           <label className="flex items-center gap-2">
-            lúc
+            {t.form.at}
             <input
               type="time"
               className="rounded-md border border-line bg-surface px-2 py-1"
@@ -340,16 +337,14 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
                     )
                   }
                 />
-                {ch === "push" ? "Thông báo trên máy" : ch === "email" ? "Email" : "Telegram"}
+                {t.form[ch]}
               </label>
             ),
           )}
         </div>
         <FieldError
           msg={
-            v.reminderDays.length > 0 && v.channels.length === 0
-              ? "Chọn ít nhất một cách nhắc."
-              : undefined
+            v.reminderDays.length > 0 && v.channels.length === 0 ? t.form.needChannel : undefined
           }
         />
       </fieldset>
@@ -357,7 +352,7 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
       {families.length > 0 ? (
         <div>
           <label htmlFor="family" className={labelCls}>
-            Thuộc về
+            {t.form.belongsTo}
           </label>
           <select
             id="family"
@@ -365,10 +360,10 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
             value={v.familyId ?? ""}
             onChange={(e) => set("familyId", e.target.value || null)}
           >
-            <option value="">Chỉ mình tôi</option>
+            <option value="">{t.form.onlyMe}</option>
             {families.map((f) => (
               <option key={f.id} value={f.id}>
-                Nhóm {f.name} (cả nhà cùng thấy và được nhắc)
+                {fmt(t.form.familyOption, { name: f.name })}
               </option>
             ))}
           </select>
@@ -377,7 +372,7 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
 
       <div>
         <label htmlFor="note" className={labelCls}>
-          Ghi chú
+          {t.form.note}
         </label>
         <textarea
           id="note"
@@ -385,7 +380,7 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
           className={field}
           value={v.note}
           onChange={(e) => set("note", e.target.value)}
-          placeholder="Mâm cúng, ai lo việc gì…"
+          placeholder={t.form.notePlaceholder}
         />
       </div>
 
@@ -395,12 +390,12 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
           checked={v.priority >= 2}
           onChange={(e) => set("priority", e.target.checked ? 2 : 0)}
         />
-        Đánh dấu quan trọng
+        {t.form.important}
       </label>
 
       {preview ? (
         <p className="rounded-lg bg-kim-soft p-3 text-sm" aria-live="polite">
-          <span className="font-semibold">Lần tới: </span>
+          <span className="font-semibold">{t.form.nextLabel}</span>
           {preview}
         </p>
       ) : null}
@@ -416,7 +411,7 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
         disabled={pending || (v.reminderDays.length > 0 && v.channels.length === 0)}
         className="w-full rounded-lg bg-son py-3 font-semibold text-white disabled:opacity-50 sm:w-auto sm:px-8"
       >
-        {pending ? "Đang lưu…" : id ? "Lưu thay đổi" : "Tạo sự kiện"}
+        {pending ? t.common.saving : id ? t.form.saveChanges : t.form.create}
       </button>
     </form>
   );
@@ -425,7 +420,9 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
 function PolicyOptions({
   v,
   set,
+  t,
 }: {
+  t: Messages;
   v: EventFormValues;
   set: <K extends keyof EventFormValues>(k: K, val: EventFormValues[K]) => void;
 }) {
@@ -436,41 +433,41 @@ function PolicyOptions({
   if (!showLeap && !show30 && !showFeb29) return null;
   return (
     <fieldset className="space-y-3 rounded-lg border border-line p-4 text-sm">
-      <legend className="px-1 font-medium">Khi ngày này không có trong năm</legend>
+      <legend className="px-1 font-medium">{t.form.missingTitle}</legend>
       {showLeap ? (
         <Choice
           name="leap"
-          label="Những năm sau cúng vào"
+          label={t.form.leapLabel}
           value={v.leapMonthPolicy}
           onChange={(x) => set("leapMonthPolicy", x)}
           options={[
-            ["regular_month", `Tháng ${v.month} thường (phổ biến)`],
-            ["leap_month", `Tháng ${v.month} nhuận nếu năm đó có, không thì tháng thường`],
-            ["both", "Cả tháng thường và tháng nhuận"],
+            ["regular_month", fmt(t.form.leapRegular, { m: v.month })],
+            ["leap_month", fmt(t.form.leapLeap, { m: v.month })],
+            ["both", t.form.leapBoth],
           ]}
         />
       ) : null}
       {show30 ? (
         <Choice
           name="day30"
-          label="Tháng âm chỉ có 29 ngày thì"
+          label={t.form.day30Label}
           value={v.day30Policy}
           onChange={(x) => set("day30Policy", x)}
           options={[
-            ["use_29", "Làm vào ngày 29"],
-            ["use_1_next", "Làm vào mùng 1 tháng sau"],
+            ["use_29", t.form.day30Use29],
+            ["use_1_next", t.form.day30Next],
           ]}
         />
       ) : null}
       {showFeb29 ? (
         <Choice
           name="feb29"
-          label="Năm không nhuận thì"
+          label={t.form.feb29Label}
           value={v.feb29Policy}
           onChange={(x) => set("feb29Policy", x)}
           options={[
-            ["feb28", "Ngày 28/02"],
-            ["mar1", "Ngày 01/03"],
+            ["feb28", t.form.feb28],
+            ["mar1", t.form.mar1],
           ]}
         />
       ) : null}

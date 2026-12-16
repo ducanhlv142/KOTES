@@ -1,0 +1,10 @@
+import type { Locale } from "@/core/i18n";
+import type { DeepStrings } from "../format";
+import { vi } from "./vi";
+import { zh } from "./zh";
+import { ja } from "./ja";
+import { ko } from "./ko";
+
+export type Messages = DeepStrings<typeof vi>;
+
+export const MESSAGES: Record<Locale, Messages> = { vi, zh, ja, ko };

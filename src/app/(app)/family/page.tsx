@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { currentUser } from "@/lib/session";
 import { listFamilies } from "@/modules/family/service";
-import { ROLE_LABELS } from "@/modules/family/rules";
 import type { FamilyRole } from "@/modules/events/access";
+import { ROLES } from "@/modules/family/rules";
 import { ActionForm } from "@/components/action-form";
 import { ConfirmButton } from "@/components/confirm-button";
 import {
@@ -14,34 +14,36 @@ import {
   renameFamilyAction,
   revokeInviteAction,
 } from "./actions";
+import { getI18n, titleOf } from "@/i18n/server";
+import { fmt } from "@/i18n/format";
 
-export const metadata = { title: "Gia đình" };
+export const generateMetadata = titleOf("family");
 
 const input = "rounded-md border border-line bg-paper px-3 py-1.5 text-sm";
 const btn = "rounded-lg border border-line px-3 py-1.5 text-sm font-medium hover:border-ink/40";
 
 export default async function FamilyPage({ searchParams }: PageProps<"/family">) {
   const user = await currentUser();
+  const { t, locale } = await getI18n();
+  const f_ = t.family;
+  const role = (r: string) => f_[r as FamilyRole];
   const { joined } = await searchParams;
   const families = await listFamilies(user.id);
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <div className="flex items-baseline justify-between">
-        <h1 className="text-2xl font-bold">Gia đình</h1>
+        <h1 className="text-2xl font-bold">{f_.title}</h1>
         <Link href="/people" className="text-sm text-son underline underline-offset-4">
-          Gia phả và người thân
+          {f_.peopleLink}
         </Link>
       </div>
       {joined ? (
         <p role="status" className="rounded-lg bg-kim-soft p-3 text-sm">
-          Bạn đã vào nhóm {joined}.
+          {fmt(f_.joined, { name: String(joined) })}
         </p>
       ) : null}
-      <p className="text-sm text-muted">
-        Sự kiện trong nhóm thì cả nhà cùng thấy và cùng được nhắc. Chủ nhóm mời người, phân quyền và
-        giao việc chuẩn bị.
-      </p>
+      <p className="text-sm text-muted">{f_.intro}</p>
 
       {families.map((f) => {
         const myRole = f.members.find((m) => m.userId === user.id)?.role as FamilyRole;
@@ -51,8 +53,11 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-lg font-bold">{f.name}</h2>
               <p className="text-sm text-muted">
-                {f._count.events} sự kiện, {f._count.people} người trong gia phả. Bạn là{" "}
-                {ROLE_LABELS[myRole].toLowerCase()}.
+                {fmt(f_.stats, {
+                  events: f._count.events,
+                  people: f._count.people,
+                  role: role(myRole).toLowerCase(),
+                })}
               </p>
             </div>
 
@@ -61,7 +66,7 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
                 <li key={m.userId} className="flex flex-wrap items-center gap-2 py-2 text-sm">
                   <span className="min-w-0 flex-1 truncate">
                     {m.user.name ?? m.user.email}
-                    {m.userId === user.id ? <span className="text-muted"> (bạn)</span> : null}
+                    {m.userId === user.id ? <span className="text-muted">{f_.you}</span> : null}
                   </span>
                   {owner ? (
                     <ActionForm action={changeRoleAction} className="flex items-center gap-1">
@@ -70,26 +75,26 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
                       <select
                         name="role"
                         defaultValue={m.role}
-                        aria-label={`Quyền của ${m.user.email}`}
+                        aria-label={fmt(f_.roleOf, { email: m.user.email ?? "" })}
                         className={input}
                       >
-                        {(Object.keys(ROLE_LABELS) as FamilyRole[]).map((r) => (
+                        {ROLES.map((r) => (
                           <option key={r} value={r}>
-                            {ROLE_LABELS[r]}
+                            {role(r)}
                           </option>
                         ))}
                       </select>
-                      <button className={btn}>Đổi</button>
+                      <button className={btn}>{f_.change}</button>
                     </ActionForm>
                   ) : (
-                    <span className="text-muted">{ROLE_LABELS[m.role as FamilyRole]}</span>
+                    <span className="text-muted">{role(m.role)}</span>
                   )}
                   {owner || m.userId === user.id ? (
                     <ActionForm action={removeMemberAction}>
                       <input type="hidden" name="familyId" value={f.id} />
                       <input type="hidden" name="userId" value={m.userId} />
                       <button className="px-2 py-1.5 text-sm text-son hover:underline">
-                        {m.userId === user.id ? "Rời nhóm" : "Xóa"}
+                        {m.userId === user.id ? f_.leave : f_.remove}
                       </button>
                     </ActionForm>
                   ) : null}
@@ -104,16 +109,16 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
                   <input
                     name="email"
                     type="email"
-                    placeholder="Email người được mời (bỏ trống để lấy link)"
-                    aria-label="Email người được mời"
+                    placeholder={f_.inviteEmail}
+                    aria-label={f_.inviteEmailLabel}
                     className={`${input} min-w-0 flex-1`}
                   />
-                  <select name="role" defaultValue="editor" aria-label="Quyền" className={input}>
-                    <option value="editor">Được sửa</option>
-                    <option value="viewer">Chỉ xem</option>
+                  <select name="role" defaultValue="editor" aria-label={f_.role} className={input}>
+                    <option value="editor">{f_.editor}</option>
+                    <option value="viewer">{f_.viewer}</option>
                   </select>
                   <button className="rounded-lg bg-son px-3 py-1.5 text-sm font-semibold text-white">
-                    Mời
+                    {f_.invite}
                   </button>
                 </ActionForm>
                 {f.invites.length ? (
@@ -121,12 +126,16 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
                     {f.invites.map((i) => (
                       <li key={i.id} className="flex items-center gap-2">
                         <span className="flex-1">
-                          Lời mời {i.email ?? "qua link"} (
-                          {ROLE_LABELS[i.role as FamilyRole].toLowerCase()}), hết hạn{" "}
-                          {i.expiresAt.toLocaleDateString("vi-VN")}
+                          {fmt(f_.inviteLine, {
+                            to: i.email ?? f_.viaLink,
+                            role: role(i.role).toLowerCase(),
+                            date: i.expiresAt.toLocaleDateString(
+                              locale === "vi" ? "vi-VN" : locale,
+                            ),
+                          })}
                         </span>
                         <form action={revokeInviteAction.bind(null, i.id)}>
-                          <button className="text-son hover:underline">Hủy</button>
+                          <button className="text-son hover:underline">{f_.revoke}</button>
                         </form>
                       </li>
                     ))}
@@ -140,15 +149,15 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
                   <input
                     name="name"
                     defaultValue={f.name}
-                    aria-label="Tên nhóm"
+                    aria-label={f_.groupName}
                     className={`${input} min-w-0 flex-1`}
                   />
-                  <button className={btn}>Đổi tên</button>
+                  <button className={btn}>{f_.rename}</button>
                 </ActionForm>
                 <ConfirmButton
                   action={deleteFamilyAction.bind(null, f.id)}
-                  message={`Xóa nhóm "${f.name}" cùng mọi sự kiện và gia phả của nhóm? Không khôi phục được.`}
-                  label="Xóa nhóm"
+                  message={fmt(f_.deleteConfirm, { name: f.name })}
+                  label={f_.deleteGroup}
                 />
               </div>
             ) : null}
@@ -157,19 +166,17 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
       })}
 
       <section className="rounded-xl bg-surface p-5">
-        <h2 className="mb-3 font-bold">
-          {families.length ? "Tạo thêm nhóm" : "Tạo nhóm gia đình đầu tiên"}
-        </h2>
+        <h2 className="mb-3 font-bold">{families.length ? f_.createMore : f_.createFirst}</h2>
         <ActionForm action={createFamilyAction} className="flex flex-wrap gap-2">
           <input
             name="name"
             required
-            placeholder="Nhà nội, Nhà ngoại…"
-            aria-label="Tên nhóm"
+            placeholder={f_.namePlaceholder}
+            aria-label={f_.groupName}
             className={`${input} min-w-0 flex-1`}
           />
           <button className="rounded-lg bg-son px-4 py-1.5 text-sm font-semibold text-white">
-            Tạo nhóm
+            {f_.create}
           </button>
         </ActionForm>
       </section>

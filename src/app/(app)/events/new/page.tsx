@@ -7,11 +7,13 @@ import { NewEventClient } from "@/components/new-event-client";
 
 import { emptyFormValues } from "@/modules/events/form-values";
 import { saveEventAction } from "../actions";
+import { getI18n, titleOf } from "@/i18n/server";
 
-export const metadata = { title: "Thêm sự kiện" };
+export const generateMetadata = titleOf("newEvent");
 
 export default async function NewEventPage({ searchParams }: PageProps<"/events/new">) {
   const user = await currentUser();
+  const { t } = await getI18n();
   const { date } = await searchParams;
   const initial = emptyFormValues();
   // Mở từ một ngày trên lịch: điền sẵn ngày âm tương ứng (giỗ thường tính theo âm).
@@ -23,9 +25,9 @@ export default async function NewEventPage({ searchParams }: PageProps<"/events/
   return (
     <div className="mx-auto max-w-xl">
       <Link href="/events" className="text-sm text-muted hover:text-ink">
-        ‹ Sự kiện
+        {t.events.back}
       </Link>
-      <h1 className="mt-2 mb-6 text-2xl font-bold">Thêm sự kiện</h1>
+      <h1 className="mt-2 mb-6 text-2xl font-bold">{t.meta.newEvent}</h1>
       <NewEventClient
         action={saveEventAction}
         initial={initial}

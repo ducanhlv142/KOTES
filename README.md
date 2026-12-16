@@ -141,3 +141,11 @@ Repo là pnpm workspace: web ở gốc, `packages/core` dùng chung, `apps/mobil
 - Thông báo cho app iOS/Android đi qua Expo push (cùng kênh "Thông báo trên máy" với Web Push). Đặt `EXPO_ACCESS_TOKEN` nếu bật bảo mật push của Expo.
 - API cho app: `GET /api/me`, `POST/DELETE /api/devices`, `POST /api/app-logout`, cùng các API sự kiện/agenda sẵn có.
 - GitHub Actions: workflow **Mobile (Expo)** (typecheck, bundle; build EAS khi chạy tay) và **Desktop (Tauri)** (build Windows + macOS khi chạy tay hoặc đẩy tag `v*`).
+
+## Ngôn ngữ
+
+Giao diện web có tiếng Việt, tiếng Trung (giản thể), tiếng Nhật và tiếng Hàn. Người dùng chọn ở Cài đặt hoặc trang đăng nhập (lưu cookie và tài khoản); chưa chọn thì theo `Accept-Language`.
+
+- Chuỗi giao diện: `src/i18n/messages/{vi,zh,ja,ko}.ts`, cùng khóa với bản tiếng Việt (test kiểm đủ khóa và chỗ điền `{...}`).
+- Ngày âm, Can Chi, con giáp, tiết khí, giờ hoàng đạo, tên ngày lễ, loại sự kiện: `packages/core/src/i18n.ts` (dùng được cho app).
+- Vẫn bằng tiếng Việt: nội dung Huyền học, tục ngữ (ẩn khi không phải tiếng Việt), lời báo lỗi từ máy chủ, gợi ý AI (trợ lý chat trả lời theo ngôn ngữ người hỏi), app điện thoại và máy tính.

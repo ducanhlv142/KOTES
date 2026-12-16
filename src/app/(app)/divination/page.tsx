@@ -3,12 +3,13 @@ import { currentUser } from "@/lib/session";
 import { toIso } from "@/core/recurrence";
 import { describe } from "@/modules/divination/registry";
 import { dailyCard, getProfile, listReadings, systemsFor } from "@/modules/divination/service";
-import { DISCLAIMER } from "@/modules/divination/safety";
 import { DivinationHub } from "@/components/divination-hub";
+import { getI18n, titleOf } from "@/i18n/server";
 
-export const metadata = { title: "Huyền học" };
+export const generateMetadata = titleOf("divination");
 
 export default async function DivinationPage() {
+  const { t } = await getI18n();
   const user = await currentUser();
   const [systems, profile, recent] = await Promise.all([
     systemsFor(user.id),
@@ -18,9 +19,9 @@ export default async function DivinationPage() {
   if (profile && !profile.enabled) {
     return (
       <div className="mx-auto max-w-xl rounded-xl bg-surface p-6 text-sm">
-        Mục Huyền học đang tắt.{" "}
+        {t.divination.off}{" "}
         <Link href="/divination/profile" className="text-son underline underline-offset-4">
-          Bật lại
+          {t.divination.turnOn}
         </Link>
       </div>
     );
@@ -30,23 +31,23 @@ export default async function DivinationPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-bold">Huyền học</h1>
+        <h1 className="text-2xl font-bold">{t.divination.title}</h1>
         <div className="flex gap-2 text-sm">
           <Link
             href="/divination/profile"
             className="rounded-lg border border-line bg-surface px-3 py-1.5 font-medium hover:border-ink"
           >
-            Hồ sơ ngày sinh
+            {t.divination.profile}
           </Link>
           <Link
             href="/divination/history"
             className="rounded-lg border border-line bg-surface px-3 py-1.5 font-medium hover:border-ink"
           >
-            Lịch sử
+            {t.divination.history}
           </Link>
         </div>
       </div>
-      <p className="text-sm text-muted">{DISCLAIMER}</p>
+      <p className="text-sm text-muted">{t.divination.disclaimer}</p>
 
       <section className="flex items-center gap-5 rounded-xl bg-ink p-5 text-paper">
         <div
@@ -56,11 +57,11 @@ export default async function DivinationPage() {
           ✦
         </div>
         <div className="min-w-0">
-          <p className="text-sm opacity-70">Lá bài hôm nay của bạn</p>
+          <p className="text-sm opacity-70">{t.divination.dailyCard}</p>
           <p className="mt-0.5 text-xl font-extrabold">
             {card.name}
             {card.reversed ? (
-              <span className="text-sm font-normal opacity-80"> (ngược)</span>
+              <span className="text-sm font-normal opacity-80">{t.divination.reversed}</span>
             ) : null}
           </p>
           <p className="mt-1 text-[15px] opacity-90">{card.keywords}</p>
@@ -69,7 +70,7 @@ export default async function DivinationPage() {
 
       {recent.length ? (
         <p className="text-sm text-muted">
-          Gần đây:{" "}
+          {t.divination.recent}{" "}
           {recent.map((r, i) => (
             <span key={r.id}>
               {i ? ", " : ""}

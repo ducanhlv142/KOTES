@@ -1,5 +1,7 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
+import { fmt } from "@/i18n/format";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { Bell, BellOff, Share } from "lucide-react";
 
@@ -31,25 +33,21 @@ function urlBase64ToUint8Array(base64: string): Uint8Array<ArrayBuffer> {
 }
 
 export function PushSetup({ vapidPublicKey }: { vapidPublicKey: string | null }) {
+  const { t } = useI18n();
   const isClient = useSyncExternalStore(
     noop,
     () => true,
     () => false,
   );
-  if (!isClient) return <p className="text-sm text-muted">Đang kiểm tra thiết bị…</p>;
+  if (!isClient) return <p className="text-sm text-muted">{t.push.checking}</p>;
   if (!vapidPublicKey) {
-    return (
-      <p className="text-sm text-muted">
-        Máy chủ chưa cấu hình Web Push. Đặt <code>VAPID_PUBLIC_KEY</code> và{" "}
-        <code>VAPID_PRIVATE_KEY</code> trong <code>.env</code> (tạo bằng{" "}
-        <code>npx web-push generate-vapid-keys</code>).
-      </p>
-    );
+    return <p className="text-sm text-muted">{t.push.notConfigured}</p>;
   }
   return <PushSetupInner vapidPublicKey={vapidPublicKey} />;
 }
 
 function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
+  const { t } = useI18n();
   const [env] = useState(detectEnv);
   const [status, setStatus] = useState<Status>(() => {
     if (env.ios && !env.standalone) return "ios-install";
@@ -93,15 +91,15 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(sub.toJSON()),
       });
-      if (!res.ok) throw new Error((await res.json()).error ?? "Không lưu được");
+      if (!res.ok) throw new Error((await res.json()).error ?? t.push.saveFailed);
       setStatus("on");
-      setMessage("Đã bật thông báo trên thiết bị này.");
+      setMessage(t.push.enabled);
     } catch (err) {
-      setMessage(`Không bật được thông báo: ${(err as Error).message}`);
+      setMessage(fmt(t.push.enableFailed, { error: (err as Error).message }));
     } finally {
       setBusy(false);
     }
-  }, [vapidPublicKey]);
+  }, [vapidPublicKey, t]);
 
   const disable = useCallback(async () => {
     setBusy(true);
@@ -117,60 +115,46 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
         await sub.unsubscribe();
       }
       setStatus("off");
-      setMessage("Đã tắt thông báo trên thiết bị này.");
+      setMessage(t.push.disabled);
     } finally {
       setBusy(false);
     }
-  }, []);
+  }, [t]);
 
   const test = useCallback(async () => {
     setBusy(true);
     const res = await fetch("/api/push/test", { method: "POST" });
-    setMessage(res.ok ? "Đã gửi thông báo thử." : `Gửi thử lỗi: ${(await res.json()).error}`);
+    setMessage(
+      res.ok ? t.push.testSent : fmt(t.push.testFailed, { error: (await res.json()).error }),
+    );
     setBusy(false);
-  }, []);
+  }, [t]);
 
   if (status === "ios-install") {
     return (
       <div className="space-y-3 text-sm">
-        <p>
-          Trên iPhone, thông báo chỉ hoạt động khi KOTES được thêm vào Màn hình chính (iOS 16.4 trở
-          lên).
-        </p>
+        <p>{t.push.iosIntro}</p>
         <ol className="list-decimal space-y-1 pl-5">
-          <li>Mở trang này bằng Safari.</li>
+          <li>{t.push.iosStep1}</li>
           <li>
-            Bấm nút Chia sẻ{" "}
-            <Share className="inline size-4 align-text-bottom" aria-label="Chia sẻ" /> ở thanh dưới.
+            {t.push.iosStep2.split("{icon}")[0]}
+            <Share className="inline size-4 align-text-bottom" aria-label={t.push.iosShare} />
+            {t.push.iosStep2.split("{icon}")[1]}
           </li>
-          <li>Chọn &ldquo;Thêm vào Màn hình chính&rdquo;, rồi bấm Thêm.</li>
-          <li>Mở KOTES từ biểu tượng mới trên màn hình chính, vào Cài đặt và bật thông báo.</li>
+          <li>{t.push.iosStep3}</li>
+          <li>{t.push.iosStep4}</li>
         </ol>
       </div>
     );
   }
   if (status === "unsupported") {
-    return (
-      <p className="text-sm text-muted">
-        Trình duyệt này không hỗ trợ thông báo đẩy. Hãy dùng Chrome, Edge, Firefox hoặc Safari mới.
-      </p>
-    );
+    return <p className="text-sm text-muted">{t.push.unsupported}</p>;
   }
   if (status === "no-sw") {
-    return (
-      <p className="text-sm text-muted">
-        Service worker chưa chạy. Thông báo chỉ hoạt động ở bản production (<code>pnpm build</code>{" "}
-        rồi <code>pnpm start</code>), qua HTTPS hoặc localhost.
-      </p>
-    );
+    return <p className="text-sm text-muted">{t.push.noSw}</p>;
   }
   if (status === "denied") {
-    return (
-      <p className="text-sm text-muted">
-        Thông báo đang bị chặn. Mở cài đặt trang web của trình duyệt, cho phép Thông báo cho KOTES
-        rồi tải lại trang.
-      </p>
-    );
+    return <p className="text-sm text-muted">{t.push.denied}</p>;
   }
 
   return (
@@ -184,7 +168,7 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
               disabled={busy}
               className="rounded-lg bg-son px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
             >
-              Gửi thông báo thử
+              {t.push.sendTest}
             </button>
             <button
               type="button"
@@ -193,7 +177,7 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
               className="inline-flex items-center gap-1.5 rounded-lg border border-line px-4 py-2 text-sm disabled:opacity-50"
             >
               <BellOff className="size-4" aria-hidden />
-              Tắt trên thiết bị này
+              {t.push.disable}
             </button>
           </>
         ) : (
@@ -204,7 +188,7 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
             className="inline-flex items-center gap-1.5 rounded-lg bg-son px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
           >
             <Bell className="size-4" aria-hidden />
-            Bật thông báo trên thiết bị này
+            {t.push.enable}
           </button>
         )}
       </div>

@@ -4,7 +4,9 @@ import { env } from "@/lib/env";
 import { getDayInfo } from "@/core/lunar";
 import { proverbOf } from "@/core/proverbs";
 import { todayIn } from "@/lib/dates";
-import { formatLunar, WEEKDAYS } from "@/lib/vi";
+import { getI18n } from "@/i18n/server";
+import { fmt } from "@/i18n/format";
+import { LanguagePicker } from "@/components/language-picker";
 import { cn } from "@/lib/utils";
 
 export default async function SignInPage({
@@ -20,6 +22,7 @@ export default async function SignInPage({
       : "/dashboard";
   if ((await auth())?.user) redirect(target);
   const hasGoogle = Boolean(env.AUTH_GOOGLE_ID && env.AUTH_GOOGLE_SECRET);
+  const { t, cal, locale } = await getI18n();
   const info = getDayInfo(todayIn());
   const red = info.weekday === 0;
 
@@ -30,7 +33,7 @@ export default async function SignInPage({
         <div className="overflow-hidden rounded-xl bg-surface text-center shadow-[0_18px_40px_-24px_rgb(27_40_80/0.5)]">
           <div className="binding h-3" />
           <p className="pt-3 text-sm font-semibold">
-            Tháng {info.solar.month} năm {info.solar.year}
+            {cal.monthTitle(info.solar.year, info.solar.month)}
           </p>
           <p
             className={cn(
@@ -40,25 +43,30 @@ export default async function SignInPage({
           >
             {info.solar.day}
           </p>
-          <p className="mt-1 text-lg font-bold">{WEEKDAYS[info.weekday]}</p>
+          <p className="mt-1 text-lg font-bold">{cal.weekdays[info.weekday]}</p>
           <div className="tear-line mx-4 my-3" />
-          <p className="font-semibold text-kim first-letter:uppercase">{formatLunar(info.lunar)}</p>
-          <p className="text-sm text-muted">Năm {info.yearCanChi.name}</p>
-          <p className="mx-5 mt-3 border-t border-line py-3 text-sm text-muted italic">
-            {proverbOf(info.jd)}
+          <p className="font-semibold text-kim first-letter:uppercase">
+            {cal.lunarLabeled(info.lunar)}
           </p>
+          <p className="text-sm text-muted">
+            {fmt(t.calendar.yearOf, { name: cal.canChi(info.yearCanChi) })}
+          </p>
+          {locale === "vi" ? (
+            <p className="mx-5 mt-3 border-t border-line py-3 text-sm text-muted italic">
+              {proverbOf(info.jd)}
+            </p>
+          ) : (
+            <div className="h-4" />
+          )}
         </div>
       </div>
 
       <div className="mx-auto flex w-full max-w-sm flex-col gap-5">
         <h1 className="text-5xl font-extrabold tracking-tight text-son">KOTES</h1>
-        <p className="text-lg leading-relaxed text-pretty text-muted">
-          Ngày giỗ, sinh nhật và lễ Tết theo cả âm lịch lẫn dương lịch. KOTES tự tính ngày mỗi năm
-          và nhắc cả nhà trước khi tới.
-        </p>
+        <p className="text-lg leading-relaxed text-pretty text-muted">{t.signin.tagline}</p>
         {sent ? (
           <p role="status" className="rounded-lg bg-kim-soft p-3 text-sm">
-            Đã gửi link đăng nhập. Hãy kiểm tra email của bạn.
+            {t.signin.sent}
           </p>
         ) : null}
         <form
@@ -72,12 +80,12 @@ export default async function SignInPage({
             name="email"
             type="email"
             required
-            placeholder="email@vidu.com"
-            aria-label="Email"
+            placeholder={t.signin.emailPlaceholder}
+            aria-label={t.signin.email}
             className="rounded-lg border border-line bg-surface px-3 py-3 text-base"
           />
           <button className="rounded-lg bg-son px-3 py-3 font-semibold text-white hover:opacity-90">
-            Gửi link đăng nhập
+            {t.signin.sendLink}
           </button>
         </form>
         {hasGoogle ? (
@@ -88,7 +96,7 @@ export default async function SignInPage({
             }}
           >
             <button className="w-full rounded-lg border border-line bg-surface px-3 py-2.5 font-medium hover:border-ink/40">
-              Đăng nhập với Google
+              {t.signin.google}
             </button>
           </form>
         ) : null}
@@ -96,8 +104,9 @@ export default async function SignInPage({
           href="/convert"
           className="text-sm text-muted underline underline-offset-4 hover:text-ink"
         >
-          Đổi ngày âm dương không cần đăng nhập
+          {t.signin.convertNoLogin}
         </a>
+        <LanguagePicker current={locale} label={t.signin.language} />
       </div>
     </main>
   );

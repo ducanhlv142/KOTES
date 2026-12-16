@@ -141,3 +141,14 @@ test("Huyền học: gói JSON được nạp", async ({ page }) => {
   await page.getByRole("button", { name: "Xem" }).click();
   await expect(page.locator("#ket-qua")).toContainText("Bạch dương (Birch)");
 });
+
+test("đổi ngôn ngữ giao diện sang tiếng Trung rồi quay lại", async ({ page }) => {
+  await page.goto("/settings");
+  await page.getByRole("button", { name: "中文" }).click();
+  await expect(page.getByRole("heading", { name: "设置", exact: true })).toBeVisible();
+  await page.goto("/dashboard");
+  await expect(page.getByRole("heading", { name: "即将到来" })).toBeVisible();
+  await page.goto("/settings");
+  await page.getByRole("button", { name: "Tiếng Việt" }).click();
+  await expect(page.getByRole("heading", { name: "Cài đặt", exact: true })).toBeVisible();
+});

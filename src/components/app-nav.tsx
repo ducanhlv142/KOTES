@@ -5,15 +5,16 @@ import { usePathname } from "next/navigation";
 import { CalendarDays, LayoutGrid, ListTodo, Plus, Settings, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navGroups, type Item, type NavFlags } from "@/components/nav-items";
+import { useI18n } from "@/i18n/client";
 
 export type { NavFlags };
 
 const MOBILE: Item[] = [
-  { href: "/dashboard", label: "Hôm nay", icon: Sun },
-  { href: "/calendar", label: "Lịch", icon: CalendarDays },
-  { href: "/events/new", label: "Thêm sự kiện", icon: Plus },
-  { href: "/events", label: "Sự kiện", icon: ListTodo },
-  { href: "/more", label: "Khác", icon: LayoutGrid },
+  { href: "/dashboard", key: "today", icon: Sun },
+  { href: "/calendar", key: "calendarShort", icon: CalendarDays },
+  { href: "/events/new", key: "addEvent", icon: Plus },
+  { href: "/events", key: "events", icon: ListTodo },
+  { href: "/more", key: "more", icon: LayoutGrid },
 ];
 
 function useActive() {
@@ -35,6 +36,7 @@ export function AppNav({
   footer?: React.ReactNode;
 }) {
   const active = useActive();
+  const { t } = useI18n();
   const moreActive = [
     "/family",
     "/people",
@@ -54,10 +56,10 @@ export function AppNav({
           <span className="mt-1 block text-sm leading-snug text-ink">{today.solar}</span>
           <span className="block text-sm leading-snug text-kim">{today.lunar}</span>
         </Link>
-        <nav className="flex-1 overflow-y-auto px-3" aria-label="Điều hướng chính">
+        <nav className="flex-1 overflow-y-auto px-3" aria-label={t.nav.main}>
           {navGroups(flags).map((group, i) => (
             <ul key={i} className="border-t border-line py-2">
-              {group.map(({ href, label, icon: Icon }) => (
+              {group.map(({ href, key, icon: Icon }) => (
                 <li key={href}>
                   <Link
                     href={href}
@@ -73,7 +75,7 @@ export function AppNav({
                       aria-hidden
                       strokeWidth={active(href) ? 2.3 : 1.8}
                     />
-                    {label}
+                    {t.nav[key]}
                   </Link>
                 </li>
               ))}
@@ -90,7 +92,7 @@ export function AppNav({
             )}
           >
             <Settings className="size-[18px]" aria-hidden strokeWidth={1.8} />
-            Cài đặt
+            {t.nav.settings}
           </Link>
           {footer}
         </div>
@@ -99,14 +101,14 @@ export function AppNav({
       {/* Điện thoại: thanh dưới, nút thêm sự kiện ở giữa, chừa vùng an toàn của iPhone */}
       <nav
         className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
-        aria-label="Điều hướng chính"
+        aria-label={t.nav.main}
       >
-        {MOBILE.map(({ href, label, icon: Icon }) =>
+        {MOBILE.map(({ href, key, icon: Icon }) =>
           href === "/events/new" ? (
             <Link
               key={href}
               href={href}
-              aria-label={label}
+              aria-label={t.nav[key]}
               className="flex items-center justify-center py-1.5"
             >
               <span className="flex size-12 items-center justify-center rounded-2xl bg-son text-white shadow-[0_6px_16px_-6px_var(--son)]">
@@ -124,7 +126,7 @@ export function AppNav({
               )}
             >
               <Icon className="size-5" aria-hidden strokeWidth={1.9} />
-              {label}
+              {t.nav[key]}
             </Link>
           ),
         )}

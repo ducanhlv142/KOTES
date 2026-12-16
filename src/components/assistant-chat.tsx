@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/i18n/client";
 
 import { useRef, useState } from "react";
 import { SendHorizontal } from "lucide-react";
@@ -9,13 +10,8 @@ interface Turn {
   text: string;
 }
 
-const STARTERS = [
-  "Tháng sau nhà mình có giỗ ai?",
-  "Rằm tháng Giêng năm sau là thứ mấy?",
-  "Cúng ông Công ông Táo cần chuẩn bị gì?",
-];
-
 export function AssistantChat() {
+  const { t } = useI18n();
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -40,7 +36,7 @@ export function AssistantChat() {
       if (!res.ok) throw new Error(json.error);
       setTurns([...next, { role: "assistant", text: json.reply }]);
     } catch (err) {
-      setError((err as Error).message || "Trợ lý chưa trả lời được.");
+      setError((err as Error).message || t.assistant.failed);
     } finally {
       setBusy(false);
       requestAnimationFrame(() => endRef.current?.scrollIntoView({ behavior: "smooth" }));
@@ -51,7 +47,7 @@ export function AssistantChat() {
     <div className="flex flex-col gap-4">
       {turns.length === 0 ? (
         <div className="flex flex-wrap gap-2">
-          {STARTERS.map((s) => (
+          {[t.assistant.starter1, t.assistant.starter2, t.assistant.starter3].map((s) => (
             <button
               key={s}
               type="button"
@@ -78,7 +74,7 @@ export function AssistantChat() {
         ))}
         {busy ? (
           <li className="w-fit rounded-2xl bg-surface px-4 py-2.5 text-sm text-muted">
-            Đang tra lịch…
+            {t.assistant.looking}
           </li>
         ) : null}
       </ol>
@@ -95,15 +91,15 @@ export function AssistantChat() {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Hỏi trợ lý…"
-          aria-label="Câu hỏi"
+          placeholder={t.assistant.placeholder}
+          aria-label={t.assistant.question}
           maxLength={2000}
           className="min-w-0 flex-1 rounded-full border border-line bg-surface px-4 py-2.5 text-base"
         />
         <button
           type="submit"
           disabled={busy || !input.trim()}
-          aria-label="Gửi"
+          aria-label={t.assistant.send}
           className="rounded-full bg-son p-3 text-white disabled:opacity-50"
         >
           <SendHorizontal className="size-5" />

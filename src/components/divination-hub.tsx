@@ -1,13 +1,9 @@
 "use client";
+import { useI18n } from "@/i18n/client";
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import {
-  CATEGORY_LABELS,
-  PURPOSE_LABELS,
-  type Category,
-  type Purpose,
-} from "@/modules/divination/types";
+import type { Category, Purpose } from "@/modules/divination/types";
 import type { SystemInfo } from "@/modules/divination/registry";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +14,25 @@ const chip = (on: boolean) =>
   );
 
 /** Lọc hệ bói theo loại, mục đích và văn hóa gốc. */
+const CAT_KEYS = {
+  calendar: "catCalendar",
+  astrology: "catAstrology",
+  cards: "catCards",
+  casting: "catCasting",
+  numerology: "catNumerology",
+  image: "catImage",
+  dream: "catDream",
+} as const satisfies Record<Category, string>;
+const PUR_KEYS = {
+  love: "purLove",
+  work: "purWork",
+  day: "purDay",
+  self: "purSelf",
+  general: "purGeneral",
+} as const satisfies Record<Purpose, string>;
+
 export function DivinationHub({ systems }: { systems: SystemInfo[] }) {
+  const { t } = useI18n();
   const [cat, setCat] = useState<Category | null>(null);
   const [purpose, setPurpose] = useState<Purpose | null>(null);
   const [q, setQ] = useState("");
@@ -38,17 +52,17 @@ export function DivinationHub({ systems }: { systems: SystemInfo[] }) {
       <input
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="Tìm theo tên hoặc văn hóa: Nhật, Ấn Độ, Maya…"
-        aria-label="Tìm hệ"
+        placeholder={t.divination.search}
+        aria-label={t.divination.searchLabel}
         className="w-full rounded-md border border-line bg-surface px-3 py-2 text-base"
       />
       <div
         className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
         role="group"
-        aria-label="Loại"
+        aria-label={t.divination.category}
       >
         <button type="button" className={chip(cat === null)} onClick={() => setCat(null)}>
-          Tất cả
+          {t.divination.all}
         </button>
         {cats.map((c) => (
           <button
@@ -58,16 +72,16 @@ export function DivinationHub({ systems }: { systems: SystemInfo[] }) {
             aria-pressed={cat === c}
             onClick={() => setCat(cat === c ? null : c)}
           >
-            {CATEGORY_LABELS[c]}
+            {t.divination[CAT_KEYS[c]]}
           </button>
         ))}
       </div>
       <div
         className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
         role="group"
-        aria-label="Mục đích"
+        aria-label={t.divination.purpose}
       >
-        {(Object.keys(PURPOSE_LABELS) as Purpose[]).map((p) => (
+        {(Object.keys(PUR_KEYS) as Purpose[]).map((p) => (
           <button
             key={p}
             type="button"
@@ -75,7 +89,7 @@ export function DivinationHub({ systems }: { systems: SystemInfo[] }) {
             aria-pressed={purpose === p}
             onClick={() => setPurpose(purpose === p ? null : p)}
           >
-            {PURPOSE_LABELS[p]}
+            {t.divination[PUR_KEYS[p]]}
           </button>
         ))}
       </div>
@@ -93,7 +107,7 @@ export function DivinationHub({ systems }: { systems: SystemInfo[] }) {
           </li>
         ))}
       </ul>
-      {list.length === 0 ? <p className="text-sm text-muted">Không có hệ nào khớp.</p> : null}
+      {list.length === 0 ? <p className="text-sm text-muted">{t.divination.noMatch}</p> : null}
     </div>
   );
 }

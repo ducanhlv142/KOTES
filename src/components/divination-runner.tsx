@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/i18n/client";
 
 import { useState } from "react";
 import { Download, Sparkles } from "lucide-react";
@@ -29,6 +30,7 @@ export function DivinationRunner({
   ai: boolean;
   disclaimer: string;
 }) {
+  const { t } = useI18n();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{
@@ -50,7 +52,7 @@ export function DivinationRunner({
         document.getElementById("ket-qua")?.scrollIntoView({ behavior: "smooth" }),
       );
     } catch (err) {
-      setError((err as Error).message || "Có lỗi xảy ra");
+      setError((err as Error).message || "Error");
     } finally {
       setBusy(false);
     }
@@ -132,10 +134,10 @@ export function DivinationRunner({
                     className={field}
                   >
                     <option value="" disabled>
-                      Chọn
+                      {t.divination.choose}
                     </option>
-                    <option value="male">Nam</option>
-                    <option value="female">Nữ</option>
+                    <option value="male">{t.person.male}</option>
+                    <option value="female">{t.person.female}</option>
                   </select>
                 </div>
               );
@@ -191,7 +193,7 @@ export function DivinationRunner({
                     defaultValue={def ?? ""}
                     className={field}
                   >
-                    <option value="">Không rõ</option>
+                    <option value="">{t.divination.unknown}</option>
                     {places.map((p) => (
                       <option key={p.id} value={p.id}>
                         {p.name}
@@ -213,17 +215,13 @@ export function DivinationRunner({
                     required={f.required}
                     className="block w-full text-sm"
                   />
-                  <p className="mt-1 text-xs text-muted">
-                    Ảnh chỉ gửi cho AI xem một lần, không được lưu.
-                  </p>
+                  <p className="mt-1 text-xs text-muted">{t.divination.imageNote}</p>
                 </div>
               );
           }
         })}
         {needsAi && !ai ? (
-          <p className="rounded-lg bg-son-soft p-3 text-sm text-son">
-            Hệ này cần trợ lý AI. Bật AI trong Cài đặt (máy chủ cần ANTHROPIC_API_KEY).
-          </p>
+          <p className="rounded-lg bg-son-soft p-3 text-sm text-son">{t.divination.needsAi}</p>
         ) : (
           <button
             disabled={busy}
@@ -231,11 +229,11 @@ export function DivinationRunner({
           >
             {busy
               ? needsAi
-                ? "AI đang xem…"
-                : "Đang tính…"
+                ? t.divination.aiLooking
+                : t.divination.computing
               : system.mode === "draw"
-                ? "Rút"
-                : "Xem"}
+                ? t.divination.draw
+                : t.divination.view}
           </button>
         )}
         {error ? (
@@ -252,7 +250,7 @@ export function DivinationRunner({
             <section className="rounded-xl bg-kim-soft p-5">
               <h3 className="mb-2 flex items-center gap-1.5 font-bold">
                 <Sparkles className="size-4 text-kim" aria-hidden />
-                Diễn giải
+                {t.divination.interpretation}
               </h3>
               <p className="text-[15px] leading-relaxed whitespace-pre-wrap">{result.aiText}</p>
             </section>
@@ -264,7 +262,7 @@ export function DivinationRunner({
               className="inline-flex items-center gap-1.5 rounded-lg border border-line px-4 py-2 text-sm font-medium hover:border-ink/40 disabled:opacity-50"
             >
               <Sparkles className="size-4 text-kim" aria-hidden />
-              {aiBusy ? "Đang diễn giải…" : "Diễn giải bằng AI"}
+              {aiBusy ? t.divination.interpreting : t.divination.interpretAi}
             </button>
           ) : null}
           {system.mode === "draw" ? (
@@ -274,7 +272,7 @@ export function DivinationRunner({
               className="ml-3 inline-flex items-center gap-1.5 text-sm text-muted underline underline-offset-4 hover:text-ink"
             >
               <Download className="size-4" aria-hidden />
-              Lưu ảnh để chia sẻ
+              {t.divination.share}
             </a>
           ) : null}
           <p className="text-xs text-muted">{disclaimer}</p>

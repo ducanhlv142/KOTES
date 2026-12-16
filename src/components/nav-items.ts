@@ -9,7 +9,10 @@ import {
   Users,
 } from "lucide-react";
 
-export type Item = { href: string; label: string; icon: typeof Sun };
+import type { Messages } from "@/i18n/messages";
+
+export type NavKey = keyof Messages["nav"];
+export type Item = { href: string; key: NavKey; icon: typeof Sun };
 
 export interface NavFlags {
   divination?: boolean;
@@ -18,20 +21,21 @@ export interface NavFlags {
 
 /** Nhóm điều hướng; dùng chung cho thanh bên và trang "Thêm" trên điện thoại. */
 export function navGroups({ divination = true, ai = true }: NavFlags): Item[][] {
-  return [
+  const groups: Item[][] = [
     [
-      { href: "/dashboard", label: "Hôm nay", icon: Sun },
-      { href: "/calendar", label: "Lịch tháng", icon: CalendarDays },
-      { href: "/events", label: "Sự kiện", icon: ListTodo },
+      { href: "/dashboard", key: "today", icon: Sun },
+      { href: "/calendar", key: "calendar", icon: CalendarDays },
+      { href: "/events", key: "events", icon: ListTodo },
     ],
     [
-      { href: "/family", label: "Gia đình", icon: Users },
-      { href: "/people", label: "Gia phả", icon: GitFork },
+      { href: "/family", key: "family", icon: Users },
+      { href: "/people", key: "people", icon: GitFork },
     ],
     [
-      ...(divination ? [{ href: "/divination", label: "Huyền học", icon: Sparkles }] : []),
-      ...(ai ? [{ href: "/assistant", label: "Trợ lý", icon: MessageCircle }] : []),
-      { href: "/convert", label: "Đổi ngày", icon: ArrowLeftRight },
+      ...(divination ? [{ href: "/divination", key: "divination" as const, icon: Sparkles }] : []),
+      ...(ai ? [{ href: "/assistant", key: "assistant" as const, icon: MessageCircle }] : []),
+      { href: "/convert", key: "convert", icon: ArrowLeftRight },
     ],
   ];
+  return groups;
 }

@@ -18,15 +18,19 @@ import {
   toggleHolidayAction,
   unlinkTelegramAction,
 } from "./actions";
+import { getI18n, titleOf } from "@/i18n/server";
+import { holidayName } from "@/core/i18n";
+import { fmt } from "@/i18n/format";
+import { LanguagePicker } from "@/components/language-picker";
 
-export const metadata = { title: "Cài đặt" };
+export const generateMetadata = titleOf("settings");
 
-const CATEGORY_LABELS: Record<Holiday["category"], string> = {
-  public: "Lễ nghỉ theo luật",
-  traditional: "Lễ truyền thống",
-  observance: "Ngày kỷ niệm",
-  monthly: "Hằng tháng",
-};
+const CATEGORY_KEYS = {
+  public: "catPublic",
+  traditional: "catTraditional",
+  observance: "catObservance",
+  monthly: "catMonthly",
+} as const satisfies Record<Holiday["category"], string>;
 
 const COMMON_ZONES = [
   "Asia/Ho_Chi_Minh",
@@ -61,6 +65,9 @@ function Section({
 
 export default async function SettingsPage() {
   const user = await currentUser();
+  const { t, locale } = await getI18n();
+  const s = t.settings;
+  const dateFmt = (d: Date) => d.toLocaleDateString(locale === "vi" ? "vi-VN" : locale);
   const [digest, holidayPrefs, icsTokens, telegram] = await Promise.all([
     db.digestPref.findUnique({ where: { userId: user.id } }),
     getHolidayPrefs(user.id),
@@ -78,35 +85,33 @@ export default async function SettingsPage() {
       : null;
   const digestChannels: string[] = digest ? JSON.parse(digest.channels) : ["push"];
   const zones = Intl.supportedValuesOf("timeZone");
-  const groups = Object.keys(CATEGORY_LABELS) as Holiday["category"][];
+  const groups = Object.keys(CATEGORY_KEYS) as Holiday["category"][];
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <h1 className="text-2xl font-bold">Cài đặt</h1>
+      <h1 className="text-2xl font-bold">{s.title}</h1>
 
-      <Section
-        title="Thông báo trên thiết bị này"
-        description="Bật trên từng máy bạn muốn nhận lời nhắc."
-      >
+      <Section title={s.language} description={s.languageDesc}>
+        <LanguagePicker current={locale} label={s.language} />
+      </Section>
+
+      <Section title={s.pushTitle} description={s.pushDesc}>
         <PushSetup vapidPublicKey={pushConfigured ? env.VAPID_PUBLIC_KEY! : null} />
       </Section>
 
-      <Section
-        title="Bản tin"
-        description="Tóm tắt các ngày cần nhớ, gửi lúc 7 giờ sáng. Không có gì thì không gửi."
-      >
+      <Section title={s.digestTitle} description={s.digestDesc}>
         <form action={saveDigestAction} className="space-y-3 text-sm">
           <label className="flex items-center gap-2">
             <input type="checkbox" name="daily" defaultChecked={digest?.daily ?? false} />
-            Mỗi sáng: hôm nay có gì
+            {s.digestDaily}
           </label>
           <label className="flex items-center gap-2">
             <input type="checkbox" name="weekly" defaultChecked={digest?.weekly ?? true} />
-            Sáng thứ hai: 7 ngày tới có gì
+            {s.digestWeekly}
           </label>
           <fieldset className="flex gap-4 pt-1">
-            <legend className="sr-only">Gửi qua</legend>
-            <span className="text-muted">Gửi qua</span>
+            <legend className="sr-only">{s.sendVia}</legend>
+            <span className="text-muted">{s.sendVia}</span>
             <label className="flex items-center gap-2">
               <input
                 type="checkbox"
@@ -114,7 +119,7 @@ export default async function SettingsPage() {
                 value="push"
                 defaultChecked={digestChannels.includes("push")}
               />
-              Thông báo
+              {s.viaPush}
             </label>
             <label className="flex items-center gap-2">
               <input
@@ -123,30 +128,30 @@ export default async function SettingsPage() {
                 value="email"
                 defaultChecked={digestChannels.includes("email")}
               />
-              Email
+              {s.viaEmail}
             </label>
           </fieldset>
           <button className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40">
-            Lưu bản tin
+            {s.saveDigest}
           </button>
         </form>
       </Section>
 
-      <Section title="Múi giờ" description="Dùng để tính 'hôm nay' và giờ nhắc.">
+      <Section title={s.tzTitle} description={s.tzDesc}>
         <form action={saveTimezoneAction} className="flex flex-wrap gap-2 text-sm">
           <select
             name="timezone"
             defaultValue={user.timezone}
             className="min-w-0 flex-1 rounded-md border border-line bg-surface px-3 py-2"
           >
-            <optgroup label="Hay dùng">
+            <optgroup label={s.tzCommon}>
               {COMMON_ZONES.map((z) => (
                 <option key={`c-${z}`} value={z}>
-                  {z === "Asia/Ho_Chi_Minh" ? "Việt Nam (Asia/Ho_Chi_Minh)" : z}
+                  {z === "Asia/Ho_Chi_Minh" ? s.tzVietnam : z}
                 </option>
               ))}
             </optgroup>
-            <optgroup label="Tất cả">
+            <optgroup label={s.tzAll}>
               {zones.map((z) => (
                 <option key={z} value={z}>
                   {z}
@@ -155,19 +160,16 @@ export default async function SettingsPage() {
             </optgroup>
           </select>
           <button className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40">
-            Lưu múi giờ
+            {s.saveTz}
           </button>
         </form>
       </Section>
 
-      <Section
-        title="Ngày lễ hiển thị"
-        description="Bấm để bật hoặc tắt từng ngày trên lịch và trong bản tin."
-      >
+      <Section title={s.holidaysTitle} description={s.holidaysDesc}>
         <div className="space-y-4">
           {groups.map((cat) => (
             <div key={cat}>
-              <p className="mb-2 text-sm font-medium text-muted">{CATEGORY_LABELS[cat]}</p>
+              <p className="mb-2 text-sm font-medium text-muted">{s[CATEGORY_KEYS[cat]]}</p>
               <div className="flex flex-wrap gap-2">
                 {HOLIDAYS.filter((h) => h.category === cat).map((h) => {
                   const on = holidayPrefs[h.key] ?? h.defaultEnabled;
@@ -184,7 +186,7 @@ export default async function SettingsPage() {
                             : "border-line text-muted line-through decoration-muted/50",
                         )}
                       >
-                        {h.name}
+                        {holidayName(locale, h.key, h.name)}
                       </button>
                     </form>
                   );
@@ -195,23 +197,17 @@ export default async function SettingsPage() {
         </div>
       </Section>
 
-      <Section
-        title="Telegram"
-        description="Nhận lời nhắc qua bot Telegram, tra nhanh /homnay, /saptoi."
-      >
+      <Section title={s.tgTitle} description={s.tgDesc}>
         {!telegramConfigured ? (
-          <p className="text-sm text-muted">
-            Máy chủ chưa cấu hình bot (TELEGRAM_BOT_TOKEN, TELEGRAM_BOT_USERNAME,
-            TELEGRAM_WEBHOOK_SECRET).
-          </p>
+          <p className="text-sm text-muted">{s.tgNotConfigured}</p>
         ) : telegram ? (
           <form
             action={unlinkTelegramAction}
             className="flex items-center justify-between gap-4 text-sm"
           >
-            <span>Đã kết nối. Chọn kênh Telegram trong phần nhắc của từng sự kiện.</span>
+            <span>{s.tgLinked}</span>
             <button className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40">
-              Ngắt kết nối
+              {s.tgUnlink}
             </button>
           </form>
         ) : (
@@ -222,34 +218,29 @@ export default async function SettingsPage() {
               rel="noreferrer"
               className="inline-block rounded-lg bg-son px-4 py-2 font-semibold text-white"
             >
-              Kết nối Telegram
+              {s.tgLink}
             </a>
-            <p className="text-muted">
-              Mở bot rồi bấm Start. Link có hạn 30 phút; tải lại trang để lấy link mới.
-            </p>
+            <p className="text-muted">{s.tgHint}</p>
           </div>
         )}
       </Section>
 
-      <Section
-        title="Đồng bộ sang lịch khác"
-        description="Dán link vào Google Calendar (Thêm lịch → Từ URL) hoặc lịch iPhone (Thêm lịch đăng ký). Giỗ âm lịch được quy ra ngày dương cho 2 năm tới."
-      >
+      <Section title={s.icsTitle} description={s.icsDesc}>
         <ul className="space-y-3 text-sm">
-          {icsTokens.map((t) => {
-            const https = new URL(`/api/ics/${t.token}.ics`, base).toString();
+          {icsTokens.map((tok) => {
+            const https = new URL(`/api/ics/${tok.token}.ics`, base).toString();
             return (
-              <li key={t.id} className="space-y-1">
+              <li key={tok.id} className="space-y-1">
                 <code className="block rounded bg-paper p-2 text-xs break-all">{https}</code>
                 <div className="flex gap-4">
                   <a
                     href={https.replace(/^https?:/, "webcal:")}
                     className="text-son underline underline-offset-4"
                   >
-                    Mở bằng ứng dụng Lịch
+                    {s.icsOpen}
                   </a>
-                  <form action={revokeIcsTokenAction.bind(null, t.id)}>
-                    <button className="text-muted hover:text-son">Thu hồi link</button>
+                  <form action={revokeIcsTokenAction.bind(null, tok.id)}>
+                    <button className="text-muted hover:text-son">{s.icsRevoke}</button>
                   </form>
                 </div>
               </li>
@@ -258,77 +249,65 @@ export default async function SettingsPage() {
         </ul>
         <form action={createIcsTokenAction} className="mt-3">
           <button className="rounded-lg border border-line px-4 py-2 text-sm font-medium hover:border-ink/40">
-            {icsTokens.length ? "Tạo thêm link" : "Tạo link đồng bộ"}
+            {icsTokens.length ? s.icsMore : s.icsCreate}
           </button>
         </form>
-        <p className="mt-2 text-xs text-muted">
-          Ai có link đều xem được lịch của bạn. Lộ link thì thu hồi và tạo link mới.
-        </p>
+        <p className="mt-2 text-xs text-muted">{s.icsWarning}</p>
       </Section>
 
-      <Section title="Dữ liệu" description="Tải toàn bộ sự kiện về máy hoặc nhập từ file, từ ảnh.">
+      <Section title={s.dataTitle} description={s.dataDesc}>
         <div className="flex flex-wrap gap-2 text-sm">
           <a
             href="/api/export?format=json"
             className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40"
           >
-            Tải JSON
+            {s.dataJson}
           </a>
           <a
             href="/api/export?format=csv"
             className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40"
           >
-            Tải CSV (Excel)
+            {s.dataCsv}
           </a>
           <Link
             href="/events/import"
             className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40"
           >
-            Nhập sự kiện
+            {s.dataImport}
           </Link>
         </div>
       </Section>
 
-      <Section
-        title="Trợ lý AI"
-        description="Nhập sự kiện bằng câu nói, hỏi lịch, gợi ý chuẩn bị và lời nhắn. Chỉ gửi cho AI phần thông tin cần cho từng yêu cầu."
-      >
+      <Section title={s.aiTitle} description={s.aiDesc}>
         {aiConfigured ? (
           <form action={toggleAiAction} className="flex items-center justify-between gap-4 text-sm">
-            <span>{user.aiEnabled ? "Đang bật" : "Đang tắt"}</span>
+            <span>{user.aiEnabled ? s.aiOn : s.aiOff}</span>
             <input type="hidden" name="enabled" value={user.aiEnabled ? "0" : "1"} />
             <button className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40">
-              {user.aiEnabled ? "Tắt AI" : "Bật AI"}
+              {user.aiEnabled ? s.aiTurnOff : s.aiTurnOn}
             </button>
           </form>
         ) : (
-          <p className="text-sm text-muted">
-            Máy chủ chưa cấu hình AI. Đặt <code>ANTHROPIC_API_KEY</code> trong <code>.env</code>.
-          </p>
+          <p className="text-sm text-muted">{s.aiNotConfigured}</p>
         )}
       </Section>
 
-      <Section
-        title="Ứng dụng đã kết nối"
-        description="App KOTES trên điện thoại và máy tính. Thu hồi nếu mất máy hoặc không dùng nữa."
-      >
+      <Section title={s.appsTitle} description={s.appsDesc}>
         {appTokens.length === 0 ? (
-          <p className="text-sm text-muted">Chưa có app nào.</p>
+          <p className="text-sm text-muted">{s.appsNone}</p>
         ) : (
           <ul className="divide-y divide-line text-sm">
-            {appTokens.map((t) => (
-              <li key={t.id} className="flex items-center justify-between gap-3 py-2">
+            {appTokens.map((tok) => (
+              <li key={tok.id} className="flex items-center justify-between gap-3 py-2">
                 <span>
-                  {t.name}
+                  {tok.name}
                   <span className="block text-xs text-muted">
-                    Kết nối {t.createdAt.toLocaleDateString("vi-VN")}
-                    {t.lastUsedAt
-                      ? `, dùng gần nhất ${t.lastUsedAt.toLocaleDateString("vi-VN")}`
-                      : ""}
+                    {fmt(s.appsConnected, { date: dateFmt(tok.createdAt) })}
+                    {tok.lastUsedAt ? fmt(s.appsLastUsed, { date: dateFmt(tok.lastUsedAt) }) : ""}
                   </span>
                 </span>
-                <form action={revokeAppTokenAction.bind(null, t.id)}>
-                  <button className="text-son hover:underline">Thu hồi</button>
+                <form action={revokeAppTokenAction.bind(null, tok.id)}>
+                  <button className="text-son hover:underline">{s.appsRevoke}</button>
                 </form>
               </li>
             ))}
@@ -336,7 +315,7 @@ export default async function SettingsPage() {
         )}
       </Section>
 
-      <Section title="Tài khoản">
+      <Section title={s.accountTitle}>
         <div className="flex items-center justify-between text-sm">
           <span>{user.email}</span>
           <SignOutButton />

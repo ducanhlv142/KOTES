@@ -2,7 +2,8 @@
 
 import { useActionState, useState } from "react";
 import type { PersonFormState } from "@/app/(app)/people/actions";
-import { lunarMonthName } from "@/lib/vi";
+import { useI18n } from "@/i18n/client";
+import { fmt } from "@/i18n/format";
 
 export interface PersonOption {
   id: string;
@@ -35,6 +36,7 @@ const field = "w-full rounded-md border border-line bg-surface px-3 py-2 text-ba
 const label = "mb-1 block text-sm font-medium";
 
 function DateParts({ prefix, v }: { prefix: "birth" | "death"; v: PersonValues }) {
+  const { t, cal: ctext } = useI18n();
   const [cal, setCal] = useState(
     v[`${prefix}Calendar`] || (prefix === "death" ? "lunar" : "solar"),
   );
@@ -50,7 +52,7 @@ function DateParts({ prefix, v }: { prefix: "birth" | "death"; v: PersonValues }
               checked={cal === c}
               onChange={() => setCal(c)}
             />
-            {c === "lunar" ? "Âm lịch" : "Dương lịch"}
+            {c === "lunar" ? t.common.lunar : t.common.solar}
           </label>
         ))}
       </div>
@@ -58,10 +60,10 @@ function DateParts({ prefix, v }: { prefix: "birth" | "death"; v: PersonValues }
         <select
           name={`${prefix}Day`}
           defaultValue={v[`${prefix}Day`]}
-          aria-label="Ngày"
+          aria-label={t.person.day}
           className={field}
         >
-          <option value="">Ngày</option>
+          <option value="">{t.person.day}</option>
           {Array.from({ length: cal === "lunar" ? 30 : 31 }, (_, i) => i + 1).map((d) => (
             <option key={d} value={d}>
               {d}
@@ -71,13 +73,13 @@ function DateParts({ prefix, v }: { prefix: "birth" | "death"; v: PersonValues }
         <select
           name={`${prefix}Month`}
           defaultValue={v[`${prefix}Month`]}
-          aria-label="Tháng"
+          aria-label={t.person.month}
           className={field}
         >
-          <option value="">Tháng</option>
+          <option value="">{t.person.month}</option>
           {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
             <option key={m} value={m}>
-              {cal === "lunar" ? lunarMonthName(m) : `tháng ${m}`}
+              {cal === "lunar" ? ctext.lunarMonth(m) : fmt(t.form.solarMonth, { m })}
             </option>
           ))}
         </select>
@@ -85,15 +87,15 @@ function DateParts({ prefix, v }: { prefix: "birth" | "death"; v: PersonValues }
           name={`${prefix}Year`}
           defaultValue={v[`${prefix}Year`]}
           inputMode="numeric"
-          placeholder="Năm"
-          aria-label="Năm"
+          placeholder={t.person.year}
+          aria-label={t.person.year}
           className={field}
         />
       </div>
       {cal === "lunar" ? (
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" name={`${prefix}IsLeap`} defaultChecked={v[`${prefix}IsLeap`]} />
-          Tháng nhuận
+          {t.person.leap}
         </label>
       ) : null}
     </div>
@@ -113,6 +115,7 @@ export function PersonForm({
   people: PersonOption[];
   families: { id: string; name: string }[];
 }) {
+  const { t } = useI18n();
   const [state, formAction, pending] = useActionState(action, {});
   const [familyId, setFamilyId] = useState(initial.familyId);
   const [dead, setDead] = useState(initial.dead);
@@ -126,7 +129,7 @@ export function PersonForm({
         {text}
       </label>
       <select id={name} name={name} defaultValue={initial[name]} className={field}>
-        <option value="">Không chọn</option>
+        <option value="">{t.person.none}</option>
         {relatives.map((p) => (
           <option key={p.id} value={p.id}>
             {p.name}
@@ -143,7 +146,7 @@ export function PersonForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="fullName" className={label}>
-            Họ tên
+            {t.person.fullName}
           </label>
           <input
             id="fullName"
@@ -156,31 +159,31 @@ export function PersonForm({
         </div>
         <div>
           <label htmlFor="nickname" className={label}>
-            Cách gọi trong nhà
+            {t.person.callName}
           </label>
           <input
             id="nickname"
             name="nickname"
             defaultValue={initial.nickname}
-            placeholder="ông nội, bà ngoại…"
+            placeholder={t.person.callPlaceholder}
             className={field}
           />
         </div>
         <div>
           <label htmlFor="gender" className={label}>
-            Giới tính
+            {t.person.gender}
           </label>
           <select id="gender" name="gender" defaultValue={initial.gender} className={field}>
-            <option value="">Không ghi</option>
-            <option value="male">Nam</option>
-            <option value="female">Nữ</option>
-            <option value="other">Khác</option>
+            <option value="">{t.person.genderNone}</option>
+            <option value="male">{t.person.male}</option>
+            <option value="female">{t.person.female}</option>
+            <option value="other">{t.person.other}</option>
           </select>
         </div>
         {families.length ? (
           <div>
             <label htmlFor="familyId" className={label}>
-              Gia phả của
+              {t.person.treeOf}
             </label>
             <select
               id="familyId"
@@ -189,10 +192,10 @@ export function PersonForm({
               onChange={(e) => setFamilyId(e.target.value)}
               className={field}
             >
-              <option value="">Riêng tôi</option>
+              <option value="">{t.people.mine}</option>
               {families.map((f) => (
                 <option key={f.id} value={f.id}>
-                  Nhóm {f.name}
+                  {fmt(t.people.group, { name: f.name })}
                 </option>
               ))}
             </select>
@@ -201,7 +204,7 @@ export function PersonForm({
       </div>
 
       <fieldset>
-        <legend className={label}>Ngày sinh</legend>
+        <legend className={label}>{t.person.birth}</legend>
         <DateParts prefix="birth" v={initial} />
         {err("birthDay")}
       </fieldset>
@@ -214,23 +217,23 @@ export function PersonForm({
             checked={dead}
             onChange={(e) => setDead(e.target.checked)}
           />
-          Đã mất
+          {t.person.deceased}
         </label>
         {dead ? (
           <>
             <DateParts prefix="death" v={initial} />
-            <p className="mt-1 text-xs text-muted">KOTES tự tạo ngày giỗ và nhắc cả nhà.</p>
+            <p className="mt-1 text-xs text-muted">{t.person.deathHint}</p>
             {err("deathDay")}
           </>
         ) : (
-          <p className="text-xs text-muted">Có ngày sinh thì KOTES tự tạo sinh nhật để nhắc.</p>
+          <p className="text-xs text-muted">{t.person.birthHint}</p>
         )}
       </fieldset>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        {relSelect("fatherId", "Cha")}
-        {relSelect("motherId", "Mẹ")}
-        {relSelect("spouseId", "Vợ/chồng")}
+        {relSelect("fatherId", t.person.father)}
+        {relSelect("motherId", t.person.mother)}
+        {relSelect("spouseId", t.person.spouse)}
       </div>
 
       {state.error ? (
@@ -242,7 +245,7 @@ export function PersonForm({
         disabled={pending}
         className="w-full rounded-lg bg-son py-3 font-semibold text-white disabled:opacity-50 sm:w-auto sm:px-8"
       >
-        {pending ? "Đang lưu…" : id ? "Lưu thay đổi" : "Thêm người"}
+        {pending ? t.common.saving : id ? t.form.saveChanges : t.person.add}
       </button>
     </form>
   );

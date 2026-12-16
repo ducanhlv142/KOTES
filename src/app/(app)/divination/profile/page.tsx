@@ -3,31 +3,31 @@ import { currentUser } from "@/lib/session";
 import { getProfile } from "@/modules/divination/service";
 import { PLACES } from "@/modules/divination/places";
 import { saveDivinationProfile } from "./actions";
+import { getI18n, titleOf } from "@/i18n/server";
 
-export const metadata = { title: "Hồ sơ ngày sinh" };
+export const generateMetadata = titleOf("profile");
 
 const field = "w-full rounded-md border border-line bg-surface px-3 py-2 text-base";
 
 export default async function ProfilePage() {
+  const { t } = await getI18n();
   const user = await currentUser();
   const p = await getProfile(user.id);
   return (
     <div className="mx-auto max-w-xl">
       <Link href="/divination" className="text-sm text-muted hover:text-ink">
-        ‹ Huyền học
+        {t.divination.back}
       </Link>
-      <h1 className="mt-2 mb-1 text-2xl font-bold">Hồ sơ ngày sinh</h1>
-      <p className="mb-6 text-sm text-muted">
-        Nhập một lần, các hệ bói tự điền sẵn. Chỉ bạn xem được.
-      </p>
+      <h1 className="mt-2 mb-1 text-2xl font-bold">{t.divination.profile}</h1>
+      <p className="mb-6 text-sm text-muted">{t.divination.profileIntro}</p>
       <form action={saveDivinationProfile} className="space-y-4">
         <label className="block">
-          <span className="mb-1 block text-sm font-medium">Họ tên</span>
+          <span className="mb-1 block text-sm font-medium">{t.person.fullName}</span>
           <input name="fullName" defaultValue={p?.fullName ?? user.name ?? ""} className={field} />
         </label>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block">
-            <span className="mb-1 block text-sm font-medium">Ngày sinh (dương lịch)</span>
+            <span className="mb-1 block text-sm font-medium">{t.divination.birthDate}</span>
             <input
               name="birthDate"
               type="date"
@@ -38,7 +38,7 @@ export default async function ProfilePage() {
             />
           </label>
           <label className="block">
-            <span className="mb-1 block text-sm font-medium">Giờ sinh</span>
+            <span className="mb-1 block text-sm font-medium">{t.divination.birthTime}</span>
             <input
               name="birthTime"
               type="time"
@@ -47,17 +47,17 @@ export default async function ProfilePage() {
             />
           </label>
           <label className="block">
-            <span className="mb-1 block text-sm font-medium">Giới tính</span>
+            <span className="mb-1 block text-sm font-medium">{t.person.gender}</span>
             <select name="gender" defaultValue={p?.gender ?? ""} className={field}>
-              <option value="">Không ghi</option>
-              <option value="male">Nam</option>
-              <option value="female">Nữ</option>
+              <option value="">{t.person.genderNone}</option>
+              <option value="male">{t.person.male}</option>
+              <option value="female">{t.person.female}</option>
             </select>
           </label>
           <label className="block">
-            <span className="mb-1 block text-sm font-medium">Nơi sinh</span>
+            <span className="mb-1 block text-sm font-medium">{t.divination.birthPlace}</span>
             <select name="place" defaultValue={p?.place ?? ""} className={field}>
-              <option value="">Không rõ</option>
+              <option value="">{t.divination.unknown}</option>
               {PLACES.map((pl) => (
                 <option key={pl.id} value={pl.id}>
                   {pl.name}
@@ -73,10 +73,7 @@ export default async function ProfilePage() {
             defaultChecked={p?.faceConsent ?? false}
             className="mt-1"
           />
-          <span>
-            Cho phép mục &ldquo;Xem tướng mặt&rdquo;: ảnh khuôn mặt của tôi được gửi cho AI xem một
-            lần, không lưu lại.
-          </span>
+          <span>{t.divination.faceConsent}</span>
         </label>
         <label className="flex items-start gap-2 text-sm">
           <input
@@ -85,9 +82,11 @@ export default async function ProfilePage() {
             defaultChecked={p?.enabled ?? true}
             className="mt-1"
           />
-          <span>Hiện mục Huyền học trong app</span>
+          <span>{t.divination.showSection}</span>
         </label>
-        <button className="rounded-lg bg-son px-6 py-2.5 font-semibold text-white">Lưu</button>
+        <button className="rounded-lg bg-son px-6 py-2.5 font-semibold text-white">
+          {t.common.save}
+        </button>
       </form>
     </div>
   );

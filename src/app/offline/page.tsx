@@ -1,18 +1,17 @@
 import Link from "next/link";
+import { getI18n, titleOf } from "@/i18n/server";
 
-export const metadata = { title: "Đang offline" };
+export const generateMetadata = titleOf("offline");
 
-export default function OfflinePage() {
+export default async function OfflinePage() {
+  const { t } = await getI18n();
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 p-6 text-center">
       <p className="text-5xl font-extrabold text-son">KOTES</p>
-      <h1 className="text-xl font-bold">Không có kết nối mạng</h1>
-      <p className="text-sm text-muted">
-        Trang này chưa được lưu trên máy. Các trang đã mở trước đó và công cụ đổi ngày âm dương vẫn
-        dùng được.
-      </p>
+      <h1 className="text-xl font-bold">{t.offline.title}</h1>
+      <p className="text-sm text-muted">{t.offline.text}</p>
       <Link href="/convert" className="rounded-lg bg-son py-2.5 font-semibold text-white">
-        Mở công cụ đổi ngày
+        {t.offline.open}
       </Link>
     </main>
   );

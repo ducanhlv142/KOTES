@@ -10,10 +10,13 @@ import { personToValues } from "@/modules/people/form-values";
 import { writableFamilies } from "@/modules/family/queries";
 import { db } from "@/lib/db";
 import { deletePersonAction, savePersonAction } from "../actions";
+import { getI18n, titleOf } from "@/i18n/server";
+import { fmt } from "@/i18n/format";
 
-export const metadata = { title: "Người thân" };
+export const generateMetadata = titleOf("person");
 
 export default async function PersonPage({ params }: PageProps<"/people/[id]">) {
+  const { t } = await getI18n();
   const user = await currentUser();
   const { id } = await params;
   const person = await getPerson(user.id, id).catch((err) => {
@@ -28,12 +31,12 @@ export default async function PersonPage({ params }: PageProps<"/people/[id]">) 
   return (
     <div className="mx-auto max-w-xl">
       <Link href="/people" className="text-sm text-muted hover:text-ink">
-        ‹ Gia phả
+        {t.people.back}
       </Link>
       <h1 className="mt-2 mb-2 text-2xl font-bold">{displayName(person)}</h1>
       {events.length ? (
         <p className="mb-6 text-sm text-muted">
-          Sự kiện:{" "}
+          {t.people.events}{" "}
           {events.map((e, i) => (
             <span key={e.id}>
               {i ? ", " : ""}
@@ -56,8 +59,8 @@ export default async function PersonPage({ params }: PageProps<"/people/[id]">) 
       <div className="mt-10 border-t border-line pt-6">
         <ConfirmButton
           action={deletePersonAction.bind(null, person.id)}
-          message={`Xóa ${displayName(person)} khỏi gia phả? Ngày giỗ/sinh nhật tự tạo cũng bị xóa.`}
-          label="Xóa khỏi gia phả"
+          message={fmt(t.people.deleteConfirm, { name: displayName(person) })}
+          label={t.people.delete}
         />
       </div>
     </div>

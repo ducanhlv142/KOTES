@@ -1,4 +1,6 @@
 "use client";
+import { fmt } from "@/i18n/format";
+import { useI18n } from "@/i18n/client";
 
 import { useCallback, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -25,6 +27,7 @@ export function AssignmentPanel({
   me: string;
   canEdit: boolean;
 }) {
+  const { t } = useI18n();
   const [items, setItems] = useState<Assignment[]>([]);
   const [task, setTask] = useState("");
   const [assignee, setAssignee] = useState(members[0]?.id ?? "");
@@ -75,8 +78,8 @@ export function AssignmentPanel({
 
   return (
     <section className="rounded-xl bg-surface p-5">
-      <h2 className="mb-3 font-bold">Phân công năm {year}</h2>
-      {items.length === 0 ? <p className="text-sm text-muted">Chưa giao việc cho ai.</p> : null}
+      <h2 className="mb-3 font-bold">{fmt(t.assign.title, { year })}</h2>
+      {items.length === 0 ? <p className="text-sm text-muted">{t.assign.none}</p> : null}
       <ul className="space-y-1.5">
         {items.map((a) => (
           <li key={a.id} className="flex items-start gap-2 text-sm">
@@ -86,21 +89,21 @@ export function AssignmentPanel({
               checked={a.done}
               disabled={!canEdit && a.assignee.id !== me}
               onChange={() => toggle(a)}
-              aria-label={`${a.task} đã xong`}
+              aria-label={fmt(t.assign.done, { task: a.task })}
             />
             <span className={cn("flex-1", a.done && "text-muted line-through")}>
               <span className="font-medium">
-                {a.assignee.id === me ? "Bạn" : (a.assignee.name ?? a.assignee.email)}
+                {a.assignee.id === me ? t.assign.you : (a.assignee.name ?? a.assignee.email)}
               </span>
               : {a.task}
-              {a.year === null ? <span className="text-muted"> (mọi năm)</span> : null}
+              {a.year === null ? <span className="text-muted">{t.assign.everyYear}</span> : null}
             </span>
             {canEdit ? (
               <button
                 type="button"
                 onClick={() => remove(a)}
                 className="text-muted hover:text-son"
-                aria-label={`Bỏ việc ${a.task}`}
+                aria-label={fmt(t.assign.remove, { task: a.task })}
               >
                 ×
               </button>
@@ -118,7 +121,7 @@ export function AssignmentPanel({
           >
             {members.map((m) => (
               <option key={m.id} value={m.id}>
-                {m.id === me ? "Tôi" : m.name}
+                {m.id === me ? t.assign.me : m.name}
               </option>
             ))}
           </select>
@@ -127,8 +130,8 @@ export function AssignmentPanel({
             onChange={(e) => setTask(e.target.value)}
             required
             maxLength={200}
-            placeholder="Lo mâm cúng, mua hoa, đón ông bà…"
-            aria-label="Việc"
+            placeholder={t.assign.taskPlaceholder}
+            aria-label={t.assign.task}
             className="rounded-md border border-line bg-paper px-3 py-1.5 text-sm"
           />
           <button className="rounded-lg bg-son px-4 py-1.5 text-sm font-semibold text-white">
@@ -140,7 +143,7 @@ export function AssignmentPanel({
               checked={everyYear}
               onChange={(e) => setEveryYear(e.target.checked)}
             />
-            Năm nào cũng giao việc này
+            {t.assign.everyYearCheck}
           </label>
         </form>
       ) : null}
