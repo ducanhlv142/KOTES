@@ -1,5 +1,6 @@
 import {
   ArrowLeftRight,
+  BookOpen,
   CalendarDays,
   GitFork,
   ListTodo,
@@ -34,6 +35,7 @@ export function navGroups({ divination = true, ai = true }: NavFlags): Item[][] 
     [
       ...(divination ? [{ href: "/divination", key: "divination" as const, icon: Sparkles }] : []),
       ...(ai ? [{ href: "/assistant", key: "assistant" as const, icon: MessageCircle }] : []),
+      { href: "/knowledge", key: "knowledge", icon: BookOpen },
       { href: "/convert", key: "convert", icon: ArrowLeftRight },
     ],
   ];

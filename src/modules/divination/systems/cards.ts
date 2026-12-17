@@ -12,7 +12,7 @@ const questionField = {
   maxLength: 300,
 } as const;
 
-const TAROT_SPREADS: Record<string, { label: string; positions: string[] }> = {
+export const TAROT_SPREADS: Record<string, { label: string; positions: string[] }> = {
   one: { label: "1 lá: thông điệp hôm nay", positions: ["Thông điệp"] },
   three: {
     label: "3 lá: quá khứ, hiện tại, tương lai",

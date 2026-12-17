@@ -25,7 +25,7 @@ cp .env.example .env
 | `EMAIL_SERVER`, `EMAIL_FROM` | SMTP gửi link đăng nhập và lời nhắc (vd `smtp://user:pass@smtp.example.com:587`) |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | `npx web-push generate-vapid-keys` |
 
-Tùy chọn: `ANTHROPIC_API_KEY` (trợ lý AI), `AUTH_GOOGLE_ID/SECRET` (đăng nhập Google), các biến `TELEGRAM_*`.
+Tùy chọn: `ANTHROPIC_API_KEY` (trợ lý AI) hoặc `AI_PROVIDER=local` + `LOCAL_AI_URL` + `LOCAL_AI_MODEL` (mô hình cục bộ), `KNOWLEDGE_PACKS_DIR` (gói tri thức thêm), `AUTH_GOOGLE_ID/SECRET` (đăng nhập Google), các biến `TELEGRAM_*`.
 
 ## 3. Chạy
 

@@ -2,6 +2,7 @@
 
 import type { DivinationSystem, ReadingItem, Tone } from "../types";
 import { getText } from "../fields";
+import kieuPack from "../../../../knowledge-packs/k09-truyen-kieu.json";
 
 // ───── Xin xăm ─────
 type Level = "Thượng thượng" | "Thượng" | "Trung bình" | "Hạ" | "Hạ hạ";
@@ -179,201 +180,12 @@ export const xinXam: DivinationSystem = {
 };
 
 // ───── Bói Kiều ─────
-/** Cặp lục bát nổi tiếng trong Truyện Kiều (Nguyễn Du, đầu thế kỷ 19, đã thuộc phạm vi công cộng). */
-export const KIEU: { luc: string; bat: string; tone: Tone }[] = [
-  {
-    luc: "Trăm năm trong cõi người ta,",
-    bat: "Chữ tài chữ mệnh khéo là ghét nhau.",
-    tone: "neutral",
-  },
-  { luc: "Trải qua một cuộc bể dâu,", bat: "Những điều trông thấy mà đau đớn lòng.", tone: "bad" },
-  { luc: "Lạ gì bỉ sắc tư phong,", bat: "Trời xanh quen thói má hồng đánh ghen.", tone: "bad" },
-  { luc: "Đầu lòng hai ả tố nga,", bat: "Thúy Kiều là chị, em là Thúy Vân.", tone: "neutral" },
-  {
-    luc: "Mai cốt cách, tuyết tinh thần,",
-    bat: "Mỗi người một vẻ, mười phân vẹn mười.",
-    tone: "good",
-  },
-  {
-    luc: "Vân xem trang trọng khác vời,",
-    bat: "Khuôn trăng đầy đặn, nét ngài nở nang.",
-    tone: "good",
-  },
-  {
-    luc: "Hoa cười ngọc thốt đoan trang,",
-    bat: "Mây thua nước tóc, tuyết nhường màu da.",
-    tone: "good",
-  },
-  { luc: "Kiều càng sắc sảo mặn mà,", bat: "So bề tài sắc lại là phần hơn.", tone: "good" },
-  {
-    luc: "Làn thu thủy, nét xuân sơn,",
-    bat: "Hoa ghen thua thắm, liễu hờn kém xanh.",
-    tone: "good",
-  },
-  {
-    luc: "Một hai nghiêng nước nghiêng thành,",
-    bat: "Sắc đành đòi một, tài đành họa hai.",
-    tone: "good",
-  },
-  { luc: "Êm đềm trướng rủ màn che,", bat: "Tường đông ong bướm đi về mặc ai.", tone: "neutral" },
-  {
-    luc: "Ngày xuân con én đưa thoi,",
-    bat: "Thiều quang chín chục đã ngoài sáu mươi.",
-    tone: "neutral",
-  },
-  { luc: "Cỏ non xanh tận chân trời,", bat: "Cành lê trắng điểm một vài bông hoa.", tone: "good" },
-  {
-    luc: "Thanh minh trong tiết tháng ba,",
-    bat: "Lễ là tảo mộ, hội là đạp thanh.",
-    tone: "neutral",
-  },
-  { luc: "Gần xa nô nức yến anh,", bat: "Chị em sắm sửa bộ hành chơi xuân.", tone: "good" },
-  { luc: "Dập dìu tài tử giai nhân,", bat: "Ngựa xe như nước, áo quần như nêm.", tone: "good" },
-  { luc: "Tà tà bóng ngả về tây,", bat: "Chị em thơ thẩn dan tay ra về.", tone: "neutral" },
-  {
-    luc: "Nao nao dòng nước uốn quanh,",
-    bat: "Dịp cầu nho nhỏ cuối ghềnh bắc ngang.",
-    tone: "neutral",
-  },
-  { luc: "Sè sè nấm đất bên đàng,", bat: "Dàu dàu ngọn cỏ nửa vàng nửa xanh.", tone: "bad" },
-  { luc: "Đau đớn thay phận đàn bà,", bat: "Lời rằng bạc mệnh cũng là lời chung.", tone: "bad" },
-  {
-    luc: "Người quốc sắc, kẻ thiên tài,",
-    bat: "Tình trong như đã, mặt ngoài còn e.",
-    tone: "good",
-  },
-  {
-    luc: "Chập chờn cơn tỉnh cơn mê,",
-    bat: "Rốn ngồi chẳng tiện, dứt về chỉn khôn.",
-    tone: "neutral",
-  },
-  {
-    luc: "Người đâu gặp gỡ làm chi,",
-    bat: "Trăm năm biết có duyên gì hay không?",
-    tone: "neutral",
-  },
-  {
-    luc: "Ngoài song thỏ thẻ oanh vàng,",
-    bat: "Nách tường bông liễu bay sang láng giềng.",
-    tone: "good",
-  },
-  {
-    luc: "Dưới cầu nước chảy trong veo,",
-    bat: "Bên cầu tơ liễu bóng chiều thướt tha.",
-    tone: "good",
-  },
-  { luc: "Tóc tơ căn vặn tấc lòng,", bat: "Trăm năm tạc một chữ đồng đến xương.", tone: "good" },
-  {
-    luc: "Duyên hội ngộ, đức cù lao,",
-    bat: "Bên tình bên hiếu, bên nào nặng hơn?",
-    tone: "neutral",
-  },
-  {
-    luc: "Để lời thệ hải minh sơn,",
-    bat: "Làm con trước phải đền ơn sinh thành.",
-    tone: "neutral",
-  },
-  {
-    luc: "Thoắt trông nàng đã biết tình,",
-    bat: "Chim lồng khôn lẽ cất mình bay cao.",
-    tone: "bad",
-  },
-  { luc: "Tiếc thay một đóa trà mi,", bat: "Con ong đã tỏ đường đi lối về.", tone: "bad" },
-  {
-    luc: "Trước lầu Ngưng Bích khóa xuân,",
-    bat: "Vẻ non xa, tấm trăng gần ở chung.",
-    tone: "neutral",
-  },
-  {
-    luc: "Tưởng người dưới nguyệt chén đồng,",
-    bat: "Tin sương luống những rày trông mai chờ.",
-    tone: "neutral",
-  },
-  { luc: "Xót người tựa cửa hôm mai,", bat: "Quạt nồng ấp lạnh những ai đó giờ?", tone: "bad" },
-  {
-    luc: "Buồn trông cửa bể chiều hôm,",
-    bat: "Thuyền ai thấp thoáng cánh buồm xa xa?",
-    tone: "bad",
-  },
-  { luc: "Buồn trông ngọn nước mới sa,", bat: "Hoa trôi man mác biết là về đâu?", tone: "bad" },
-  { luc: "Buồn trông nội cỏ rầu rầu,", bat: "Chân mây mặt đất một màu xanh xanh.", tone: "bad" },
-  {
-    luc: "Buồn trông gió cuốn mặt duềnh,",
-    bat: "Ầm ầm tiếng sóng kêu quanh ghế ngồi.",
-    tone: "bad",
-  },
-  {
-    luc: "Khi tỉnh rượu lúc tàn canh,",
-    bat: "Giật mình mình lại thương mình xót xa.",
-    tone: "bad",
-  },
-  { luc: "Khi sao phong gấm rủ là,", bat: "Giờ sao tan tác như hoa giữa đường.", tone: "bad" },
-  {
-    luc: "Mặt sao dày gió dạn sương,",
-    bat: "Thân sao bướm chán ong chường bấy thân.",
-    tone: "bad",
-  },
-  { luc: "Một mình lưỡng lự canh chầy,", bat: "Đường xa nghĩ nỗi sau này mà kinh.", tone: "bad" },
-  {
-    luc: "Thương thay thân phận lạc loài,",
-    bat: "Dẫu sao cũng ở tay người biết sao.",
-    tone: "bad",
-  },
-  { luc: "Vầng trăng ai xẻ làm đôi,", bat: "Nửa in gối chiếc, nửa soi dặm trường.", tone: "bad" },
-  { luc: "Người về chiếc bóng năm canh,", bat: "Kẻ đi muôn dặm một mình xa xôi.", tone: "bad" },
-  { luc: "Cảnh nào cảnh chẳng đeo sầu,", bat: "Người buồn cảnh có vui đâu bao giờ.", tone: "bad" },
-  { luc: "Sầu đong càng lắc càng đầy,", bat: "Ba thu dọn lại một ngày dài ghê.", tone: "bad" },
-  {
-    luc: "Quản bao tháng đợi năm chờ,",
-    bat: "Nghĩ người ăn gió nằm mưa xót thầm.",
-    tone: "neutral",
-  },
-  {
-    luc: "Nàng rằng: Phận gái chữ tòng,",
-    bat: "Chàng đi thiếp cũng một lòng xin đi.",
-    tone: "neutral",
-  },
-  {
-    luc: "Râu hùm, hàm én, mày ngài,",
-    bat: "Vai năm tấc rộng, thân mười thước cao.",
-    tone: "good",
-  },
-  { luc: "Triều đình riêng một góc trời,", bat: "Gồm hai văn võ, rạch đôi sơn hà.", tone: "good" },
-  { luc: "Bây giờ trâm gãy gương tan,", bat: "Kể làm sao xiết muôn vàn ái ân!", tone: "bad" },
-  {
-    luc: "Chữ trinh còn một chút này,",
-    bat: "Chẳng cầm cho vững, lại giày cho tan.",
-    tone: "neutral",
-  },
-  {
-    luc: "Gương trong chẳng chút bụi trần,",
-    bat: "Một lời quyết hẳn muôn phần kính thêm.",
-    tone: "good",
-  },
-  { luc: "Rằng: Hồng nhan tự thuở xưa,", bat: "Cái điều bạc mệnh có chừa ai đâu.", tone: "bad" },
-  { luc: "Đã cho lấy chữ hồng nhan,", bat: "Làm cho cho hại, cho tàn, cho cân.", tone: "bad" },
-  { luc: "Ngẫm hay muôn sự tại trời,", bat: "Trời kia đã bắt làm người có thân.", tone: "neutral" },
-  {
-    luc: "Bắt phong trần phải phong trần,",
-    bat: "Cho thanh cao mới được phần thanh cao.",
-    tone: "neutral",
-  },
-  { luc: "Có tài mà cậy chi tài,", bat: "Chữ tài liền với chữ tai một vần.", tone: "neutral" },
-  {
-    luc: "Đã mang lấy nghiệp vào thân,",
-    bat: "Cũng đừng trách lẫn trời gần trời xa.",
-    tone: "neutral",
-  },
-  { luc: "Thiện căn ở tại lòng ta,", bat: "Chữ tâm kia mới bằng ba chữ tài.", tone: "good" },
-  { luc: "Một nhà sum họp trúc mai,", bat: "Càng sâu nghĩa bể càng dài tình sông.", tone: "good" },
-  { luc: "Trời còn để có hôm nay,", bat: "Tan sương đầu ngõ, vén mây giữa trời.", tone: "good" },
-  { luc: "Hoa tàn mà lại thêm tươi,", bat: "Trăng tàn mà lại hơn mười rằm xưa.", tone: "good" },
-  {
-    luc: "Lời quê chắp nhặt dông dài,",
-    bat: "Mua vui cũng được một vài trống canh.",
-    tone: "good",
-  },
-];
+// Toàn văn lấy từ gói tri thức K09 (một nguồn dữ liệu duy nhất cho tra cứu và bói).
+
+/** 3.254 câu Truyện Kiều (Nguyễn Du, thuộc phạm vi công cộng). */
+export const KIEU_TEXT: string[] = kieuPack.texts[0].lines;
+/** Ý thuận/nghịch KOTES đánh dấu cho một số cặp, theo số câu lục. */
+const KIEU_TONES = kieuPack.tables["y-cau"].tones as Record<string, Tone>;
 
 const KIEU_TONE_TEXT: Record<Tone, string> = {
   good: "Câu mang ý sáng: việc hỏi có chiều thuận, cứ vững lòng mà làm.",
@@ -403,23 +215,37 @@ export const boiKieu: DivinationSystem = {
   aiFocus:
     "Nhắc ngắn đoạn này nằm ở đâu trong Truyện Kiều, rồi liên hệ ý câu thơ với điều người hỏi bằng giọng nhẹ nhàng, không phán chắc.",
   dataSource:
-    "Hơn 60 cặp lục bát nổi tiếng chọn từ Truyện Kiều của Nguyễn Du (tác phẩm đã thuộc phạm vi công cộng), không phải toàn bộ 3.254 câu; ý thuận/nghịch của từng cặp do KOTES đánh dấu. Có thể thêm cả tác phẩm bằng gói JSON.",
+    "Toàn văn 3.254 câu Truyện Kiều của Nguyễn Du (thuộc phạm vi công cộng) trong gói tri thức k09-truyen-kieu; rút ngẫu nhiên một trong 1.627 cặp lục bát. Ý thuận/nghịch chỉ có ở một số cặp do KOTES đánh dấu.",
   compute(input, { rng }) {
-    const pick = KIEU[rng.int(KIEU.length)];
+    const pair = rng.int(KIEU_TEXT.length / 2);
+    const n = pair * 2 + 1; // số câu lục
+    const luc = KIEU_TEXT[n - 1];
+    const bat = KIEU_TEXT[n];
+    const tone = KIEU_TONES[String(n)];
     const question = getText(input, "question").trim();
     return {
-      title: pick.luc.replace(/,$/, ""),
-      summary: `${pick.luc}\n${pick.bat}`,
+      title: luc.replace(/[,.;:!?]$/, ""),
+      summary: `${luc}\n${bat}`,
       sections: [
         ...(question ? [{ heading: "Điều hỏi", items: [{ value: question }] }] : []),
         {
           heading: "Câu Kiều",
           items: [
-            { label: "Câu lục", value: pick.luc },
-            { label: "Câu bát", value: pick.bat },
+            { label: `Câu ${n}`, value: luc },
+            { label: `Câu ${n + 1}`, value: bat },
           ],
         },
-        { heading: "Ý câu", items: [{ value: KIEU_TONE_TEXT[pick.tone], tone: pick.tone }] },
+        {
+          heading: "Ý câu",
+          items: [
+            tone
+              ? { value: KIEU_TONE_TEXT[tone], tone }
+              : {
+                  value:
+                    "Cặp câu này chưa được đánh dấu ý; hãy tự liên hệ với điều mình hỏi, hoặc bấm diễn giải.",
+                },
+          ],
+        },
       ],
     };
   },

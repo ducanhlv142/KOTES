@@ -1,0 +1,797 @@
+{
+ "format": "kotes-knowledge-pack",
+ "schemaVersion": 1,
+ "id": "k06-tarot",
+ "version": "1.0.0",
+ "domain": "K06",
+ "title": "Tarot",
+ "description": "Cấu trúc 78 lá (Rider–Waite–Smith), bốn bộ và nguyên tố, lá hoàng gia, lá ngược, các kiểu trải bài và cách đọc tổ hợp.",
+ "language": "vi",
+ "license": "Nội dung KOTES biên soạn",
+ "sources": [
+  {
+   "id": "kotes-bien-soan",
+   "title": "Nội dung KOTES biên soạn",
+   "author": "KOTES",
+   "year": 2026,
+   "license": "compiled-kotes",
+   "kind": "compiled",
+   "note": "Viết bằng lời của KOTES, tổng hợp từ hiểu biết phổ thông; không chép văn bản có bản quyền. Cần người có chuyên môn rà soát trước khi dùng làm tài liệu tham khảo chính thức."
+  },
+  {
+   "id": "rws-1909",
+   "title": "Bộ bài Rider–Waite–Smith (1909), tranh của Pamela Colman Smith, hướng dẫn của A. E. Waite",
+   "year": 1909,
+   "license": "public-domain (tranh gốc 1909 tại Hoa Kỳ)",
+   "kind": "reference",
+   "note": "KOTES chỉ dùng cấu trúc 78 lá và tên tiếng Anh; không kèm hình. Bản in lại hoặc tranh vẽ mới có thể còn bản quyền."
+  }
+ ],
+ "tables": {
+  "cards": [
+   {
+    "id": "major-0",
+    "nameEn": "The Fool",
+    "arcana": "major",
+    "number": 0
+   },
+   {
+    "id": "major-1",
+    "nameEn": "The Magician",
+    "arcana": "major",
+    "number": 1
+   },
+   {
+    "id": "major-2",
+    "nameEn": "The High Priestess",
+    "arcana": "major",
+    "number": 2
+   },
+   {
+    "id": "major-3",
+    "nameEn": "The Empress",
+    "arcana": "major",
+    "number": 3
+   },
+   {
+    "id": "major-4",
+    "nameEn": "The Emperor",
+    "arcana": "major",
+    "number": 4
+   },
+   {
+    "id": "major-5",
+    "nameEn": "The Hierophant",
+    "arcana": "major",
+    "number": 5
+   },
+   {
+    "id": "major-6",
+    "nameEn": "The Lovers",
+    "arcana": "major",
+    "number": 6
+   },
+   {
+    "id": "major-7",
+    "nameEn": "The Chariot",
+    "arcana": "major",
+    "number": 7
+   },
+   {
+    "id": "major-8",
+    "nameEn": "Strength",
+    "arcana": "major",
+    "number": 8
+   },
+   {
+    "id": "major-9",
+    "nameEn": "The Hermit",
+    "arcana": "major",
+    "number": 9
+   },
+   {
+    "id": "major-10",
+    "nameEn": "Wheel of Fortune",
+    "arcana": "major",
+    "number": 10
+   },
+   {
+    "id": "major-11",
+    "nameEn": "Justice",
+    "arcana": "major",
+    "number": 11
+   },
+   {
+    "id": "major-12",
+    "nameEn": "The Hanged Man",
+    "arcana": "major",
+    "number": 12
+   },
+   {
+    "id": "major-13",
+    "nameEn": "Death",
+    "arcana": "major",
+    "number": 13
+   },
+   {
+    "id": "major-14",
+    "nameEn": "Temperance",
+    "arcana": "major",
+    "number": 14
+   },
+   {
+    "id": "major-15",
+    "nameEn": "The Devil",
+    "arcana": "major",
+    "number": 15
+   },
+   {
+    "id": "major-16",
+    "nameEn": "The Tower",
+    "arcana": "major",
+    "number": 16
+   },
+   {
+    "id": "major-17",
+    "nameEn": "The Star",
+    "arcana": "major",
+    "number": 17
+   },
+   {
+    "id": "major-18",
+    "nameEn": "The Moon",
+    "arcana": "major",
+    "number": 18
+   },
+   {
+    "id": "major-19",
+    "nameEn": "The Sun",
+    "arcana": "major",
+    "number": 19
+   },
+   {
+    "id": "major-20",
+    "nameEn": "Judgement",
+    "arcana": "major",
+    "number": 20
+   },
+   {
+    "id": "major-21",
+    "nameEn": "The World",
+    "arcana": "major",
+    "number": 21
+   },
+   {
+    "id": "wands-1",
+    "nameEn": "Ace of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 1
+   },
+   {
+    "id": "wands-2",
+    "nameEn": "Two of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 2
+   },
+   {
+    "id": "wands-3",
+    "nameEn": "Three of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 3
+   },
+   {
+    "id": "wands-4",
+    "nameEn": "Four of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 4
+   },
+   {
+    "id": "wands-5",
+    "nameEn": "Five of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 5
+   },
+   {
+    "id": "wands-6",
+    "nameEn": "Six of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 6
+   },
+   {
+    "id": "wands-7",
+    "nameEn": "Seven of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 7
+   },
+   {
+    "id": "wands-8",
+    "nameEn": "Eight of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 8
+   },
+   {
+    "id": "wands-9",
+    "nameEn": "Nine of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 9
+   },
+   {
+    "id": "wands-10",
+    "nameEn": "Ten of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 10
+   },
+   {
+    "id": "wands-11",
+    "nameEn": "Page of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 11
+   },
+   {
+    "id": "wands-12",
+    "nameEn": "Knight of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 12
+   },
+   {
+    "id": "wands-13",
+    "nameEn": "Queen of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 13
+   },
+   {
+    "id": "wands-14",
+    "nameEn": "King of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 14
+   },
+   {
+    "id": "cups-1",
+    "nameEn": "Ace of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 1
+   },
+   {
+    "id": "cups-2",
+    "nameEn": "Two of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 2
+   },
+   {
+    "id": "cups-3",
+    "nameEn": "Three of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 3
+   },
+   {
+    "id": "cups-4",
+    "nameEn": "Four of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 4
+   },
+   {
+    "id": "cups-5",
+    "nameEn": "Five of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 5
+   },
+   {
+    "id": "cups-6",
+    "nameEn": "Six of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 6
+   },
+   {
+    "id": "cups-7",
+    "nameEn": "Seven of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 7
+   },
+   {
+    "id": "cups-8",
+    "nameEn": "Eight of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 8
+   },
+   {
+    "id": "cups-9",
+    "nameEn": "Nine of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 9
+   },
+   {
+    "id": "cups-10",
+    "nameEn": "Ten of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 10
+   },
+   {
+    "id": "cups-11",
+    "nameEn": "Page of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 11
+   },
+   {
+    "id": "cups-12",
+    "nameEn": "Knight of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 12
+   },
+   {
+    "id": "cups-13",
+    "nameEn": "Queen of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 13
+   },
+   {
+    "id": "cups-14",
+    "nameEn": "King of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 14
+   },
+   {
+    "id": "swords-1",
+    "nameEn": "Ace of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 1
+   },
+   {
+    "id": "swords-2",
+    "nameEn": "Two of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 2
+   },
+   {
+    "id": "swords-3",
+    "nameEn": "Three of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 3
+   },
+   {
+    "id": "swords-4",
+    "nameEn": "Four of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 4
+   },
+   {
+    "id": "swords-5",
+    "nameEn": "Five of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 5
+   },
+   {
+    "id": "swords-6",
+    "nameEn": "Six of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 6
+   },
+   {
+    "id": "swords-7",
+    "nameEn": "Seven of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 7
+   },
+   {
+    "id": "swords-8",
+    "nameEn": "Eight of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 8
+   },
+   {
+    "id": "swords-9",
+    "nameEn": "Nine of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 9
+   },
+   {
+    "id": "swords-10",
+    "nameEn": "Ten of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 10
+   },
+   {
+    "id": "swords-11",
+    "nameEn": "Page of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 11
+   },
+   {
+    "id": "swords-12",
+    "nameEn": "Knight of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 12
+   },
+   {
+    "id": "swords-13",
+    "nameEn": "Queen of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 13
+   },
+   {
+    "id": "swords-14",
+    "nameEn": "King of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 14
+   },
+   {
+    "id": "pentacles-1",
+    "nameEn": "Ace of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 1
+   },
+   {
+    "id": "pentacles-2",
+    "nameEn": "Two of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 2
+   },
+   {
+    "id": "pentacles-3",
+    "nameEn": "Three of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 3
+   },
+   {
+    "id": "pentacles-4",
+    "nameEn": "Four of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 4
+   },
+   {
+    "id": "pentacles-5",
+    "nameEn": "Five of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 5
+   },
+   {
+    "id": "pentacles-6",
+    "nameEn": "Six of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 6
+   },
+   {
+    "id": "pentacles-7",
+    "nameEn": "Seven of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 7
+   },
+   {
+    "id": "pentacles-8",
+    "nameEn": "Eight of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 8
+   },
+   {
+    "id": "pentacles-9",
+    "nameEn": "Nine of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 9
+   },
+   {
+    "id": "pentacles-10",
+    "nameEn": "Ten of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 10
+   },
+   {
+    "id": "pentacles-11",
+    "nameEn": "Page of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 11
+   },
+   {
+    "id": "pentacles-12",
+    "nameEn": "Knight of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 12
+   },
+   {
+    "id": "pentacles-13",
+    "nameEn": "Queen of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 13
+   },
+   {
+    "id": "pentacles-14",
+    "nameEn": "King of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 14
+   }
+  ],
+  "spreads": [
+   {
+    "id": "one",
+    "name": "Một lá",
+    "positions": [
+     "Thông điệp"
+    ]
+   },
+   {
+    "id": "three",
+    "name": "Ba lá theo thời gian",
+    "positions": [
+     "Quá khứ",
+     "Hiện tại",
+     "Xu hướng tới"
+    ]
+   },
+   {
+    "id": "love",
+    "name": "Ba lá tình cảm",
+    "positions": [
+     "Bạn",
+     "Người kia",
+     "Mối quan hệ"
+    ]
+   },
+   {
+    "id": "choice",
+    "name": "Chọn giữa hai hướng",
+    "positions": [
+     "Hiện trạng",
+     "Hướng A",
+     "Hướng B",
+     "Lời khuyên"
+    ]
+   },
+   {
+    "id": "celtic",
+    "name": "Celtic Cross",
+    "positions": [
+     "Hiện tại",
+     "Thử thách",
+     "Gốc rễ",
+     "Quá khứ gần",
+     "Mục tiêu",
+     "Tương lai gần",
+     "Bản thân",
+     "Môi trường",
+     "Hy vọng và nỗi sợ",
+     "Kết quả có thể"
+    ]
+   }
+  ]
+ },
+ "entries": [
+  {
+   "id": "k06-tarot.cau-truc",
+   "title": "Cấu trúc bộ Tarot 78 lá",
+   "summary": "22 lá Ẩn chính (Major Arcana) đánh số 0–21 và 56 lá Ẩn phụ (Minor Arcana) chia bốn bộ, mỗi bộ 14 lá: Át đến 10 và bốn lá hoàng gia.",
+   "nature": "method",
+   "tags": [
+    "tarot",
+    "78 lá"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "rws-1909"
+    }
+   ]
+  },
+  {
+   "id": "k06-tarot.an-chinh",
+   "title": "Ẩn chính (Major Arcana)",
+   "summary": "Hai mươi hai lá từ The Fool đến The World, thường được đọc như các chặng lớn của một hành trình đời người.",
+   "nature": "belief",
+   "tags": [
+    "major arcana"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k06-tarot.bo.wands",
+   "title": "Bộ Gậy (Wands)",
+   "summary": "Gắn với nguyên tố Lửa: hành động, đam mê, công việc.",
+   "nature": "belief",
+   "tags": [
+    "minor arcana",
+    "gậy"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k06-tarot.bo.cups",
+   "title": "Bộ Cốc (Cups)",
+   "summary": "Gắn với nguyên tố Nước: cảm xúc, tình cảm, quan hệ.",
+   "nature": "belief",
+   "tags": [
+    "minor arcana",
+    "cốc"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k06-tarot.bo.swords",
+   "title": "Bộ Kiếm (Swords)",
+   "summary": "Gắn với nguyên tố Khí: suy nghĩ, xung đột, sự thật.",
+   "nature": "belief",
+   "tags": [
+    "minor arcana",
+    "kiếm"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k06-tarot.bo.pentacles",
+   "title": "Bộ Tiền (Pentacles)",
+   "summary": "Gắn với nguyên tố Đất: tiền bạc, vật chất, sức bền.",
+   "nature": "belief",
+   "tags": [
+    "minor arcana",
+    "tiền"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k06-tarot.la-hoang-gia",
+   "title": "Lá hoàng gia",
+   "summary": "Page (Tiểu Đồng), Knight (Hiệp Sĩ), Queen (Nữ Hoàng), King (Vua): thường đọc như người, vai trò hoặc mức trưởng thành của năng lượng bộ đó.",
+   "nature": "belief",
+   "tags": [
+    "court cards"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k06-tarot.xuoi-nguoc",
+   "title": "Lá xuôi và lá ngược",
+   "summary": "Nhiều người đọc lá ngược là năng lượng bị chặn, đảo chiều hoặc hướng vào trong; một số người không dùng lá ngược. KOTES ghi cả hai nghĩa.",
+   "nature": "method",
+   "tags": [
+    "lá ngược"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k06-tarot.trai-bai",
+   "title": "Các kiểu trải bài",
+   "summary": "Một lá cho thông điệp nhanh, ba lá cho dòng thời gian hoặc quan hệ, bốn lá chọn hướng, Celtic Cross mười lá cho tổng quan.",
+   "nature": "method",
+   "tags": [
+    "trải bài",
+    "spread"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "data": [
+    {
+     "id": "one",
+     "name": "Một lá",
+     "positions": [
+      "Thông điệp"
+     ]
+    },
+    {
+     "id": "three",
+     "name": "Ba lá theo thời gian",
+     "positions": [
+      "Quá khứ",
+      "Hiện tại",
+      "Xu hướng tới"
+     ]
+    },
+    {
+     "id": "love",
+     "name": "Ba lá tình cảm",
+     "positions": [
+      "Bạn",
+      "Người kia",
+      "Mối quan hệ"
+     ]
+    },
+    {
+     "id": "choice",
+     "name": "Chọn giữa hai hướng",
+     "positions": [
+      "Hiện trạng",
+      "Hướng A",
+      "Hướng B",
+      "Lời khuyên"
+     ]
+    },
+    {
+     "id": "celtic",
+     "name": "Celtic Cross",
+     "positions": [
+      "Hiện tại",
+      "Thử thách",
+      "Gốc rễ",
+      "Quá khứ gần",
+      "Mục tiêu",
+      "Tương lai gần",
+      "Bản thân",
+      "Môi trường",
+      "Hy vọng và nỗi sợ",
+      "Kết quả có thể"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k06-tarot.to-hop",
+   "title": "Đọc tổ hợp lá",
+   "summary": "Khi nhiều lá cùng bộ xuất hiện, chủ đề của bộ đó nổi lên; nhiều Ẩn chính thường được hiểu là việc lớn; nhiều lá hoàng gia gợi tới nhiều người liên quan.",
+   "nature": "belief",
+   "tags": [
+    "tổ hợp"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k06-tarot.ban-quyen",
+   "title": "Hình ảnh và nội dung",
+   "summary": "Ý nghĩa ngắn trong KOTES do KOTES tự viết; KOTES không dùng hình lá bài. Muốn thêm hình cần bộ tranh đã hết bản quyền hoặc có giấy phép.",
+   "nature": "method",
+   "tags": [
+    "bản quyền"
+   ],
+   "authored": "compiled",
+   "sources": []
+  }
+ ]
+}

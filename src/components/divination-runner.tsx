@@ -39,6 +39,7 @@ export function DivinationRunner({
     aiText: string | null;
   } | null>(null);
   const [aiBusy, setAiBusy] = useState(false);
+  const [offline, setOffline] = useState(false);
 
   async function run(fd: FormData) {
     setBusy(true);
@@ -48,6 +49,7 @@ export function DivinationRunner({
       const json = await res.json();
       if (!res.ok) throw new Error(json.details?.[0]?.message ?? json.error);
       setResult(json);
+      setOffline(false);
       requestAnimationFrame(() =>
         document.getElementById("ket-qua")?.scrollIntoView({ behavior: "smooth" }),
       );
@@ -71,6 +73,7 @@ export function DivinationRunner({
       const json = await res.json();
       if (!res.ok) throw new Error(json.error);
       setResult({ ...result, aiText: json.aiText });
+      setOffline(Boolean(json.offline));
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -250,11 +253,11 @@ export function DivinationRunner({
             <section className="rounded-xl bg-kim-soft p-5">
               <h3 className="mb-2 flex items-center gap-1.5 font-bold">
                 <Sparkles className="size-4 text-kim" aria-hidden />
-                {t.divination.interpretation}
+                {offline ? t.divination.interpretationOffline : t.divination.interpretation}
               </h3>
               <p className="text-[15px] leading-relaxed whitespace-pre-wrap">{result.aiText}</p>
             </section>
-          ) : ai && !needsAi ? (
+          ) : !needsAi ? (
             <button
               type="button"
               onClick={explain}
@@ -262,7 +265,11 @@ export function DivinationRunner({
               className="inline-flex items-center gap-1.5 rounded-lg border border-line px-4 py-2 text-sm font-medium hover:border-ink/40 disabled:opacity-50"
             >
               <Sparkles className="size-4 text-kim" aria-hidden />
-              {aiBusy ? t.divination.interpreting : t.divination.interpretAi}
+              {aiBusy
+                ? t.divination.interpreting
+                : ai
+                  ? t.divination.interpretAi
+                  : t.divination.interpretOffline}
             </button>
           ) : null}
           {system.mode === "draw" ? (

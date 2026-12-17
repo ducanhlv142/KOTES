@@ -1,0 +1,850 @@
+{
+ "format": "kotes-knowledge-pack",
+ "schemaVersion": 1,
+ "id": "k01-lich-phap",
+ "version": "1.0.0",
+ "domain": "K01",
+ "title": "Lịch pháp Việt Nam",
+ "description": "Âm dương lịch Việt Nam (UTC+7), Can Chi, ngũ hành, nạp âm, 24 tiết khí, tháng nhuận và ngày nghỉ lễ theo pháp luật. Bảng ở đây được test đối chiếu với code tính lịch.",
+ "language": "vi",
+ "license": "Dữ liệu KOTES; văn bản luật thuộc phạm vi công cộng",
+ "sources": [
+  {
+   "id": "kotes-bien-soan",
+   "title": "Nội dung KOTES biên soạn",
+   "author": "KOTES",
+   "year": 2026,
+   "license": "compiled-kotes",
+   "kind": "compiled",
+   "note": "Viết bằng lời của KOTES, tổng hợp từ hiểu biết phổ thông; không chép văn bản có bản quyền. Cần người có chuyên môn rà soát trước khi dùng làm tài liệu tham khảo chính thức."
+  },
+  {
+   "id": "ho-ngoc-duc",
+   "title": "Thuật toán tính âm lịch Việt Nam",
+   "author": "Hồ Ngọc Đức",
+   "url": "https://www.informatik.uni-leipzig.de/~duc/amlich/",
+   "license": "reference",
+   "kind": "reference",
+   "note": "KOTES cài đặt lại thuật toán trong packages/core/src/lunar; không chép mã nguồn."
+  },
+  {
+   "id": "blld-2019",
+   "title": "Bộ luật Lao động, Luật số 45/2019/QH14",
+   "publisher": "Quốc hội",
+   "year": 2019,
+   "license": "law",
+   "kind": "law",
+   "note": "Thông qua ngày 20/11/2019, hiệu lực từ 01/01/2021. Văn bản quy phạm pháp luật không thuộc đối tượng bảo hộ quyền tác giả."
+  },
+  {
+   "id": "luat-sua-doi-2026",
+   "title": "Luật sửa đổi, bổ sung một số điều của Bộ luật Lao động và các luật liên quan (thông qua ngày 21/11/2026)",
+   "publisher": "Bộ Tư pháp (tin bài)",
+   "year": 2026,
+   "url": "https://moj.gov.vn/portal/tin-tuc/chi-tiet/bo-sung-2-ngay-nghi-uoc-huong-nguyen-luong-toy2w9952f.html",
+   "license": "law",
+   "kind": "official",
+   "note": "Theo tin của Bộ Tư pháp: bổ sung ngày 27/7 và 24/11 là ngày nghỉ lễ hưởng nguyên lương, hiệu lực từ 01/3/2027. Cần đối chiếu số hiệu và nguyên văn khi Công báo đăng."
+  }
+ ],
+ "tables": {
+  "thien-can": [
+   {
+    "name": "Giáp",
+    "element": "Mộc",
+    "polarity": "dương"
+   },
+   {
+    "name": "Ất",
+    "element": "Mộc",
+    "polarity": "âm"
+   },
+   {
+    "name": "Bính",
+    "element": "Hỏa",
+    "polarity": "dương"
+   },
+   {
+    "name": "Đinh",
+    "element": "Hỏa",
+    "polarity": "âm"
+   },
+   {
+    "name": "Mậu",
+    "element": "Thổ",
+    "polarity": "dương"
+   },
+   {
+    "name": "Kỷ",
+    "element": "Thổ",
+    "polarity": "âm"
+   },
+   {
+    "name": "Canh",
+    "element": "Kim",
+    "polarity": "dương"
+   },
+   {
+    "name": "Tân",
+    "element": "Kim",
+    "polarity": "âm"
+   },
+   {
+    "name": "Nhâm",
+    "element": "Thủy",
+    "polarity": "dương"
+   },
+   {
+    "name": "Quý",
+    "element": "Thủy",
+    "polarity": "âm"
+   }
+  ],
+  "dia-chi": [
+   {
+    "name": "Tý",
+    "element": "Thủy",
+    "polarity": "dương",
+    "animal": "Chuột"
+   },
+   {
+    "name": "Sửu",
+    "element": "Thổ",
+    "polarity": "âm",
+    "animal": "Trâu"
+   },
+   {
+    "name": "Dần",
+    "element": "Mộc",
+    "polarity": "dương",
+    "animal": "Hổ"
+   },
+   {
+    "name": "Mão",
+    "element": "Mộc",
+    "polarity": "âm",
+    "animal": "Mèo"
+   },
+   {
+    "name": "Thìn",
+    "element": "Thổ",
+    "polarity": "dương",
+    "animal": "Rồng"
+   },
+   {
+    "name": "Tỵ",
+    "element": "Hỏa",
+    "polarity": "âm",
+    "animal": "Rắn"
+   },
+   {
+    "name": "Ngọ",
+    "element": "Hỏa",
+    "polarity": "dương",
+    "animal": "Ngựa"
+   },
+   {
+    "name": "Mùi",
+    "element": "Thổ",
+    "polarity": "âm",
+    "animal": "Dê"
+   },
+   {
+    "name": "Thân",
+    "element": "Kim",
+    "polarity": "dương",
+    "animal": "Khỉ"
+   },
+   {
+    "name": "Dậu",
+    "element": "Kim",
+    "polarity": "âm",
+    "animal": "Gà"
+   },
+   {
+    "name": "Tuất",
+    "element": "Thổ",
+    "polarity": "dương",
+    "animal": "Chó"
+   },
+   {
+    "name": "Hợi",
+    "element": "Thủy",
+    "polarity": "âm",
+    "animal": "Lợn"
+   }
+  ],
+  "nap-am": [
+   {
+    "pair": [
+     "Giáp Tý",
+     "Ất Sửu"
+    ],
+    "name": "Hải Trung Kim",
+    "element": "Kim",
+    "gloss": "vàng trong biển"
+   },
+   {
+    "pair": [
+     "Bính Dần",
+     "Đinh Mão"
+    ],
+    "name": "Lư Trung Hỏa",
+    "element": "Hỏa",
+    "gloss": "lửa trong lò"
+   },
+   {
+    "pair": [
+     "Mậu Thìn",
+     "Kỷ Tỵ"
+    ],
+    "name": "Đại Lâm Mộc",
+    "element": "Mộc",
+    "gloss": "gỗ rừng lớn"
+   },
+   {
+    "pair": [
+     "Canh Ngọ",
+     "Tân Mùi"
+    ],
+    "name": "Lộ Bàng Thổ",
+    "element": "Thổ",
+    "gloss": "đất ven đường"
+   },
+   {
+    "pair": [
+     "Nhâm Thân",
+     "Quý Dậu"
+    ],
+    "name": "Kiếm Phong Kim",
+    "element": "Kim",
+    "gloss": "vàng mũi kiếm"
+   },
+   {
+    "pair": [
+     "Giáp Tuất",
+     "Ất Hợi"
+    ],
+    "name": "Sơn Đầu Hỏa",
+    "element": "Hỏa",
+    "gloss": "lửa đỉnh núi"
+   },
+   {
+    "pair": [
+     "Bính Tý",
+     "Đinh Sửu"
+    ],
+    "name": "Giản Hạ Thủy",
+    "element": "Thủy",
+    "gloss": "nước khe suối"
+   },
+   {
+    "pair": [
+     "Mậu Dần",
+     "Kỷ Mão"
+    ],
+    "name": "Thành Đầu Thổ",
+    "element": "Thổ",
+    "gloss": "đất trên thành"
+   },
+   {
+    "pair": [
+     "Canh Thìn",
+     "Tân Tỵ"
+    ],
+    "name": "Bạch Lạp Kim",
+    "element": "Kim",
+    "gloss": "vàng chân đèn (sáp trắng)"
+   },
+   {
+    "pair": [
+     "Nhâm Ngọ",
+     "Quý Mùi"
+    ],
+    "name": "Dương Liễu Mộc",
+    "element": "Mộc",
+    "gloss": "gỗ cây dương liễu"
+   },
+   {
+    "pair": [
+     "Giáp Thân",
+     "Ất Dậu"
+    ],
+    "name": "Tuyền Trung Thủy",
+    "element": "Thủy",
+    "gloss": "nước trong giếng"
+   },
+   {
+    "pair": [
+     "Bính Tuất",
+     "Đinh Hợi"
+    ],
+    "name": "Ốc Thượng Thổ",
+    "element": "Thổ",
+    "gloss": "đất trên mái nhà"
+   },
+   {
+    "pair": [
+     "Mậu Tý",
+     "Kỷ Sửu"
+    ],
+    "name": "Tích Lịch Hỏa",
+    "element": "Hỏa",
+    "gloss": "lửa sấm sét"
+   },
+   {
+    "pair": [
+     "Canh Dần",
+     "Tân Mão"
+    ],
+    "name": "Tùng Bách Mộc",
+    "element": "Mộc",
+    "gloss": "gỗ tùng bách"
+   },
+   {
+    "pair": [
+     "Nhâm Thìn",
+     "Quý Tỵ"
+    ],
+    "name": "Trường Lưu Thủy",
+    "element": "Thủy",
+    "gloss": "nước chảy dài"
+   },
+   {
+    "pair": [
+     "Giáp Ngọ",
+     "Ất Mùi"
+    ],
+    "name": "Sa Trung Kim",
+    "element": "Kim",
+    "gloss": "vàng trong cát"
+   },
+   {
+    "pair": [
+     "Bính Thân",
+     "Đinh Dậu"
+    ],
+    "name": "Sơn Hạ Hỏa",
+    "element": "Hỏa",
+    "gloss": "lửa dưới núi"
+   },
+   {
+    "pair": [
+     "Mậu Tuất",
+     "Kỷ Hợi"
+    ],
+    "name": "Bình Địa Mộc",
+    "element": "Mộc",
+    "gloss": "gỗ đồng bằng"
+   },
+   {
+    "pair": [
+     "Canh Tý",
+     "Tân Sửu"
+    ],
+    "name": "Bích Thượng Thổ",
+    "element": "Thổ",
+    "gloss": "đất trên vách"
+   },
+   {
+    "pair": [
+     "Nhâm Dần",
+     "Quý Mão"
+    ],
+    "name": "Kim Bạch Kim",
+    "element": "Kim",
+    "gloss": "vàng thếp"
+   },
+   {
+    "pair": [
+     "Giáp Thìn",
+     "Ất Tỵ"
+    ],
+    "name": "Phú Đăng Hỏa",
+    "element": "Hỏa",
+    "gloss": "lửa ngọn đèn"
+   },
+   {
+    "pair": [
+     "Bính Ngọ",
+     "Đinh Mùi"
+    ],
+    "name": "Thiên Hà Thủy",
+    "element": "Thủy",
+    "gloss": "nước sông trời (mưa)"
+   },
+   {
+    "pair": [
+     "Mậu Thân",
+     "Kỷ Dậu"
+    ],
+    "name": "Đại Trạch Thổ",
+    "element": "Thổ",
+    "gloss": "đất đầm lớn"
+   },
+   {
+    "pair": [
+     "Canh Tuất",
+     "Tân Hợi"
+    ],
+    "name": "Thoa Xuyến Kim",
+    "element": "Kim",
+    "gloss": "vàng trang sức (thoa xuyến)"
+   },
+   {
+    "pair": [
+     "Nhâm Tý",
+     "Quý Sửu"
+    ],
+    "name": "Tang Đố Mộc",
+    "element": "Mộc",
+    "gloss": "gỗ cây dâu"
+   },
+   {
+    "pair": [
+     "Giáp Dần",
+     "Ất Mão"
+    ],
+    "name": "Đại Khê Thủy",
+    "element": "Thủy",
+    "gloss": "nước khe lớn"
+   },
+   {
+    "pair": [
+     "Bính Thìn",
+     "Đinh Tỵ"
+    ],
+    "name": "Sa Trung Thổ",
+    "element": "Thổ",
+    "gloss": "đất trong cát"
+   },
+   {
+    "pair": [
+     "Mậu Ngọ",
+     "Kỷ Mùi"
+    ],
+    "name": "Thiên Thượng Hỏa",
+    "element": "Hỏa",
+    "gloss": "lửa trên trời"
+   },
+   {
+    "pair": [
+     "Canh Thân",
+     "Tân Dậu"
+    ],
+    "name": "Thạch Lựu Mộc",
+    "element": "Mộc",
+    "gloss": "gỗ cây lựu"
+   },
+   {
+    "pair": [
+     "Nhâm Tuất",
+     "Quý Hợi"
+    ],
+    "name": "Đại Hải Thủy",
+    "element": "Thủy",
+    "gloss": "nước biển lớn"
+   }
+  ],
+  "tiet-khi": [
+   {
+    "name": "Xuân phân",
+    "longitude": 0,
+    "approxDate": "20–21/3",
+    "kind": "trung khí"
+   },
+   {
+    "name": "Thanh minh",
+    "longitude": 15,
+    "approxDate": "4–5/4",
+    "kind": "tiết khí"
+   },
+   {
+    "name": "Cốc vũ",
+    "longitude": 30,
+    "approxDate": "20–21/4",
+    "kind": "trung khí"
+   },
+   {
+    "name": "Lập hạ",
+    "longitude": 45,
+    "approxDate": "5–6/5",
+    "kind": "tiết khí"
+   },
+   {
+    "name": "Tiểu mãn",
+    "longitude": 60,
+    "approxDate": "21–22/5",
+    "kind": "trung khí"
+   },
+   {
+    "name": "Mang chủng",
+    "longitude": 75,
+    "approxDate": "5–6/6",
+    "kind": "tiết khí"
+   },
+   {
+    "name": "Hạ chí",
+    "longitude": 90,
+    "approxDate": "21–22/6",
+    "kind": "trung khí"
+   },
+   {
+    "name": "Tiểu thử",
+    "longitude": 105,
+    "approxDate": "7–8/7",
+    "kind": "tiết khí"
+   },
+   {
+    "name": "Đại thử",
+    "longitude": 120,
+    "approxDate": "22–23/7",
+    "kind": "trung khí"
+   },
+   {
+    "name": "Lập thu",
+    "longitude": 135,
+    "approxDate": "7–8/8",
+    "kind": "tiết khí"
+   },
+   {
+    "name": "Xử thử",
+    "longitude": 150,
+    "approxDate": "23–24/8",
+    "kind": "trung khí"
+   },
+   {
+    "name": "Bạch lộ",
+    "longitude": 165,
+    "approxDate": "7–8/9",
+    "kind": "tiết khí"
+   },
+   {
+    "name": "Thu phân",
+    "longitude": 180,
+    "approxDate": "22–23/9",
+    "kind": "trung khí"
+   },
+   {
+    "name": "Hàn lộ",
+    "longitude": 195,
+    "approxDate": "8–9/10",
+    "kind": "tiết khí"
+   },
+   {
+    "name": "Sương giáng",
+    "longitude": 210,
+    "approxDate": "23–24/10",
+    "kind": "trung khí"
+   },
+   {
+    "name": "Lập đông",
+    "longitude": 225,
+    "approxDate": "7–8/11",
+    "kind": "tiết khí"
+   },
+   {
+    "name": "Tiểu tuyết",
+    "longitude": 240,
+    "approxDate": "22–23/11",
+    "kind": "trung khí"
+   },
+   {
+    "name": "Đại tuyết",
+    "longitude": 255,
+    "approxDate": "7–8/12",
+    "kind": "tiết khí"
+   },
+   {
+    "name": "Đông chí",
+    "longitude": 270,
+    "approxDate": "21–22/12",
+    "kind": "trung khí"
+   },
+   {
+    "name": "Tiểu hàn",
+    "longitude": 285,
+    "approxDate": "5–6/1",
+    "kind": "tiết khí"
+   },
+   {
+    "name": "Đại hàn",
+    "longitude": 300,
+    "approxDate": "20–21/1",
+    "kind": "trung khí"
+   },
+   {
+    "name": "Lập xuân",
+    "longitude": 315,
+    "approxDate": "4–5/2",
+    "kind": "tiết khí"
+   },
+   {
+    "name": "Vũ thủy",
+    "longitude": 330,
+    "approxDate": "19–20/2",
+    "kind": "trung khí"
+   },
+   {
+    "name": "Kinh trập",
+    "longitude": 345,
+    "approxDate": "5–6/3",
+    "kind": "tiết khí"
+   }
+  ],
+  "nghi-le-luat": [
+   {
+    "key": "tet-duong-lich",
+    "name": "Tết Dương lịch",
+    "calendar": "solar",
+    "date": "01/01",
+    "days": 1,
+    "locator": "Điều 112 khoản 1 điểm a",
+    "fromYear": 2021
+   },
+   {
+    "key": "tet-nguyen-dan",
+    "name": "Tết Âm lịch",
+    "calendar": "lunar",
+    "date": "quanh mùng 1 tháng Giêng",
+    "days": 5,
+    "locator": "Điều 112 khoản 1 điểm b",
+    "fromYear": 2021,
+    "note": "Thủ tướng quyết định cụ thể ngày nghỉ hằng năm (khoản 3)."
+   },
+   {
+    "key": "giai-phong-mien-nam",
+    "name": "Ngày Chiến thắng",
+    "calendar": "solar",
+    "date": "30/04",
+    "days": 1,
+    "locator": "Điều 112 khoản 1 điểm c",
+    "fromYear": 2021
+   },
+   {
+    "key": "quoc-te-lao-dong",
+    "name": "Ngày Quốc tế lao động",
+    "calendar": "solar",
+    "date": "01/05",
+    "days": 1,
+    "locator": "Điều 112 khoản 1 điểm d",
+    "fromYear": 2021
+   },
+   {
+    "key": "quoc-khanh",
+    "name": "Quốc khánh",
+    "calendar": "solar",
+    "date": "02/09 và 01 ngày liền kề trước hoặc sau",
+    "days": 2,
+    "locator": "Điều 112 khoản 1 điểm đ",
+    "fromYear": 2021
+   },
+   {
+    "key": "gio-to-hung-vuong",
+    "name": "Ngày Giỗ Tổ Hùng Vương",
+    "calendar": "lunar",
+    "date": "10/03 âm lịch",
+    "days": 1,
+    "locator": "Điều 112 khoản 1 điểm e",
+    "fromYear": 2021
+   },
+   {
+    "key": "thuong-binh-liet-si",
+    "name": "Ngày Tổ quốc tri ân – Ngày Thương binh, liệt sĩ",
+    "calendar": "solar",
+    "date": "27/07",
+    "days": 1,
+    "source": "luat-sua-doi-2026",
+    "fromYear": 2027
+   },
+   {
+    "key": "van-hoa-viet-nam",
+    "name": "Ngày Văn hóa Việt Nam",
+    "calendar": "solar",
+    "date": "24/11",
+    "days": 1,
+    "source": "luat-sua-doi-2026",
+    "fromYear": 2027
+   }
+  ],
+  "tuong-sinh": {
+   "Mộc": "Hỏa",
+   "Hỏa": "Thổ",
+   "Thổ": "Kim",
+   "Kim": "Thủy",
+   "Thủy": "Mộc"
+  },
+  "tuong-khac": {
+   "Mộc": "Thổ",
+   "Thổ": "Thủy",
+   "Thủy": "Hỏa",
+   "Hỏa": "Kim",
+   "Kim": "Mộc"
+  }
+ },
+ "entries": [
+  {
+   "id": "k01-lich-phap.am-lich-viet-nam",
+   "title": "Âm lịch Việt Nam",
+   "summary": "Âm dương lịch: tháng bắt đầu từ ngày Sóc (trăng non), năm có 12 hoặc 13 tháng để khớp mùa. Ngày tháng tính bằng thiên văn theo giờ Việt Nam.",
+   "nature": "computed",
+   "tags": [
+    "âm lịch",
+    "sóc",
+    "lịch pháp"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "ho-ngoc-duc"
+    }
+   ],
+   "body": "Mỗi tháng âm bắt đầu vào ngày có điểm Sóc (Mặt Trăng ở giữa Trái Đất và Mặt Trời). Tháng 11 âm luôn chứa ngày Đông chí. Năm âm có 12 tháng, hoặc 13 tháng khi giữa hai tháng 11 có 13 lần Sóc; khi đó tháng đầu tiên không chứa trung khí nào là tháng nhuận. KOTES tính toàn bộ bằng code (packages/core/src/lunar), có test hồi quy với các mốc đã biết."
+  },
+  {
+   "id": "k01-lich-phap.mui-gio-utc7",
+   "title": "Âm lịch Việt Nam tính theo UTC+7",
+   "summary": "Lịch Việt Nam lấy kinh tuyến 105° Đông (UTC+7), nên đôi khi lệch một ngày đầu tháng hoặc lệch cả Tết so với lịch Trung Quốc (UTC+8).",
+   "nature": "computed",
+   "tags": [
+    "múi giờ",
+    "utc+7",
+    "tết lệch"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "ho-ngoc-duc"
+    }
+   ],
+   "body": "Thời điểm Sóc rơi sát nửa đêm thì ở UTC+7 và UTC+8 có thể khác ngày, kéo theo ngày mùng 1 khác nhau. Ví dụ hay được nhắc: miền Bắc dùng UTC+7 từ năm 1968 nên ăn Tết Mậu Thân ngày 29/1/1968, sớm hơn miền Nam (khi đó còn theo UTC+8) một ngày. Ngày âm trước năm 1968 có thể khác nhau tùy lịch đang dùng ở từng miền; KOTES dùng UTC+7 cho mọi năm."
+  },
+  {
+   "id": "k01-lich-phap.thang-nhuan",
+   "title": "Tháng nhuận",
+   "summary": "Năm âm có 13 tháng thì tháng đầu tiên sau tháng 11 năm trước không chứa trung khí là tháng nhuận, mang số của tháng liền trước.",
+   "nature": "computed",
+   "tags": [
+    "nhuận",
+    "trung khí"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "ho-ngoc-duc"
+    }
+   ],
+   "body": "Trung khí là 12 tiết khí có kinh độ Mặt Trời chia hết cho 30°. Một tháng âm thường chứa một trung khí; tháng không có trung khí được đặt là tháng nhuận. Ngày giỗ người mất trong tháng nhuận được cúng theo tập quán từng nhà (tháng thường, tháng nhuận nếu có, hoặc cả hai); KOTES để người dùng chọn."
+  },
+  {
+   "id": "k01-lich-phap.can-chi",
+   "title": "Thiên Can, Địa Chi và hoa giáp",
+   "summary": "Mười Can ghép với mười hai Chi thành chu kỳ 60 (lục thập hoa giáp), dùng để gọi tên năm, tháng, ngày, giờ.",
+   "nature": "computed",
+   "tags": [
+    "can chi",
+    "hoa giáp",
+    "thiên can",
+    "địa chi"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Can và Chi cùng tiến một bước mỗi đơn vị nên chỉ ghép Can dương với Chi dương, Can âm với Chi âm, ra 60 cặp. Can Chi năm đổi vào Tết (theo lịch dân dụng Việt Nam) hoặc vào Lập xuân (trong Bát tự). Can Chi ngày nối tiếp liên tục, không phụ thuộc tháng. Đây là cách đánh số, không mang nghĩa tốt xấu tự thân."
+  },
+  {
+   "id": "k01-lich-phap.ngu-hanh",
+   "title": "Ngũ hành sinh khắc",
+   "summary": "Năm hành Kim, Mộc, Thủy, Hỏa, Thổ với vòng tương sinh (Mộc sinh Hỏa, Hỏa sinh Thổ, Thổ sinh Kim, Kim sinh Thủy, Thủy sinh Mộc) và tương khắc (Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim, Kim khắc Mộc).",
+   "nature": "belief",
+   "tags": [
+    "ngũ hành",
+    "tương sinh",
+    "tương khắc"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Ngũ hành là hệ quan niệm triết học phương Đông dùng để phân loại và giải thích quan hệ giữa sự vật; không phải lý thuyết khoa học hiện đại. Trong KOTES, ngũ hành chỉ được dùng ở các mục huyền học và xem tuổi."
+  },
+  {
+   "id": "k01-lich-phap.nap-am",
+   "title": "Nạp âm lục thập hoa giáp",
+   "summary": "Mỗi hai năm liền nhau trong chu kỳ 60 có chung một 'mệnh' nạp âm như Hải Trung Kim, Lư Trung Hỏa… Đây là quan niệm dân gian, dùng khi xem tuổi.",
+   "nature": "belief",
+   "tags": [
+    "nạp âm",
+    "mệnh",
+    "xem tuổi"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "data": {
+    "note": "Xem bảng nap-am"
+   }
+  },
+  {
+   "id": "k01-lich-phap.tiet-khi",
+   "title": "24 tiết khí",
+   "summary": "Năm thời tiết chia 24 phần theo kinh độ Mặt Trời, mỗi phần 15°. Đây là số liệu thiên văn; ngày dương gần như cố định, ngày âm thì thay đổi.",
+   "nature": "computed",
+   "tags": [
+    "tiết khí",
+    "thời tiết",
+    "nông lịch"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Tiết khí xen kẽ tiết (kinh độ lẻ 15°) và trung khí (chia hết 30°). Lập xuân ở 315°, Xuân phân 0°, Hạ chí 90°, Thu phân 180°, Đông chí 270°. Tên tiết khí gốc từ vùng Hoàng Hà nên khí hậu thực tế ở Việt Nam, nhất là miền Nam, có thể không khớp tên gọi."
+  },
+  {
+   "id": "k01-lich-phap.phan-biet",
+   "title": "Phân biệt số liệu lịch pháp và tín ngưỡng",
+   "summary": "Ngày âm, tiết khí, Can Chi là kết quả tính toán; ngày tốt xấu, giờ hoàng đạo, sao hạn là quan niệm tín ngưỡng, các sách có thể khác nhau.",
+   "nature": "method",
+   "tags": [
+    "phương pháp",
+    "nguồn"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "KOTES tách hai loại: phần tính toán có test đối chiếu và có thể kiểm chứng; phần quan niệm được ghi rõ là quan niệm, nêu trường phái khi có khác biệt, không đưa ra kết luận chắc chắn về sức khỏe, tai nạn, tử vong hay tiền bạc."
+  },
+  {
+   "id": "k01-lich-phap.nghi-le-luat",
+   "title": "Ngày nghỉ lễ, Tết theo pháp luật",
+   "summary": "Người lao động được nghỉ hưởng nguyên lương 11 ngày lễ, Tết mỗi năm theo Điều 112 Bộ luật Lao động 2019; từ 01/3/2027 bổ sung ngày 27/7 và 24/11.",
+   "nature": "legal",
+   "tags": [
+    "nghỉ lễ",
+    "luật lao động",
+    "ngày lễ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "blld-2019",
+     "locator": "Điều 112"
+    },
+    {
+     "ref": "luat-sua-doi-2026"
+    }
+   ],
+   "body": "Điều 112 khoản 1: Tết Dương lịch 01 ngày (01/01); Tết Âm lịch 05 ngày; Ngày Chiến thắng 01 ngày (30/4); Ngày Quốc tế lao động 01 ngày (01/5); Quốc khánh 02 ngày (02/9 và 01 ngày liền kề trước hoặc sau); Giỗ Tổ Hùng Vương 01 ngày (10/3 âm lịch). Khoản 3 giao Thủ tướng quyết định cụ thể ngày nghỉ Tết Âm lịch và Quốc khánh hằng năm. Theo luật sửa đổi thông qua ngày 21/11/2026 (hiệu lực 01/3/2027), bổ sung Ngày Tổ quốc tri ân – Ngày Thương binh, liệt sĩ (27/7) và Ngày Văn hóa Việt Nam (24/11). Lao động nước ngoài còn được nghỉ thêm 01 ngày Tết cổ truyền dân tộc và 01 ngày Quốc khánh của nước họ (khoản 2)."
+  },
+  {
+   "id": "k01-lich-phap.nghi-bu",
+   "title": "Nghỉ bù khi trùng ngày nghỉ hằng tuần",
+   "summary": "Nếu ngày nghỉ hằng tuần trùng ngày lễ, Tết thì người lao động được nghỉ bù vào ngày làm việc kế tiếp.",
+   "nature": "legal",
+   "tags": [
+    "nghỉ bù"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "blld-2019",
+     "locator": "Điều 111 khoản 3"
+    }
+   ]
+  }
+ ]
+}

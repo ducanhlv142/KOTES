@@ -11,7 +11,8 @@ export type AIFeature =
 /** Kiểm tra AI đã cấu hình, người dùng chưa tắt AI, còn lượt; trả provider để dùng. */
 export async function guardAI(userId: string): Promise<AIProvider> {
   const provider = getProvider();
-  if (!provider) throw new HttpError(503, "Máy chủ chưa cấu hình AI (ANTHROPIC_API_KEY).");
+  if (!provider)
+    throw new HttpError(503, "Máy chủ chưa cấu hình AI (ANTHROPIC_API_KEY hoặc mô hình cục bộ).");
   const user = await db.user.findUnique({ where: { id: userId }, select: { aiEnabled: true } });
   if (!user?.aiEnabled) throw new HttpError(403, "Bạn đã tắt AI trong Cài đặt.");
   const now = Date.now();

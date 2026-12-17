@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { AIProvider, AIRequest, AIResponse } from "./provider";
 import { parseEventText } from "./parse";
+import path from "node:path";
 import { runChat, runTool, type ChatDeps } from "./chat";
+import { loadKnowledgeBase } from "@/modules/knowledge/loader";
 import { quotaExceeded } from "./limits";
 import { buildAgenda } from "@/modules/events/agenda";
 
@@ -111,7 +113,21 @@ describe("chat", () => {
         to,
       ),
     events: async () => [],
+    knowledge: async () =>
+      (await loadKnowledgeBase([path.join(process.cwd(), "knowledge-packs")])).kb,
   };
+
+  it("tra tri thức có nguồn", async () => {
+    const out = await runTool("search_knowledge", { query: "nghỉ lễ theo luật" }, deps);
+    expect(out).toMatch(/k01-lich-phap\.nghi-le-luat/);
+    expect(out).toMatch(/Nguồn: .*45\/2019\/QH14/);
+    const kieu = await runTool(
+      "search_knowledge",
+      { query: "chữ tâm kia mới bằng ba chữ tài", kind: "line" },
+      deps,
+    );
+    expect(kieu).toMatch(/toan-van:3252/);
+  });
 
   it("đổi ngày bằng core, không để AI tự tính", async () => {
     expect(

@@ -1,0 +1,421 @@
+{
+ "format": "kotes-knowledge-pack",
+ "schemaVersion": 1,
+ "id": "k02-phong-tuc",
+ "version": "1.0.0",
+ "domain": "K02",
+ "title": "Văn hóa và phong tục Việt Nam",
+ "description": "Phong tục lễ Tết, giỗ chạp, thờ cúng tổ tiên, cưới hỏi, tang lễ, lễ hội, xưng hô và gia phả. Mỗi mục ghi vùng miền và biến thể; đây là tập quán tham khảo, không phải quy định bắt buộc.",
+ "language": "vi",
+ "license": "Nội dung KOTES biên soạn",
+ "sources": [
+  {
+   "id": "kotes-bien-soan",
+   "title": "Nội dung KOTES biên soạn",
+   "author": "KOTES",
+   "year": 2026,
+   "license": "compiled-kotes",
+   "kind": "compiled",
+   "note": "Viết bằng lời của KOTES, tổng hợp từ hiểu biết phổ thông; không chép văn bản có bản quyền. Cần người có chuyên môn rà soát trước khi dùng làm tài liệu tham khảo chính thức."
+  }
+ ],
+ "entries": [
+  {
+   "id": "k02-phong-tuc.tet-nguyen-dan",
+   "title": "Tết Nguyên Đán",
+   "summary": "Tết lớn nhất năm, từ cuối tháng Chạp đến mùng 3 tháng Giêng âm lịch (nhiều nơi kéo dài hơn): dọn nhà, tảo mộ, cúng tất niên, đón giao thừa, chúc Tết, mừng tuổi.",
+   "nature": "custom",
+   "tags": [
+    "tết",
+    "giao thừa",
+    "xông đất",
+    "mừng tuổi"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Các việc thường gặp: tảo mộ và mời ông bà về ăn Tết trong những ngày cuối năm; cúng tất niên; cúng giao thừa ngoài trời và trong nhà lúc chuyển năm; xông đất (người đầu tiên vào nhà sau giao thừa); chúc Tết họ hàng theo thứ tự nội, ngoại, thầy; mừng tuổi trẻ nhỏ và người già; cúng hóa vàng tiễn ông bà, thường mùng 3 đến mùng 7. Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "toan-quoc",
+   "variants": [
+    {
+     "region": "bac",
+     "text": "Bánh chưng vuông, dưa hành, giò; cây đào; mâm ngũ quả hay có chuối xanh, bưởi."
+    },
+    {
+     "region": "trung",
+     "text": "Bánh tét và bánh chưng đều gặp; dưa món, tré, nem chua; nhiều nhà chưng mai hoặc đào."
+    },
+    {
+     "region": "nam",
+     "text": "Bánh tét, thịt kho hột vịt, canh khổ qua; mai vàng; mâm ngũ quả hay chọn mãng cầu, dừa, đu đủ, xoài theo ý 'cầu vừa đủ xài'."
+    }
+   ]
+  },
+  {
+   "id": "k02-phong-tuc.cung-giao-thua",
+   "title": "Cúng giao thừa",
+   "summary": "Lễ đón thời khắc chuyển năm, tiễn vị hành khiển năm cũ và đón vị năm mới theo quan niệm dân gian; thường bày một mâm ngoài trời và một mâm trên bàn thờ.",
+   "nature": "custom",
+   "tags": [
+    "giao thừa",
+    "cúng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "toan-quoc"
+  },
+  {
+   "id": "k02-phong-tuc.thanh-minh",
+   "title": "Tết Thanh Minh và tảo mộ",
+   "summary": "Vào tiết Thanh minh (khoảng 4–5/4 dương lịch), con cháu ra mộ sửa sang, dọn cỏ, thắp hương. Nhiều nơi tảo mộ vào cuối tháng Chạp thay cho Thanh minh.",
+   "nature": "custom",
+   "tags": [
+    "thanh minh",
+    "tảo mộ"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Thanh minh là tiết khí, ngày dương gần như cố định nên ngày âm thay đổi mỗi năm. Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "variants": [
+    {
+     "region": "bac",
+     "text": "Tảo mộ chủ yếu vào tháng Ba âm lịch quanh tiết Thanh minh."
+    },
+    {
+     "region": "nam",
+     "text": "Nhiều gia đình tảo mộ vào khoảng 20–30 tháng Chạp trước Tết."
+    }
+   ]
+  },
+  {
+   "id": "k02-phong-tuc.han-thuc",
+   "title": "Tết Hàn thực",
+   "summary": "Mùng 3 tháng 3 âm lịch, nhiều gia đình miền Bắc làm bánh trôi, bánh chay để cúng.",
+   "nature": "custom",
+   "tags": [
+    "hàn thực",
+    "bánh trôi"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Gốc tích liên quan tới chuyện Giới Tử Thôi bên Trung Hoa; ở Việt Nam nhiều người chỉ biết là ngày làm bánh trôi bánh chay. Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "bac"
+  },
+  {
+   "id": "k02-phong-tuc.doan-ngo",
+   "title": "Tết Đoan Ngọ",
+   "summary": "Mùng 5 tháng 5 âm lịch, quen gọi 'diệt sâu bọ': ăn rượu nếp, hoa quả chua, bánh tro; nhiều nơi hái lá thuốc vào giờ Ngọ.",
+   "nature": "custom",
+   "tags": [
+    "đoan ngọ",
+    "diệt sâu bọ"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "variants": [
+    {
+     "region": "bac",
+     "text": "Rượu nếp, mận, vải, dưa hấu."
+    },
+    {
+     "region": "trung",
+     "text": "Bánh ú tro, chè kê; ở Huế hay cúng thêm ngoài sân."
+    },
+    {
+     "region": "nam",
+     "text": "Bánh ú, trái cây; một số nơi cúng tại miếu làng."
+    }
+   ]
+  },
+  {
+   "id": "k02-phong-tuc.vu-lan",
+   "title": "Lễ Vu Lan và rằm tháng Bảy",
+   "summary": "Rằm tháng 7 âm lịch theo Phật giáo là lễ Vu Lan báo hiếu cha mẹ; dân gian cùng thời điểm cúng 'xá tội vong nhân' (cúng cô hồn).",
+   "nature": "custom",
+   "tags": [
+    "vu lan",
+    "báo hiếu",
+    "cô hồn"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Nhiều chùa có nghi thức bông hồng cài áo: hoa hồng đỏ cho người còn mẹ, hoa trắng cho người đã mất mẹ. Cúng cô hồn thường làm ngoài sân hoặc trước cửa, có cháo, gạo muối, bánh kẹo. Người theo tôn giáo khác hoặc không theo tôn giáo có thể không làm. Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "toan-quoc"
+  },
+  {
+   "id": "k02-phong-tuc.trung-thu",
+   "title": "Tết Trung Thu",
+   "summary": "Rằm tháng 8 âm lịch, ngày của trẻ em: rước đèn ông sao, múa lân, phá cỗ, ăn bánh nướng bánh dẻo, ngắm trăng.",
+   "nature": "custom",
+   "tags": [
+    "trung thu",
+    "rước đèn",
+    "bánh trung thu"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "toan-quoc"
+  },
+  {
+   "id": "k02-phong-tuc.ong-cong-ong-tao",
+   "title": "Ông Công Ông Táo",
+   "summary": "Ngày 23 tháng Chạp tiễn Táo quân về trời báo cáo việc nhà một năm; cúng mũ áo giấy và cá chép.",
+   "nature": "custom",
+   "tags": [
+    "táo quân",
+    "23 tháng chạp",
+    "cá chép"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Gần đây nhiều nơi vận động thả cá đúng chỗ, không ném túi ni lông xuống nước. Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "variants": [
+    {
+     "region": "bac",
+     "text": "Thả cá chép sống ra sông, hồ; cúng ba bộ mũ áo (hai ông một bà)."
+    },
+    {
+     "region": "nam",
+     "text": "Nhiều nhà cúng cá chép giấy, không nhất thiết thả cá sống."
+    }
+   ]
+  },
+  {
+   "id": "k02-phong-tuc.ram-mung-mot",
+   "title": "Thắp hương ngày rằm, mùng một",
+   "summary": "Nhiều gia đình thắp hương, cúng hoa quả trên bàn thờ gia tiên, thần tài, thổ địa vào mùng 1 và ngày 15 âm lịch hằng tháng.",
+   "nature": "custom",
+   "tags": [
+    "rằm",
+    "mùng một"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "toan-quoc"
+  },
+  {
+   "id": "k02-phong-tuc.gio",
+   "title": "Giỗ chạp",
+   "summary": "Ngày giỗ là ngày mất của người thân tính theo âm lịch, con cháu tụ họp cúng và ăn cỗ. Giỗ đầu sau một năm, giỗ hết (mãn tang) sau khoảng hai năm theo tục nhiều nơi.",
+   "nature": "custom",
+   "tags": [
+    "giỗ",
+    "giỗ đầu",
+    "tiên thường"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Nhiều nhà làm lễ tiên thường (cáo giỗ) vào chiều hôm trước, chính giỗ vào ngày mất. Người mất trong tháng nhuận, ngày 30 hay giờ Tý có cách tính khác nhau theo từng nhà; KOTES để người dùng chọn cách cúng cho các năm sau. Chạp họ là dịp cả họ tảo mộ, giỗ chung trong tháng Chạp. Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "toan-quoc",
+   "variants": [
+    {
+     "region": "trung",
+     "text": "Ở nhiều vùng miền Trung, giỗ được coi trọng ngang Tết, con cháu ở xa về đông đủ."
+    },
+    {
+     "region": "nam",
+     "text": "Đám giỗ thường đãi khách cả làng xóm, có khi kéo dài cả ngày."
+    }
+   ]
+  },
+  {
+   "id": "k02-phong-tuc.tho-cung-to-tien",
+   "title": "Thờ cúng tổ tiên",
+   "summary": "Tín ngưỡng phổ biến của người Việt: lập bàn thờ gia tiên, thắp hương ngày lễ Tết, giỗ, rằm, mùng một; báo cáo tổ tiên khi có việc lớn trong nhà.",
+   "nature": "custom",
+   "tags": [
+    "thờ cúng",
+    "bàn thờ",
+    "gia tiên"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Bàn thờ thường đặt nơi trang trọng; cách bày (bát hương, đèn, hoa quả, ảnh) khác nhau theo vùng và theo gia đình. Con trưởng hoặc người được giao giữ việc thờ tự. Người theo Công giáo, Tin Lành có cách tưởng nhớ riêng. Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "toan-quoc"
+  },
+  {
+   "id": "k02-phong-tuc.cuoi-hoi",
+   "title": "Cưới hỏi",
+   "summary": "Thường gồm dạm ngõ (chạm ngõ), ăn hỏi (đính hôn) và lễ cưới (rước dâu); ngày giờ hay được chọn theo tuổi hai người.",
+   "nature": "custom",
+   "tags": [
+    "cưới",
+    "ăn hỏi",
+    "dạm ngõ",
+    "tráp"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Lễ vật ăn hỏi bày trong tráp; số tráp, loại bánh và trầu cau khác nhau theo vùng. Đăng ký kết hôn tại cơ quan nhà nước mới là thủ tục pháp lý; các lễ còn lại là tập quán. Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "toan-quoc",
+   "variants": [
+    {
+     "region": "bac",
+     "text": "Số tráp thường lẻ (5, 7, 9); có lễ xin dâu trước khi rước."
+    },
+    {
+     "region": "nam",
+     "text": "Có lễ lên đèn (thắp đèn cầy long phụng) trong lễ cưới; mâm quả số chẵn ở nhiều nơi."
+    },
+    {
+     "region": "trung",
+     "text": "Lễ vật gọn hơn; nhiều nơi gộp ăn hỏi và cưới."
+    }
+   ]
+  },
+  {
+   "id": "k02-phong-tuc.tang-le",
+   "title": "Tang lễ",
+   "summary": "Các bước thường gặp: khâm liệm, nhập quan, phát tang, viếng, động quan, đưa tang, an táng hoặc hỏa táng; sau đó cúng ba ngày (mở cửa mả), 49 ngày, 100 ngày, giỗ đầu và giỗ hết.",
+   "nature": "custom",
+   "tags": [
+    "tang lễ",
+    "49 ngày",
+    "100 ngày",
+    "mãn tang"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Nghi thức khác nhau rõ giữa các tôn giáo và vùng miền; tục để tang (khăn trắng, khăn sô) theo vai vế trong họ. Nhiều địa phương có quy ước nếp sống văn minh trong việc tang. Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "toan-quoc"
+  },
+  {
+   "id": "k02-phong-tuc.le-hoi",
+   "title": "Lễ hội truyền thống",
+   "summary": "Lễ hội làng, đền, chùa diễn ra quanh năm, đông nhất tháng Giêng đến tháng Ba âm lịch: Giỗ Tổ Hùng Vương, hội Gióng, chùa Hương, hội Lim, Bà Chúa Xứ núi Sam, Ok Om Bok của người Khmer…",
+   "nature": "custom",
+   "tags": [
+    "lễ hội"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Ngày hội gắn với tích của thần, thánh, người có công với làng; nhiều lễ hội của đồng bào dân tộc thiểu số tính theo lịch riêng. Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "toan-quoc",
+   "data": {
+    "examples": [
+     {
+      "name": "Giỗ Tổ Hùng Vương",
+      "date": "10/3 âm lịch",
+      "place": "Phú Thọ"
+     },
+     {
+      "name": "Hội Gióng đền Phù Đổng",
+      "date": "chính hội mùng 9/4 âm lịch",
+      "place": "Hà Nội"
+     },
+     {
+      "name": "Chùa Hương",
+      "date": "từ mùng 6 tháng Giêng",
+      "place": "Hà Nội"
+     },
+     {
+      "name": "Hội Lim",
+      "date": "13/1 âm lịch",
+      "place": "Bắc Ninh"
+     },
+     {
+      "name": "Vía Bà Chúa Xứ núi Sam",
+      "date": "khoảng 23–27/4 âm lịch",
+      "place": "An Giang"
+     },
+     {
+      "name": "Ok Om Bok",
+      "date": "rằm tháng 10 âm lịch (lịch Khmer)",
+      "place": "Sóc Trăng, Trà Vinh"
+     }
+    ]
+   }
+  },
+  {
+   "id": "k02-phong-tuc.xung-ho",
+   "title": "Cách xưng hô trong gia đình",
+   "summary": "Họ nội là bên cha, họ ngoại là bên mẹ. Anh chị của cha mẹ gọi là bác; em trai của cha là chú, em gái của cha là cô; em trai của mẹ là cậu, em gái của mẹ là dì.",
+   "nature": "custom",
+   "tags": [
+    "xưng hô",
+    "họ hàng",
+    "nội ngoại"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Vợ/chồng của người đó: bác gái/bác trai, thím (vợ chú), dượng (chồng cô, chồng dì), mợ (vợ cậu). Cách gọi khác nhau đáng kể giữa các vùng. Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "toan-quoc",
+   "variants": [
+    {
+     "region": "bac",
+     "text": "Anh chị của bố mẹ đều gọi bác; con cả gọi là anh cả, chị cả."
+    },
+    {
+     "region": "trung",
+     "text": "Nhiều nơi gọi cô là 'o', gọi bác là 'bá'; mẹ gọi là 'mạ', bố là 'bọ' ở Nghệ Tĩnh, Quảng Bình."
+    },
+    {
+     "region": "nam",
+     "text": "Thường gọi theo thứ: anh Hai, chị Ba (con cả là thứ Hai); anh chị của mẹ cũng hay gọi là cậu, dì; 'dượng' dùng cho chồng cô và chồng dì."
+    }
+   ]
+  },
+  {
+   "id": "k02-phong-tuc.gia-pha",
+   "title": "Gia phả và quan hệ họ hàng",
+   "summary": "Gia phả ghi các đời trong họ. Tính lên từ mình: cha mẹ, ông bà, cụ (cố), kỵ; tính xuống: con, cháu, chắt, chút, chít.",
+   "nature": "custom",
+   "tags": [
+    "gia phả",
+    "dòng họ",
+    "đời"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Gọi tên các đời khác nhau giữa các vùng (miền Nam hay gọi 'ông cố, bà cố' cho đời cụ). Gia phả truyền thống ghi theo dòng nam; ngày nay nhiều nhà ghi cả con gái và họ ngoại. KOTES tính sinh nhật, ngày giỗ từ dữ liệu gia phả người dùng nhập. Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "toan-quoc",
+   "data": {
+    "up": [
+     "cha mẹ",
+     "ông bà",
+     "cụ (cố)",
+     "kỵ"
+    ],
+    "down": [
+     "con",
+     "cháu",
+     "chắt",
+     "chút",
+     "chít"
+    ]
+   }
+  },
+  {
+   "id": "k02-phong-tuc.mung-tho",
+   "title": "Mừng thọ",
+   "summary": "Con cháu tổ chức mừng thọ ông bà ở các tuổi chẵn chục: thượng thọ, lục tuần (60), thất tuần (70), bát tuần (80), cửu tuần (90); thường tính theo tuổi âm (tuổi mụ).",
+   "nature": "custom",
+   "tags": [
+    "mừng thọ",
+    "tuổi"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "toan-quoc"
+  },
+  {
+   "id": "k02-phong-tuc.day-thang-thoi-noi",
+   "title": "Đầy tháng, thôi nôi",
+   "summary": "Cúng đầy tháng khi bé được một tháng tuổi và thôi nôi khi tròn một năm (tính âm lịch), có lễ cúng mụ và nhiều nhà cho bé 'chọn đồ vật' đoán nghề.",
+   "nature": "custom",
+   "tags": [
+    "đầy tháng",
+    "thôi nôi",
+    "cúng mụ"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Đây là tập quán tham khảo, mỗi gia đình, dòng họ, vùng miền và tôn giáo làm khác nhau; không phải quy định bắt buộc.",
+   "region": "toan-quoc"
+  }
+ ]
+}

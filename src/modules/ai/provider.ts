@@ -1,6 +1,7 @@
 // Tầng AI trừu tượng. Mặc định gọi Claude API qua fetch (không phụ thuộc SDK) — đổi nhà cung cấp chỉ cần implement AIProvider.
 
 import { env } from "@/lib/env";
+import { LocalProvider } from "./local-provider";
 
 export type ContentBlock =
   | { type: "text"; text: string }
@@ -105,9 +106,15 @@ let provider: AIProvider | null | undefined;
 /** Provider đang dùng; null nếu chưa cấu hình ANTHROPIC_API_KEY. Test có thể thay bằng setProvider. */
 export function getProvider(): AIProvider | null {
   if (provider === undefined) {
-    provider = env.ANTHROPIC_API_KEY
-      ? new AnthropicProvider(env.ANTHROPIC_API_KEY, env.AI_MODEL)
-      : null;
+    if (env.AI_PROVIDER === "local")
+      provider =
+        env.LOCAL_AI_URL && env.LOCAL_AI_MODEL
+          ? new LocalProvider(env.LOCAL_AI_URL, env.LOCAL_AI_MODEL, env.LOCAL_AI_KEY)
+          : null;
+    else
+      provider = env.ANTHROPIC_API_KEY
+        ? new AnthropicProvider(env.ANTHROPIC_API_KEY, env.AI_MODEL)
+        : null;
   }
   return provider;
 }

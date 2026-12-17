@@ -17,6 +17,11 @@ export const holidaySchema = z.object({
   /** public: nghỉ lễ theo Bộ luật Lao động; traditional: lễ truyền thống; observance: ngày kỷ niệm; monthly: mùng 1/Rằm. */
   category: z.enum(["public", "traditional", "observance", "monthly"]),
   defaultEnabled: z.boolean(),
+  /**
+   * Năm bắt đầu thành ngày nghỉ hưởng lương (khi luật sửa đổi có hiệu lực giữa chừng).
+   * Trước năm này ngày lễ mang category gốc (thường là observance).
+   */
+  publicFromYear: z.number().int().optional(),
 });
 
 export type Holiday = z.infer<typeof holidaySchema>;
@@ -28,6 +33,11 @@ if (byKey.size !== HOLIDAYS.length) throw new Error("vn-holidays.json có key tr
 
 export function getHoliday(key: string): Holiday | undefined {
   return byKey.get(key);
+}
+
+/** Loại ngày lễ trong một năm cụ thể (tính tới publicFromYear). */
+export function holidayCategoryIn(h: Holiday, year: number): Holiday["category"] {
+  return h.publicFromYear !== undefined && year >= h.publicFromYear ? "public" : h.category;
 }
 
 export interface HolidayOccurrence extends Occurrence {

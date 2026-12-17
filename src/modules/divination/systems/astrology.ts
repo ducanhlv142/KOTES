@@ -6,7 +6,7 @@ import { CAN, CHI, canChiDay, canChiYear, solarToJd, type SolarDate } from "@/co
 import { addDays } from "@/core/recurrence";
 import { zonedToUtc } from "@/core/time/zone";
 import { formatSolar } from "@/lib/vi";
-import { getDate, getPlaceField, getTime } from "../fields";
+import { getDate, getPlaceField, getText, getTime } from "../fields";
 import type { DivinationSystem, ReadingItem } from "../types";
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
@@ -181,6 +181,67 @@ export function fourPillars(date: SolarDate, hour: number | null, at: Date) {
   };
 }
 
+/** Tàng can (can ẩn trong chi), can chính đứng đầu. */
+export const HIDDEN_STEMS: number[][] = [
+  [9], // Tý: Quý
+  [5, 9, 7], // Sửu: Kỷ Quý Tân
+  [0, 2, 4], // Dần: Giáp Bính Mậu
+  [1], // Mão: Ất
+  [4, 1, 9], // Thìn: Mậu Ất Quý
+  [2, 4, 6], // Tỵ: Bính Mậu Canh
+  [3, 5], // Ngọ: Đinh Kỷ
+  [5, 3, 1], // Mùi: Kỷ Đinh Ất
+  [6, 8, 4], // Thân: Canh Nhâm Mậu
+  [7], // Dậu: Tân
+  [4, 7, 3], // Tuất: Mậu Tân Đinh
+  [8, 0], // Hợi: Nhâm Giáp
+];
+
+const ELEMENT_ORDER = ["Mộc", "Hỏa", "Thổ", "Kim", "Thủy"]; // thứ tự tương sinh
+export const TEN_GODS = [
+  ["Tỷ Kiên", "Kiếp Tài"], // cùng hành
+  ["Thực Thần", "Thương Quan"], // ta sinh
+  ["Thiên Tài", "Chính Tài"], // ta khắc
+  ["Thất Sát", "Chính Quan"], // khắc ta
+  ["Thiên Ấn", "Chính Ấn"], // sinh ta
+] as const;
+
+/** Thập thần của can `other` so với nhật chủ `day` (chỉ số can 0–9). */
+export function tenGod(day: number, other: number): string {
+  const e = (c: number) => ELEMENT_ORDER.indexOf(STEM_ELEMENT[c]);
+  const rel = mod(e(other) - e(day), 5); // 0 cùng, 1 ta sinh, 2 ta khắc, 3 khắc ta, 4 sinh ta
+  const samePolarity = day % 2 === other % 2;
+  return TEN_GODS[rel][samePolarity ? 0 : 1];
+}
+
+/**
+ * Đại vận Bát tự: dương nam, âm nữ đi thuận tới tiết sau; ngược lại đi nghịch về tiết trước.
+ * Số ngày tới tiết chia 3 ra tuổi khởi vận (một ngày ứng bốn tháng), làm tròn tới tháng.
+ */
+export function luckPillars(
+  at: Date,
+  pillars: ReturnType<typeof fourPillars>,
+  gender: "male" | "female",
+  count = 8,
+) {
+  const forward = (pillars.year.c % 2 === 0) === (gender === "male");
+  const lon = eclipticLongitude(Astro.Body.Sun, at);
+  const offset = mod(lon - 315, 30); // độ đã đi trong tháng tiết hiện tại
+  const target = forward ? mod(lon - offset + 30, 360) : mod(lon - offset, 360);
+  const startSearch = forward ? at : new Date(at.getTime() - 40 * 86_400_000);
+  const hit = Astro.SearchSunLongitude(target, startSearch, 45);
+  const days = hit ? Math.abs(hit.date.getTime() - at.getTime()) / 86_400_000 : 0;
+  const months = Math.round((days / 3) * 12);
+  const startAge = { years: Math.floor(months / 12), months: months % 12 };
+  const step = forward ? 1 : -1;
+  const list = Array.from({ length: count }, (_, i) => {
+    const c = mod(pillars.month.c + step * (i + 1), 10);
+    const z = mod(pillars.month.z + step * (i + 1), 12);
+    return { name: `${CAN[c]} ${CHI[z]}`, c, z, fromAge: startAge.years + i * 10 };
+  });
+  return { forward, startAge, pillars: list };
+}
+
 export const batTu: DivinationSystem = {
   id: "bat-tu",
   name: "Bát tự (Tứ Trụ)",
@@ -188,13 +249,17 @@ export const batTu: DivinationSystem = {
   category: "astrology",
   purposes: ["self", "work"],
   origin: "Trung Hoa; ở Hàn Quốc gọi là Saju",
-  summary: "Bốn trụ năm, tháng, ngày, giờ sinh; nhật chủ và cân bằng ngũ hành.",
+  summary:
+    "Bốn trụ năm, tháng, ngày, giờ sinh; nhật chủ, ngũ hành, tàng can, thập thần và đại vận.",
   mode: "compute",
-  fields: [...birthFields],
+  fields: [
+    ...birthFields,
+    { name: "gender", type: "gender", label: "Giới tính (để tính đại vận)", profile: "gender" },
+  ],
   aiFocus:
     "Giải nhật chủ và ngũ hành mạnh/yếu bằng lời dễ hiểu; tránh phán số mệnh, chỉ gợi ý cách cân bằng.",
   dataSource:
-    "Năm đổi tại Lập Xuân, tháng theo tiết (kinh độ Mặt Trời), ngày theo Can Chi lịch Việt, giờ Tý từ 23h tính sang ngày sau; can tháng/giờ theo quy tắc Ngũ Hổ Độn, Ngũ Thử Độn.",
+    "Năm đổi tại Lập Xuân, tháng theo tiết (kinh độ Mặt Trời), ngày theo Can Chi lịch Việt, giờ Tý từ 23h tính sang ngày sau; can tháng/giờ theo quy tắc Ngũ Hổ Độn, Ngũ Thử Độn. Tàng can theo bảng phổ biến; thập thần theo quan hệ ngũ hành và âm dương với nhật chủ; đại vận dương nam âm nữ thuận, số ngày tới tiết chia 3 ra tuổi khởi vận. Chưa xác định dụng thần vì các phái khác nhau.",
   compute(input) {
     const { date, time, at } = birthInstant(input);
     const p = fourPillars(date, time?.hour ?? null, at);
@@ -210,6 +275,19 @@ export const batTu: DivinationSystem = {
       count[STEM_ELEMENT[x.c]]++;
       count[BRANCH_ELEMENT[x.z]]++;
     }
+    const gender = getText(input, "gender") as "male" | "female" | "";
+    const hidden: ReadingItem[] = pillars.flatMap(([label, x]) =>
+      x
+        ? [
+            {
+              label,
+              value: `${CAN[x.c]}: ${label === "Ngày" ? "Nhật chủ" : tenGod(p.day.c, x.c)}`,
+              note: `Tàng can ${HIDDEN_STEMS[x.z].map((c) => `${CAN[c]} (${tenGod(p.day.c, c)})`).join(", ")}`,
+            },
+          ]
+        : [],
+    );
+    const luck = gender ? luckPillars(at, p, gender) : null;
     return {
       title: pillars.map(([, x]) => x?.name ?? "?").join(" · "),
       summary: `Nhật chủ ${p.day.can} (hành ${STEM_ELEMENT[p.day.c]}).${time ? "" : " Chưa có giờ sinh nên thiếu trụ giờ."}`,
@@ -230,6 +308,15 @@ export const batTu: DivinationSystem = {
             tone: n === 0 ? "bad" : "neutral",
           })),
         },
+        { heading: "Thập thần và tàng can", items: hidden },
+        ...(luck
+          ? [
+              {
+                heading: `Đại vận (${luck.forward ? "thuận" : "nghịch"}, khởi vận ${luck.startAge.years} tuổi ${luck.startAge.months} tháng)`,
+                items: luck.pillars.map((l) => ({ label: `Từ ${l.fromAge} tuổi`, value: l.name })),
+              },
+            ]
+          : []),
       ],
     };
   },

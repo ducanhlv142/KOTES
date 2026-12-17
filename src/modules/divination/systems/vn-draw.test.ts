@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boiKieu, castKeo, KIEU, XAM, xinXam } from "./vn-draw";
+import { boiKieu, castKeo, KIEU_TEXT, XAM, xinXam } from "./vn-draw";
 import { seeded } from "../rng";
 
 const ctx = (seed: number) => ({
@@ -12,11 +12,7 @@ const ctx = (seed: number) => ({
 describe("xin xăm và bói Kiều", () => {
   it("bộ dữ liệu không trùng", () => {
     expect(new Set(XAM.map((x) => x.verse)).size).toBe(XAM.length);
-    expect(new Set(KIEU.map((k) => k.luc + k.bat)).size).toBe(KIEU.length);
-    for (const k of KIEU) {
-      expect(k.luc.split(/\s+/).length).toBe(6); // câu lục 6 chữ
-      expect(k.bat.split(/\s+/).length).toBe(8); // câu bát 8 chữ
-    }
+    expect(KIEU_TEXT).toHaveLength(3254);
   });
 
   it("keo chỉ được khi một sấp một ngửa", () => {
@@ -39,5 +35,9 @@ describe("xin xăm và bói Kiều", () => {
     const r = boiKieu.compute({ question: "Việc nhà" }, ctx(7));
     expect(r.sections[0]).toEqual({ heading: "Điều hỏi", items: [{ value: "Việc nhà" }] });
     expect(r.summary?.split("\n")).toHaveLength(2);
+    const [luc, bat] = r.summary!.split("\n");
+    const i = KIEU_TEXT.indexOf(luc);
+    expect(i % 2).toBe(0);
+    expect(KIEU_TEXT[i + 1]).toBe(bat);
   });
 });

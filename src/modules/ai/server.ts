@@ -12,12 +12,14 @@ import {
   type EventWithRules,
 } from "@/modules/events/service";
 import type { ChatDeps } from "./chat";
+import { getKnowledge } from "@/modules/knowledge/loader";
 import type { EventContext } from "./suggest";
 
 export function chatDeps(userId: string, today: SolarDate): ChatDeps {
   return {
     today,
     agenda: (from, to) => getAgenda(userId, from, to),
+    knowledge: getKnowledge,
     events: async () =>
       (await listEvents(userId)).map((e) => ({
         title: e.title,

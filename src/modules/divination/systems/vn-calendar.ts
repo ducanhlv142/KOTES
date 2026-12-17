@@ -238,7 +238,7 @@ export function elementRelation(
   return { text: `${b} khắc ${a} (tương khắc)`, tone: "bad" };
 }
 
-const SAO_NAM = [
+export const SAO_NAM = [
   "La Hầu",
   "Thổ Tú",
   "Thủy Diệu",
@@ -249,7 +249,7 @@ const SAO_NAM = [
   "Thái Âm",
   "Mộc Đức",
 ];
-const SAO_NU = [
+export const SAO_NU = [
   "Kế Đô",
   "Vân Hớn",
   "Mộc Đức",

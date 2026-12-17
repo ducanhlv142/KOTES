@@ -10,6 +10,7 @@ import {
   type SolarDate,
 } from "@/core/lunar";
 import { addDays, fromIso } from "@/core/recurrence";
+import type { KnowledgeBase } from "@/modules/knowledge/base";
 import type { AgendaItem } from "@/modules/events/agenda";
 import { formatLunar, formatSolar, WEEKDAYS } from "@/lib/vi";
 import { todayLine } from "./context";
@@ -24,6 +25,8 @@ import {
 
 export interface ChatDeps {
   today: SolarDate;
+  /** Kho tri thức offline (lazy để test không phải nạp khi không cần). */
+  knowledge(): Promise<KnowledgeBase>;
   agenda(from: SolarDate, to: SolarDate): Promise<AgendaItem[]>;
   events(): Promise<
     {
@@ -82,12 +85,29 @@ export const CHAT_TOOLS: AITool[] = [
     description: "Danh sách mọi sự kiện người dùng đã lưu (giỗ, sinh nhật…) với ngày gốc.",
     input_schema: { type: "object", properties: {} },
   },
+  {
+    name: "search_knowledge",
+    description:
+      "Tra kho tri thức KOTES (có nguồn): lịch pháp, ngày nghỉ theo luật, phong tục các vùng, Tử Vi, Bát tự, Kinh Dịch, Tarot, phong thủy, thần số học, tục ngữ, Truyện Kiều. Dùng trước khi trả lời câu hỏi về phong tục, luật nghỉ lễ hay huyền học.",
+    input_schema: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Từ khóa, có dấu hoặc không dấu" },
+        kind: {
+          type: "string",
+          enum: ["entry", "line"],
+          description: "line = tìm câu Truyện Kiều",
+        },
+      },
+      required: ["query"],
+    },
+  },
 ];
 
 const SYSTEM = `Bạn là trợ lý của KOTES, ứng dụng lịch âm dương cho người Việt. Trả lời bằng đúng ngôn ngữ người dùng hỏi (mặc định tiếng Việt), ngắn gọn, thân thiện.
 - Mọi ngày tháng phải lấy từ công cụ (get_agenda, convert_date, day_info, list_events). Không tự tính âm lịch.
 - Chỉ dùng dữ liệu của chính người dùng này. Không có thì nói không có, đừng bịa.
-- Câu hỏi về phong tục: trả lời theo cách làm phổ biến và nói rõ mỗi vùng, mỗi nhà có thể khác.
+- Câu hỏi về phong tục, ngày nghỉ theo luật, huyền học: gọi search_knowledge trước, trả lời theo kết quả và nêu nguồn ngắn gọn; nói rõ mỗi vùng, mỗi nhà có thể khác.
 - Không phán chuyện tâm linh, bệnh tật hay tiền bạc.`;
 
 const MAX_STEPS = 6;
@@ -156,6 +176,25 @@ export async function runTool(
             `${e.title} [${e.kind}]: ngày ${e.day}${e.recurrence === "monthly" ? " hằng tháng" : `/${e.month}${e.isLeapMonth ? " nhuận" : ""}`} ${e.calendar === "lunar" ? "âm" : "dương"}${e.year ? `, năm gốc ${e.year}` : ""}`,
         )
         .join("\n");
+    }
+    case "search_knowledge": {
+      const kb = await deps.knowledge();
+      const q = String(input.query ?? "").slice(0, 200);
+      const hits = kb.search(q, { limit: 5, kind: input.kind === "line" ? "line" : undefined });
+      if (hits.length === 0) return "Kho tri thức không có mục nào khớp.";
+      return hits
+        .map((h) => {
+          const e = kb.entry(h.id);
+          const cite = kb
+            .cite(h.id)
+            .map((c) => c.text)
+            .join("; ");
+          return `[${h.id}] ${h.title}: ${e?.body ?? h.snippet}${cite ? ` (Nguồn: ${cite})` : ""}`.slice(
+            0,
+            1500,
+          );
+        })
+        .join("\n\n");
     }
     default:
       throw new Error(`Không có công cụ ${name}`);

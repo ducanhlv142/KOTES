@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { buildChart, decadeStart, palaceCan, tuVi, tuViPosition } from "./tu-vi";
+import {
+  buildChart,
+  currentDecade,
+  decadeStart,
+  palaceCan,
+  tieuVan,
+  tuVi,
+  tuViPosition,
+} from "./tu-vi";
 import { seeded } from "../rng";
 
 describe("Tử Vi Đẩu Số", () => {
@@ -66,5 +74,42 @@ describe("Tử Vi Đẩu Số", () => {
     );
     expect(r.sections[0].items).toHaveLength(12);
     expect(r.title).toMatch(/^Mệnh .+ cục$/);
+  });
+});
+
+describe("Tử Vi: các vòng sao và vận hạn", () => {
+  // 20/8/1995 14:30, nam: Ất Hợi (âm nam), Hỏa lục cục, đại vận nghịch.
+  const c = buildChart({ year: 1995, month: 8, day: 20 }, 14, "male");
+  const at = (s: string) => c.palaces.find((p) => p.main.includes(s) || p.minor.includes(s))!.chi;
+  it("Tràng Sinh khởi Dần (Hỏa cục), đi nghịch với âm nam", () => {
+    expect(c.cuc.n).toBe(6);
+    expect(c.palaces[2].truongSinh).toBe("Tràng Sinh");
+    expect(c.palaces[1].truongSinh).toBe("Mộc Dục");
+  });
+  it("Thái Tuế ở chi năm Hợi, đi thuận", () => {
+    expect(c.palaces[11].thaiTue).toBe("Thái Tuế");
+    expect(c.palaces[0].thaiTue).toBe("Thiếu Dương");
+  });
+  it("Bác Sĩ đứng cùng Lộc Tồn, đi nghịch", () => {
+    const lt = at("Lộc Tồn");
+    expect(c.palaces[lt].bacSi).toBe("Bác Sĩ");
+    expect(c.palaces[(lt + 11) % 12].bacSi).toBe("Lực Sĩ");
+  });
+  it("sao theo nhóm Hợi Mão Mùi: Thiên Mã Tỵ, Đào Hoa Tý; Hồng Loan và Thiên Hỷ xung chiếu", () => {
+    expect(at("Thiên Mã")).toBe(5);
+    expect(at("Đào Hoa")).toBe(0);
+    expect(at("Hồng Loan")).toBe(4); // Hợi: khởi Tý ở Mão, nghịch 11 cung → Thìn
+    expect((at("Thiên Hỷ") - at("Hồng Loan") + 12) % 12).toBe(6);
+  });
+  it("Hỏa Tinh, Linh Tinh: âm nam giờ Mùi, Hỏa nghịch từ Dậu, Linh thuận từ Tuất", () => {
+    expect(at("Hỏa Tinh")).toBe(2); // Dậu − 7
+    expect(at("Linh Tinh")).toBe(5); // Tuất + 7
+  });
+  it("tiểu vận và đại vận theo tuổi", () => {
+    expect(tieuVan(c, 1)).toBe(1); // Hợi Mão Mùi khởi Sửu
+    expect(tieuVan(c, 2)).toBe(2); // nam thuận
+    expect(currentDecade(c, 6)).toBe(c.menh);
+    expect(currentDecade(c, 5)).toBeNull();
+    expect(currentDecade(c, 16)).toBe((c.menh + 11) % 12);
   });
 });

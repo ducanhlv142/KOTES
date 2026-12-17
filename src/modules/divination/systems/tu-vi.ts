@@ -56,8 +56,8 @@ export function tuViPosition(cuc: number, lunarDay: number): number {
   return mod(x % 2 === 1 ? base - x : base + x, 12);
 }
 
-const LOC_TON = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0]; // theo can năm Giáp..Quý
-const KHOI_VIET: [number, number][] = [
+export const LOC_TON = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0]; // theo can năm Giáp..Quý
+export const KHOI_VIET: [number, number][] = [
   [1, 7], // Giáp: Sửu, Mùi
   [0, 8], // Ất: Tý, Thân
   [11, 9], // Bính: Hợi, Dậu
@@ -69,7 +69,7 @@ const KHOI_VIET: [number, number][] = [
   [3, 5], // Nhâm: Mão, Tỵ
   [3, 5], // Quý
 ];
-const TU_HOA: [string, string, string, string][] = [
+export const TU_HOA: [string, string, string, string][] = [
   ["Liêm Trinh", "Phá Quân", "Vũ Khúc", "Thái Dương"],
   ["Thiên Cơ", "Thiên Lương", "Tử Vi", "Thái Âm"],
   ["Thiên Đồng", "Thiên Cơ", "Văn Xương", "Liêm Trinh"],
@@ -83,7 +83,7 @@ const TU_HOA: [string, string, string, string][] = [
 ];
 const HOA_NAMES = ["Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Hóa Kỵ"];
 /** Triệt theo can năm (hai cung liền nhau). */
-const TRIET: [number, number][] = [
+export const TRIET: [number, number][] = [
   [8, 9],
   [6, 7],
   [4, 5],
@@ -108,6 +108,70 @@ export const MAIN_STARS = [
   "Phá Quân",
 ];
 
+export const TRUONG_SINH = [
+  "Tràng Sinh",
+  "Mộc Dục",
+  "Quan Đới",
+  "Lâm Quan",
+  "Đế Vượng",
+  "Suy",
+  "Bệnh",
+  "Tử",
+  "Mộ",
+  "Tuyệt",
+  "Thai",
+  "Dưỡng",
+] as const;
+/** Cung khởi Tràng Sinh theo hành của cục. */
+export const TRUONG_SINH_START: Record<string, number> = {
+  Thủy: 8,
+  Thổ: 8,
+  Mộc: 11,
+  Kim: 5,
+  Hỏa: 2,
+};
+
+export const THAI_TUE = [
+  "Thái Tuế",
+  "Thiếu Dương",
+  "Tang Môn",
+  "Thiếu Âm",
+  "Quan Phù",
+  "Tử Phù",
+  "Tuế Phá",
+  "Long Đức",
+  "Bạch Hổ",
+  "Phúc Đức",
+  "Điếu Khách",
+  "Trực Phù",
+] as const;
+
+export const BAC_SI = [
+  "Bác Sĩ",
+  "Lực Sĩ",
+  "Thanh Long",
+  "Tiểu Hao",
+  "Tướng Quân",
+  "Tấu Thư",
+  "Phi Liêm",
+  "Hỷ Thần",
+  "Bệnh Phù",
+  "Đại Hao",
+  "Phục Binh",
+  "Quan Phủ",
+] as const;
+
+/** Nhóm tam hợp của chi năm: 0 Thân Tý Thìn, 1 Tỵ Dậu Sửu, 2 Dần Ngọ Tuất, 3 Hợi Mão Mùi. */
+const group = (yz: number) => yz % 4;
+/** Theo nhóm tam hợp: Thiên Mã, Đào Hoa, khởi Hỏa Tinh, khởi Linh Tinh, khởi tiểu vận. */
+export const BY_GROUP = {
+  thienMa: [2, 11, 8, 5],
+  daoHoa: [9, 6, 3, 0],
+  hoaStart: [2, 3, 1, 9],
+  linhStart: [10, 10, 3, 10],
+  tieuVanStart: [10, 7, 4, 1],
+} as const;
+
 export interface Chart {
   lunar: LunarDate;
   year: CanChi;
@@ -116,7 +180,17 @@ export interface Chart {
   than: number;
   cuc: { n: number; name: string; napAm: string };
   /** Theo chi 0..11: tên cung, can, các sao */
-  palaces: { chi: number; can: number; name: string; main: string[]; minor: string[] }[];
+  palaces: {
+    chi: number;
+    can: number;
+    name: string;
+    main: string[];
+    minor: string[];
+    truongSinh: string;
+    thaiTue: string;
+    bacSi: string;
+  }[];
+  gender: "male" | "female";
   tuan: [number, number];
   triet: [number, number];
   /** Hướng đại vận: 1 thuận (theo chiều kim đồng hồ), -1 nghịch */
@@ -149,6 +223,9 @@ export function buildChart(birth: SolarDate, hour: number, gender: "male" | "fem
     name: PALACES[mod(menh - chi, 12)],
     main: [] as string[],
     minor: [] as string[],
+    truongSinh: "",
+    thaiTue: "",
+    bacSi: "",
   }));
   const put = (pos: number, star: string, main = false) =>
     (main ? palaces[mod(pos, 12)].main : palaces[mod(pos, 12)].minor).push(star);
@@ -199,6 +276,23 @@ export function buildChart(birth: SolarDate, hour: number, gender: "male" | "fem
   const yangYear = yc % 2 === 0;
   const direction = (yangYear === (gender === "male") ? 1 : -1) as 1 | -1;
 
+  // Vòng Tràng Sinh theo cục; vòng Bác Sĩ theo Lộc Tồn (cùng chiều đại vận); vòng Thái Tuế theo chi năm.
+  const ts = TRUONG_SINH_START[na.element];
+  TRUONG_SINH.forEach((s, i) => (palaces[mod(ts + direction * i, 12)].truongSinh = s));
+  BAC_SI.forEach((s, i) => (palaces[mod(lt + direction * i, 12)].bacSi = s));
+  THAI_TUE.forEach((s, i) => (palaces[mod(yz + i, 12)].thaiTue = s));
+
+  // Sao theo nhóm tam hợp và theo chi năm.
+  const g = group(yz);
+  put(BY_GROUP.thienMa[g], "Thiên Mã");
+  put(BY_GROUP.daoHoa[g], "Đào Hoa");
+  put(3 - yz, "Hồng Loan");
+  put(3 - yz + 6, "Thiên Hỷ");
+  // Hỏa Tinh, Linh Tinh (cách an phổ biến trong sách Việt): khởi giờ Tý ở cung theo nhóm,
+  // dương nam âm nữ Hỏa thuận Linh nghịch; âm nam dương nữ ngược lại.
+  put(BY_GROUP.hoaStart[g] + direction * h, "Hỏa Tinh");
+  put(BY_GROUP.linhStart[g] - direction * h, "Linh Tinh");
+
   return {
     lunar,
     year,
@@ -210,7 +304,25 @@ export function buildChart(birth: SolarDate, hour: number, gender: "male" | "fem
     tuan: [tuanStart, mod(tuanStart + 1, 12)],
     triet: TRIET[yc % 5],
     direction,
+    gender,
   };
+}
+
+/** Cung tiểu vận ở tuổi mụ `age`: khởi 1 tuổi theo nhóm tam hợp, nam thuận nữ nghịch. */
+export function tieuVan(chart: Chart, age: number): number {
+  const yz = CHI.indexOf(chart.year.chi as (typeof CHI)[number]);
+  const start = BY_GROUP.tieuVanStart[group(yz)];
+  return mod(start + (chart.gender === "male" ? 1 : -1) * (age - 1), 12);
+}
+
+/** Cung đại vận đang đi ở tuổi mụ `age`. */
+export function currentDecade(chart: Chart, age: number): number | null {
+  for (let i = 0; i < 12; i++) {
+    const chi = mod(chart.menh + chart.direction * i, 12);
+    const from = decadeStart(chart, chi);
+    if (age >= from && age < from + 10) return chi;
+  }
+  return null;
 }
 
 /** Tuổi bắt đầu đại vận của mỗi cung (tuổi âm). */
@@ -243,8 +355,8 @@ export const tuVi: DivinationSystem = {
   aiFocus:
     "Nói về cung Mệnh, Thân và các chính tinh thủ Mệnh, Quan Lộc, Tài Bạch, Phu Thê bằng lời gợi mở về tính cách và xu hướng; không phán chắc chắn chuyện sống chết, bệnh tật hay tiền bạc.",
   dataSource:
-    "Giờ Việt Nam; 23h tính sang ngày hôm sau. An Mệnh/Thân theo tháng và giờ, cục theo nạp âm cung Mệnh, Tử Vi theo cục và ngày (lẻ lùi chẵn tiến), Thiên Phủ đối xứng trục Dần–Thân. Khôi Việt, Tứ Hóa theo cách phổ biến ở sách Việt (Nhâm hóa Khoa Tả Phù, có sách dùng Thiên Phủ). Chưa an Hỏa Tinh, Linh Tinh, vòng Tràng Sinh, Thái Tuế và độ sáng miếu vượng. Tháng nhuận an như tháng thường.",
-  compute(input) {
+    "Giờ Việt Nam; 23h tính sang ngày hôm sau. An Mệnh/Thân theo tháng và giờ, cục theo nạp âm cung Mệnh, Tử Vi theo cục và ngày (lẻ lùi chẵn tiến), Thiên Phủ đối xứng trục Dần–Thân. Khôi Việt, Tứ Hóa theo cách phổ biến ở sách Việt (Nhâm hóa Khoa Tả Phù, có sách dùng Thiên Phủ). Có vòng Tràng Sinh, Bác Sĩ, Thái Tuế, Hỏa Linh (cách sách Việt), Thiên Mã, Đào Hoa, Hồng Loan, Thiên Hỷ, tiểu vận. Chưa có độ sáng miếu vượng và các sao nhỏ khác; xem báo cáo bao phủ trong docs/knowledge. Tháng nhuận an như tháng thường.",
+  compute(input, { today }) {
     const birth = getDate(input, "birthDate")!;
     const time = getTime(input, "birthTime") ?? { hour: 12, minute: 0 };
     const gender = (getText(input, "gender") as "male" | "female") ?? "male";
@@ -264,7 +376,12 @@ export const tuVi: DivinationSystem = {
       return {
         label: `${p.name} (${label(chi)})`,
         value: p.main.length ? p.main.join(", ") : "Vô chính diệu",
-        note: [p.minor.join(", "), extra.join(", "), `đại vận từ ${decadeStart(c, chi)} tuổi`]
+        note: [
+          p.minor.join(", "),
+          `${p.truongSinh}; ${p.bacSi}; ${p.thaiTue}`,
+          extra.join(", "),
+          `đại vận từ ${decadeStart(c, chi)} tuổi`,
+        ]
           .filter(Boolean)
           .join("; "),
         tone: p.name === "Mệnh" ? "good" : "neutral",
@@ -272,6 +389,9 @@ export const tuVi: DivinationSystem = {
     });
 
     const menh = c.palaces[c.menh];
+    const age = today.year - c.lunar.year + 1;
+    const decade = currentDecade(c, age);
+    const tv = tieuVan(c, age);
     return {
       title: `Mệnh ${label(c.menh)}, ${c.cuc.name}`,
       summary: `Năm ${c.year.name}, ${c.lunar.day}/${c.lunar.month}${c.lunar.isLeap ? " nhuận" : ""} âm lịch, giờ ${CHI[c.hourChi]}. Mệnh có ${menh.main.length ? menh.main.join(", ") : "vô chính diệu"}; Thân cư ${c.palaces[c.than].name}. Bản mệnh nạp âm cung Mệnh: ${c.cuc.napAm}.`,
@@ -288,6 +408,10 @@ export const tuVi: DivinationSystem = {
               label: "Đại vận",
               value: c.direction === 1 ? "Đi thuận" : "Đi nghịch",
               note: `Bắt đầu từ ${c.cuc.n} tuổi ở cung Mệnh`,
+            },
+            {
+              label: `Năm ${today.year} (${age} tuổi mụ)`,
+              value: `Đại vận ở ${decade === null ? "chưa tới" : c.palaces[decade].name}, tiểu vận ở ${c.palaces[tv].name}`,
             },
             { label: "Tuần", value: `${CHI[c.tuan[0]]}, ${CHI[c.tuan[1]]}` },
             { label: "Triệt", value: `${CHI[c.triet[0]]}, ${CHI[c.triet[1]]}` },

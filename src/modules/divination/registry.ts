@@ -6,6 +6,7 @@ import { kinhDich } from "./systems/iching";
 import { batTu, chiemTinh, cuuTinh, jyotish, maya } from "./systems/astrology";
 import { baCaPhe, chiTay, giaiMong, tuongMat } from "./systems/ai-only";
 import { tuVi } from "./systems/tu-vi";
+import { batTrach } from "./systems/bat-trach";
 import { boiKieu, xinXam } from "./systems/vn-draw";
 
 /** Hệ dựng sẵn, theo đợt: (1) Việt Nam, (2) quốc tế, (3) qua ảnh. Gói JSON (đợt 4) nạp thêm ở server. */
@@ -14,6 +15,7 @@ export const BUILT_IN: DivinationSystem[] = [
   tuoiHan,
   hopTuoi,
   tuVi,
+  batTrach,
   xinXam,
   boiKieu,
   thanSoHoc,

@@ -97,7 +97,7 @@ Phân quyền: sự kiện cá nhân chỉ chủ sở hữu thấy; sự kiện 
 
 ## Trợ lý AI (`src/modules/ai`)
 
-Bật bằng `ANTHROPIC_API_KEY` (mô hình đặt ở `AI_MODEL`). Mọi lệnh gọi AI đi qua `AIProvider`, đổi nhà cung cấp chỉ cần implement interface này.
+Bật bằng `ANTHROPIC_API_KEY` (mô hình đặt ở `AI_MODEL`), hoặc dùng mô hình cục bộ qua API kiểu OpenAI (`AI_PROVIDER=local`). Mọi lệnh gọi AI đi qua `AIProvider`. Không có AI thì huyền học dùng diễn giải soạn sẵn từ kho tri thức.
 
 - **Nhập nhanh bằng câu** (trang Thêm sự kiện): AI chỉ hiểu câu và trả bản nháp; việc đổi âm ↔ dương luôn do `core/lunar` làm. Bản nháp được validate rồi điền vào form để người dùng xem lại.
 - **Trợ lý** (`/assistant`): AI dùng công cụ `get_agenda`, `convert_date`, `day_info`, `list_events` để tra dữ liệu thật của người dùng thay vì tự đoán ngày.
@@ -149,3 +149,7 @@ Giao diện web có tiếng Việt, tiếng Trung (giản thể), tiếng Nhật
 - Chuỗi giao diện: `src/i18n/messages/{vi,zh,ja,ko}.ts`, cùng khóa với bản tiếng Việt (test kiểm đủ khóa và chỗ điền `{...}`).
 - Ngày âm, Can Chi, con giáp, tiết khí, giờ hoàng đạo, tên ngày lễ, loại sự kiện: `packages/core/src/i18n.ts` (dùng được cho app).
 - Vẫn bằng tiếng Việt: nội dung Huyền học, tục ngữ (ẩn khi không phải tiếng Việt), lời báo lỗi từ máy chủ, gợi ý AI (trợ lý chat trả lời theo ngôn ngữ người hỏi), app điện thoại và máy tính.
+
+## Kho tri thức offline
+
+`knowledge-packs/` chứa 11 gói tri thức (K01–K10): lịch pháp, phong tục, Tử Vi, Bát tự, Kinh Dịch, Tarot, phong thủy, thần số học, tri thức dân gian, toàn văn Truyện Kiều, thuật ngữ xem qua ảnh. Mỗi mục có nguồn hoặc ghi rõ là KOTES biên soạn; bảng tra được test đối chiếu với code tính toán. Tra ở trang **Tra cứu** (`/knowledge`), trợ lý chat dùng công cụ `search_knowledge`. Kiểm gói bằng `pnpm knowledge:check`. Chi tiết: [docs/knowledge/README.md](docs/knowledge/README.md), phần Tử Vi chưa bao phủ: [docs/knowledge/tu-vi-coverage.md](docs/knowledge/tu-vi-coverage.md).

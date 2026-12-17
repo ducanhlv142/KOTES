@@ -5,6 +5,8 @@ import { env } from "@/lib/env";
 import { HttpError, notFound } from "@/lib/http";
 import { todayIn } from "@/lib/dates";
 import { guardAI, recordUsage } from "@/modules/ai/quota";
+import { getKnowledge } from "@/modules/knowledge/loader";
+import { offlineInterpretation, referencesFor } from "@/modules/knowledge/interpret";
 import { inputSchema } from "./fields";
 import { interpret } from "./interpret";
 import { loadPacks } from "./packs";
@@ -91,31 +93,51 @@ export async function runReading(
     },
   });
   let aiText: string | null = null;
-  if (system.mode === "ai") aiText = await interpretReading(userId, row.id, { image, question });
+  if (system.mode === "ai")
+    aiText = (await interpretReading(userId, row.id, { image, question })).text;
   return { id: row.id, reading, aiText, system };
 }
 
+/**
+ * Diễn giải một lần xem. Có AI thì AI diễn giải (kèm tri thức tham khảo có nguồn) và lưu lại;
+ * AI chưa cấu hình, bị tắt hay hết lượt thì trả lời ghép từ mẫu soạn sẵn (không lưu).
+ */
 export async function interpretReading(
   userId: string,
   readingId: string,
   opts: { image?: ImageInput; question?: string } = {},
-) {
+): Promise<{ text: string; offline: boolean }> {
   const row = await db.divinationReading.findUnique({ where: { id: readingId } });
   if (!row || row.userId !== userId) throw notFound("Không tìm thấy lần xem này");
-  if (row.aiText && !opts.image) return row.aiText;
+  if (row.aiText && !opts.image) return { text: row.aiText, offline: false };
   const system = (await allSystems()).find((s) => s.id === row.systemId);
   if (!system) throw notFound("Hệ bói không còn");
   const question = opts.question ?? (JSON.parse(row.input).question as string | undefined);
   if (question && asksForGambling(question))
     throw new HttpError(400, "KOTES không đưa ra số lô đề, xổ số hay cá cược.");
-  const provider = await guardAI(userId);
-  const r = await interpret(provider, system, JSON.parse(row.result) as Reading, {
+  const reading = JSON.parse(row.result) as Reading;
+  const kb = await getKnowledge();
+  let provider;
+  try {
+    provider = await guardAI(userId);
+  } catch (err) {
+    // Hệ chỉ chạy bằng AI (xem ảnh, giải mộng tự do) thì không có bản soạn sẵn.
+    if (
+      system.mode === "ai" ||
+      !(err instanceof HttpError) ||
+      ![403, 429, 503].includes(err.status)
+    )
+      throw err;
+    return { text: offlineInterpretation(kb, system, reading, question), offline: true };
+  }
+  const r = await interpret(provider, system, reading, {
     question,
     image: opts.image,
+    references: referencesFor(kb, system, reading),
   });
   await recordUsage(userId, "divination", r.usage);
   await db.divinationReading.update({ where: { id: readingId }, data: { aiText: r.text } });
-  return r.text;
+  return { text: r.text, offline: false };
 }
 
 export async function listReadings(userId: string, take = 50) {

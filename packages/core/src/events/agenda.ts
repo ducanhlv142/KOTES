@@ -1,7 +1,7 @@
 // Gộp sự kiện người dùng + ngày lễ thành danh sách sắp tới. Hàm thuần.
 
 import { solarToJd, type LunarDate, type SolarDate } from "../lunar";
-import { holidaysBetween } from "../holidays";
+import { holidayCategoryIn, holidaysBetween } from "../holidays";
 import { occurrencesBetween, type RecurringSpec } from "../recurrence";
 import type { EventKind } from "./schema";
 
@@ -92,7 +92,7 @@ export function buildAgenda(
         ref: h.holiday.key,
         title: h.holiday.name,
         kind: "holiday",
-        category: h.holiday.category,
+        category: holidayCategoryIn(h.holiday, h.date.year),
         iso: h.iso,
         date: h.date,
         lunar: h.lunar,

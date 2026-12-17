@@ -11,6 +11,13 @@ const schema = z.object({
   AUTH_URL: z.string().default("http://localhost:3000"),
   ANTHROPIC_API_KEY: z.string().optional(),
   AI_MODEL: z.string().default("claude-sonnet-5-5"),
+  /** anthropic (mặc định) hoặc local: mô hình chạy cục bộ qua API kiểu OpenAI. */
+  AI_PROVIDER: z.enum(["anthropic", "local"]).default("anthropic"),
+  LOCAL_AI_URL: z.string().url().optional(),
+  LOCAL_AI_MODEL: z.string().optional(),
+  LOCAL_AI_KEY: z.string().optional(),
+  /** Thư mục gói tri thức thêm (ngoài knowledge-packs/). */
+  KNOWLEDGE_PACKS_DIR: z.string().optional(),
   /** Giới hạn mỗi người dùng: số lần gọi AI mỗi giờ / mỗi ngày. */
   AI_LIMIT_HOUR: z.coerce.number().int().positive().default(30),
   AI_LIMIT_DAY: z.coerce.number().int().positive().default(200),
@@ -32,7 +39,10 @@ const schema = z.object({
 const raw = Object.fromEntries(Object.entries(process.env).filter(([, v]) => v !== ""));
 export const env = schema.parse(raw);
 
-export const aiConfigured = Boolean(env.ANTHROPIC_API_KEY);
+export const aiConfigured =
+  env.AI_PROVIDER === "local"
+    ? Boolean(env.LOCAL_AI_URL && env.LOCAL_AI_MODEL)
+    : Boolean(env.ANTHROPIC_API_KEY);
 export const telegramConfigured = Boolean(
   env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_BOT_USERNAME && env.TELEGRAM_WEBHOOK_SECRET,
 );

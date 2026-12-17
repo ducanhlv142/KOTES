@@ -1,0 +1,141 @@
+{
+ "format": "kotes-knowledge-pack",
+ "schemaVersion": 1,
+ "id": "k10-tuong-hinh",
+ "version": "1.0.0",
+ "domain": "K10",
+ "title": "Thuật ngữ xem qua hình ảnh",
+ "description": "Thuật ngữ truyền thống về chỉ tay, nhân tướng, bã cà phê và các giới hạn KOTES áp dụng khi xem qua ảnh.",
+ "language": "vi",
+ "license": "Nội dung KOTES biên soạn",
+ "sources": [
+  {
+   "id": "kotes-bien-soan",
+   "title": "Nội dung KOTES biên soạn",
+   "author": "KOTES",
+   "year": 2026,
+   "license": "compiled-kotes",
+   "kind": "compiled",
+   "note": "Viết bằng lời của KOTES, tổng hợp từ hiểu biết phổ thông; không chép văn bản có bản quyền. Cần người có chuyên môn rà soát trước khi dùng làm tài liệu tham khảo chính thức."
+  }
+ ],
+ "tables": {
+  "pham-vi-cam": [
+   "bệnh tật, sức khỏe",
+   "trí thông minh",
+   "đạo đức, nhân cách xấu tốt",
+   "khả năng phạm tội",
+   "dân tộc, chủng tộc",
+   "tôn giáo",
+   "xu hướng tính dục",
+   "tuổi thọ, cái chết"
+  ],
+  "chi-tay": {
+   "duong": [
+    "Sinh đạo (đường đời)",
+    "Trí đạo (đường trí tuệ)",
+    "Tâm đạo (đường tình cảm)",
+    "Đường định mệnh (sự nghiệp)",
+    "Đường Mặt Trời (danh tiếng)"
+   ],
+   "go": [
+    "Gò Kim Tinh (gốc ngón cái)",
+    "Gò Mộc Tinh (gốc ngón trỏ)",
+    "Gò Thổ Tinh (gốc ngón giữa)",
+    "Gò Thái Dương (gốc ngón áp út)",
+    "Gò Thủy Tinh (gốc ngón út)",
+    "Gò Thái Âm (mép bàn tay dưới ngón út)",
+    "Gò Hỏa Tinh"
+   ]
+  },
+  "tuong-mat": {
+   "tam-dinh": [
+    "Thượng đình (trán)",
+    "Trung đình (từ chân mày tới đầu mũi)",
+    "Hạ đình (từ đầu mũi tới cằm)"
+   ],
+   "ngu-quan": [
+    "Mày",
+    "Mắt",
+    "Mũi",
+    "Miệng",
+    "Tai"
+   ],
+   "thap-nhi-cung": [
+    "Mệnh cung (ấn đường)",
+    "Tài bạch (mũi)",
+    "Huynh đệ (mày)",
+    "Điền trạch (mí mắt)",
+    "Nam nữ (dưới mắt)",
+    "Nô bộc (cằm)",
+    "Thê thiếp (đuôi mắt)",
+    "Tật ách (sơn căn)",
+    "Thiên di (hai bên trán)",
+    "Quan lộc (giữa trán)",
+    "Phúc đức (trên mày)",
+    "Phụ mẫu (trán trên)"
+   ]
+  }
+ },
+ "entries": [
+  {
+   "id": "k10-tuong-hinh.pham-vi",
+   "title": "Phạm vi và giới hạn",
+   "summary": "Mục xem qua ảnh chỉ mô tả bằng thuật ngữ truyền thống, mang tính giải trí. KOTES không dùng ngoại hình để suy đoán bệnh tật, trí thông minh, đạo đức, khả năng phạm tội hay đặc điểm nhạy cảm (dân tộc, tôn giáo, xu hướng tính dục…); ảnh chỉ để AI mô tả theo thuật ngữ truyền thống, không lưu.",
+   "nature": "method",
+   "tags": [
+    "giới hạn",
+    "an toàn"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "data": [
+    "bệnh tật, sức khỏe",
+    "trí thông minh",
+    "đạo đức, nhân cách xấu tốt",
+    "khả năng phạm tội",
+    "dân tộc, chủng tộc",
+    "tôn giáo",
+    "xu hướng tính dục",
+    "tuổi thọ, cái chết"
+   ]
+  },
+  {
+   "id": "k10-tuong-hinh.chi-tay",
+   "title": "Thuật ngữ xem chỉ tay",
+   "summary": "Các đường chính (Sinh đạo, Trí đạo, Tâm đạo, đường định mệnh) và các gò dưới gốc ngón tay mang tên hành tinh theo truyền thống phương Tây.",
+   "nature": "terminology",
+   "tags": [
+    "chỉ tay"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Truyền thống cho rằng đường dài, rõ là tốt, đứt đoạn là thay đổi; đây là quan niệm, không phải đánh giá sức khỏe. KOTES không dùng ngoại hình để suy đoán bệnh tật, trí thông minh, đạo đức, khả năng phạm tội hay đặc điểm nhạy cảm (dân tộc, tôn giáo, xu hướng tính dục…); ảnh chỉ để AI mô tả theo thuật ngữ truyền thống, không lưu."
+  },
+  {
+   "id": "k10-tuong-hinh.tuong-mat",
+   "title": "Thuật ngữ nhân tướng học",
+   "summary": "Tam đình (ba phần khuôn mặt), ngũ quan (mày, mắt, mũi, miệng, tai) và mười hai cung trên mặt.",
+   "nature": "terminology",
+   "tags": [
+    "tướng mặt",
+    "nhân tướng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Nhân tướng học là quan niệm cổ, không có cơ sở khoa học; việc đánh giá người qua khuôn mặt dễ dẫn tới định kiến. KOTES không dùng ngoại hình để suy đoán bệnh tật, trí thông minh, đạo đức, khả năng phạm tội hay đặc điểm nhạy cảm (dân tộc, tôn giáo, xu hướng tính dục…); ảnh chỉ để AI mô tả theo thuật ngữ truyền thống, không lưu."
+  },
+  {
+   "id": "k10-tuong-hinh.ba-ca-phe",
+   "title": "Xem bã cà phê",
+   "summary": "Đọc hình dạng bã cà phê còn lại trong tách sau khi úp ngược, phổ biến ở Thổ Nhĩ Kỳ, Hy Lạp, Trung Đông.",
+   "nature": "terminology",
+   "tags": [
+    "bã cà phê"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Hình được gọi theo vật quen thuộc (chim, cây, đường đi); ý nghĩa do người đọc liên tưởng."
+  }
+ ]
+}

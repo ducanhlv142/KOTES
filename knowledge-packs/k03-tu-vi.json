@@ -1,0 +1,772 @@
+{
+ "format": "kotes-knowledge-pack",
+ "schemaVersion": 1,
+ "id": "k03-tu-vi",
+ "version": "1.0.0",
+ "domain": "K03",
+ "title": "Tử Vi Đẩu Số",
+ "description": "Bảng quy tắc an sao (tách khỏi luận giải), ý tượng chính tinh, tứ hóa, Tuần Triệt, các vòng sao, vận hạn, khác biệt trường phái và báo cáo phần chưa bao phủ.",
+ "language": "vi",
+ "license": "Nội dung KOTES biên soạn; quy tắc tổng hợp",
+ "sources": [
+  {
+   "id": "kotes-bien-soan",
+   "title": "Nội dung KOTES biên soạn",
+   "author": "KOTES",
+   "year": 2026,
+   "license": "compiled-kotes",
+   "kind": "compiled",
+   "note": "Viết bằng lời của KOTES, tổng hợp từ hiểu biết phổ thông; không chép văn bản có bản quyền. Cần người có chuyên môn rà soát trước khi dùng làm tài liệu tham khảo chính thức."
+  },
+  {
+   "id": "tu-vi-quy-tac-pho-bien",
+   "title": "Quy tắc an sao Tử Vi phổ biến trong sách Tử Vi tiếng Việt",
+   "license": "reference",
+   "kind": "reference",
+   "note": "Quy tắc an sao (sự kiện, phương pháp) được tổng hợp và cài đặt lại; không chép lời văn luận giải của sách nào. Các sách khác nhau ở một số sao, đã ghi trường phái ở từng bảng."
+  }
+ ],
+ "tables": {
+  "cung-thu-tu": {
+   "note": "Từ cung Mệnh đi ngược chiều kim đồng hồ",
+   "list": [
+    "Mệnh",
+    "Huynh Đệ",
+    "Phu Thê",
+    "Tử Tức",
+    "Tài Bạch",
+    "Tật Ách",
+    "Thiên Di",
+    "Nô Bộc",
+    "Quan Lộc",
+    "Điền Trạch",
+    "Phúc Đức",
+    "Phụ Mẫu"
+   ]
+  },
+  "an-menh-than": {
+   "rule": "Khởi tháng Giêng tại Dần, đếm thuận tới tháng sinh; từ đó khởi giờ Tý, đếm nghịch tới giờ sinh là Mệnh, đếm thuận là Thân.",
+   "monthStart": "Dần"
+  },
+  "ngu-ho-don": {
+   "note": "Can của cung Dần theo can năm",
+   "Giáp": "Bính",
+   "Kỷ": "Bính",
+   "Ất": "Mậu",
+   "Canh": "Mậu",
+   "Bính": "Canh",
+   "Tân": "Canh",
+   "Đinh": "Nhâm",
+   "Nhâm": "Nhâm",
+   "Mậu": "Giáp",
+   "Quý": "Giáp"
+  },
+  "cuc": {
+   "note": "Theo hành nạp âm của Can Chi cung Mệnh",
+   "Thủy": 2,
+   "Mộc": 3,
+   "Kim": 4,
+   "Thổ": 5,
+   "Hỏa": 6
+  },
+  "an-tu-vi": {
+   "rule": "Tìm số x nhỏ nhất để (ngày sinh + x) chia hết cho cục; thương số q. Từ Dần (đếm là 1) đi thuận q − 1 cung; x lẻ thì lùi x cung, x chẵn thì tiến x cung.",
+   "examples": [
+    {
+     "cuc": 2,
+     "day": 1,
+     "cung": "Sửu"
+    },
+    {
+     "cuc": 2,
+     "day": 2,
+     "cung": "Dần"
+    },
+    {
+     "cuc": 3,
+     "day": 1,
+     "cung": "Thìn"
+    },
+    {
+     "cuc": 3,
+     "day": 2,
+     "cung": "Sửu"
+    },
+    {
+     "cuc": 4,
+     "day": 1,
+     "cung": "Hợi"
+    },
+    {
+     "cuc": 6,
+     "day": 1,
+     "cung": "Dậu"
+    }
+   ]
+  },
+  "chinh-tinh-tu-vi": {
+   "note": "Độ lệch so với cung Tử Vi, đi ngược chiều",
+   "Tử Vi": 0,
+   "Thiên Cơ": -1,
+   "Thái Dương": -3,
+   "Vũ Khúc": -4,
+   "Thiên Đồng": -5,
+   "Liêm Trinh": -8
+  },
+  "chinh-tinh-thien-phu": {
+   "note": "Thiên Phủ đối xứng Tử Vi qua trục Dần–Thân (vị trí Phủ = 4 − Tử, mod 12); các sao sau đi thuận",
+   "Thiên Phủ": 0,
+   "Thái Âm": 1,
+   "Tham Lang": 2,
+   "Cự Môn": 3,
+   "Thiên Tướng": 4,
+   "Thiên Lương": 5,
+   "Thất Sát": 6,
+   "Phá Quân": 10
+  },
+  "loc-ton": {
+   "Giáp": "Dần",
+   "Ất": "Mão",
+   "Bính": "Tỵ",
+   "Mậu": "Tỵ",
+   "Đinh": "Ngọ",
+   "Kỷ": "Ngọ",
+   "Canh": "Thân",
+   "Tân": "Dậu",
+   "Nhâm": "Hợi",
+   "Quý": "Tý",
+   "note": "Kình Dương đứng trước Lộc Tồn một cung, Đà La đứng sau một cung"
+  },
+  "khoi-viet": {
+   "school": "Cách phổ biến trong sách Việt",
+   "Giáp": [
+    "Sửu",
+    "Mùi"
+   ],
+   "Mậu": [
+    "Sửu",
+    "Mùi"
+   ],
+   "Ất": [
+    "Tý",
+    "Thân"
+   ],
+   "Kỷ": [
+    "Tý",
+    "Thân"
+   ],
+   "Bính": [
+    "Hợi",
+    "Dậu"
+   ],
+   "Đinh": [
+    "Hợi",
+    "Dậu"
+   ],
+   "Canh": [
+    "Ngọ",
+    "Dần"
+   ],
+   "Tân": [
+    "Ngọ",
+    "Dần"
+   ],
+   "Nhâm": [
+    "Mão",
+    "Tỵ"
+   ],
+   "Quý": [
+    "Mão",
+    "Tỵ"
+   ]
+  },
+  "theo-thang": {
+   "Tả Phù": {
+    "start": "Thìn",
+    "dir": 1
+   },
+   "Hữu Bật": {
+    "start": "Tuất",
+    "dir": -1
+   }
+  },
+  "theo-gio": {
+   "Văn Xương": {
+    "start": "Tuất",
+    "dir": -1
+   },
+   "Văn Khúc": {
+    "start": "Thìn",
+    "dir": 1
+   },
+   "Địa Kiếp": {
+    "start": "Hợi",
+    "dir": 1
+   },
+   "Địa Không": {
+    "start": "Hợi",
+    "dir": -1
+   }
+  },
+  "tu-hoa": {
+   "order": [
+    "Hóa Lộc",
+    "Hóa Quyền",
+    "Hóa Khoa",
+    "Hóa Kỵ"
+   ],
+   "school": "Cách phổ biến; can Nhâm có sách cho Thiên Phủ hóa Khoa thay Tả Phù, can Canh có sách khác ở Hóa Khoa và Hóa Kỵ",
+   "Giáp": [
+    "Liêm Trinh",
+    "Phá Quân",
+    "Vũ Khúc",
+    "Thái Dương"
+   ],
+   "Ất": [
+    "Thiên Cơ",
+    "Thiên Lương",
+    "Tử Vi",
+    "Thái Âm"
+   ],
+   "Bính": [
+    "Thiên Đồng",
+    "Thiên Cơ",
+    "Văn Xương",
+    "Liêm Trinh"
+   ],
+   "Đinh": [
+    "Thái Âm",
+    "Thiên Đồng",
+    "Thiên Cơ",
+    "Cự Môn"
+   ],
+   "Mậu": [
+    "Tham Lang",
+    "Thái Âm",
+    "Hữu Bật",
+    "Thiên Cơ"
+   ],
+   "Kỷ": [
+    "Vũ Khúc",
+    "Tham Lang",
+    "Thiên Lương",
+    "Văn Khúc"
+   ],
+   "Canh": [
+    "Thái Dương",
+    "Vũ Khúc",
+    "Thái Âm",
+    "Thiên Đồng"
+   ],
+   "Tân": [
+    "Cự Môn",
+    "Thái Dương",
+    "Văn Khúc",
+    "Văn Xương"
+   ],
+   "Nhâm": [
+    "Thiên Lương",
+    "Tử Vi",
+    "Tả Phù",
+    "Vũ Khúc"
+   ],
+   "Quý": [
+    "Phá Quân",
+    "Cự Môn",
+    "Thái Âm",
+    "Tham Lang"
+   ]
+  },
+  "triet": {
+   "Giáp": [
+    "Thân",
+    "Dậu"
+   ],
+   "Kỷ": [
+    "Thân",
+    "Dậu"
+   ],
+   "Ất": [
+    "Ngọ",
+    "Mùi"
+   ],
+   "Canh": [
+    "Ngọ",
+    "Mùi"
+   ],
+   "Bính": [
+    "Thìn",
+    "Tỵ"
+   ],
+   "Tân": [
+    "Thìn",
+    "Tỵ"
+   ],
+   "Đinh": [
+    "Dần",
+    "Mão"
+   ],
+   "Nhâm": [
+    "Dần",
+    "Mão"
+   ],
+   "Mậu": [
+    "Tý",
+    "Sửu"
+   ],
+   "Quý": [
+    "Tý",
+    "Sửu"
+   ]
+  },
+  "tuan": {
+   "rule": "Hai cung đứng ngay sau tuần giáp chứa năm sinh: tuần Giáp Tý không vong ở Tuất Hợi, Giáp Tuất ở Thân Dậu, Giáp Thân ở Ngọ Mùi, Giáp Ngọ ở Thìn Tỵ, Giáp Thìn ở Dần Mão, Giáp Dần ở Tý Sửu.",
+   "Giáp Tý": [
+    "Tuất",
+    "Hợi"
+   ],
+   "Giáp Tuất": [
+    "Thân",
+    "Dậu"
+   ],
+   "Giáp Thân": [
+    "Ngọ",
+    "Mùi"
+   ],
+   "Giáp Ngọ": [
+    "Thìn",
+    "Tỵ"
+   ],
+   "Giáp Thìn": [
+    "Dần",
+    "Mão"
+   ],
+   "Giáp Dần": [
+    "Tý",
+    "Sửu"
+   ]
+  },
+  "trang-sinh": {
+   "order": [
+    "Tràng Sinh",
+    "Mộc Dục",
+    "Quan Đới",
+    "Lâm Quan",
+    "Đế Vượng",
+    "Suy",
+    "Bệnh",
+    "Tử",
+    "Mộ",
+    "Tuyệt",
+    "Thai",
+    "Dưỡng"
+   ],
+   "start": {
+    "Thủy": "Thân",
+    "Thổ": "Thân",
+    "Mộc": "Hợi",
+    "Kim": "Tỵ",
+    "Hỏa": "Dần"
+   },
+   "direction": "Dương nam, âm nữ đi thuận; âm nam, dương nữ đi nghịch"
+  },
+  "bac-si": {
+   "order": [
+    "Bác Sĩ",
+    "Lực Sĩ",
+    "Thanh Long",
+    "Tiểu Hao",
+    "Tướng Quân",
+    "Tấu Thư",
+    "Phi Liêm",
+    "Hỷ Thần",
+    "Bệnh Phù",
+    "Đại Hao",
+    "Phục Binh",
+    "Quan Phủ"
+   ],
+   "start": "Lộc Tồn",
+   "direction": "Cùng chiều đại vận"
+  },
+  "thai-tue": {
+   "order": [
+    "Thái Tuế",
+    "Thiếu Dương",
+    "Tang Môn",
+    "Thiếu Âm",
+    "Quan Phù",
+    "Tử Phù",
+    "Tuế Phá",
+    "Long Đức",
+    "Bạch Hổ",
+    "Phúc Đức",
+    "Điếu Khách",
+    "Trực Phù"
+   ],
+   "start": "Chi năm sinh",
+   "direction": "Luôn đi thuận"
+  },
+  "theo-tam-hop": {
+   "note": "Theo nhóm tam hợp của chi năm sinh",
+   "Thân Tý Thìn": {
+    "Thiên Mã": "Dần",
+    "Đào Hoa": "Dậu",
+    "Hỏa Tinh khởi": "Dần",
+    "Linh Tinh khởi": "Tuất",
+    "Tiểu vận khởi": "Tuất"
+   },
+   "Tỵ Dậu Sửu": {
+    "Thiên Mã": "Hợi",
+    "Đào Hoa": "Ngọ",
+    "Hỏa Tinh khởi": "Mão",
+    "Linh Tinh khởi": "Tuất",
+    "Tiểu vận khởi": "Mùi"
+   },
+   "Dần Ngọ Tuất": {
+    "Thiên Mã": "Thân",
+    "Đào Hoa": "Mão",
+    "Hỏa Tinh khởi": "Sửu",
+    "Linh Tinh khởi": "Mão",
+    "Tiểu vận khởi": "Thìn"
+   },
+   "Hợi Mão Mùi": {
+    "Thiên Mã": "Tỵ",
+    "Đào Hoa": "Tý",
+    "Hỏa Tinh khởi": "Dậu",
+    "Linh Tinh khởi": "Tuất",
+    "Tiểu vận khởi": "Sửu"
+   }
+  },
+  "hoa-linh": {
+   "school": "Cách thường gặp trong sách Tử Vi tiếng Việt; sách Trung Hoa phổ biến cho cả Hỏa và Linh đi thuận với bảng khởi khác",
+   "rule": "Khởi giờ Tý tại cung theo nhóm tam hợp; dương nam, âm nữ: Hỏa Tinh thuận, Linh Tinh nghịch; âm nam, dương nữ: Hỏa nghịch, Linh thuận."
+  },
+  "hong-loan": {
+   "rule": "Khởi Tý tại Mão, đếm nghịch tới chi năm sinh; Thiên Hỷ ở cung xung chiếu."
+  },
+  "dai-van": {
+   "rule": "Khởi từ cung Mệnh với số cục làm tuổi đầu; dương nam, âm nữ đi thuận, âm nam, dương nữ đi nghịch; mỗi cung 10 năm."
+  },
+  "tieu-van": {
+   "rule": "Một tuổi khởi tại cung theo nhóm tam hợp (bảng theo-tam-hop), nam đi thuận, nữ đi nghịch, mỗi năm một cung."
+  }
+ },
+ "entries": [
+  {
+   "id": "k03-tu-vi.tong-quan",
+   "title": "Tử Vi Đẩu Số là gì",
+   "summary": "Môn lập lá số 12 cung theo năm, tháng, ngày, giờ sinh âm lịch và giới tính, rồi an hơn một trăm sao vào các cung để luận tính cách và vận hạn. Đây là quan niệm huyền học, không có cơ sở khoa học.",
+   "nature": "belief",
+   "tags": [
+    "tử vi",
+    "lá số"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "KOTES chỉ dùng phần an sao làm dữ liệu; lời luận do AI hoặc mẫu soạn sẵn diễn đạt mềm, không phán chắc chuyện sức khỏe, tai nạn, tử vong hay tiền bạc."
+  },
+  {
+   "id": "k03-tu-vi.quy-tac-an-sao",
+   "title": "Quy tắc lập lá số",
+   "summary": "An Mệnh, Thân; định cục theo nạp âm cung Mệnh; an Tử Vi theo cục và ngày sinh; an chòm Tử Vi, chòm Thiên Phủ; rồi các phụ tinh theo can năm, chi năm, tháng, giờ.",
+   "nature": "method",
+   "tags": [
+    "an sao",
+    "quy tắc"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "tu-vi-quy-tac-pho-bien"
+    }
+   ],
+   "body": "Bảng chi tiết nằm trong phần tables của gói này và được test đối chiếu với code buildChart."
+  },
+  {
+   "id": "k03-tu-vi.12-cung",
+   "title": "Mười hai cung",
+   "summary": "Mệnh, Huynh Đệ, Phu Thê, Tử Tức, Tài Bạch, Tật Ách, Thiên Di, Nô Bộc, Quan Lộc, Điền Trạch, Phúc Đức, Phụ Mẫu; mỗi cung tượng một mặt đời sống.",
+   "nature": "belief",
+   "tags": [
+    "cung"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "data": [
+    "Mệnh",
+    "Huynh Đệ",
+    "Phu Thê",
+    "Tử Tức",
+    "Tài Bạch",
+    "Tật Ách",
+    "Thiên Di",
+    "Nô Bộc",
+    "Quan Lộc",
+    "Điền Trạch",
+    "Phúc Đức",
+    "Phụ Mẫu"
+   ]
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.tu-vi",
+   "title": "Tử Vi",
+   "summary": "Đế tinh, tượng người đứng đầu, ưa được phù tá. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.thien-co",
+   "title": "Thiên Cơ",
+   "summary": "Mưu trí, linh hoạt, hay suy tính. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.thai-duong",
+   "title": "Thái Dương",
+   "summary": "Mặt Trời, tượng sự rộng rãi, danh tiếng, người cha. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.vu-khuc",
+   "title": "Vũ Khúc",
+   "summary": "Tài tinh, cương quyết, thiên về tiền bạc và hành động. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.thien-dong",
+   "title": "Thiên Đồng",
+   "summary": "Phúc tinh, hiền hòa, thích an nhàn. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.liem-trinh",
+   "title": "Liêm Trinh",
+   "summary": "Mạnh mẽ, thẳng, có khi nóng nảy. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.thien-phu",
+   "title": "Thiên Phủ",
+   "summary": "Kho lẫm, tượng sự ổn định, giữ của. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.thai-am",
+   "title": "Thái Âm",
+   "summary": "Mặt Trăng, tượng sự dịu dàng, điền sản, người mẹ. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.tham-lang",
+   "title": "Tham Lang",
+   "summary": "Ham muốn, giao tế rộng, đa tài. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.cu-mon",
+   "title": "Cự Môn",
+   "summary": "Ám tinh, chủ lời nói, thị phi, tranh luận. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.thien-tuong",
+   "title": "Thiên Tướng",
+   "summary": "Ấn tinh, chính trực, hay giúp người. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.thien-luong",
+   "title": "Thiên Lương",
+   "summary": "Ấm tinh, che chở, tượng người lớn tuổi, thầy thuốc. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.that-sat",
+   "title": "Thất Sát",
+   "summary": "Tướng tinh, quyết đoán, ưa thay đổi. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.pha-quan",
+   "title": "Phá Quân",
+   "summary": "Hao tinh, phá cũ dựng mới, mạo hiểm. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": []
+  },
+  {
+   "id": "k03-tu-vi.tu-hoa",
+   "title": "Tứ hóa",
+   "summary": "Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ gắn vào bốn sao theo can năm sinh; tượng sự thuận lợi, quyền lực, danh tiếng và trở ngại.",
+   "nature": "belief",
+   "tags": [
+    "tứ hóa"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "tu-vi-quy-tac-pho-bien"
+    }
+   ],
+   "school": "Một số can có dị bản giữa các sách"
+  },
+  {
+   "id": "k03-tu-vi.tuan-triet",
+   "title": "Tuần, Triệt",
+   "summary": "Tuần không và Triệt không là hai cặp cung 'trống' theo can chi năm sinh; theo sách, sao ở đó bị giảm tác dụng.",
+   "nature": "belief",
+   "tags": [
+    "tuần",
+    "triệt"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "tu-vi-quy-tac-pho-bien"
+    }
+   ]
+  },
+  {
+   "id": "k03-tu-vi.van-han",
+   "title": "Đại vận và tiểu vận",
+   "summary": "Đại vận mỗi cung 10 năm, khởi từ cung Mệnh với tuổi bằng số cục; tiểu vận mỗi năm một cung.",
+   "nature": "method",
+   "tags": [
+    "đại vận",
+    "tiểu vận"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "tu-vi-quy-tac-pho-bien"
+    }
+   ]
+  },
+  {
+   "id": "k03-tu-vi.vong-sao",
+   "title": "Các vòng sao",
+   "summary": "Vòng Tràng Sinh (12 sao theo cục), vòng Bác Sĩ (theo Lộc Tồn), vòng Thái Tuế (theo chi năm) đi qua đủ 12 cung.",
+   "nature": "method",
+   "tags": [
+    "tràng sinh",
+    "thái tuế",
+    "bác sĩ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "tu-vi-quy-tac-pho-bien"
+    }
+   ]
+  },
+  {
+   "id": "k03-tu-vi.to-hop-sao",
+   "title": "Một số tổ hợp sao hay được nhắc",
+   "summary": "Tử Phủ (Tử Vi, Thiên Phủ), Sát Phá Tham (Thất Sát, Phá Quân, Tham Lang), Cơ Nguyệt Đồng Lương (Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương), Cự Nhật (Cự Môn, Thái Dương), Nhật Nguyệt.",
+   "nature": "belief",
+   "tags": [
+    "tổ hợp",
+    "cách cục"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Mỗi tổ hợp được sách mô tả như một khuynh hướng (ổn định, biến động, nghiên cứu, ăn nói…). Ý nghĩa thay đổi theo cung, theo độ sáng và sao đi kèm; KOTES chưa tự động nhận diện cách cục."
+  },
+  {
+   "id": "k03-tu-vi.truong-phai",
+   "title": "Khác biệt giữa các trường phái",
+   "summary": "Sách Tử Vi Việt và Trung Hoa khác nhau ở cách an một số sao (Hỏa Linh, Khôi Việt, Tứ Hóa can Canh và Nhâm), cách xử lý tháng nhuận, giờ Tý và bảng độ sáng.",
+   "nature": "method",
+   "tags": [
+    "trường phái"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "tu-vi-quy-tac-pho-bien"
+    }
+   ],
+   "body": "KOTES ghi trường phái đang dùng ở từng bảng (trường school) và không trộn hai cách trong cùng một lá số."
+  },
+  {
+   "id": "k03-tu-vi.bao-phu",
+   "title": "Phần Tử Vi KOTES chưa bao phủ",
+   "summary": "Chưa có độ sáng miếu, vượng, đắc, hãm; chưa có nhóm sao nhỏ (Thiên Khốc, Thiên Hư, Long Trì, Phượng Các, Tam Thai, Bát Tọa, Ân Quang, Thiên Quý, Cô Thần, Quả Tú…), lưu niên, Mệnh chủ, Thân chủ, nhận diện cách cục.",
+   "nature": "method",
+   "tags": [
+    "bao phủ",
+    "giới hạn"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "body": "Chi tiết trong docs/knowledge/tu-vi-coverage.md. Độ sáng sao khác nhau nhiều giữa các sách nên cần chọn một nguồn cụ thể có quyền dùng trước khi đưa vào."
+  }
+ ]
+}
