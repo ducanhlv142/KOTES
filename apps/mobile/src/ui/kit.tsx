@@ -1,19 +1,49 @@
 import type { ReactNode } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, type TextStyle, type ViewStyle } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type TextInputProps,
+  type TextStyle,
+  type ViewStyle,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useTheme } from "./theme";
+import { GRADIENTS, useTheme } from "./theme";
+
+/** Quầng tím mờ ở đầu màn hình, như ánh logo trên nền đêm. */
+function Sky() {
+  return (
+    <LinearGradient
+      colors={GRADIENTS.sky}
+      start={{ x: 0.1, y: 0 }}
+      end={{ x: 0.5, y: 1 }}
+      style={{ position: "absolute", top: 0, left: 0, right: 0, height: 420 }}
+      pointerEvents="none"
+    />
+  );
+}
 
 export function Screen({ children, scroll = true }: { children: ReactNode; scroll?: boolean }) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const style: ViewStyle = { flex: 1, backgroundColor: t.paper };
   const inner: ViewStyle = { padding: 16, paddingTop: insets.top + 12, paddingBottom: 32, gap: 16 };
-  return scroll ? (
-    <ScrollView style={style} contentContainerStyle={inner} keyboardShouldPersistTaps="handled">
-      {children}
-    </ScrollView>
-  ) : (
-    <View style={[style, inner]}>{children}</View>
+  return (
+    <View style={style}>
+      <Sky />
+      {scroll ? (
+        <ScrollView contentContainerStyle={inner} keyboardShouldPersistTaps="handled">
+          {children}
+        </ScrollView>
+      ) : (
+        <View style={[{ flex: 1 }, inner]}>{children}</View>
+      )}
+    </View>
   );
 }
 
@@ -45,25 +75,58 @@ export function T({
   );
 }
 
+/** Thẻ tối có viền mảnh để nổi trên nền đêm. */
 export function Card({ children, style }: { children: ReactNode; style?: ViewStyle }) {
   const t = useTheme();
-  return <View style={[{ backgroundColor: t.surface, borderRadius: 14, padding: 16, gap: 8 }, style]}>{children}</View>;
+  return (
+    <View
+      style={[
+        { backgroundColor: t.surface, borderRadius: 16, padding: 16, gap: 8, borderWidth: 1, borderColor: t.hairline },
+        style,
+      ]}
+    >
+      {children}
+    </View>
+  );
 }
 
-export function Button({ title, onPress, disabled, variant = "primary", loading }: { title: string; onPress: () => void; disabled?: boolean; variant?: "primary" | "ghost"; loading?: boolean }) {
+export function Button({
+  title,
+  onPress,
+  disabled,
+  variant = "primary",
+  loading,
+}: {
+  title: string;
+  onPress: () => void;
+  disabled?: boolean;
+  variant?: "primary" | "ghost";
+  loading?: boolean;
+}) {
   const t = useTheme();
   const primary = variant === "primary";
+  const label = loading ? (
+    <ActivityIndicator color={primary ? "#fff" : t.ink} />
+  ) : (
+    <Text style={{ color: primary ? "#fff" : t.ink, fontWeight: "700", fontSize: 15 }}>{title}</Text>
+  );
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
       disabled={disabled || loading}
       style={({ pressed }) => [
-        styles.btn,
-        { backgroundColor: primary ? t.son : "transparent", borderColor: primary ? t.son : t.line, opacity: disabled ? 0.5 : pressed ? 0.8 : 1 },
+        { borderRadius: 12, opacity: disabled ? 0.5 : 1, transform: [{ scale: pressed ? 0.97 : 1 }] },
+        primary && styles.glow,
       ]}
     >
-      {loading ? <ActivityIndicator color={primary ? "#fff" : t.ink} /> : <Text style={{ color: primary ? "#fff" : t.ink, fontWeight: "700", fontSize: 15 }}>{title}</Text>}
+      {primary ? (
+        <LinearGradient colors={GRADIENTS.primary} style={styles.btn}>
+          {label}
+        </LinearGradient>
+      ) : (
+        <View style={[styles.btn, { borderWidth: 1, borderColor: t.line, backgroundColor: t.surface }]}>{label}</View>
+      )}
     </Pressable>
   );
 }
@@ -71,24 +134,50 @@ export function Button({ title, onPress, disabled, variant = "primary", loading 
 export function Field({ label, ...props }: TextInputProps & { label: string }) {
   const t = useTheme();
   return (
-    <View style={{ gap: 4 }}>
-      <T size={13} bold>
+    <View style={{ gap: 6 }}>
+      <T size={13} bold muted>
         {label}
       </T>
-      <TextInput placeholderTextColor={t.muted} {...props} style={[styles.input, { borderColor: t.line, color: t.ink, backgroundColor: t.surface }, props.style]} />
+      <TextInput
+        placeholderTextColor={t.muted}
+        keyboardAppearance="dark"
+        selectionColor={t.accent}
+        {...props}
+        style={[styles.input, { borderColor: t.line, color: t.ink, backgroundColor: t.surface }, props.style]}
+      />
     </View>
   );
 }
 
-export function Chips<V extends string | number>({ value, options, onChange }: { value: V; options: { value: V; label: string }[]; onChange: (v: V) => void }) {
+export function Chips<V extends string | number>({
+  value,
+  options,
+  onChange,
+}: {
+  value: V;
+  options: { value: V; label: string }[];
+  onChange: (v: V) => void;
+}) {
   const t = useTheme();
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
       {options.map((o) => {
         const on = o.value === value;
         return (
-          <Pressable key={String(o.value)} onPress={() => onChange(o.value)} accessibilityState={{ selected: on }} style={[styles.chip, { borderColor: on ? t.son : t.line, backgroundColor: on ? t.sonSoft : "transparent" }]}>
-            <Text style={{ color: on ? t.son : t.muted, fontWeight: on ? "700" : "400" }}>{o.label}</Text>
+          <Pressable
+            key={String(o.value)}
+            onPress={() => onChange(o.value)}
+            accessibilityState={{ selected: on }}
+            style={({ pressed }) => [
+              styles.chip,
+              {
+                borderColor: on ? "rgba(115,87,255,0.6)" : t.line,
+                backgroundColor: on ? t.accentSoft : "transparent",
+                transform: [{ scale: pressed ? 0.96 : 1 }],
+              },
+            ]}
+          >
+            <Text style={{ color: on ? t.accentInk : t.muted, fontWeight: on ? "700" : "400" }}>{o.label}</Text>
           </Pressable>
         );
       })}
@@ -97,7 +186,14 @@ export function Chips<V extends string | number>({ value, options, onChange }: {
 }
 
 const styles = StyleSheet.create({
-  btn: { borderRadius: 10, borderWidth: 1, paddingVertical: 12, paddingHorizontal: 16, alignItems: "center" },
-  input: { borderWidth: 1, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 10, fontSize: 16 },
+  btn: { borderRadius: 12, paddingVertical: 13, paddingHorizontal: 16, alignItems: "center" },
+  glow: {
+    shadowColor: "#7357ff",
+    shadowOpacity: 0.55,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 6,
+  },
+  input: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 11, fontSize: 16 },
   chip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
 });

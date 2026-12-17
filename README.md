@@ -105,7 +105,7 @@ Phân quyền: sự kiện cá nhân chỉ chủ sở hữu thấy; sự kiện 
 - **Đổi ngày** (`/convert`): tính hoàn toàn trên máy, dùng được khi offline, không cần đăng nhập.
 - PWA: `manifest.webmanifest`, icon (sinh lại bằng `python3 scripts/gen-icons.py`), service worker `public/sw.js` (chỉ đăng ký ở bản production). Trang đã mở được lưu để xem lại khi mất mạng; đăng xuất sẽ xóa bản lưu.
 - Font Be Vietnam Pro tự host qua `@fontsource`, không gọi Google Fonts.
-- Giao diện "Đêm trăng KUVKO": nền đêm như logo, tím logo làm màu nhấn, đỏ son cho Chủ nhật và ngày lễ, vàng kim cho âm lịch. Trăng trên tờ lịch vẽ đúng pha của ngày (tính bằng `astronomy-engine`), lịch tháng có trăng ở ngày Rằm.
+- Giao diện "Đêm trăng KUVKO": nền đêm như logo, tím logo làm màu nhấn, đỏ son cho Chủ nhật và ngày lễ, vàng kim cho âm lịch. Trăng trên tờ lịch vẽ đúng pha của ngày (tính bằng `astronomy-engine`), lịch tháng có trăng ở ngày Rằm. App điện thoại (Expo) dùng cùng bảng màu, cùng cách tính pha trăng (`@kotes/core/moon`), vuốt tờ lịch để đổi ngày.
 - Logo chung (chữ V tím giữa hai chevron) thay cho chữ KOTES; icon web, app điện thoại, app máy tính sinh lại bằng `python3 scripts/gen-icons.py`.
 - Chuyển động: sang ngày sau thì tờ lịch bị xé bay khỏi gáy, lùi ngày thì tờ được đặt lại lên xấp; điện thoại vuốt trái/phải, máy tính dùng phím ←/→. Lịch tháng trượt theo chiều chuyển tháng, nền mục đang chọn ở thanh bên trượt theo. Máy bật "giảm chuyển động" thì tắt hết.
 

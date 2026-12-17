@@ -15,9 +15,11 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: t.son,
+        tabBarActiveTintColor: t.accentInk,
         tabBarInactiveTintColor: t.muted,
-        tabBarStyle: { backgroundColor: t.surface, borderTopColor: t.line },
+        tabBarStyle: { backgroundColor: "rgba(15,19,29,0.96)", borderTopColor: t.hairline },
+        tabBarLabelStyle: { fontWeight: "600" },
+        sceneStyle: { backgroundColor: t.paper },
       }}
     >
       <Tabs.Screen name="index" options={{ title: "Hôm nay", tabBarIcon: icon("sunny-outline") }} />

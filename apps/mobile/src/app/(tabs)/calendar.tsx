@@ -9,6 +9,8 @@ import { useApi } from "@/lib/use-api";
 import type { AgendaItem } from "@/lib/types";
 import { Card, Screen, T } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
+import { moonPhase } from "@kotes/core/moon";
+import { Moon } from "@/ui/moon";
 
 export default function CalendarScreen() {
   const t = useTheme();
@@ -64,14 +66,26 @@ export default function CalendarScreen() {
                 key={c.iso}
                 onPress={() => setSelected(c.iso)}
                 accessibilityLabel={`${c.solar.day}/${c.solar.month}, âm ${c.lunar.day}/${c.lunar.month}`}
-                style={{ flex: 1, height: 58, borderRadius: 8, padding: 4, backgroundColor: c.inMonth ? t.surface : "transparent", opacity: c.inMonth ? 1 : 0.4, borderWidth: on ? 2 : 0, borderColor: t.son }}
+                style={{
+                  flex: 1,
+                  height: 58,
+                  borderRadius: 10,
+                  padding: 4,
+                  backgroundColor: on ? t.accentSoft : c.inMonth ? t.surface : "transparent",
+                  opacity: c.inMonth ? 1 : 0.4,
+                  borderWidth: on ? 1.5 : 1,
+                  borderColor: on ? t.accent : t.hairline,
+                }}
               >
                 <T bold color={red ? t.son : t.ink}>
                   {c.solar.day}
                 </T>
-                <T size={11} bold={special} color={special ? t.kim : t.muted}>
-                  {lunarShort(c.lunar)}
-                </T>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
+                  {c.lunar.day === 15 ? <Moon phase={moonPhase(c.solar)} size={14} /> : null}
+                  <T size={11} bold={special} color={special ? t.kim : t.muted}>
+                    {lunarShort(c.lunar)}
+                  </T>
+                </View>
                 <View style={{ flexDirection: "row", gap: 2, marginTop: "auto" }}>
                   {items.filter((i) => i.source === "event").slice(0, 3).map((i) => (
                     <View key={i.ref} style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: t.son }} />

@@ -1,24 +1,11 @@
-// Trăng vẽ bằng SVG theo đúng pha của ngày (tính bằng astronomy-engine, không đoán theo ngày âm).
+// Trăng vẽ bằng SVG theo đúng pha của ngày (tính thiên văn trong @kotes/core/moon, không đoán theo ngày âm).
 
-import * as Astro from "astronomy-engine";
+import { moonIllumination, moonLitPath, moonPhase } from "@kotes/core/moon";
+
+export { moonName, type MoonName } from "@kotes/core/moon";
 
 /** Góc pha Mặt Trăng (0 = sóc, 180 = vọng) lúc 19h giờ Việt Nam của ngày dương. */
-export function moonPhaseOn(d: { year: number; month: number; day: number }): number {
-  return Astro.MoonPhase(new Date(Date.UTC(d.year, d.month - 1, d.day, 12)));
-}
-
-/** Đường bao phần sáng: nửa đĩa phía sáng + cung elip của đường phân sáng tối. */
-function litPath(phase: number, r: number): string {
-  const p = ((phase % 360) + 360) % 360;
-  const rx = Math.abs(Math.cos((p * Math.PI) / 180)) * r;
-  const waxing = p < 180; // nửa đầu tháng: sáng bên phải (nhìn từ Bắc bán cầu)
-  const gibbous = p > 90 && p < 270;
-  const top = `0 ${-r}`;
-  const bottom = `0 ${r}`;
-  const rim = waxing ? `A ${r} ${r} 0 0 1 ${bottom}` : `A ${r} ${r} 0 0 0 ${bottom}`;
-  const sweep = waxing ? (gibbous ? 1 : 0) : gibbous ? 0 : 1;
-  return `M ${top} ${rim} A ${rx} ${r} 0 0 ${sweep} ${top} Z`;
-}
+export const moonPhaseOn = moonPhase;
 
 export function Moon({
   phase,
@@ -32,7 +19,7 @@ export function Moon({
   label?: string;
 }) {
   const r = 50;
-  const lit = (1 - Math.cos((phase * Math.PI) / 180)) / 2; // tỉ lệ được chiếu sáng
+  const lit = moonIllumination(phase);
   const id = `m${Math.round(phase * 10)}`;
   return (
     <svg
@@ -55,7 +42,7 @@ export function Moon({
           <stop offset="1" stopColor="#d8caa6" />
         </radialGradient>
         <clipPath id={`${id}-lit`}>
-          <path d={litPath(phase, r)} />
+          <path d={moonLitPath(phase, r)} />
         </clipPath>
       </defs>
       <circle r="98" fill={`url(#${id}-halo)`} />
@@ -75,27 +62,4 @@ export function Moon({
       </g>
     </svg>
   );
-}
-
-export type MoonName =
-  | "new"
-  | "waxingCrescent"
-  | "firstQuarter"
-  | "waxingGibbous"
-  | "full"
-  | "waningGibbous"
-  | "lastQuarter"
-  | "waningCrescent";
-
-/** Tên pha theo góc: mỗi pha chính chiếm ±12°, còn lại là lưỡi liềm hoặc khuyết. */
-export function moonName(phase: number): MoonName {
-  const p = ((phase % 360) + 360) % 360;
-  if (p < 12 || p >= 348) return "new";
-  if (p < 78) return "waxingCrescent";
-  if (p < 102) return "firstQuarter";
-  if (p < 168) return "waxingGibbous";
-  if (p < 192) return "full";
-  if (p < 258) return "waningGibbous";
-  if (p < 282) return "lastQuarter";
-  return "waningCrescent";
 }
