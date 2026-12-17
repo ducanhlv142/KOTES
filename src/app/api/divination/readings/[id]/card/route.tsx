@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { handle, HttpError, requireUserId } from "@/lib/http";
 import { allSystems, getReading } from "@/modules/divination/service";
+import { BRAND, MARK_PATHS } from "@/components/brand-mark";
 
 const FONT_DIR = join(process.cwd(), "node_modules/@fontsource/be-vietnam-pro/files");
 let fonts: { name: string; data: Buffer; weight: 400 | 800; style: "normal" }[] | null = null;
@@ -54,7 +55,12 @@ export const GET = handle(
           fontFamily: "BVP, BVPvi",
         }}
       >
-        <div style={{ fontSize: 40, fontWeight: 800, color: "#ff6b7a" }}>KOTES</div>
+        <svg width={72} height={72} viewBox="-88 -148 918 918">
+          <rect x={-88} y={-148} width={918} height={918} rx={202} fill={BRAND.bg} />
+          <path d={MARK_PATHS.left} fill={BRAND.light} />
+          <path d={MARK_PATHS.right} fill={BRAND.light} />
+          <path d={MARK_PATHS.v} fill={BRAND.violet} />
+        </svg>
         <div style={{ fontSize: 36, marginTop: 12, color: "#e3b85c" }}>{system.name}</div>
         <div style={{ fontSize: 64, fontWeight: 800, marginTop: 40, lineHeight: 1.1 }}>
           {row.reading.title}

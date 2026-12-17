@@ -10,6 +10,7 @@ import { fmt } from "@/i18n/format";
 import { getAgenda } from "@/modules/events/service";
 import type { AgendaItem } from "@/modules/events/agenda";
 import { MonthGrid } from "@/components/month-grid";
+import { MonthSlide } from "@/components/month-slide";
 import { getI18n, titleOf } from "@/i18n/server";
 
 export const generateMetadata = titleOf("calendar");
@@ -65,13 +66,15 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
             <ChevronRight className="size-5" />
           </Link>
         </div>
-        <MonthGrid
-          weeks={weeks}
-          itemsByIso={itemsByIso}
-          selectedIso={selectedIso}
-          todayIso={toIso(user.today)}
-          hrefFor={(c) => `/calendar?m=${mKey(year, month)}&d=${c.iso}`}
-        />
+        <MonthSlide month={year * 12 + month}>
+          <MonthGrid
+            weeks={weeks}
+            itemsByIso={itemsByIso}
+            selectedIso={selectedIso}
+            todayIso={toIso(user.today)}
+            hrefFor={(c) => `/calendar?m=${mKey(year, month)}&d=${c.iso}`}
+          />
+        </MonthSlide>
         {solarToJd(selected) !== solarToJd(user.today) ? (
           <p className="mt-3 text-center">
             <Link

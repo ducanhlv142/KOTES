@@ -9,6 +9,7 @@ import { fmt } from "@/i18n/format";
 import { LanguagePicker } from "@/components/language-picker";
 import { PasteSignInLink } from "@/components/paste-signin-link";
 import { cn } from "@/lib/utils";
+import { BrandMark } from "@/components/brand-mark";
 
 export default async function SignInPage({
   searchParams,
@@ -33,7 +34,7 @@ export default async function SignInPage({
     <main className="mx-auto grid min-h-dvh w-full max-w-4xl items-center gap-10 p-6 md:grid-cols-2 md:gap-16">
       {/* Tờ lịch hôm nay, để người mới hiểu ngay app làm gì. */}
       <div className="sheet-stack mx-auto w-full max-w-xs pb-3" aria-hidden>
-        <div className="overflow-hidden rounded-xl bg-surface text-center shadow-[0_18px_40px_-24px_rgb(27_40_80/0.5)]">
+        <div className="sheet-enter overflow-hidden rounded-xl bg-surface text-center shadow-[0_18px_40px_-24px_rgb(27_40_80/0.5)]">
           <div className="binding h-3" />
           <p className="pt-3 text-sm font-semibold">
             {cal.monthTitle(info.solar.year, info.solar.month)}
@@ -65,7 +66,8 @@ export default async function SignInPage({
       </div>
 
       <div className="mx-auto flex w-full max-w-sm flex-col gap-5">
-        <h1 className="text-5xl font-extrabold tracking-tight text-son">KOTES</h1>
+        <h1 className="sr-only">KOTES</h1>
+        <BrandMark size={60} label="" className="brand-in" />
         <p className="text-lg leading-relaxed text-pretty text-muted">{t.signin.tagline}</p>
         {sent ? (
           <p role="status" className="rounded-lg bg-kim-soft p-3 text-sm">

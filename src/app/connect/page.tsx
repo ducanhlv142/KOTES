@@ -3,6 +3,7 @@ import { auth } from "@/auth";
 import { allowedRedirect, issueToken } from "@/modules/apps/tokens";
 import { getI18n, titleOf } from "@/i18n/server";
 import { fmt } from "@/i18n/format";
+import { BrandMark } from "@/components/brand-mark";
 
 export const generateMetadata = titleOf("connect");
 
@@ -38,7 +39,7 @@ export default async function ConnectPage({ searchParams }: PageProps<"/connect"
 
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 p-6">
-      <p className="text-4xl font-extrabold text-son">KOTES</p>
+      <BrandMark size={52} />
       <h1 className="text-xl font-bold">{fmt(t.connect.title, { name })}</h1>
       <p className="text-sm text-muted">{t.connect.text}</p>
       <form action={allow}>

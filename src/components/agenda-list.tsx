@@ -96,7 +96,7 @@ export async function AgendaList({
                   {i.source === "event" ? (
                     <Link
                       href={`/events/${i.ref}`}
-                      className="flex items-center gap-3 px-3 py-2.5 hover:bg-paper/70"
+                      className="flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-paper/70"
                     >
                       {body}
                     </Link>

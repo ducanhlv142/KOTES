@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View } from "react-native";
+import { Image, View } from "react-native";
 import { useAuth } from "@/lib/auth";
 import { DEFAULT_SERVER, getServer, saveServer } from "@/lib/api";
 import { Button, Field, Screen, T } from "@/ui/kit";
@@ -13,9 +13,11 @@ export default function SignIn() {
   return (
     <Screen>
       <View style={{ marginTop: 80, gap: 8 }}>
-        <T size={44} bold color={t.son}>
-          KOTES
-        </T>
+        <Image
+          source={require("../../assets/images/icon.png")}
+          accessibilityLabel="KOTES"
+          style={{ width: 64, height: 64, borderRadius: 16 }}
+        />
         <T muted>Nhắc giỗ, sinh nhật, lễ Tết theo Âm lịch Việt Nam và Dương lịch.</T>
       </View>
       <Field label="Địa chỉ máy chủ" value={server} onChangeText={setServer} autoCapitalize="none" autoCorrect={false} keyboardType="url" placeholder={DEFAULT_SERVER} />

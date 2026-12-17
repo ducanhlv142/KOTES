@@ -10,9 +10,24 @@ Next.js (App Router) · TypeScript strict · Tailwind CSS · Prisma 7 (SQLite qu
 
 ## Cài lên iPhone
 
-Không cần máy Mac. Cách nhanh và miễn phí: mở KOTES bằng Safari → Chia sẻ → **Thêm vào Màn hình chính**, đăng nhập bằng cách dán link trong email vào app, rồi bật thông báo. Muốn app iOS thật thì build bằng EAS (cần Apple Developer 99 USD/năm). Hướng dẫn từng bước, kể cả chạy máy chủ thử trên laptop Windows qua Cloudflare Tunnel: [docs/INSTALL_IPHONE.md](docs/INSTALL_IPHONE.md).
+Không cần máy Mac. Trên laptop Windows chạy `kotes.bat --tunnel`, mở địa chỉ nó in ra bằng Safari trên iPhone → Chia sẻ → **Thêm vào Màn hình chính**, đăng nhập bằng cách dán link trong email vào app, rồi bật thông báo. Muốn app iOS thật thì build bằng EAS (cần Apple Developer 99 USD/năm). Hướng dẫn từng bước, kể cả chạy máy chủ thử trên laptop Windows qua Cloudflare Tunnel: [docs/INSTALL_IPHONE.md](docs/INSTALL_IPHONE.md).
 
-## Chạy local
+## Chạy trên máy (một chạm)
+
+Windows: bấm đúp `kotes.bat`. macOS/Linux: `./kotes.sh`.
+
+Mỗi lần chạy, script tự: kéo bản mới từ git (bỏ qua nếu đang sửa code dở), **chỉ cài lại thư viện khi `pnpm-lock.yaml` đổi**, tạo `.env` nếu chưa có (tự sinh `AUTH_SECRET` và khóa thông báo đẩy), cập nhật CSDL, **chỉ build lại khi mã nguồn đổi**, rồi chạy web + tiến trình gửi lời nhắc và mở trình duyệt. Lần đầu mất vài phút, các lần sau vài giây. Máy chưa có Node.js thì `kotes.bat` tự cài bằng winget.
+
+| Tùy chọn | Tác dụng |
+| --- | --- |
+| `--tunnel` | Mở đường hầm Cloudflare (HTTPS) để cài lên iPhone; địa chỉ được chép vào clipboard |
+| `--dev` | Chế độ phát triển (`pnpm dev`, không build) |
+| `--port 3000` | Đổi cổng |
+| `--no-pull`, `--rebuild`, `--reinstall`, `--no-worker`, `--no-open` | Không kéo git, build lại, cài lại thư viện, không chạy worker, không mở trình duyệt |
+
+Ví dụ: `kotes.bat --tunnel`. Trạng thái lưu ở `.kotes-local/` (không commit).
+
+## Chạy local (từng lệnh)
 
 ```bash
 pnpm install
@@ -90,6 +105,8 @@ Phân quyền: sự kiện cá nhân chỉ chủ sở hữu thấy; sự kiện 
 - **Đổi ngày** (`/convert`): tính hoàn toàn trên máy, dùng được khi offline, không cần đăng nhập.
 - PWA: `manifest.webmanifest`, icon (sinh lại bằng `python3 scripts/gen-icons.py`), service worker `public/sw.js` (chỉ đăng ký ở bản production). Trang đã mở được lưu để xem lại khi mất mạng; đăng xuất sẽ xóa bản lưu.
 - Font Be Vietnam Pro tự host qua `@fontsource`, không gọi Google Fonts.
+- Logo chung (chữ V tím giữa hai chevron) thay cho chữ KOTES; icon web, app điện thoại, app máy tính sinh lại bằng `python3 scripts/gen-icons.py`.
+- Chuyển động: sang ngày sau thì tờ lịch bị xé bay khỏi gáy, lùi ngày thì tờ được đặt lại lên xấp; điện thoại vuốt trái/phải, máy tính dùng phím ←/→. Lịch tháng trượt theo chiều chuyển tháng, nền mục đang chọn ở thanh bên trượt theo. Máy bật "giảm chuyển động" thì tắt hết.
 
 ## Nhắc nhở (`src/worker`, `src/modules/reminders`, `src/modules/notifications`)
 

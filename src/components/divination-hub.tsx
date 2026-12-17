@@ -98,7 +98,7 @@ export function DivinationHub({ systems }: { systems: SystemInfo[] }) {
           <li key={s.id}>
             <Link
               href={`/divination/${s.id}`}
-              className="block h-full rounded-xl bg-surface p-4 hover:ring-1 hover:ring-son"
+              className="press block h-full rounded-xl bg-surface p-4 shadow-[0_1px_0_var(--line)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgb(27_40_80/0.45)] hover:ring-1 hover:ring-son/40"
             >
               <p className="font-bold">{s.name}</p>
               <p className="text-xs text-muted">{s.origin}</p>

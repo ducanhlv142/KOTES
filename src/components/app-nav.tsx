@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CalendarDays, LayoutGrid, ListTodo, Plus, Settings, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navGroups, type Item, type NavFlags } from "@/components/nav-items";
 import { useI18n } from "@/i18n/client";
+import { BrandMark } from "@/components/brand-mark";
 
 export type { NavFlags };
 
@@ -25,6 +27,19 @@ function useActive() {
       : path === href || path.startsWith(`${href}/`);
 }
 
+/** Nền mục đang chọn trượt tới mục mới thay vì nhảy. */
+function useSlidingIndicator(path: string) {
+  const nav = useRef<HTMLElement>(null);
+  const [box, setBox] = useState<{ top: number; height: number; animate: boolean } | null>(null);
+  useLayoutEffect(() => {
+    const el = nav.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    setBox((prev) =>
+      el ? { top: el.offsetTop, height: el.offsetHeight, animate: prev !== null } : null,
+    );
+  }, [path]);
+  return { nav, box };
+}
+
 export function AppNav({
   flags,
   today,
@@ -37,6 +52,7 @@ export function AppNav({
 }) {
   const active = useActive();
   const { t } = useI18n();
+  const { nav, box } = useSlidingIndicator(usePathname());
   const moreActive = [
     "/family",
     "/people",
@@ -51,12 +67,26 @@ export function AppNav({
     <>
       {/* Máy tính: thanh bên */}
       <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r border-line bg-surface md:flex">
-        <Link href="/dashboard" className="block px-5 pt-5 pb-4">
-          <span className="block text-2xl font-extrabold tracking-tight text-son">KOTES</span>
-          <span className="mt-1 block text-sm leading-snug text-ink">{today.solar}</span>
-          <span className="block text-sm leading-snug text-kim">{today.lunar}</span>
+        <Link href="/dashboard" className="group flex items-start gap-3 px-4 pt-5 pb-4">
+          <BrandMark
+            size={38}
+            className="shrink-0 transition-transform duration-300 group-hover:-rotate-6"
+          />
+          <span className="min-w-0">
+            <span className="block text-sm leading-snug font-semibold text-ink">{today.solar}</span>
+            <span className="block text-sm leading-snug text-kim">{today.lunar}</span>
+          </span>
         </Link>
-        <nav className="flex-1 overflow-y-auto px-3" aria-label={t.nav.main}>
+        <nav ref={nav} className="relative flex-1 overflow-y-auto px-3" aria-label={t.nav.main}>
+          <span
+            aria-hidden
+            className={cn(
+              "pointer-events-none absolute inset-x-3 rounded-lg bg-son-soft",
+              box?.animate &&
+                "transition-[top,height] duration-300 ease-[cubic-bezier(.2,.8,.2,1)]",
+            )}
+            style={box ? { top: box.top, height: box.height } : { display: "none" }}
+          />
           {navGroups(flags).map((group, i) => (
             <ul key={i} className="border-t border-line py-2">
               {group.map(({ href, key, icon: Icon }) => (
@@ -65,9 +95,8 @@ export function AppNav({
                     href={href}
                     aria-current={active(href) ? "page" : undefined}
                     className={cn(
-                      "flex items-center gap-3 rounded-lg px-2.5 py-2 text-[15px] text-muted hover:bg-paper hover:text-ink",
-                      active(href) &&
-                        "bg-son-soft font-semibold text-son hover:bg-son-soft hover:text-son",
+                      "relative flex items-center gap-3 rounded-lg px-2.5 py-2 text-[15px] text-muted transition-colors hover:bg-paper/70 hover:text-ink",
+                      active(href) && "font-semibold text-son hover:bg-transparent hover:text-son",
                     )}
                   >
                     <Icon
@@ -111,7 +140,7 @@ export function AppNav({
               aria-label={t.nav[key]}
               className="flex items-center justify-center py-1.5"
             >
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-son text-white shadow-[0_6px_16px_-6px_var(--son)]">
+              <span className="press flex size-12 items-center justify-center rounded-2xl bg-son text-white shadow-[0_6px_16px_-6px_var(--son)]">
                 <Icon className="size-6" aria-hidden strokeWidth={2.4} />
               </span>
             </Link>
@@ -125,7 +154,14 @@ export function AppNav({
                 (href === "/more" ? moreActive : active(href)) && "text-son",
               )}
             >
-              <Icon className="size-5" aria-hidden strokeWidth={1.9} />
+              <Icon
+                className={cn(
+                  "size-5 transition-transform duration-300 ease-[cubic-bezier(.34,1.4,.64,1)]",
+                  (href === "/more" ? moreActive : active(href)) && "-translate-y-0.5 scale-110",
+                )}
+                aria-hidden
+                strokeWidth={1.9}
+              />
               {t.nav[key]}
             </Link>
           ),

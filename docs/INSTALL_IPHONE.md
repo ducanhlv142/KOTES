@@ -16,56 +16,26 @@ Làm theo [DEPLOY.md](../DEPLOY.md): VPS + tên miền + Docker Compose, Caddy t
 
 ### Thử nhanh: chạy trên laptop Windows + Cloudflare Tunnel
 
-Không cần VPS hay tên miền, nhưng laptop phải bật và địa chỉ đổi mỗi lần chạy tunnel.
+Không cần VPS hay tên miền, nhưng laptop phải bật và địa chỉ đổi mỗi lần chạy.
 
-1. Cài [Node.js 22 LTS](https://nodejs.org) và Git. Mở PowerShell:
-
-   ```powershell
-   corepack enable
-   cd D:\Devv\Code\KOTES
-   git pull
-   pnpm install
-   copy .env.example .env
-   node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
-   ```
-
-   Dán chuỗi vừa in vào `AUTH_SECRET` trong `.env`.
-
-2. Tạo khóa thông báo đẩy và điền `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (mailto: email của m):
+1. Mở thư mục repo (vd `D:\Devv\Code\KOTES`), chạy trong cmd hoặc PowerShell:
 
    ```powershell
-   npx web-push generate-vapid-keys
+   .\kotes.bat --tunnel
    ```
 
-3. Mở tunnel (cửa sổ PowerShell thứ hai, để nguyên):
+   Script tự cài Node.js và cloudflared nếu thiếu (bằng winget), cài thư viện, tạo `.env` với `AUTH_SECRET` và khóa thông báo đẩy, cập nhật CSDL, build, rồi chạy web + tiến trình gửi lời nhắc. Cuối cùng nó in địa chỉ dạng `https://xxxx.trycloudflare.com` và chép sẵn vào clipboard. Lần sau chạy lại chỉ mất vài giây vì không cài lại hay build lại nếu không có gì đổi.
 
-   ```powershell
-   winget install --id Cloudflare.cloudflared
-   cloudflared tunnel --url http://localhost:3000
-   ```
-
-   Nó in ra địa chỉ dạng `https://xxxx.trycloudflare.com`. Điền vào `.env`: `AUTH_URL="https://xxxx.trycloudflare.com"` (giữ `AUTH_TRUST_HOST="true"`).
-
-4. Tạo CSDL, build và chạy bản production (service worker và thông báo chỉ chạy ở bản này):
-
-   ```powershell
-   pnpm exec prisma migrate deploy
-   pnpm build
-   pnpm start
-   ```
-
-   Muốn có lời nhắc: mở cửa sổ thứ ba, chạy `pnpm worker`.
-
-5. Email đăng nhập (tùy chọn): dùng Gmail với [mật khẩu ứng dụng](https://myaccount.google.com/apppasswords):
+2. Email đăng nhập (tùy chọn): mở `.env`, điền Gmail với [mật khẩu ứng dụng](https://myaccount.google.com/apppasswords), rồi chạy lại `kotes.bat --tunnel`:
 
    ```
    EMAIL_SERVER="smtp://ten.cua.m%40gmail.com:MATKHAUUNGDUNG@smtp.gmail.com:587"
    EMAIL_FROM="KOTES <ten.cua.m@gmail.com>"
    ```
 
-   Không đặt thì link đăng nhập in ra cửa sổ `pnpm start`; chép link đó gửi sang điện thoại (Zalo, Ghi chú…) rồi dán vào app như bước A4.
+   Không đặt thì link đăng nhập in ra cửa sổ `kotes.bat`; chép link đó gửi sang điện thoại (Zalo, Ghi chú…) rồi dán vào app như bước A4.
 
-Mỗi lần chạy lại `cloudflared` địa chỉ sẽ đổi: sửa `AUTH_URL`, chạy lại `pnpm start`, và thêm lại app vào Màn hình chính.
+Mỗi lần chạy lại `--tunnel` địa chỉ sẽ đổi, nên phải thêm lại app vào Màn hình chính. Muốn địa chỉ cố định thì dùng VPS ở trên.
 
 ## Cách A. Web app trên Màn hình chính
 

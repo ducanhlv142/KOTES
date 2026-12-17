@@ -7,6 +7,7 @@ import { acceptInviteAction } from "@/app/(app)/family/actions";
 import type { FamilyRole } from "@/modules/events/access";
 import { getI18n, titleOf } from "@/i18n/server";
 import { fmt } from "@/i18n/format";
+import { BrandMark } from "@/components/brand-mark";
 
 export const generateMetadata = titleOf("join");
 
@@ -23,7 +24,7 @@ export default async function JoinPage({ params }: PageProps<"/join/[token]">) {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 p-6">
-      <p className="text-3xl font-extrabold text-son">KOTES</p>
+      <BrandMark size={52} />
       {problem || !invite ? (
         <p className="rounded-lg bg-son-soft p-4 text-sm text-son">{problem}</p>
       ) : (

@@ -18,7 +18,7 @@
     "android": {
       "package": "com.kolf.kotes",
       "adaptiveIcon": {
-        "backgroundColor": "#1e2a4a",
+        "backgroundColor": "#080B12",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
@@ -36,7 +36,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#1e2a4a",
+          "backgroundColor": "#080B12",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 120
         }

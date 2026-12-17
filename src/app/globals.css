@@ -80,20 +80,136 @@ textarea {
   height: 4px;
 }
 
-@keyframes sheet-in {
+/* Chuyển động. Một khoảnh khắc chính: tờ lịch bị xé khỏi gáy khi sang ngày sau. */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* Lần đầu mở: tờ lịch rơi nhẹ xuống xấp. */
+@keyframes sheet-enter {
   from {
-    transform: translateY(-6px) rotate(-0.6deg);
+    transform: translateY(-14px) rotate(-0.8deg);
     opacity: 0;
   }
 }
+.sheet-enter {
+  animation: sheet-enter 420ms var(--ease-spring) both;
+}
 
-.sheet-in {
-  animation: sheet-in 260ms ease-out;
+/* Sang ngày sau: tờ mới đã nằm sẵn bên dưới, chỉ hơi nảy khi tờ trên bị xé. */
+@keyframes sheet-reveal {
+  from {
+    transform: scale(0.985);
+    filter: brightness(0.96);
+  }
+}
+.sheet-next {
+  animation: sheet-reveal 380ms var(--ease-out) both;
+}
+
+/* Tờ cũ bị xé: kéo xuống một chút ở mép gáy rồi bật lên, xoay và bay khỏi xấp. */
+@keyframes sheet-tear {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  22% {
+    transform: translateY(6px) rotate(0.6deg);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-18%, -115%) rotate(-11deg);
+    opacity: 0;
+  }
+}
+.sheet-tear {
+  transform-origin: 85% 0;
+  animation: sheet-tear 560ms cubic-bezier(0.55, 0, 0.6, 1) forwards;
+  filter: drop-shadow(0 18px 24px rgb(27 40 80 / 0.25));
+}
+
+/* Lùi ngày trước: tờ được đặt lại lên xấp từ phía trên. */
+@keyframes sheet-place {
+  from {
+    transform: translateY(-48px) rotate(-2deg);
+    opacity: 0;
+  }
+}
+.sheet-prev {
+  animation: sheet-place 380ms var(--ease-spring) both;
+}
+
+/* Lịch tháng: trượt theo chiều chuyển tháng. */
+@keyframes month-from-right {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@keyframes month-from-left {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+.month-next {
+  animation: month-from-right 280ms var(--ease-out) both;
+}
+.month-prev {
+  animation: month-from-left 280ms var(--ease-out) both;
+}
+
+/* Vào trang: hiện nhẹ, không trượt từng khối. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.page-in {
+  animation: page-in 200ms var(--ease-out) both;
+}
+
+/* Logo trên trang đăng nhập: hai chevron khép lại quanh chữ V. */
+@keyframes brand-in {
+  from {
+    transform: scale(0.8) rotate(-8deg);
+    opacity: 0;
+  }
+}
+.brand-in {
+  animation: brand-in 520ms var(--ease-spring) both;
+}
+
+/* Nhấn nút có phản hồi. */
+button:not(:disabled),
+.press {
+  transition:
+    transform 120ms var(--ease-out),
+    background-color 150ms,
+    color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+button:not(:disabled):active,
+.press:active {
+  transform: scale(0.97);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sheet-in {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .sheet-tear {
+    display: none;
   }
 }
 
