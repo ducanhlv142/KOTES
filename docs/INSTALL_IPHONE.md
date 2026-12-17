@@ -1,0 +1,143 @@
+# Cài KOTES lên iPhone
+
+Có ba cách. Cách nào cũng cần **một máy chủ KOTES chạy HTTPS** mà iPhone truy cập được, vì dữ liệu và lời nhắc nằm ở máy chủ.
+
+| Cách | Chi phí | Cần Mac | Thông báo đẩy | Hợp với |
+|---|---|---|---|---|
+| A. Web app trên Màn hình chính (PWA) | Miễn phí | Không | Có (iOS 16.4+) | Dùng hằng ngày, nên làm trước |
+| B. App iOS build bằng EAS | Apple Developer 99 USD/năm | Không | Có | Muốn app thật, chia cho vài máy hoặc lên TestFlight |
+| C. Expo Go | Miễn phí | Không | Không | Xem thử app native vài phút |
+
+## Bước 0. Có máy chủ HTTPS
+
+### Lâu dài: VPS
+
+Làm theo [DEPLOY.md](../DEPLOY.md): VPS + tên miền + Docker Compose, Caddy tự cấp HTTPS. Có địa chỉ cố định, máy tính không cần bật.
+
+### Thử nhanh: chạy trên laptop Windows + Cloudflare Tunnel
+
+Không cần VPS hay tên miền, nhưng laptop phải bật và địa chỉ đổi mỗi lần chạy tunnel.
+
+1. Cài [Node.js 22 LTS](https://nodejs.org) và Git. Mở PowerShell:
+
+   ```powershell
+   corepack enable
+   cd D:\Devv\Code\KOTES
+   git pull
+   pnpm install
+   copy .env.example .env
+   node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+   ```
+
+   Dán chuỗi vừa in vào `AUTH_SECRET` trong `.env`.
+
+2. Tạo khóa thông báo đẩy và điền `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (mailto: email của m):
+
+   ```powershell
+   npx web-push generate-vapid-keys
+   ```
+
+3. Mở tunnel (cửa sổ PowerShell thứ hai, để nguyên):
+
+   ```powershell
+   winget install --id Cloudflare.cloudflared
+   cloudflared tunnel --url http://localhost:3000
+   ```
+
+   Nó in ra địa chỉ dạng `https://xxxx.trycloudflare.com`. Điền vào `.env`: `AUTH_URL="https://xxxx.trycloudflare.com"` (giữ `AUTH_TRUST_HOST="true"`).
+
+4. Tạo CSDL, build và chạy bản production (service worker và thông báo chỉ chạy ở bản này):
+
+   ```powershell
+   pnpm exec prisma migrate deploy
+   pnpm build
+   pnpm start
+   ```
+
+   Muốn có lời nhắc: mở cửa sổ thứ ba, chạy `pnpm worker`.
+
+5. Email đăng nhập (tùy chọn): dùng Gmail với [mật khẩu ứng dụng](https://myaccount.google.com/apppasswords):
+
+   ```
+   EMAIL_SERVER="smtp://ten.cua.m%40gmail.com:MATKHAUUNGDUNG@smtp.gmail.com:587"
+   EMAIL_FROM="KOTES <ten.cua.m@gmail.com>"
+   ```
+
+   Không đặt thì link đăng nhập in ra cửa sổ `pnpm start`; chép link đó gửi sang điện thoại (Zalo, Ghi chú…) rồi dán vào app như bước A4.
+
+Mỗi lần chạy lại `cloudflared` địa chỉ sẽ đổi: sửa `AUTH_URL`, chạy lại `pnpm start`, và thêm lại app vào Màn hình chính.
+
+## Cách A. Web app trên Màn hình chính
+
+1. Trên iPhone mở **Safari** (bắt buộc Safari), vào địa chỉ máy chủ.
+2. Bấm nút **Chia sẻ** (ô vuông có mũi tên) → **Thêm vào Màn hình chính** → **Thêm**.
+3. Mở KOTES từ biểu tượng mới trên Màn hình chính (không mở trong Safari nữa).
+4. Đăng nhập ngay trong app: nhập email → **Gửi link đăng nhập**. Mở email, **giữ ngón tay** vào nút/link đăng nhập → **Sao chép liên kết**. Quay lại app KOTES, dán vào ô **Dán link đăng nhập** → **Đăng nhập bằng link này**.
+
+   Đừng bấm thẳng link trong email: iPhone sẽ mở Safari, mà Safari và app trên Màn hình chính không dùng chung đăng nhập.
+
+5. Vào **Cài đặt → Bật thông báo** → **Cho phép**. Bấm **Gửi thông báo thử** để kiểm tra.
+
+## Cách B. App iOS build bằng EAS (không cần Mac)
+
+Cần: tài khoản [Apple Developer Program](https://developer.apple.com/programs/) (99 USD/năm), tài khoản [Expo](https://expo.dev) miễn phí, máy chủ HTTPS ở bước 0.
+
+1. Trên laptop:
+
+   ```powershell
+   cd D:\Devv\Code\KOTES\apps\mobile
+   npx eas-cli@latest login
+   npx eas-cli@latest init
+   ```
+
+   `init` tự điền `extra.eas.projectId` trong `app.json`. Sửa `extra.apiUrl` thành địa chỉ máy chủ.
+
+2. Đăng ký iPhone:
+
+   ```powershell
+   npx eas-cli@latest device:create
+   ```
+
+   Chọn tạo link, mở link bằng Safari trên iPhone, cài hồ sơ theo hướng dẫn (Cài đặt → Đã tải về hồ sơ → Cài đặt).
+
+3. Build (chạy trên máy Mac của Expo, khoảng 15–30 phút):
+
+   ```powershell
+   npx eas-cli@latest build -p ios --profile preview
+   ```
+
+   Lần đầu EAS hỏi đăng nhập Apple ID và tự tạo chứng chỉ, provisioning profile và khóa thông báo đẩy: chọn đồng ý.
+
+   Hoặc trên GitHub: thêm secret `EXPO_TOKEN`, vào Actions → **Mobile (Expo)** → Run workflow → `ios` (vẫn phải làm bước 1, 2 và một lần build tay để EAS lưu chứng chỉ).
+
+4. Khi build xong, mở link (hoặc quét QR) trên iPhone → **Cài đặt**.
+5. Bật **Chế độ nhà phát triển**: Cài đặt → Quyền riêng tư & Bảo mật → Chế độ nhà phát triển → bật, khởi động lại máy, xác nhận.
+6. Mở app, kiểm tra địa chỉ máy chủ, bấm **Đăng nhập**. Trang đăng nhập mở trong app: nhập email, rồi sao chép link trong email và dán vào ô **Dán link đăng nhập** ngay trên trang đó, rồi bấm **Cho phép**.
+7. Vào tab Cài đặt của app → bật thông báo.
+
+Muốn thêm iPhone khác: chạy lại `device:create` cho máy đó rồi build lại. Lên TestFlight thì dùng `--profile production` và `npx eas-cli@latest submit -p ios`.
+
+## Cách C. Expo Go (xem thử)
+
+1. Cài **Expo Go** từ App Store. App dùng Expo SDK 58: nếu Expo Go báo phiên bản không hợp, App Store chưa có bản cho SDK 58, dùng cách A hoặc B.
+2. Trên laptop:
+
+   ```powershell
+   cd D:\Devv\Code\KOTES\apps\mobile
+   npx expo start --tunnel
+   ```
+
+3. Quét mã QR bằng Camera iPhone → mở bằng Expo Go → nhập địa chỉ máy chủ → đăng nhập như cách B bước 6.
+
+Expo Go không nhận thông báo đẩy.
+
+## Gặp lỗi
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| Không có "Thêm vào Màn hình chính" | Phải mở bằng Safari, không phải Chrome hay trình duyệt trong Zalo/Facebook |
+| Đăng nhập xong nhưng app trên Màn hình chính vẫn đòi đăng nhập | Bấm thẳng link trong email nên đã đăng nhập ở Safari; làm lại bước A4 bằng cách dán link |
+| "Link không đúng" khi dán | Link phải cùng địa chỉ máy chủ đang mở; tunnel đổi địa chỉ thì gửi lại link mới |
+| Không có nút Bật thông báo | Phải mở từ Màn hình chính, iOS 16.4 trở lên, máy chủ có `VAPID_*` và chạy `pnpm start` (không phải `pnpm dev`) |
+| Không nhận lời nhắc | Kiểm tra `pnpm worker` (hoặc service `worker` trong Docker) đang chạy; thử **Gửi thông báo thử** ở Cài đặt |
+| App EAS không mở được | Chưa bật Chế độ nhà phát triển, hoặc iPhone chưa đăng ký trước khi build |

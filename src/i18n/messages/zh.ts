@@ -534,5 +534,10 @@ export const zh: Messages = {
     google: "使用 Google 登录",
     convertNoLogin: "无需登录即可转换农历公历",
     language: "语言",
+    pasteHint:
+      "在 iPhone 主屏幕上使用 KOTES？在邮件中长按登录按钮，选择“拷贝链接”，然后粘贴到这里。",
+    pastePlaceholder: "粘贴登录链接",
+    pasteOpen: "用此链接登录",
+    pasteInvalid: "链接不正确。请粘贴 KOTES 邮件中的完整登录链接。",
   },
 };

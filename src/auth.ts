@@ -28,7 +28,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(db),
   providers,
   session: { strategy: "database" },
-  pages: { signIn: "/signin", verifyRequest: "/signin?sent=1" },
+  // Auth.js nối thêm "?provider=…&type=email" vào verifyRequest, nên trang đăng nhập nhận biết
+  // "đã gửi link" qua type=email thay vì tự đặt query.
+  pages: { signIn: "/signin", verifyRequest: "/signin" },
   callbacks: {
     session({ session, user }) {
       session.user.id = user.id;

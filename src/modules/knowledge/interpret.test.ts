@@ -35,5 +35,9 @@ describe("diễn giải không cần AI", () => {
     expect(text).toMatch(/Điểm thuận: Sinh Khí: Đông Nam/);
     expect(text).toMatch(/Điểm cần lưu ý/);
     expect(text).toMatch(/k07|Bát Trạch/);
+    // Mục phong thủy do KOTES biên soạn: phải gắn cờ chưa xác minh khi đưa cho AI.
+    const refs = referencesFor(kb, batTrach, reading);
+    expect(refs.length).toBeGreaterThan(0);
+    expect(refs.every((r) => r.unverified)).toBe(true);
   });
 });

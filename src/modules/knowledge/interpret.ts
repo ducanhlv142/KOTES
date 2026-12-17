@@ -30,6 +30,14 @@ export interface Reference {
   title: string;
   summary: string;
   citation: string;
+  /** Mục KOTES tự soạn, chưa xác minh: AI phải nói rõ, không trình bày như sự thật đã kiểm chứng. */
+  unverified: boolean;
+}
+
+/** Mục tự soạn chưa có test hay nguồn kiểm chứng (kể cả mục ghi khác biệt trường phái). */
+function isUnverified(kb: KnowledgeBase, id: string): boolean {
+  const e = kb.entry(id);
+  return !!e && e.authored === "compiled" && e.confidence !== "verified";
 }
 
 /** Tối đa `limit` mục tri thức liên quan tới kết quả, kèm nguồn. */
@@ -68,6 +76,7 @@ export function referencesFor(
         .cite(h.id)
         .map((c) => c.text)
         .join("; "),
+      unverified: isUnverified(kb, h.id),
     }));
 }
 

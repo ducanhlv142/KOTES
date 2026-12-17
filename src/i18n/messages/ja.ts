@@ -547,5 +547,11 @@ export const ja: Messages = {
     google: "Google でログイン",
     convertNoLogin: "ログインせずに旧暦・新暦を変換",
     language: "言語",
+    pasteHint:
+      "iPhone のホーム画面から KOTES を使っていますか？メールのログインボタンを長押しして「リンクをコピー」を選び、ここに貼り付けてください。",
+    pastePlaceholder: "ログインリンクを貼り付け",
+    pasteOpen: "このリンクでログイン",
+    pasteInvalid:
+      "リンクが正しくありません。KOTES のメールにあるログインリンクをそのまま貼り付けてください。",
   },
 };

@@ -543,5 +543,10 @@ export const ko: Messages = {
     google: "Google로 로그인",
     convertNoLogin: "로그인 없이 음력·양력 변환",
     language: "언어",
+    pasteHint:
+      "iPhone 홈 화면에서 KOTES를 쓰고 있나요? 메일의 로그인 버튼을 길게 눌러 '링크 복사'를 선택한 뒤 여기에 붙여 넣으세요.",
+    pastePlaceholder: "로그인 링크 붙여 넣기",
+    pasteOpen: "이 링크로 로그인",
+    pasteInvalid: "링크가 올바르지 않습니다. KOTES 메일의 로그인 링크를 그대로 붙여 넣으세요.",
   },
 };

@@ -545,5 +545,10 @@ export const vi = {
     google: "Đăng nhập với Google",
     convertNoLogin: "Đổi ngày âm dương không cần đăng nhập",
     language: "Ngôn ngữ",
+    pasteHint:
+      "Dùng KOTES từ Màn hình chính trên iPhone? Trong email, giữ vào nút đăng nhập, chọn Sao chép liên kết rồi dán vào đây.",
+    pastePlaceholder: "Dán link đăng nhập",
+    pasteOpen: "Đăng nhập bằng link này",
+    pasteInvalid: "Link không đúng. Hãy dán nguyên link đăng nhập trong email KOTES.",
   },
 };

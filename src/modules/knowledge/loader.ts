@@ -91,12 +91,16 @@ export function resetKnowledgeCache() {
 }
 
 let semantic: Promise<SemanticIndex | null> | null = null;
+let semanticFailedAt = 0;
+/** Mô hình embedding lỗi thì chờ 5 phút mới thử dựng lại, để mỗi lượt tìm không phải chờ. */
+const SEMANTIC_RETRY_MS = 5 * 60_000;
 
 /**
  * Chỉ mục ngữ nghĩa nếu có mô hình embedding cục bộ (LOCAL_AI_URL + LOCAL_EMBED_MODEL).
  * Lỗi khi dựng thì trả null để tìm kiếm quay về BM25.
  */
 export function getSemanticIndex(): Promise<SemanticIndex | null> {
+  if (!semantic && Date.now() - semanticFailedAt < SEMANTIC_RETRY_MS) return Promise.resolve(null);
   semantic ??= (async () => {
     const url = process.env.LOCAL_AI_URL;
     const model = process.env.LOCAL_EMBED_MODEL;
@@ -113,6 +117,7 @@ export function getSemanticIndex(): Promise<SemanticIndex | null> {
     } catch (err) {
       console.warn(`[knowledge] không dựng được chỉ mục ngữ nghĩa: ${(err as Error).message}`);
       semantic = null;
+      semanticFailedAt = Date.now();
       return null;
     }
   })();

@@ -7,14 +7,17 @@ import { todayIn } from "@/lib/dates";
 import { getI18n } from "@/i18n/server";
 import { fmt } from "@/i18n/format";
 import { LanguagePicker } from "@/components/language-picker";
+import { PasteSignInLink } from "@/components/paste-signin-link";
 import { cn } from "@/lib/utils";
 
 export default async function SignInPage({
   searchParams,
 }: {
-  searchParams: Promise<{ sent?: string; next?: string }>;
+  searchParams: Promise<{ sent?: string; type?: string; next?: string }>;
 }) {
-  const { sent, next } = await searchParams;
+  const sp = await searchParams;
+  const { next } = sp;
+  const sent = sp.sent === "1" || sp.type === "email";
   // Chỉ cho phép quay lại đường dẫn nội bộ.
   const target =
     next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\")
@@ -69,6 +72,7 @@ export default async function SignInPage({
             {t.signin.sent}
           </p>
         ) : null}
+        {sent ? <PasteSignInLink /> : null}
         <form
           action={async (fd) => {
             "use server";

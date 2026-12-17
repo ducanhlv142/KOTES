@@ -2,11 +2,15 @@
 
 Web app (PWA) quản lý và nhắc lịch **giỗ, sinh nhật, lễ Tết theo Âm lịch Việt Nam và Dương lịch**, có tích hợp AI. Giao diện tiếng Việt mặc định.
 
-> Trạng thái: **Phase 9 hoàn tất**: đủ tính năng lõi, có E2E, Docker và hướng dẫn triển khai ([DEPLOY.md](DEPLOY.md)). Xem lộ trình ở cuối.
+> Trạng thái: đủ tính năng lõi, huyền học, kho tri thức offline, giao diện 4 ngôn ngữ, app iOS/Android (Expo) và Windows/macOS (Tauri). Có E2E, Docker, hướng dẫn triển khai ([DEPLOY.md](DEPLOY.md)) và [cài lên iPhone](docs/INSTALL_IPHONE.md). Xem lộ trình ở cuối.
 
 ## Công nghệ
 
 Next.js (App Router) · TypeScript strict · Tailwind CSS · Prisma 7 (SQLite qua libSQL / PostgreSQL) · Auth.js (magic link + Google) · Zod · Vitest.
+
+## Cài lên iPhone
+
+Không cần máy Mac. Cách nhanh và miễn phí: mở KOTES bằng Safari → Chia sẻ → **Thêm vào Màn hình chính**, đăng nhập bằng cách dán link trong email vào app, rồi bật thông báo. Muốn app iOS thật thì build bằng EAS (cần Apple Developer 99 USD/năm). Hướng dẫn từng bước, kể cả chạy máy chủ thử trên laptop Windows qua Cloudflare Tunnel: [docs/INSTALL_IPHONE.md](docs/INSTALL_IPHONE.md).
 
 ## Chạy local
 
@@ -49,20 +53,22 @@ pnpm exec prisma migrate deploy
 
 ## Lộ trình
 
-1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI ✅ · 7. Gia đình & gia phả ✅ · 8. AI ảnh, ICS, import/export, Telegram ✅ · 9. E2E, Docker, deploy ✅ · 10–13. Huyền học ✅ (gồm Tử Vi Đẩu Số, xin xăm, bói Kiều).
+1. Nền tảng ✅ · 2. `core/lunar` ✅ · 3. Events & recurrence ✅ · 4. UI lịch + PWA ✅ · 5. Reminders & worker ✅ · 6. AI ✅ · 7. Gia đình & gia phả ✅ · 8. AI ảnh, ICS, import/export, Telegram ✅ · 9. E2E, Docker, deploy ✅ · 10–13. Huyền học ✅ (gồm Tử Vi Đẩu Số, xin xăm, bói Kiều, Bát Trạch) · App iOS/Android, Windows/macOS ✅ · Giao diện mới, 4 ngôn ngữ ✅ · Kho tri thức offline theo KOLF Knowledge Engineering Standard ✅.
 
-## Lịch âm (`src/core/lunar`)
+Tiếp theo: tích hợp vào Kuniveser; app điện thoại và máy tính đa ngôn ngữ; chuyên gia rà soát nội dung kho tri thức.
+
+## Lịch âm (`packages/core/src/lunar`)
 
 Thuật toán thiên văn của Hồ Ngọc Đức, tính theo **UTC+7** (khác lịch Trung Quốc UTC+8: Tết 1985, 2007, 2030… lệch ngày). Hỗ trợ 1900–2100: đổi âm↔dương, tháng nhuận, Can Chi (năm/tháng/ngày), con giáp, 24 tiết khí.
 
 Test (`pnpm test`) gồm: các mốc Tết, round-trip mọi ngày 1900–2100, tính liên tục của tháng/năm âm, và đối chiếu độc lập với thư viện thiên văn `ephem` (fixture sinh bằng `python3 scripts/gen-lunar-fixture.py`).
 
-## Sự kiện & lặp lại (`src/core/recurrence`, `src/modules/events`)
+## Sự kiện & lặp lại (`packages/core/src/recurrence`, `src/modules/events`)
 
 - Lặp hằng năm / hằng tháng / một lần, theo âm hoặc dương; tính "giỗ lần thứ N", "N tuổi".
 - Giỗ rơi vào **tháng nhuận**: cúng tháng thường (mặc định), tháng nhuận nếu năm đó có, hoặc cả hai.
 - **Ngày 30 âm** gặp tháng thiếu: lùi về 29 (mặc định) hoặc sang mùng 1 tháng sau. **29/02**: 28/02 hoặc 01/03.
-- Ngày lễ Việt Nam ở `src/core/holidays/vn-holidays.json` (lễ nghỉ theo luật, lễ truyền thống, mùng 1/Rằm); người dùng bật/tắt từng ngày.
+- Ngày lễ Việt Nam ở `packages/core/src/holidays/vn-holidays.json` (lễ nghỉ theo luật, lễ truyền thống, mùng 1/Rằm); người dùng bật/tắt từng ngày. Ngày 27/7 và 24/11 thành ngày nghỉ hưởng lương từ năm 2027 theo luật sửa đổi thông qua 21/11/2026 (hiệu lực 01/3/2027).
 
 API (cần đăng nhập, trừ `GET /api/holidays`):
 
@@ -131,7 +137,7 @@ Mỗi hệ là một plugin `DivinationSystem` (khai báo field, `compute`, ngu�
 
 Vị trí thiên thể tính bằng `astronomy-engine` (MIT), không dùng Swiss Ephemeris (AGPL). Hồ sơ ngày sinh nhập một lần ở `/divination/profile`, có nút tắt cả mục. Kết quả rút bài tải được thành ảnh 1080×1350 để chia sẻ (không kèm câu hỏi hay dữ liệu cá nhân).
 
-Tử Vi Đẩu Số an Mệnh, Thân, cục, 14 chính tinh, phụ tinh chính, tứ hóa, Tuần Triệt và đại vận; chưa có Hỏa Linh, vòng Tràng Sinh, Thái Tuế và miếu vượng. Xin xăm dùng 36 thẻ KOTES tự soạn (không chép thẻ Quan Âm), kèm xin keo. Bói Kiều dùng hơn 60 cặp lục bát nổi tiếng của Truyện Kiều; muốn đủ 3.254 câu thì nạp bằng gói JSON.
+Tử Vi Đẩu Số an Mệnh, Thân, cục, 14 chính tinh, phụ tinh chính, tứ hóa, Tuần Triệt, Hỏa Linh, vòng Tràng Sinh, Bác Sĩ, Thái Tuế, đại vận và tiểu vận; chưa có miếu vượng và nhóm sao nhỏ ([chi tiết](docs/knowledge/tu-vi-coverage.md)). Bát tự có thập thần, tàng can, đại vận. Bát Trạch tính cung phi và 8 hướng. Xin xăm dùng 36 thẻ KOTES tự soạn (không chép thẻ Quan Âm), kèm xin keo. Bói Kiều rút ngẫu nhiên trong toàn văn 3.254 câu Truyện Kiều. Không có AI thì có diễn giải soạn sẵn từ kho tri thức.
 
 ## App điện thoại & máy tính
 
@@ -152,4 +158,11 @@ Giao diện web có tiếng Việt, tiếng Trung (giản thể), tiếng Nhật
 
 ## Kho tri thức offline
 
-`knowledge-packs/` chứa 11 gói tri thức (K01–K10): lịch pháp, phong tục, Tử Vi, Bát tự, Kinh Dịch, Tarot, phong thủy, thần số học, tri thức dân gian, toàn văn Truyện Kiều, thuật ngữ xem qua ảnh. Mỗi mục có nguồn hoặc ghi rõ là KOTES biên soạn; bảng tra được test đối chiếu với code tính toán. Tra ở trang **Tra cứu** (`/knowledge`), trợ lý chat dùng công cụ `search_knowledge`. Dựng lại kho từ dữ liệu gốc bằng `pnpm knowledge:build`, kiểm bằng `pnpm knowledge:check`. Có thể bật tìm kiếm ngữ nghĩa bằng mô hình embedding cục bộ (`LOCAL_EMBED_MODEL`). Chi tiết: [docs/knowledge/README.md](docs/knowledge/README.md), phần Tử Vi chưa bao phủ: [docs/knowledge/tu-vi-coverage.md](docs/knowledge/tu-vi-coverage.md).
+`knowledge-packs/` chứa 11 gói tri thức (K01–K10): lịch pháp, phong tục, Tử Vi, Bát tự, Kinh Dịch, Tarot, phong thủy, thần số học, tri thức dân gian, toàn văn Truyện Kiều, thuật ngữ xem qua ảnh. Làm theo KOLF Knowledge Engineering Standard V1.0:
+
+- Mỗi mục có nguồn hoặc ghi rõ là KOTES biên soạn, kèm độ tin cậy và tình trạng rà soát (trang tra cứu hiện nhãn này). Bảng tra được test đối chiếu với code tính toán.
+- Dựng lại từ dữ liệu gốc bằng pipeline có checkpoint: `pnpm knowledge:build`. Kiểm bằng `pnpm knowledge:check`, chạy bộ câu hỏi kiểm định bằng `pnpm knowledge eval`. CI dựng lại kho và so với bản đã commit.
+- Gói bị sửa sau khi đóng dấu checksum, hoặc chứa câu nhắm vào AI, thì không được nạp.
+- Tra ở trang **Tra cứu** (`/knowledge`); trợ lý chat dùng công cụ `search_knowledge` và báo thiếu dữ liệu thay vì bịa. Bật tìm kiếm ngữ nghĩa bằng mô hình embedding cục bộ (`LOCAL_EMBED_MODEL`).
+
+Tài liệu: [docs/knowledge/](docs/knowledge/README.md) (kiến trúc, nguồn, từ điển dữ liệu, giấy phép, báo cáo bao phủ, hướng dẫn cập nhật).
