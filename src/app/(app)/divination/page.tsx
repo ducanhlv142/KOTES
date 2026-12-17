@@ -49,7 +49,7 @@ export default async function DivinationPage() {
       </div>
       <p className="text-sm text-muted">{t.divination.disclaimer}</p>
 
-      <section className="flex items-center gap-5 rounded-xl bg-ink p-5 text-paper">
+      <section className="mystic flex items-center gap-5 rounded-2xl p-5 text-ink">
         <div
           className={`flex h-28 w-[4.5rem] shrink-0 flex-col items-center justify-center rounded-lg border-2 border-kim/70 bg-[radial-gradient(circle_at_50%_40%,rgb(227_184_92/0.25),transparent_70%)] text-2xl text-kim ${card.reversed ? "rotate-180" : ""}`}
           aria-hidden

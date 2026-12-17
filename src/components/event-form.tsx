@@ -306,7 +306,9 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
                 }
                 className={cn(
                   "rounded-full border px-3 py-1.5 text-sm",
-                  on ? "border-son bg-son-soft font-semibold text-son" : "border-line text-muted",
+                  on
+                    ? "border-accent/60 bg-accent/15 font-semibold text-accent-ink"
+                    : "border-line text-muted",
                 )}
               >
                 {t.form[c.key]}
@@ -409,7 +411,7 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
       <button
         type="submit"
         disabled={pending || (v.reminderDays.length > 0 && v.channels.length === 0)}
-        className="w-full rounded-lg bg-son py-3 font-semibold text-white disabled:opacity-50 sm:w-auto sm:px-8"
+        className="btn-primary w-full rounded-lg py-3 font-semibold text-white disabled:opacity-50 sm:w-auto sm:px-8"
       >
         {pending ? t.common.saving : id ? t.form.saveChanges : t.form.create}
       </button>

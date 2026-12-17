@@ -34,7 +34,7 @@ export function BrandMark({
       viewBox={`${x} ${y} ${side} ${side}`}
       width={size}
       height={size}
-      className={[tile ? "rounded-[22%] ring-1 ring-black/5 dark:ring-white/10" : "", className]
+      className={[tile ? "rounded-[22%] ring-1 ring-white/10" : "", className]
         .filter(Boolean)
         .join(" ")}
       role={label ? "img" : undefined}

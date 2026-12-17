@@ -16,7 +16,7 @@ export function LanguagePicker({ current, label }: { current: Locale; label: str
             className={cn(
               "rounded-full border px-3 py-1 text-sm",
               l === current
-                ? "border-son bg-son-soft font-semibold text-son"
+                ? "border-accent/60 bg-accent/15 font-semibold text-accent-ink"
                 : "border-line text-muted hover:text-ink",
             )}
           >

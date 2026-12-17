@@ -91,7 +91,7 @@ export function NewEventClient({ action, initial, today, aiEnabled, families, te
               type="button"
               onClick={fill}
               disabled={busy || text.trim().length < 3}
-              className="shrink-0 rounded-md bg-ink px-4 py-2 text-sm font-semibold text-paper disabled:opacity-50"
+              className="btn-primary shrink-0 rounded-md px-4 py-2 text-sm font-semibold disabled:opacity-50"
             >
               {busy ? t.quick.reading : t.quick.fill}
             </button>

@@ -46,7 +46,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         />
         <Link
           href={`/events/new?date=${toIso(day)}`}
-          className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-dashed border-line py-3 text-[15px] font-medium text-muted hover:border-son hover:text-son"
+          className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-dashed border-line py-3 text-[15px] font-medium text-muted hover:border-accent hover:text-accent-ink"
         >
           <Plus className="size-4" aria-hidden />
           {fmt(t.dashboard.addOn, { day: day.day, month: day.month })}
@@ -57,7 +57,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             className="mt-3 flex items-center gap-4 rounded-xl bg-surface p-4 hover:ring-1 hover:ring-line"
           >
             <span
-              className={`flex h-14 w-10 shrink-0 items-center justify-center rounded-md border border-kim/60 bg-[#1b2850] text-lg text-[#e3b85c] ${todayCard.reversed ? "rotate-180" : ""}`}
+              className={`mystic flex h-14 w-10 shrink-0 items-center justify-center rounded-md border border-kim/50 text-lg text-kim ${todayCard.reversed ? "rotate-180" : ""}`}
               aria-hidden
             >
               ✦

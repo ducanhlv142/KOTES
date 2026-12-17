@@ -73,6 +73,17 @@ export const ko: Messages = {
     adjusted: ", 날짜 조정됨",
   },
   sheet: {
+    moon: {
+      new: "삭",
+      waxingCrescent: "초승달",
+      firstQuarter: "상현달",
+      waxingGibbous: "차오르는 달",
+      full: "보름달",
+      waningGibbous: "기우는 달",
+      lastQuarter: "하현달",
+      waningCrescent: "그믐달",
+    },
+    moonLit: "밝기 {pct}%",
     prevDay: "이전 날",
     nextDay: "다음 날",
     monthYear: "{year}년 {month}월",

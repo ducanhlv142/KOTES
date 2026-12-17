@@ -21,16 +21,14 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: "KOTES", template: "%s — KOTES" },
     description: t.meta.description,
     applicationName: "KOTES",
-    appleWebApp: { capable: true, title: "KOTES", statusBarStyle: "default" },
+    appleWebApp: { capable: true, title: "KOTES", statusBarStyle: "black-translucent" },
     formatDetection: { telephone: false },
   };
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eceef2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c1222" },
-  ],
+  themeColor: "#080b12",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

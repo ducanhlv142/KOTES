@@ -166,7 +166,7 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
               type="button"
               onClick={test}
               disabled={busy}
-              className="rounded-lg bg-son px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="btn-primary rounded-lg px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
             >
               {t.push.sendTest}
             </button>
@@ -185,7 +185,7 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
             type="button"
             onClick={enable}
             disabled={busy || status === "checking"}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-son px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="btn-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
           >
             <Bell className="size-4" aria-hidden />
             {t.push.enable}

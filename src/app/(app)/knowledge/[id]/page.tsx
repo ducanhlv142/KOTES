@@ -87,7 +87,7 @@ export default async function KnowledgeEntryPage({
       </p>
       <h1 className="text-2xl font-bold">{entry.title}</h1>
       <p
-        className={`mt-2 inline-block rounded-md px-2 py-0.5 text-xs ${entry.confidence === "unverified" ? "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100" : "bg-surface text-muted"}`}
+        className={`mt-2 inline-block rounded-md px-2 py-0.5 text-xs ${entry.confidence === "unverified" ? "bg-kim-soft text-kim" : "bg-surface text-muted"}`}
       >
         {t.knowledge.confidence[entry.confidence]} · {t.knowledge.review[entry.review]}
       </p>

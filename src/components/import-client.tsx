@@ -64,7 +64,7 @@ export function ImportClient({ ai }: { ai: boolean }) {
     if (file) void preview(kind === "image" ? "/api/ai/vision" : "/api/import", kind, file);
   };
   const tile =
-    "flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-line bg-surface p-6 text-center text-sm hover:border-son";
+    "flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-line bg-surface p-6 text-center text-sm hover:border-accent";
 
   return (
     <div className="space-y-6">
@@ -158,7 +158,7 @@ export function ImportClient({ ai }: { ai: boolean }) {
             type="button"
             onClick={save}
             disabled={!picked.size || Boolean(busy)}
-            className="mt-3 rounded-lg bg-son px-5 py-2 text-sm font-semibold text-white disabled:opacity-40"
+            className="btn-primary mt-3 rounded-lg px-5 py-2 text-sm font-semibold text-white disabled:opacity-40"
           >
             {fmt(t.importer.addN, { n: picked.size })}
           </button>

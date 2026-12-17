@@ -14,7 +14,7 @@ export function Shell({
   return (
     <div className="flex min-h-dvh flex-1">
       <AppNav flags={flags} today={today} footer={footer} />
-      <main className="mx-auto w-full max-w-5xl min-w-0 flex-1 px-4 pt-4 pb-28 md:px-8 md:pt-8 md:pb-12">
+      <main className="mx-auto w-full max-w-5xl min-w-0 flex-1 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-28 md:px-8 md:pt-8 md:pb-12">
         {children}
       </main>
     </div>

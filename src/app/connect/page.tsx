@@ -43,7 +43,7 @@ export default async function ConnectPage({ searchParams }: PageProps<"/connect"
       <h1 className="text-xl font-bold">{fmt(t.connect.title, { name })}</h1>
       <p className="text-sm text-muted">{t.connect.text}</p>
       <form action={allow}>
-        <button className="w-full rounded-lg bg-son py-2.5 font-semibold text-white">
+        <button className="btn-primary w-full rounded-lg py-2.5 font-semibold text-white">
           {t.connect.allow}
         </button>
       </form>

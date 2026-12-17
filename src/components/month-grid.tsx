@@ -6,6 +6,7 @@ import { holidayName } from "@/core/i18n";
 import { getI18n } from "@/i18n/server";
 import { fmt } from "@/i18n/format";
 import { cn } from "@/lib/utils";
+import { Moon, moonPhaseOn } from "@/components/moon";
 
 interface Props {
   weeks: MonthCell[][];
@@ -52,7 +53,7 @@ export async function MonthGrid({ weeks, itemsByIso, selectedIso, todayIso, href
                     className={cn(
                       "flex h-16 flex-col rounded-md px-1.5 py-1 md:h-24",
                       cell.inMonth ? "bg-surface" : "opacity-40",
-                      selected && "ring-2 ring-son",
+                      selected && "shadow-[0_0_24px_-4px_rgb(115_87_255/0.7)] ring-2 ring-accent",
                       cell.iso === todayIso && !selected && "ring-1 ring-ink/40",
                     )}
                   >
@@ -71,6 +72,13 @@ export async function MonthGrid({ weeks, itemsByIso, selectedIso, todayIso, href
                           special ? "font-bold text-kim" : "text-muted",
                         )}
                       >
+                        {cell.lunar.day === 15 ? (
+                          <Moon
+                            phase={moonPhaseOn(cell.solar)}
+                            size={18}
+                            className="-my-1 mr-0.5 inline-block align-middle"
+                          />
+                        ) : null}
                         {lunarShort(cell.lunar)}
                       </span>
                     </span>

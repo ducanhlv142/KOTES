@@ -11,7 +11,7 @@ export default async function OfflinePage() {
       <BrandMark size={64} className="mx-auto" />
       <h1 className="text-xl font-bold">{t.offline.title}</h1>
       <p className="text-sm text-muted">{t.offline.text}</p>
-      <Link href="/convert" className="rounded-lg bg-son py-2.5 font-semibold text-white">
+      <Link href="/convert" className="btn-primary rounded-lg py-2.5 font-semibold text-white">
         {t.offline.open}
       </Link>
     </main>

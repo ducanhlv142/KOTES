@@ -16,7 +16,7 @@ export function ReadingView({ reading }: { reading: Reading }) {
       {reading.cards?.length ? (
         <ol className="grid gap-3 sm:grid-cols-2">
           {reading.cards.map((c, i) => (
-            <li key={`${c.id}-${i}`} className="rounded-xl bg-ink p-4 text-paper">
+            <li key={`${c.id}-${i}`} className="mystic rounded-xl p-4 text-ink">
               {c.position ? <p className="text-xs opacity-70">{c.position}</p> : null}
               <p className={cn("text-lg font-bold", c.reversed && "italic")}>
                 {c.name}

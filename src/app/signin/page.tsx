@@ -8,6 +8,7 @@ import { getI18n } from "@/i18n/server";
 import { fmt } from "@/i18n/format";
 import { LanguagePicker } from "@/components/language-picker";
 import { PasteSignInLink } from "@/components/paste-signin-link";
+import { Moon, moonPhaseOn } from "@/components/moon";
 import { cn } from "@/lib/utils";
 import { BrandMark } from "@/components/brand-mark";
 
@@ -34,15 +35,20 @@ export default async function SignInPage({
     <main className="mx-auto grid min-h-dvh w-full max-w-4xl items-center gap-10 p-6 md:grid-cols-2 md:gap-16">
       {/* Tờ lịch hôm nay, để người mới hiểu ngay app làm gì. */}
       <div className="sheet-stack mx-auto w-full max-w-xs pb-3" aria-hidden>
-        <div className="sheet-enter overflow-hidden rounded-xl bg-surface text-center shadow-[0_18px_40px_-24px_rgb(27_40_80/0.5)]">
-          <div className="binding h-3" />
+        <div className="sheet-enter relative overflow-hidden rounded-2xl bg-surface text-center shadow-[0_30px_60px_-30px_rgb(0_0_0/0.8),0_0_80px_-40px_rgb(115_87_255/0.5)]">
+          <div className="binding h-2.5" />
+          <Moon
+            phase={moonPhaseOn(info.solar)}
+            size={96}
+            className="moon-float pointer-events-none absolute top-6 -right-5"
+          />
           <p className="pt-3 text-sm font-semibold">
             {cal.monthTitle(info.solar.year, info.solar.month)}
           </p>
           <p
             className={cn(
               "text-[7.5rem] leading-[0.85] font-extrabold tracking-[-0.07em] tabular-nums",
-              red ? "text-son" : "text-ink",
+              red ? "glow-son text-son" : "glow-ink text-ink",
             )}
           >
             {info.solar.day}
@@ -90,7 +96,7 @@ export default async function SignInPage({
             aria-label={t.signin.email}
             className="rounded-lg border border-line bg-surface px-3 py-3 text-base"
           />
-          <button className="rounded-lg bg-son px-3 py-3 font-semibold text-white hover:opacity-90">
+          <button className="btn-primary rounded-lg px-3 py-3 font-semibold text-white hover:opacity-90">
             {t.signin.sendLink}
           </button>
         </form>

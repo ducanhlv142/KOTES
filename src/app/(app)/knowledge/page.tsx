@@ -36,7 +36,7 @@ export default async function KnowledgePage({ searchParams }: PageProps<"/knowle
           />
         </label>
         {pack ? <input type="hidden" name="pack" value={pack} /> : null}
-        <button className="rounded-lg bg-son px-4 font-semibold text-white">
+        <button className="btn-primary rounded-lg px-4 font-semibold text-white">
           {t.knowledge.search}
         </button>
       </form>

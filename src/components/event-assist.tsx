@@ -165,7 +165,7 @@ function Checklist({ eventId, year, ai }: { eventId: string; year: number; ai: b
           type="button"
           onClick={save}
           disabled={busy || !dirty}
-          className="rounded-lg bg-son px-4 py-1.5 text-sm font-semibold text-white disabled:opacity-40"
+          className="btn-primary rounded-lg px-4 py-1.5 text-sm font-semibold text-white disabled:opacity-40"
         >
           {t.assist.saveList}
         </button>

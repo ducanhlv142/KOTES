@@ -134,7 +134,7 @@ export function AssignmentPanel({
             aria-label={t.assign.task}
             className="rounded-md border border-line bg-paper px-3 py-1.5 text-sm"
           />
-          <button className="rounded-lg bg-son px-4 py-1.5 text-sm font-semibold text-white">
+          <button className="btn-primary rounded-lg px-4 py-1.5 text-sm font-semibold text-white">
             Giao
           </button>
           <label className="flex items-center gap-2 text-sm text-muted sm:col-span-3">

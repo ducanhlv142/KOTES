@@ -1,66 +1,142 @@
 @import "tailwindcss";
 
-/* KOTES — tông lịch bloc Việt: giấy trắng, mực chàm, đỏ son cho Chủ nhật/lễ, vàng kim cho mùng 1/Rằm. */
+/* KOTES — "Đêm trăng KUVKO": nền đêm sâu như logo, tím V làm màu nhấn của thương hiệu,
+   đỏ son cho Chủ nhật và ngày lễ, vàng kim cho âm lịch và mùng 1/Rằm, trăng là điểm nhấn chính. */
 :root {
-  /* Bàn giấy xám lạnh, tờ lịch trắng, mực chàm; son cho Chủ nhật, lễ và hành động chính; kim cho âm lịch. */
-  --paper: #eceef2;
-  --surface: #ffffff;
-  --ink: #1b2850;
-  --muted: #5e6579;
-  --line: #d8dbe3;
-  --son: #c8102e;
-  --kim: #9a6b12;
-  --kim-soft: #f6eedb;
-  --son-soft: #fbe6e9;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0c1222;
-    --surface: #161e36;
-    --ink: #eceae4;
-    --muted: #9aa2ba;
-    --line: #29324f;
-    --son: #ff6b7a;
-    --kim: #e3b85c;
-    --kim-soft: #2b2819;
-    --son-soft: #3a1f2c;
-  }
+  --paper: #080b12; /* nền trang */
+  --surface: #0f131d; /* thẻ */
+  --surface-2: #161b29; /* khối nổi trong thẻ */
+  --ink: #edeff5;
+  --muted: #8c93a8;
+  --line: #232939;
+  --accent: #7357ff; /* tím logo */
+  --accent-ink: #b4a6ff; /* chữ tím trên nền tối */
+  --son: #ff5c70;
+  --son-soft: #3a1520;
+  --kim: #e9be6a;
+  --kim-soft: #2a2214;
+  --moon: #f3ecd8;
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-son: var(--son);
   --color-kim: var(--kim);
   --color-kim-soft: var(--kim-soft);
   --color-son-soft: var(--son-soft);
+  --color-moon: var(--moon);
   --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
-  color-scheme: light dark;
+  color-scheme: dark;
+  background: var(--paper);
 }
 
 body {
-  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
   font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+  /* Trời đêm: quầng tím từ góc trên như ánh logo, quầng kim rất nhạt phía dưới. */
+  background:
+    radial-gradient(60rem 40rem at 12% -10%, rgb(115 87 255 / 0.2), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 110%, rgb(233 190 106 / 0.07), transparent 60%),
+    var(--paper);
+  background-attachment: fixed;
+  min-height: 100dvh;
+}
+
+/* Sao rải rác, đứng yên, rất mờ. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 9%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 86% 34%, #d8d0ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 33% 62%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 41%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 22% 88%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 76%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 47% 94%, #fff 50%, transparent 51%);
+  background-size: 640px 640px;
+}
+
+/* Thẻ trên nền tối: viền mảnh và một vệt sáng ở mép trên để có chiều sâu. */
+@layer base {
+  .bg-surface {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.045),
+      0 0 0 1px rgb(255 255 255 / 0.05);
+  }
+}
+
+/* Nút chính: tím logo, có quầng sáng. */
+.btn-primary {
+  background: linear-gradient(180deg, #8268ff, #6447f5);
+  color: #fff;
+  box-shadow:
+    0 8px 24px -10px rgb(115 87 255 / 0.8),
+    inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+.btn-primary:hover {
+  background: linear-gradient(180deg, #9179ff, #6f53ff);
+}
+
+/* Thẻ huyền học: tím đêm sâu có vài ánh sao. */
+.mystic {
+  background:
+    radial-gradient(1px 1px at 18% 30%, rgb(255 255 255 / 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 22%, rgb(255 255 255 / 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 64% 78%, rgb(255 255 255 / 0.5) 50%, transparent 51%),
+    radial-gradient(28rem 14rem at 85% -20%, rgb(115 87 255 / 0.45), transparent 70%),
+    linear-gradient(160deg, #1a1440, #0f1226 70%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 0 0 1px rgb(115 87 255 / 0.25),
+    0 20px 50px -30px rgb(115 87 255 / 0.6);
+}
+
+/* Chữ phát sáng nhẹ cho số ngày lớn. */
+.glow-ink {
+  text-shadow: 0 0 40px rgb(115 87 255 / 0.35);
+}
+.glow-son {
+  text-shadow: 0 0 40px rgb(255 92 112 / 0.35);
+}
+
+/* Kính mờ cho thanh điều hướng. */
+.glass {
+  background: rgb(15 19 29 / 0.72);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
 }
 
 input,
 select,
 textarea {
-  accent-color: var(--son);
+  accent-color: var(--accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--son);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(115 87 255 / 0.45);
 }
 
 /* Mép răng cưa trên đầu tờ lịch xé. */
@@ -129,7 +205,7 @@ textarea {
 .sheet-tear {
   transform-origin: 85% 0;
   animation: sheet-tear 560ms cubic-bezier(0.55, 0, 0.6, 1) forwards;
-  filter: drop-shadow(0 18px 24px rgb(27 40 80 / 0.25));
+  filter: drop-shadow(0 24px 30px rgb(0 0 0 / 0.55));
 }
 
 /* Lùi ngày trước: tờ được đặt lại lên xấp từ phía trên. */
@@ -161,6 +237,17 @@ textarea {
 }
 .month-prev {
   animation: month-from-left 280ms var(--ease-out) both;
+}
+
+/* Trăng trôi rất chậm, như mây đi qua. */
+@keyframes moon-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.moon-float {
+  animation: moon-float 9s ease-in-out infinite;
+  filter: drop-shadow(0 0 28px rgb(243 236 216 / 0.25));
 }
 
 /* Vào trang: hiện nhẹ, không trượt từng khối. */
@@ -226,8 +313,8 @@ button:not(:disabled):active,
   bottom: -6px;
   height: 24px;
   border-radius: 0 0 0.75rem 0.75rem;
-  background: var(--surface);
-  box-shadow: 0 1px 0 var(--line);
+  background: #121725;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.05);
   z-index: -1;
 }
 .sheet-stack::after {
@@ -238,9 +325,15 @@ button:not(:disabled):active,
 
 /* Gáy lịch: dải son có lỗ ghim. */
 .binding {
-  background-color: var(--son);
-  background-image: radial-gradient(circle at center, var(--paper) 3px, transparent 3.5px);
-  background-size: 28px 100%;
-  background-repeat: repeat-x;
-  background-position: 14px center;
+  background-color: var(--accent);
+  background-image:
+    radial-gradient(circle at center, var(--paper) 3px, transparent 3.5px),
+    linear-gradient(90deg, #6447f5, #9a5cff 55%, var(--son));
+  background-size:
+    28px 100%,
+    100% 100%;
+  background-repeat: repeat-x, no-repeat;
+  background-position:
+    14px center,
+    0 0;
 }

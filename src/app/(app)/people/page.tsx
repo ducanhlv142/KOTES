@@ -86,7 +86,7 @@ export default async function PeoplePage() {
         <h1 className="text-2xl font-bold">{t.people.title}</h1>
         <Link
           href="/people/new"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-son px-4 py-2 text-sm font-semibold text-white"
+          className="btn-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white"
         >
           <Plus className="size-4" aria-hidden />
           {t.people.add}

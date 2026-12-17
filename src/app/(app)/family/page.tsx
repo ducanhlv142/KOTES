@@ -117,7 +117,7 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
                     <option value="editor">{f_.editor}</option>
                     <option value="viewer">{f_.viewer}</option>
                   </select>
-                  <button className="rounded-lg bg-son px-3 py-1.5 text-sm font-semibold text-white">
+                  <button className="btn-primary rounded-lg px-3 py-1.5 text-sm font-semibold text-white">
                     {f_.invite}
                   </button>
                 </ActionForm>
@@ -175,7 +175,7 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
             aria-label={f_.groupName}
             className={`${input} min-w-0 flex-1`}
           />
-          <button className="rounded-lg bg-son px-4 py-1.5 text-sm font-semibold text-white">
+          <button className="btn-primary rounded-lg px-4 py-1.5 text-sm font-semibold text-white">
             {f_.create}
           </button>
         </ActionForm>

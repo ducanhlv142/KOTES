@@ -73,6 +73,17 @@ export const vi = {
     adjusted: ", đã dời",
   },
   sheet: {
+    moon: {
+      new: "Trăng non",
+      waxingCrescent: "Trăng lưỡi liềm đầu tháng",
+      firstQuarter: "Trăng thượng huyền",
+      waxingGibbous: "Trăng khuyết đầu tháng",
+      full: "Trăng tròn",
+      waningGibbous: "Trăng khuyết cuối tháng",
+      lastQuarter: "Trăng hạ huyền",
+      waningCrescent: "Trăng lưỡi liềm cuối tháng",
+    },
+    moonLit: "sáng {pct}%",
     prevDay: "Ngày trước",
     nextDay: "Ngày sau",
     monthYear: "Tháng {month} năm {year}",

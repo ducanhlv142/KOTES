@@ -125,7 +125,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
         </ul>
         <Link
           href={`/events/new?date=${selectedIso}`}
-          className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-son py-2.5 text-sm font-semibold text-white hover:opacity-90"
+          className="btn-primary mt-4 flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold text-white hover:opacity-90"
         >
           <Plus className="size-4" aria-hidden />
           {t.calendar.addEvent}

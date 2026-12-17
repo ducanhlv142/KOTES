@@ -216,7 +216,7 @@ export default async function SettingsPage() {
               href={tgLink ?? "#"}
               target="_blank"
               rel="noreferrer"
-              className="inline-block rounded-lg bg-son px-4 py-2 font-semibold text-white"
+              className="btn-primary inline-block rounded-lg px-4 py-2 font-semibold text-white"
             >
               {s.tgLink}
             </a>

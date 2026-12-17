@@ -84,7 +84,7 @@ export default async function ProfilePage() {
           />
           <span>{t.divination.showSection}</span>
         </label>
-        <button className="rounded-lg bg-son px-6 py-2.5 font-semibold text-white">
+        <button className="btn-primary rounded-lg px-6 py-2.5 font-semibold text-white">
           {t.common.save}
         </button>
       </form>

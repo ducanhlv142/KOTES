@@ -228,7 +228,7 @@ export function DivinationRunner({
         ) : (
           <button
             disabled={busy}
-            className="w-full rounded-lg bg-son py-3 font-semibold text-white disabled:opacity-50 sm:w-auto sm:px-8"
+            className="btn-primary w-full rounded-lg py-3 font-semibold text-white disabled:opacity-50 sm:w-auto sm:px-8"
           >
             {busy
               ? needsAi

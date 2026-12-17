@@ -52,7 +52,7 @@ export async function AgendaList({
                   <div
                     className={cn(
                       "flex w-12 shrink-0 flex-col items-center rounded-lg py-1.5",
-                      i.daysUntil === 0 ? "bg-son text-white" : "bg-paper",
+                      i.daysUntil === 0 ? "btn-primary text-white" : "bg-paper",
                       i.daysUntil !== 0 && (red ? "text-son" : "text-ink"),
                     )}
                   >

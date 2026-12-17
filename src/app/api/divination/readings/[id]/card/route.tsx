@@ -49,7 +49,8 @@ export const GET = handle(
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background: "#1e2a4a",
+          background:
+            "radial-gradient(900px 600px at 15% -10%, rgba(115,87,255,0.35), transparent 60%), #080B12",
           color: "#f6f6f2",
           padding: 80,
           fontFamily: "BVP, BVPvi",
@@ -72,7 +73,8 @@ export const GET = handle(
               style={{
                 display: "flex",
                 flexDirection: "column",
-                background: "#172039",
+                background: "#151032",
+                border: "1px solid rgba(115,87,255,0.3)",
                 borderRadius: 24,
                 padding: "28px 36px",
               }}

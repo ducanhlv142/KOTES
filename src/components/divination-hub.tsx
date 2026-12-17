@@ -10,7 +10,9 @@ import { cn } from "@/lib/utils";
 const chip = (on: boolean) =>
   cn(
     "shrink-0 rounded-full border px-3 py-1 text-sm whitespace-nowrap",
-    on ? "border-son bg-son-soft font-semibold text-son" : "border-line text-muted hover:text-ink",
+    on
+      ? "border-accent/60 bg-accent/15 font-semibold text-accent-ink"
+      : "border-line text-muted hover:text-ink",
   );
 
 /** Lọc hệ bói theo loại, mục đích và văn hóa gốc. */
@@ -98,7 +100,7 @@ export function DivinationHub({ systems }: { systems: SystemInfo[] }) {
           <li key={s.id}>
             <Link
               href={`/divination/${s.id}`}
-              className="press block h-full rounded-xl bg-surface p-4 shadow-[0_1px_0_var(--line)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgb(27_40_80/0.45)] hover:ring-1 hover:ring-son/40"
+              className="press block h-full rounded-xl bg-surface p-4 shadow-[0_1px_0_var(--line)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgb(0_0_0/0.6)] hover:ring-1 hover:ring-accent/50"
             >
               <p className="font-bold">{s.name}</p>
               <p className="text-xs text-muted">{s.origin}</p>

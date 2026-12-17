@@ -73,6 +73,17 @@ export const zh: Messages = {
     adjusted: "，已顺延",
   },
   sheet: {
+    moon: {
+      new: "新月",
+      waxingCrescent: "蛾眉月",
+      firstQuarter: "上弦月",
+      waxingGibbous: "盈凸月",
+      full: "满月",
+      waningGibbous: "亏凸月",
+      lastQuarter: "下弦月",
+      waningCrescent: "残月",
+    },
+    moonLit: "亮面 {pct}%",
     prevDay: "前一天",
     nextDay: "后一天",
     monthYear: "{year}年{month}月",

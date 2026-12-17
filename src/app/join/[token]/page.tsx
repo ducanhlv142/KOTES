@@ -34,7 +34,7 @@ export default async function JoinPage({ params }: PageProps<"/join/[token]">) {
             {fmt(t.join.text, { role: t.family[invite.role as FamilyRole] })}
           </p>
           <form action={acceptInviteAction.bind(null, token)}>
-            <button className="w-full rounded-lg bg-son py-2.5 font-semibold text-white">
+            <button className="btn-primary w-full rounded-lg py-2.5 font-semibold text-white">
               {t.join.accept}
             </button>
           </form>

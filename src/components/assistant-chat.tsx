@@ -66,7 +66,9 @@ export function AssistantChat() {
             key={i}
             className={cn(
               "max-w-[85%] rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap",
-              t.role === "user" ? "ml-auto bg-ink text-paper" : "bg-surface",
+              t.role === "user"
+                ? "ml-auto bg-accent/25 text-ink ring-1 ring-accent/30"
+                : "bg-surface",
             )}
           >
             {t.text}
@@ -100,7 +102,7 @@ export function AssistantChat() {
           type="submit"
           disabled={busy || !input.trim()}
           aria-label={t.assistant.send}
-          className="rounded-full bg-son p-3 text-white disabled:opacity-50"
+          className="btn-primary rounded-full p-3 text-white disabled:opacity-50"
         >
           <SendHorizontal className="size-5" />
         </button>

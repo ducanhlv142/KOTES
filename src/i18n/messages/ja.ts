@@ -73,6 +73,17 @@ export const ja: Messages = {
     adjusted: "、日付をずらしました",
   },
   sheet: {
+    moon: {
+      new: "新月",
+      waxingCrescent: "三日月",
+      firstQuarter: "上弦の月",
+      waxingGibbous: "十三夜月",
+      full: "満月",
+      waningGibbous: "寝待月",
+      lastQuarter: "下弦の月",
+      waningCrescent: "有明月",
+    },
+    moonLit: "輝面 {pct}%",
     prevDay: "前の日",
     nextDay: "次の日",
     monthYear: "{year}年{month}月",
