@@ -18,7 +18,9 @@
     "postinstall": "prisma generate",
     "telegram:webhook": "node --env-file=.env scripts/telegram-webhook.mjs",
     "e2e": "playwright test",
-    "knowledge:check": "tsx scripts/knowledge-check.mts"
+    "knowledge:check": "tsx scripts/knowledge/kb.mts check",
+    "knowledge": "tsx scripts/knowledge/kb.mts",
+    "knowledge:build": "python3 scripts/knowledge/pipeline.py"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",

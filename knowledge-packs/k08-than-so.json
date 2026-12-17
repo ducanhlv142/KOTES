@@ -16,7 +16,85 @@
    "year": 2026,
    "license": "compiled-kotes",
    "kind": "compiled",
+   "distributable": true,
+   "authority": "compiled",
+   "status": "not-applicable",
    "note": "Viết bằng lời của KOTES, tổng hợp từ hiểu biết phổ thông; không chép văn bản có bản quyền. Cần người có chuyên môn rà soát trước khi dùng làm tài liệu tham khảo chính thức."
+  }
+ ],
+ "entries": [
+  {
+   "id": "k08-than-so.pythagoras",
+   "title": "Thần số học Pythagoras",
+   "summary": "Gán chữ cái A–Z cho số 1–9 theo vòng, rút gọn tổng về một chữ số, giữ số chủ đạo 11, 22, 33. Ngày sinh cho Số đường đời.",
+   "body": "Tên tiếng Việt được bỏ dấu trước khi tính. Có nhiều cách cộng (cộng từng phần ngày, tháng, năm hay cộng hết chữ số) nên kết quả có khi khác nhau giữa các trang.",
+   "nature": "method",
+   "tags": [
+    "pythagoras",
+    "đường đời"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:b40deb505dd84bcc678fe1200718b5fcb96083e6f5969aa080c4fd59645bf1e4"
+  },
+  {
+   "id": "k08-than-so.chaldean",
+   "title": "Thần số học Chaldean",
+   "summary": "Hệ cổ hơn, gán số 1–8 theo âm (không dùng 9 cho chữ cái), xét cả tổng ghép trước khi rút gọn.",
+   "nature": "method",
+   "tags": [
+    "chaldean"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:f583954cf62a4e953df2a1b6b25f70601c05d00cd689d0cd72788dd8e9b91ce9"
+  },
+  {
+   "id": "k08-than-so.y-nghia-so",
+   "title": "Ý nghĩa các con số",
+   "summary": "Mỗi số 1–9 và số chủ đạo được gán một khuynh hướng tính cách; đây là quan niệm, không có cơ sở khoa học.",
+   "nature": "belief",
+   "tags": [
+    "ý nghĩa số"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "data": {
+    "1": "Tự lập, khởi xướng, dẫn đầu.",
+    "2": "Hợp tác, nhạy cảm, hòa giải.",
+    "3": "Biểu đạt, sáng tạo, vui vẻ.",
+    "4": "Ổn định, kỷ luật, xây nền.",
+    "5": "Tự do, thay đổi, trải nghiệm.",
+    "6": "Trách nhiệm, chăm sóc, gia đình.",
+    "7": "Suy ngẫm, tìm hiểu, nội tâm.",
+    "8": "Thành tựu, quản lý, vật chất.",
+    "9": "Bao dung, phụng sự, khép chu kỳ.",
+    "11": "Trực giác, truyền cảm hứng (số chủ đạo).",
+    "22": "Kiến tạo lớn (số chủ đạo).",
+    "33": "Chữa lành, dạy dỗ (số chủ đạo)."
+   },
+   "checksum": "sha256:61e37f8d67ac3b6ba3407d01904b226158e4b5ad21739dc9cc61890bb50d5596"
+  },
+  {
+   "id": "k08-than-so.nam-ca-nhan",
+   "title": "Năm cá nhân",
+   "summary": "Cộng ngày, tháng sinh với năm đang xét rồi rút gọn; chu kỳ 9 năm từ khởi đầu (1) đến kết thúc (9).",
+   "nature": "method",
+   "tags": [
+    "năm cá nhân",
+    "chu kỳ"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:b095ecb33ef8be96cdb995fe156db9218971d73703b872ed4c7c741c607775c1"
   }
  ],
  "tables": {
@@ -107,67 +185,7 @@
    }
   ]
  },
- "entries": [
-  {
-   "id": "k08-than-so.pythagoras",
-   "title": "Thần số học Pythagoras",
-   "summary": "Gán chữ cái A–Z cho số 1–9 theo vòng, rút gọn tổng về một chữ số, giữ số chủ đạo 11, 22, 33. Ngày sinh cho Số đường đời.",
-   "nature": "method",
-   "tags": [
-    "pythagoras",
-    "đường đời"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Tên tiếng Việt được bỏ dấu trước khi tính. Có nhiều cách cộng (cộng từng phần ngày, tháng, năm hay cộng hết chữ số) nên kết quả có khi khác nhau giữa các trang."
-  },
-  {
-   "id": "k08-than-so.chaldean",
-   "title": "Thần số học Chaldean",
-   "summary": "Hệ cổ hơn, gán số 1–8 theo âm (không dùng 9 cho chữ cái), xét cả tổng ghép trước khi rút gọn.",
-   "nature": "method",
-   "tags": [
-    "chaldean"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k08-than-so.y-nghia-so",
-   "title": "Ý nghĩa các con số",
-   "summary": "Mỗi số 1–9 và số chủ đạo được gán một khuynh hướng tính cách; đây là quan niệm, không có cơ sở khoa học.",
-   "nature": "belief",
-   "tags": [
-    "ý nghĩa số"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "data": {
-    "1": "Tự lập, khởi xướng, dẫn đầu.",
-    "2": "Hợp tác, nhạy cảm, hòa giải.",
-    "3": "Biểu đạt, sáng tạo, vui vẻ.",
-    "4": "Ổn định, kỷ luật, xây nền.",
-    "5": "Tự do, thay đổi, trải nghiệm.",
-    "6": "Trách nhiệm, chăm sóc, gia đình.",
-    "7": "Suy ngẫm, tìm hiểu, nội tâm.",
-    "8": "Thành tựu, quản lý, vật chất.",
-    "9": "Bao dung, phụng sự, khép chu kỳ.",
-    "11": "Trực giác, truyền cảm hứng (số chủ đạo).",
-    "22": "Kiến tạo lớn (số chủ đạo).",
-    "33": "Chữa lành, dạy dỗ (số chủ đạo)."
-   }
-  },
-  {
-   "id": "k08-than-so.nam-ca-nhan",
-   "title": "Năm cá nhân",
-   "summary": "Cộng ngày, tháng sinh với năm đang xét rồi rút gọn; chu kỳ 9 năm từ khởi đầu (1) đến kết thúc (9).",
-   "nature": "method",
-   "tags": [
-    "năm cá nhân",
-    "chu kỳ"
-   ],
-   "authored": "compiled",
-   "sources": []
-  }
- ]
+ "texts": [],
+ "updatedAt": "2026-12-17",
+ "checksum": "sha256:66c88005f827dc89d505b2d5b3c393ac1d64db74a32736d74e5ff7d2e39e214c"
 }

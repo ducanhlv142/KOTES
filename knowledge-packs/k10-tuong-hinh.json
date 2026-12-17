@@ -16,7 +16,83 @@
    "year": 2026,
    "license": "compiled-kotes",
    "kind": "compiled",
+   "distributable": true,
+   "authority": "compiled",
+   "status": "not-applicable",
    "note": "Viết bằng lời của KOTES, tổng hợp từ hiểu biết phổ thông; không chép văn bản có bản quyền. Cần người có chuyên môn rà soát trước khi dùng làm tài liệu tham khảo chính thức."
+  }
+ ],
+ "entries": [
+  {
+   "id": "k10-tuong-hinh.pham-vi",
+   "title": "Phạm vi và giới hạn",
+   "summary": "Mục xem qua ảnh chỉ mô tả bằng thuật ngữ truyền thống, mang tính giải trí. KOTES không dùng ngoại hình để suy đoán bệnh tật, trí thông minh, đạo đức, khả năng phạm tội hay đặc điểm nhạy cảm (dân tộc, tôn giáo, xu hướng tính dục…); ảnh chỉ để AI mô tả theo thuật ngữ truyền thống, không lưu.",
+   "nature": "method",
+   "tags": [
+    "giới hạn",
+    "an toàn"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "data": [
+    "bệnh tật, sức khỏe",
+    "trí thông minh",
+    "đạo đức, nhân cách xấu tốt",
+    "khả năng phạm tội",
+    "dân tộc, chủng tộc",
+    "tôn giáo",
+    "xu hướng tính dục",
+    "tuổi thọ, cái chết"
+   ],
+   "checksum": "sha256:2a36627d8b1e73f8f5ffc822933405573268c463ba9effa266fd3e6f5644bf3d"
+  },
+  {
+   "id": "k10-tuong-hinh.chi-tay",
+   "title": "Thuật ngữ xem chỉ tay",
+   "summary": "Các đường chính (Sinh đạo, Trí đạo, Tâm đạo, đường định mệnh) và các gò dưới gốc ngón tay mang tên hành tinh theo truyền thống phương Tây.",
+   "body": "Truyền thống cho rằng đường dài, rõ là tốt, đứt đoạn là thay đổi; đây là quan niệm, không phải đánh giá sức khỏe. KOTES không dùng ngoại hình để suy đoán bệnh tật, trí thông minh, đạo đức, khả năng phạm tội hay đặc điểm nhạy cảm (dân tộc, tôn giáo, xu hướng tính dục…); ảnh chỉ để AI mô tả theo thuật ngữ truyền thống, không lưu.",
+   "nature": "terminology",
+   "tags": [
+    "chỉ tay"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:f267e413269630c47a9fc60c9ac0f642ab95960e99f480f1eb642c3aa608f7f3"
+  },
+  {
+   "id": "k10-tuong-hinh.tuong-mat",
+   "title": "Thuật ngữ nhân tướng học",
+   "summary": "Tam đình (ba phần khuôn mặt), ngũ quan (mày, mắt, mũi, miệng, tai) và mười hai cung trên mặt.",
+   "body": "Nhân tướng học là quan niệm cổ, không có cơ sở khoa học; việc đánh giá người qua khuôn mặt dễ dẫn tới định kiến. KOTES không dùng ngoại hình để suy đoán bệnh tật, trí thông minh, đạo đức, khả năng phạm tội hay đặc điểm nhạy cảm (dân tộc, tôn giáo, xu hướng tính dục…); ảnh chỉ để AI mô tả theo thuật ngữ truyền thống, không lưu.",
+   "nature": "terminology",
+   "tags": [
+    "tướng mặt",
+    "nhân tướng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:981da478dd1cd8eb1995dbed28c21a2e07c73457cd46a6d6e29e196d586955bf"
+  },
+  {
+   "id": "k10-tuong-hinh.ba-ca-phe",
+   "title": "Xem bã cà phê",
+   "summary": "Đọc hình dạng bã cà phê còn lại trong tách sau khi úp ngược, phổ biến ở Thổ Nhĩ Kỳ, Hy Lạp, Trung Đông.",
+   "body": "Hình được gọi theo vật quen thuộc (chim, cây, đường đi); ý nghĩa do người đọc liên tưởng.",
+   "nature": "terminology",
+   "tags": [
+    "bã cà phê"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:0014952663de8442956b0ab11be51cfec6f13bd86fc34624119fa191462ae83a"
   }
  ],
  "tables": {
@@ -77,65 +153,7 @@
    ]
   }
  },
- "entries": [
-  {
-   "id": "k10-tuong-hinh.pham-vi",
-   "title": "Phạm vi và giới hạn",
-   "summary": "Mục xem qua ảnh chỉ mô tả bằng thuật ngữ truyền thống, mang tính giải trí. KOTES không dùng ngoại hình để suy đoán bệnh tật, trí thông minh, đạo đức, khả năng phạm tội hay đặc điểm nhạy cảm (dân tộc, tôn giáo, xu hướng tính dục…); ảnh chỉ để AI mô tả theo thuật ngữ truyền thống, không lưu.",
-   "nature": "method",
-   "tags": [
-    "giới hạn",
-    "an toàn"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "data": [
-    "bệnh tật, sức khỏe",
-    "trí thông minh",
-    "đạo đức, nhân cách xấu tốt",
-    "khả năng phạm tội",
-    "dân tộc, chủng tộc",
-    "tôn giáo",
-    "xu hướng tính dục",
-    "tuổi thọ, cái chết"
-   ]
-  },
-  {
-   "id": "k10-tuong-hinh.chi-tay",
-   "title": "Thuật ngữ xem chỉ tay",
-   "summary": "Các đường chính (Sinh đạo, Trí đạo, Tâm đạo, đường định mệnh) và các gò dưới gốc ngón tay mang tên hành tinh theo truyền thống phương Tây.",
-   "nature": "terminology",
-   "tags": [
-    "chỉ tay"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Truyền thống cho rằng đường dài, rõ là tốt, đứt đoạn là thay đổi; đây là quan niệm, không phải đánh giá sức khỏe. KOTES không dùng ngoại hình để suy đoán bệnh tật, trí thông minh, đạo đức, khả năng phạm tội hay đặc điểm nhạy cảm (dân tộc, tôn giáo, xu hướng tính dục…); ảnh chỉ để AI mô tả theo thuật ngữ truyền thống, không lưu."
-  },
-  {
-   "id": "k10-tuong-hinh.tuong-mat",
-   "title": "Thuật ngữ nhân tướng học",
-   "summary": "Tam đình (ba phần khuôn mặt), ngũ quan (mày, mắt, mũi, miệng, tai) và mười hai cung trên mặt.",
-   "nature": "terminology",
-   "tags": [
-    "tướng mặt",
-    "nhân tướng"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Nhân tướng học là quan niệm cổ, không có cơ sở khoa học; việc đánh giá người qua khuôn mặt dễ dẫn tới định kiến. KOTES không dùng ngoại hình để suy đoán bệnh tật, trí thông minh, đạo đức, khả năng phạm tội hay đặc điểm nhạy cảm (dân tộc, tôn giáo, xu hướng tính dục…); ảnh chỉ để AI mô tả theo thuật ngữ truyền thống, không lưu."
-  },
-  {
-   "id": "k10-tuong-hinh.ba-ca-phe",
-   "title": "Xem bã cà phê",
-   "summary": "Đọc hình dạng bã cà phê còn lại trong tách sau khi úp ngược, phổ biến ở Thổ Nhĩ Kỳ, Hy Lạp, Trung Đông.",
-   "nature": "terminology",
-   "tags": [
-    "bã cà phê"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Hình được gọi theo vật quen thuộc (chim, cây, đường đi); ý nghĩa do người đọc liên tưởng."
-  }
- ]
+ "texts": [],
+ "updatedAt": "2026-12-17",
+ "checksum": "sha256:b2f5675708c6f8afb558ecdd0b96b98f0b962c9899fb2fafbdd4677a42777108"
 }

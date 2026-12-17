@@ -18,6 +18,7 @@ const schema = z.object({
   LOCAL_AI_KEY: z.string().optional(),
   /** Thư mục gói tri thức thêm (ngoài knowledge-packs/). */
   KNOWLEDGE_PACKS_DIR: z.string().optional(),
+  LOCAL_EMBED_MODEL: z.string().optional(),
   /** Giới hạn mỗi người dùng: số lần gọi AI mỗi giờ / mỗi ngày. */
   AI_LIMIT_HOUR: z.coerce.number().int().positive().default(30),
   AI_LIMIT_DAY: z.coerce.number().int().positive().default(200),

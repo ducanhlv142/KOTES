@@ -12,7 +12,7 @@ import {
   type EventWithRules,
 } from "@/modules/events/service";
 import type { ChatDeps } from "./chat";
-import { getKnowledge } from "@/modules/knowledge/loader";
+import { getKnowledge, getSemanticIndex } from "@/modules/knowledge/loader";
 import type { EventContext } from "./suggest";
 
 export function chatDeps(userId: string, today: SolarDate): ChatDeps {
@@ -20,6 +20,7 @@ export function chatDeps(userId: string, today: SolarDate): ChatDeps {
     today,
     agenda: (from, to) => getAgenda(userId, from, to),
     knowledge: getKnowledge,
+    semantic: getSemanticIndex,
     events: async () =>
       (await listEvents(userId)).map((e) => ({
         title: e.title,

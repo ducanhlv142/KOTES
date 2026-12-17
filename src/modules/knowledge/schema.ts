@@ -37,6 +37,43 @@ export type Nature = keyof typeof NATURES;
 
 const idPart = /^[a-z0-9][a-z0-9-]*$/;
 const semver = /^\d+\.\d+\.\d+$/;
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const checksum = z.string().regex(/^sha256:[0-9a-f]{64}$/);
+
+/** Giấy phép được chấp nhận. Nguồn có giấy phép khác bị từ chối khi kiểm. */
+export const LICENSES = {
+  "public-domain": "Phạm vi công cộng",
+  law: "Văn bản quy phạm pháp luật (không thuộc đối tượng bảo hộ quyền tác giả)",
+  MIT: "MIT",
+  "CC0-1.0": "CC0 1.0",
+  "CC-BY-4.0": "CC BY 4.0",
+  "compiled-kotes": "KOTES tự biên soạn",
+  reference: "Chỉ tham khảo phương pháp; không phân phối nội dung nguồn",
+} as const;
+
+/** Trạng thái xác minh nguồn. */
+export const SOURCE_STATUS = {
+  verified: "Đã đối chiếu với nguồn vào ngày lastVerifiedAt",
+  "needs-verification": "Chưa đối chiếu được với một nguồn cụ thể",
+  unreachable: "Không truy cập được nguồn lần kiểm gần nhất",
+  "not-applicable":
+    "Tác phẩm truyền thống hoặc nội dung tự soạn, không có tài liệu trực tuyến để đối chiếu",
+} as const;
+
+/** Độ tin cậy của một mục. */
+export const CONFIDENCE = {
+  verified: "Có test đối chiếu với code tính toán hoặc văn bản gốc",
+  sourced: "Lấy từ nguồn nêu rõ, chưa kiểm độc lập",
+  disputed: "Các trường phái khác nhau; đã ghi trường phái",
+  unverified: "KOTES biên soạn, chưa xác minh",
+} as const;
+
+/** Tình trạng rà soát. */
+export const REVIEW = {
+  "expert-reviewed": "Đã có người có chuyên môn rà soát",
+  "machine-checked": "Đã kiểm bằng test tự động",
+  unreviewed: "Chưa rà soát",
+} as const;
 
 export const sourceSchema = z.object({
   id: z.string().regex(idPart).max(60),
@@ -46,8 +83,22 @@ export const sourceSchema = z.object({
   year: z.union([z.number().int(), z.string().max(20)]).optional(),
   url: z.string().url().optional(),
   /** Quyền dùng: "public-domain", "law" (văn bản quy phạm), "MIT", "compiled-kotes"… */
-  license: z.string().min(1).max(120),
+  license: z.enum(Object.keys(LICENSES) as [keyof typeof LICENSES, ...(keyof typeof LICENSES)[]]),
+  licenseNote: z.string().max(300).optional(),
   kind: z.enum(["law", "official", "public-domain-text", "dataset", "reference", "compiled"]),
+  /** Được phép phân phối nội dung lấy từ nguồn này hay không. */
+  distributable: z.boolean(),
+  /** primary: văn bản gốc; secondary: bản sao, tin bài; compiled: tự tổng hợp. */
+  authority: z.enum(["primary", "secondary", "compiled"]),
+  status: z.enum(
+    Object.keys(SOURCE_STATUS) as [keyof typeof SOURCE_STATUS, ...(keyof typeof SOURCE_STATUS)[]],
+  ),
+  jurisdiction: z.string().max(10).optional(),
+  publishedAt: isoDate.optional(),
+  effectiveAt: isoDate.optional(),
+  retrievedAt: isoDate.optional(),
+  lastVerifiedAt: isoDate.optional(),
+  verificationNote: z.string().max(600).optional(),
   note: z.string().max(600).optional(),
 });
 
@@ -72,8 +123,19 @@ export const entrySchema = z.object({
   school: z.string().max(120).optional(),
   authored: z.enum(["source", "compiled"]),
   sources: z.array(sourceRef).default([]),
+  /** Tên gọi khác, để tìm kiếm. */
+  aliases: z.array(z.string().max(80)).max(20).optional(),
+  confidence: z.enum(
+    Object.keys(CONFIDENCE) as [keyof typeof CONFIDENCE, ...(keyof typeof CONFIDENCE)[]],
+  ),
+  review: z.enum(Object.keys(REVIEW) as [keyof typeof REVIEW, ...(keyof typeof REVIEW)[]]),
+  /** Với mục pháp luật: phạm vi áp dụng (mã quốc gia) và ngày có hiệu lực. */
+  jurisdiction: z.string().max(10).optional(),
+  effectiveAt: isoDate.optional(),
   /** Dữ liệu có cấu trúc kèm theo (vd: bảng con, danh sách). */
   data: z.unknown().optional(),
+  /** sha256 của nội dung mục (không gồm chính trường này), do `pnpm knowledge stamp` ghi. */
+  checksum: checksum.optional(),
 });
 
 const textSchema = z.object({
@@ -100,6 +162,9 @@ export const packSchema = z
     /** Bảng quy tắc tra cứu, đối chiếu với code bằng test. */
     tables: z.record(z.string().regex(/^[a-zA-Z0-9-]+$/), z.unknown()).default({}),
     texts: z.array(textSchema).default([]),
+    /** Ngày nội dung gói đổi lần cuối và sha256 toàn gói, do `pnpm knowledge stamp` ghi. */
+    updatedAt: isoDate.optional(),
+    checksum: checksum.optional(),
   })
   .superRefine((p, ctx) => {
     const ids = new Set<string>();
@@ -131,7 +196,51 @@ export const packSchema = z
           });
       });
     });
+    p.entries.forEach((e, i) => {
+      if (e.nature === "legal" && (!e.jurisdiction || !e.effectiveAt))
+        ctx.addIssue({
+          code: "custom",
+          message: `Mục pháp luật "${e.id}" phải có jurisdiction và effectiveAt`,
+          path: ["entries", i],
+        });
+      if (e.confidence === "disputed" && !e.school)
+        ctx.addIssue({
+          code: "custom",
+          message: `Mục "${e.id}" ghi có tranh luận nhưng không nêu trường phái`,
+          path: ["entries", i, "school"],
+        });
+      if (
+        e.authored === "compiled" &&
+        (e.confidence === "sourced" || e.confidence === "verified") &&
+        e.nature !== "computed"
+      )
+        ctx.addIssue({
+          code: "custom",
+          message: `Mục tự biên soạn "${e.id}" không được ghi độ tin cậy "${e.confidence}"`,
+          path: ["entries", i, "confidence"],
+        });
+    });
+    for (const s of p.sources) {
+      if ((s.kind === "law" || s.kind === "official") && !s.lastVerifiedAt)
+        ctx.addIssue({
+          code: "custom",
+          message: `Nguồn pháp luật "${s.id}" phải có lastVerifiedAt`,
+          path: ["sources"],
+        });
+      if (s.status === "verified" && !s.lastVerifiedAt)
+        ctx.addIssue({
+          code: "custom",
+          message: `Nguồn "${s.id}" ghi đã xác minh nhưng thiếu ngày`,
+          path: ["sources"],
+        });
+    }
     p.texts.forEach((t, i) => {
+      if (!p.sources.find((s) => s.id === t.source)?.distributable)
+        ctx.addIssue({
+          code: "custom",
+          message: `Văn bản "${t.id}" lấy từ nguồn không được phép phân phối`,
+          path: ["texts", i, "source"],
+        });
       if (!sourceIds.has(t.source))
         ctx.addIssue({
           code: "custom",

@@ -16,6 +16,9 @@
    "year": 2026,
    "license": "compiled-kotes",
    "kind": "compiled",
+   "distributable": true,
+   "authority": "compiled",
+   "status": "not-applicable",
    "note": "Viết bằng lời của KOTES, tổng hợp từ hiểu biết phổ thông; không chép văn bản có bản quyền. Cần người có chuyên môn rà soát trước khi dùng làm tài liệu tham khảo chính thức."
   },
   {
@@ -23,7 +26,1153 @@
    "title": "Văn học dân gian Việt Nam (tục ngữ, thành ngữ, ca dao truyền miệng)",
    "license": "public-domain",
    "kind": "public-domain-text",
+   "distributable": true,
+   "authority": "primary",
+   "status": "not-applicable",
    "note": "Sáng tác dân gian khuyết danh, truyền miệng; câu chữ có nhiều dị bản theo vùng."
+  }
+ ],
+ "entries": [
+  {
+   "id": "k09-dan-gian.tuc-ngu.1",
+   "title": "Uống nước nhớ nguồn",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:c665140674edb394b41b604d863476bba122689f3d9334c13d584352aa2e16ae"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.2",
+   "title": "Ăn quả nhớ kẻ trồng cây",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:385407f78f14e0468e6efb228eba6058bc929ef66a8fb2faafeb48173eaadbf5"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.3",
+   "title": "Cây có cội, nước có nguồn",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:4d4e804b20a5e6c2dfdb8b1c5f0d0188be301f8298db144ad0012583b6eed26a"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.4",
+   "title": "Chim có tổ, người có tông",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:20927dcd73224c61508602d3de9abba785c1a816b70728b6baa6740090fd24ff"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.5",
+   "title": "Con người có tổ có tông, như cây có cội như sông có nguồn",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:d7a3c9a03b2fb4a81a6ed0353f69a14aaf22c9244be5b327e8fe0d7de64d1fa6"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.6",
+   "title": "Công cha như núi Thái Sơn, nghĩa mẹ như nước trong nguồn chảy ra",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:ab3f547f7144e4fd438a9499441ca78a4ab20c554ddf9bf67508bbca0462678f"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.7",
+   "title": "Mùng một Tết cha, mùng hai Tết mẹ, mùng ba Tết thầy",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:6786ad5525e2448e5069c06c8dd4dcbd8c761d7107879366e11fbf0984345d18"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.8",
+   "title": "Tháng Giêng là tháng ăn chơi",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:7762f76b03d9afa61e3f7a194e17434898127cc2911064b738826d86b88b8811"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.9",
+   "title": "Tháng Tám giỗ cha, tháng Ba giỗ mẹ",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:47c4e66e468d697988f2126b8f29da121478cfbf57ae72b660333bb5679a0497"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.10",
+   "title": "Anh em như thể tay chân",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:5ae7de43934a1ea45924e53dd7be41732b0d0b1c4004a39a857183465de6694c"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.11",
+   "title": "Lá lành đùm lá rách",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:d071e2c88b5fe679e2e194aab8422c7820c944ff15029fa089841c6f5c1e1911"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.12",
+   "title": "Thương người như thể thương thân",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:b1eb1e85a915997f22c0aeea5a2d1612864b1c7b59f8d1bb57e280a0818cfc56"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.13",
+   "title": "Nhiễu điều phủ lấy giá gương, người trong một nước phải thương nhau cùng",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:59ca5a46576471cb536a88ea84836388f1260c4caa635795df773e2528dc3b95"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.14",
+   "title": "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:f4b83b662fb6e98ee862073055943979412d74ae5d7b30168f58c2b7c6c257bf"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.15",
+   "title": "Lời nói chẳng mất tiền mua, lựa lời mà nói cho vừa lòng nhau",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:296f1ec5492eff4c87e83c4ad7f7ee0d0fd47b8b7dca940d8d277ccaf0672e2e"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.16",
+   "title": "Có công mài sắt, có ngày nên kim",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:bab09105c7a4809b38da021110f34d9009e3d33f847db9d3e6b73bf2054d855d"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.17",
+   "title": "Nước chảy đá mòn",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:901be007d051b5607935c590878b8229962f5b944479c677060f1926cfc6c3c7"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.18",
+   "title": "Kiến tha lâu cũng đầy tổ",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:bd92e77f5c45908c5057446e1882762cfeab7f53492655d98f17ce9e497c461c"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.19",
+   "title": "Đi một ngày đàng, học một sàng khôn",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:d32f6d14789ac0c42833c5ea3fb2819ed4029a9b2c7b59acfc5bcfc465e954ab"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.20",
+   "title": "Gần mực thì đen, gần đèn thì rạng",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:b5fc48225f9dc3663f29e46f265014324eabb4c45ed6180b1e230de1913bd3a6"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.21",
+   "title": "Tiên học lễ, hậu học văn",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:e7b7e13f630edeb46db16d6e7e45a56f5e6be58f6cb059b641d5c3243fdc47aa"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.22",
+   "title": "Ăn trông nồi, ngồi trông hướng",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:897e355c7a89cac2c6b1ed628bdcf22c4f827bbe78c46f17111067183314d436"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.23",
+   "title": "Một con ngựa đau, cả tàu bỏ cỏ",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:d31b21251373fac0757528125c45596ab2e6bccfaa3d820b8f6fea07b6ae9e3c"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.24",
+   "title": "Bán anh em xa, mua láng giềng gần",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:92fc763b2e8065008e4d2892d4929766a8c5b503a540cc686c4a66bd914a92b7"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.25",
+   "title": "Chuồn chuồn bay thấp thì mưa, bay cao thì nắng, bay vừa thì râm",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:107fc41541ab38b20d694ff6d2c7c93440a3a11959a1f9a3fafd3084a2524566"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.26",
+   "title": "Ráng mỡ gà, có nhà thì giữ",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:a77c1d2e29ecf7653be7d1321cfe48552b87d822602845f901ac3fe3b501223c"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.27",
+   "title": "Tháng Bảy kiến bò, chỉ lo lại lụt",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:94fd098cfa8cbe23ce8f8966c663a5c9ec865e086a8aa04ac5ba4b9dbddcee25"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.28",
+   "title": "Đêm tháng Năm chưa nằm đã sáng, ngày tháng Mười chưa cười đã tối",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:3f7d746ce8aec72907306ecc0112c3ba91afd9129cabc9cd35e0a805b2599ef2"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.29",
+   "title": "Mồng chín tháng chín có mưa, thì con sắm sửa cày bừa làm ăn",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:9828dad39f1bc154fe48604aa15bd91d483ae87af6a825b5eb86e390d1203e96"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.30",
+   "title": "Trông trời, trông đất, trông mây; trông mưa, trông gió, trông ngày, trông đêm",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:a8a47ece98b8b96f8bc24d0432ede2fda539b15fa8c9167dcb9986f249a60ac1"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.31",
+   "title": "Ở hiền gặp lành",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:e9d44fc2529260e004efa9f39b4a6e92cf4d6e98daaf0bc993b4610b791093d5"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.32",
+   "title": "Tốt gỗ hơn tốt nước sơn",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:c9b0a258f7b5e041d2ce1fe0beb10ed6cd1e1cf7a9026d1d2daf248ce09c3a22"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.33",
+   "title": "Ăn có nhai, nói có nghĩ",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:005090fe35b57de296e29e2c6fac168ffaf7b1fbed0cd5e67a96d68274113693"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.34",
+   "title": "Một miếng khi đói bằng một gói khi no",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:391a8cf42c415d91c0a8a8dad0a4228448a6ec7bf42b250a7a1df10c93588cf3"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.35",
+   "title": "Không thầy đố mày làm nên",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:db5104aacc9e2ce4b2ea19134eb6674d967fda6d51a1f7129f9ebaa959c1a252"
+  },
+  {
+   "id": "k09-dan-gian.tuc-ngu.36",
+   "title": "Muốn sang thì bắc cầu kiều, muốn con hay chữ thì yêu lấy thầy",
+   "summary": "Tục ngữ dân gian.",
+   "nature": "literature",
+   "tags": [
+    "tục ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:b943affd16d1c2f82eaab39b5a328e47674b24550e6824b0c54599087762a28c"
+  },
+  {
+   "id": "k09-dan-gian.thanh-ngu.an-chao-da-bat",
+   "title": "Ăn cháo đá bát",
+   "summary": "Vô ơn với người đã giúp mình.",
+   "nature": "literature",
+   "tags": [
+    "thành ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:73adc85571423cd6bce98b998466c64a686ea800b917ccf56a580b4920db2c1a"
+  },
+  {
+   "id": "k09-dan-gian.thanh-ngu.nuoc-do-dau-vit",
+   "title": "Nước đổ đầu vịt",
+   "summary": "Nói mãi mà không vào.",
+   "nature": "literature",
+   "tags": [
+    "thành ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:a452ed00161ad82636fd837e919dd0b32c5b949cfe1c287784062545bf697bf6"
+  },
+  {
+   "id": "k09-dan-gian.thanh-ngu.dau-voi-duoi-chuot",
+   "title": "Đầu voi đuôi chuột",
+   "summary": "Khởi đầu to tát, kết thúc chẳng ra gì.",
+   "nature": "literature",
+   "tags": [
+    "thành ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:287e53fc515761f8620571a11927899a61b93f75dbb7acf7d9eabeacd25211af"
+  },
+  {
+   "id": "k09-dan-gian.thanh-ngu.mo-kim-day-be",
+   "title": "Mò kim đáy bể",
+   "summary": "Việc tìm kiếm gần như không thể.",
+   "nature": "literature",
+   "tags": [
+    "thành ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:a9f4b47869cf6be90e025bf9fa52b24364a6acf33546517b47929cd327cb3855"
+  },
+  {
+   "id": "k09-dan-gian.thanh-ngu.cho-can-ao-rach",
+   "title": "Chó cắn áo rách",
+   "summary": "Đã khó lại gặp thêm khó.",
+   "nature": "literature",
+   "tags": [
+    "thành ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:57fac41f133a40e2b36363627f345b8ea35b11bca3d7467d8a02dfdb13a0e8f3"
+  },
+  {
+   "id": "k09-dan-gian.thanh-ngu.mot-nang-hai-suong",
+   "title": "Một nắng hai sương",
+   "summary": "Vất vả, lam lũ.",
+   "nature": "literature",
+   "tags": [
+    "thành ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:5db4a1e94d57029d81a125e618135978db2a7f5b409f3a4b8ba2124da9f1570b"
+  },
+  {
+   "id": "k09-dan-gian.thanh-ngu.thuan-buom-xuoi-gio",
+   "title": "Thuận buồm xuôi gió",
+   "summary": "Mọi việc trôi chảy.",
+   "nature": "literature",
+   "tags": [
+    "thành ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:34bb923b600922e292923bc2ce2582bed9615d4d02cfc3ea0c7496f6d6a9b839"
+  },
+  {
+   "id": "k09-dan-gian.thanh-ngu.rut-day-dong-rung",
+   "title": "Rút dây động rừng",
+   "summary": "Đụng một việc nhỏ ảnh hưởng nhiều việc lớn.",
+   "nature": "literature",
+   "tags": [
+    "thành ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:e81d3220e9a3a90a3500dc1a14745802128be8b96173b26da3956890ac93850f"
+  },
+  {
+   "id": "k09-dan-gian.thanh-ngu.ech-ngoi-day-gieng",
+   "title": "Ếch ngồi đáy giếng",
+   "summary": "Hiểu biết hạn hẹp mà tưởng mình giỏi.",
+   "nature": "literature",
+   "tags": [
+    "thành ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:a2671dac97b36750b7695c3f376b09839ebf099824ef43a3b49d15ae48ebf8e1"
+  },
+  {
+   "id": "k09-dan-gian.thanh-ngu.nuoc-chay-da-mon",
+   "title": "Nước chảy đá mòn",
+   "summary": "Kiên trì thì việc khó cũng xong.",
+   "nature": "literature",
+   "tags": [
+    "thành ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:95cfe8050b271f1fbe8c9e38fe37fa2fa78b2c8f0e4cdda59f7f9ed5b4b4d7a2"
+  },
+  {
+   "id": "k09-dan-gian.thanh-ngu.me-tron-con-vuong",
+   "title": "Mẹ tròn con vuông",
+   "summary": "Sinh nở bình an.",
+   "nature": "literature",
+   "tags": [
+    "thành ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:8d5fb2d8925560813f7ff2cbf8a6be692d47aab1f732ead625017e456a07eee6"
+  },
+  {
+   "id": "k09-dan-gian.thanh-ngu.an-nen-lam-ra",
+   "title": "Ăn nên làm ra",
+   "summary": "Làm ăn phát đạt.",
+   "nature": "literature",
+   "tags": [
+    "thành ngữ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:ec081ec19ab8fe76faaef2035bb4640b0fd660d50456dbfd063d97be73bf32ea"
+  },
+  {
+   "id": "k09-dan-gian.ca-dao.1",
+   "title": "Công cha như núi Thái Sơn",
+   "summary": "Công cha như núi Thái Sơn,\nNghĩa mẹ như nước trong nguồn chảy ra.\nMột lòng thờ mẹ kính cha,\nCho tròn chữ hiếu mới là đạo con.",
+   "nature": "literature",
+   "tags": [
+    "ca dao"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:7b887704b24f978a1c0b87b661d096f90af69df02a5cbbf347dfb72fa7cbec3b"
+  },
+  {
+   "id": "k09-dan-gian.ca-dao.2",
+   "title": "Bầu ơi thương lấy bí cùng",
+   "summary": "Bầu ơi thương lấy bí cùng,\nTuy rằng khác giống nhưng chung một giàn.",
+   "nature": "literature",
+   "tags": [
+    "ca dao"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:f7235fc2f68dd0efc5d1a65bfbe4f307e9894c3d2a02f5a2dfd33ccc36b52754"
+  },
+  {
+   "id": "k09-dan-gian.ca-dao.3",
+   "title": "Nhiễu điều phủ lấy giá gương",
+   "summary": "Nhiễu điều phủ lấy giá gương,\nNgười trong một nước phải thương nhau cùng.",
+   "nature": "literature",
+   "tags": [
+    "ca dao"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:7e1dd11c02572fa18473a110c2fa45157e90f38fad587cffc583ff6a4fe38568"
+  },
+  {
+   "id": "k09-dan-gian.ca-dao.4",
+   "title": "Ai ơi bưng bát cơm đầy",
+   "summary": "Ai ơi bưng bát cơm đầy,\nDẻo thơm một hạt, đắng cay muôn phần.",
+   "nature": "literature",
+   "tags": [
+    "ca dao"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:09b2995fbb8ce7874f3a9c9f1f72c57d1d311f779d441b485bc6b745270fe4cc"
+  },
+  {
+   "id": "k09-dan-gian.ca-dao.5",
+   "title": "Tháng Giêng là tháng ăn chơi",
+   "summary": "Tháng Giêng là tháng ăn chơi,\nTháng Hai trồng đậu, trồng khoai, trồng cà.",
+   "nature": "literature",
+   "tags": [
+    "ca dao"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:7d7fba5e3e877e6c0fb4135cb4d581fb43da2720e98e95618ca37da8a0005d20"
+  },
+  {
+   "id": "k09-dan-gian.dien-tich.tai-ong-mat-ngua",
+   "title": "Tái ông thất mã",
+   "summary": "Ông lão ở biên ải mất ngựa, ai cũng tiếc, ông bảo chưa biết là họa hay phúc; ngựa về dẫn theo ngựa tốt, rồi con trai ngã ngựa gãy chân nên thoát đi lính. Ý: họa phúc khó lường, chớ vội buồn vui.",
+   "nature": "literature",
+   "tags": [
+    "điển tích",
+    "sự tích"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:527302c5db7f855e5ca8345afa1a2a9127defb7066194b31317ad18785da5b8f"
+  },
+  {
+   "id": "k09-dan-gian.dien-tich.ngu-lang-chuc-nu",
+   "title": "Ngưu Lang Chức Nữ",
+   "summary": "Chàng chăn trâu và nàng dệt vải bị ngăn cách bởi sông Ngân, mỗi năm gặp nhau vào đêm mùng 7 tháng 7 âm lịch; mưa ngâu tháng Bảy được coi là nước mắt của họ.",
+   "nature": "literature",
+   "tags": [
+    "điển tích",
+    "sự tích"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:8dc9071aa3b91a147f1ffc61055fe67c4642b0d8e2083abf7862c899d319268d"
+  },
+  {
+   "id": "k09-dan-gian.dien-tich.con-rong-chau-tien",
+   "title": "Con Rồng cháu Tiên",
+   "summary": "Lạc Long Quân và Âu Cơ sinh trăm trứng nở trăm con, năm mươi theo cha xuống biển, năm mươi theo mẹ lên núi; người Việt nhận mình là con Rồng cháu Tiên.",
+   "nature": "literature",
+   "tags": [
+    "điển tích",
+    "sự tích"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:996ae1b1443d05a5a0a7c576cf662b094d792823ca6422686491407efa261896"
+  },
+  {
+   "id": "k09-dan-gian.dien-tich.banh-chung-banh-day",
+   "title": "Sự tích bánh chưng bánh giầy",
+   "summary": "Lang Liêu làm bánh chưng vuông tượng đất, bánh giầy tròn tượng trời dâng vua cha và được truyền ngôi; giải thích tục gói bánh chưng ngày Tết.",
+   "nature": "literature",
+   "tags": [
+    "điển tích",
+    "sự tích"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:672785230b421830bae757d3834a4ad057217e79ecfe0dd354e9b9233512cb59"
+  },
+  {
+   "id": "k09-dan-gian.dien-tich.tao-quan",
+   "title": "Sự tích Táo quân",
+   "summary": "Câu chuyện hai ông một bà gắn bó với bếp lửa, được Ngọc Hoàng phong làm Táo quân; gốc của lễ cúng 23 tháng Chạp.",
+   "nature": "literature",
+   "tags": [
+    "điển tích",
+    "sự tích"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "van-hoc-dan-gian"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:962631ac8752d8596895131d5a1a6d7ddf06f109d5f79d31c84f357d60d7152a"
+  },
+  {
+   "id": "k09-dan-gian.xin-xam",
+   "title": "Văn hóa xin xăm",
+   "summary": "Người đi lễ chùa, đền khấn điều muốn hỏi, lắc ống thẻ cho một thẻ rơi ra rồi gieo keo âm dương xem thẻ có 'ứng' không; thẻ được đọc theo sách giải xăm của nơi đó.",
+   "body": "Mỗi đền chùa có bộ thẻ và sách giải riêng (phổ biến là xăm Quan Âm 100 thẻ). Bộ 36 thẻ trong KOTES là nội dung tự soạn, không thay cho thẻ của nơi thờ tự nào. Đây là sinh hoạt tín ngưỡng, kết quả chỉ để tham khảo.",
+   "nature": "custom",
+   "tags": [
+    "xin xăm",
+    "gieo keo"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:5bd5cde7111213d168033e317c016a1332b98c6403fae0365680b7ee1ed8b5ec"
+  },
+  {
+   "id": "k09-dan-gian.boi-kieu",
+   "title": "Bói Kiều",
+   "summary": "Thú chơi chữ của người xưa: khấn rồi giở ngẫu nhiên Truyện Kiều, lấy câu thơ gặp được để đoán việc. KOTES rút ngẫu nhiên một cặp lục bát trong toàn văn 3.254 câu.",
+   "body": "Lời khấn quen thuộc nhắc tới Từ Hải, Giác Duyên và Thúy Kiều. Đây là trò chơi văn chương, không nên dùng để quyết định việc hệ trọng.",
+   "nature": "custom",
+   "tags": [
+    "bói kiều",
+    "truyện kiều"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:f3d407be0edab0788f48933b768949ef7046cb25f95d91f135711d6c26953561"
+  },
+  {
+   "id": "k09-dan-gian.giai-mong.ran",
+   "title": "Mơ thấy rắn",
+   "summary": "Dân gian hay gắn với chuyện tình duyên hoặc người lạ; mỗi nơi giải một khác. Đây là quan niệm dân gian, không phải chẩn đoán.",
+   "nature": "belief",
+   "tags": [
+    "giải mộng",
+    "giấc mơ"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:553b020be6a5bf1b509224f69dad72f53adf00e3bc7bf01ef09795943ce73eb3"
+  },
+  {
+   "id": "k09-dan-gian.giai-mong.rang-rung",
+   "title": "Mơ rụng răng",
+   "summary": "Nhiều người coi là điềm liên quan người thân; tâm lý học thường giải là lo âu, sợ mất kiểm soát. Đây là quan niệm dân gian, không phải chẩn đoán.",
+   "nature": "belief",
+   "tags": [
+    "giải mộng",
+    "giấc mơ"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:c7c06fc73302b36db1e77c7cbe7f681369b5bb3686f66ee41e32f49973e13587"
+  },
+  {
+   "id": "k09-dan-gian.giai-mong.nuoc",
+   "title": "Mơ thấy nước",
+   "summary": "Nước trong được coi là tốt, nước đục là điềm lo; dân gian Việt hay gắn nước lớn với tiền bạc. Đây là quan niệm dân gian, không phải chẩn đoán.",
+   "nature": "belief",
+   "tags": [
+    "giải mộng",
+    "giấc mơ"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:b1b18c5c41a1fdb2cf6544913ff52d4094c4aeb1c1249708267bec5032b371f1"
+  },
+  {
+   "id": "k09-dan-gian.giai-mong.nguoi-da-mat",
+   "title": "Mơ thấy người đã mất",
+   "summary": "Thường được hiểu là nhớ thương, nhắc con cháu thắp hương hoặc sửa sang mộ phần. Đây là quan niệm dân gian, không phải chẩn đoán.",
+   "nature": "belief",
+   "tags": [
+    "giải mộng",
+    "giấc mơ"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:c4a78fcf1e77d23ee968784a5adf6cfc32aec7f95a9182b8e35d62f2c359c684"
   }
  ],
  "tables": {
@@ -66,955 +1215,7 @@
    "Muốn sang thì bắc cầu kiều, muốn con hay chữ thì yêu lấy thầy."
   ]
  },
- "entries": [
-  {
-   "id": "k09-dan-gian.tuc-ngu.1",
-   "title": "Uống nước nhớ nguồn",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.2",
-   "title": "Ăn quả nhớ kẻ trồng cây",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.3",
-   "title": "Cây có cội, nước có nguồn",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.4",
-   "title": "Chim có tổ, người có tông",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.5",
-   "title": "Con người có tổ có tông, như cây có cội như sông có nguồn",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.6",
-   "title": "Công cha như núi Thái Sơn, nghĩa mẹ như nước trong nguồn chảy ra",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.7",
-   "title": "Mùng một Tết cha, mùng hai Tết mẹ, mùng ba Tết thầy",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.8",
-   "title": "Tháng Giêng là tháng ăn chơi",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.9",
-   "title": "Tháng Tám giỗ cha, tháng Ba giỗ mẹ",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.10",
-   "title": "Anh em như thể tay chân",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.11",
-   "title": "Lá lành đùm lá rách",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.12",
-   "title": "Thương người như thể thương thân",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.13",
-   "title": "Nhiễu điều phủ lấy giá gương, người trong một nước phải thương nhau cùng",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.14",
-   "title": "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.15",
-   "title": "Lời nói chẳng mất tiền mua, lựa lời mà nói cho vừa lòng nhau",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.16",
-   "title": "Có công mài sắt, có ngày nên kim",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.17",
-   "title": "Nước chảy đá mòn",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.18",
-   "title": "Kiến tha lâu cũng đầy tổ",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.19",
-   "title": "Đi một ngày đàng, học một sàng khôn",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.20",
-   "title": "Gần mực thì đen, gần đèn thì rạng",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.21",
-   "title": "Tiên học lễ, hậu học văn",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.22",
-   "title": "Ăn trông nồi, ngồi trông hướng",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.23",
-   "title": "Một con ngựa đau, cả tàu bỏ cỏ",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.24",
-   "title": "Bán anh em xa, mua láng giềng gần",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.25",
-   "title": "Chuồn chuồn bay thấp thì mưa, bay cao thì nắng, bay vừa thì râm",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.26",
-   "title": "Ráng mỡ gà, có nhà thì giữ",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.27",
-   "title": "Tháng Bảy kiến bò, chỉ lo lại lụt",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.28",
-   "title": "Đêm tháng Năm chưa nằm đã sáng, ngày tháng Mười chưa cười đã tối",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.29",
-   "title": "Mồng chín tháng chín có mưa, thì con sắm sửa cày bừa làm ăn",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.30",
-   "title": "Trông trời, trông đất, trông mây; trông mưa, trông gió, trông ngày, trông đêm",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.31",
-   "title": "Ở hiền gặp lành",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.32",
-   "title": "Tốt gỗ hơn tốt nước sơn",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.33",
-   "title": "Ăn có nhai, nói có nghĩ",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.34",
-   "title": "Một miếng khi đói bằng một gói khi no",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.35",
-   "title": "Không thầy đố mày làm nên",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.tuc-ngu.36",
-   "title": "Muốn sang thì bắc cầu kiều, muốn con hay chữ thì yêu lấy thầy",
-   "summary": "Tục ngữ dân gian.",
-   "nature": "literature",
-   "tags": [
-    "tục ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.thanh-ngu.an-chao-da-bat",
-   "title": "Ăn cháo đá bát",
-   "summary": "Vô ơn với người đã giúp mình.",
-   "nature": "literature",
-   "tags": [
-    "thành ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.thanh-ngu.nuoc-do-dau-vit",
-   "title": "Nước đổ đầu vịt",
-   "summary": "Nói mãi mà không vào.",
-   "nature": "literature",
-   "tags": [
-    "thành ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.thanh-ngu.dau-voi-duoi-chuot",
-   "title": "Đầu voi đuôi chuột",
-   "summary": "Khởi đầu to tát, kết thúc chẳng ra gì.",
-   "nature": "literature",
-   "tags": [
-    "thành ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.thanh-ngu.mo-kim-day-be",
-   "title": "Mò kim đáy bể",
-   "summary": "Việc tìm kiếm gần như không thể.",
-   "nature": "literature",
-   "tags": [
-    "thành ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.thanh-ngu.cho-can-ao-rach",
-   "title": "Chó cắn áo rách",
-   "summary": "Đã khó lại gặp thêm khó.",
-   "nature": "literature",
-   "tags": [
-    "thành ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.thanh-ngu.mot-nang-hai-suong",
-   "title": "Một nắng hai sương",
-   "summary": "Vất vả, lam lũ.",
-   "nature": "literature",
-   "tags": [
-    "thành ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.thanh-ngu.thuan-buom-xuoi-gio",
-   "title": "Thuận buồm xuôi gió",
-   "summary": "Mọi việc trôi chảy.",
-   "nature": "literature",
-   "tags": [
-    "thành ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.thanh-ngu.rut-day-dong-rung",
-   "title": "Rút dây động rừng",
-   "summary": "Đụng một việc nhỏ ảnh hưởng nhiều việc lớn.",
-   "nature": "literature",
-   "tags": [
-    "thành ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.thanh-ngu.ech-ngoi-day-gieng",
-   "title": "Ếch ngồi đáy giếng",
-   "summary": "Hiểu biết hạn hẹp mà tưởng mình giỏi.",
-   "nature": "literature",
-   "tags": [
-    "thành ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.thanh-ngu.nuoc-chay-da-mon",
-   "title": "Nước chảy đá mòn",
-   "summary": "Kiên trì thì việc khó cũng xong.",
-   "nature": "literature",
-   "tags": [
-    "thành ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.thanh-ngu.me-tron-con-vuong",
-   "title": "Mẹ tròn con vuông",
-   "summary": "Sinh nở bình an.",
-   "nature": "literature",
-   "tags": [
-    "thành ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.thanh-ngu.an-nen-lam-ra",
-   "title": "Ăn nên làm ra",
-   "summary": "Làm ăn phát đạt.",
-   "nature": "literature",
-   "tags": [
-    "thành ngữ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.ca-dao.1",
-   "title": "Công cha như núi Thái Sơn",
-   "summary": "Công cha như núi Thái Sơn,\nNghĩa mẹ như nước trong nguồn chảy ra.\nMột lòng thờ mẹ kính cha,\nCho tròn chữ hiếu mới là đạo con.",
-   "nature": "literature",
-   "tags": [
-    "ca dao"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.ca-dao.2",
-   "title": "Bầu ơi thương lấy bí cùng",
-   "summary": "Bầu ơi thương lấy bí cùng,\nTuy rằng khác giống nhưng chung một giàn.",
-   "nature": "literature",
-   "tags": [
-    "ca dao"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.ca-dao.3",
-   "title": "Nhiễu điều phủ lấy giá gương",
-   "summary": "Nhiễu điều phủ lấy giá gương,\nNgười trong một nước phải thương nhau cùng.",
-   "nature": "literature",
-   "tags": [
-    "ca dao"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.ca-dao.4",
-   "title": "Ai ơi bưng bát cơm đầy",
-   "summary": "Ai ơi bưng bát cơm đầy,\nDẻo thơm một hạt, đắng cay muôn phần.",
-   "nature": "literature",
-   "tags": [
-    "ca dao"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.ca-dao.5",
-   "title": "Tháng Giêng là tháng ăn chơi",
-   "summary": "Tháng Giêng là tháng ăn chơi,\nTháng Hai trồng đậu, trồng khoai, trồng cà.",
-   "nature": "literature",
-   "tags": [
-    "ca dao"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.dien-tich.tai-ong-mat-ngua",
-   "title": "Tái ông thất mã",
-   "summary": "Ông lão ở biên ải mất ngựa, ai cũng tiếc, ông bảo chưa biết là họa hay phúc; ngựa về dẫn theo ngựa tốt, rồi con trai ngã ngựa gãy chân nên thoát đi lính. Ý: họa phúc khó lường, chớ vội buồn vui.",
-   "nature": "literature",
-   "tags": [
-    "điển tích",
-    "sự tích"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.dien-tich.ngu-lang-chuc-nu",
-   "title": "Ngưu Lang Chức Nữ",
-   "summary": "Chàng chăn trâu và nàng dệt vải bị ngăn cách bởi sông Ngân, mỗi năm gặp nhau vào đêm mùng 7 tháng 7 âm lịch; mưa ngâu tháng Bảy được coi là nước mắt của họ.",
-   "nature": "literature",
-   "tags": [
-    "điển tích",
-    "sự tích"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.dien-tich.con-rong-chau-tien",
-   "title": "Con Rồng cháu Tiên",
-   "summary": "Lạc Long Quân và Âu Cơ sinh trăm trứng nở trăm con, năm mươi theo cha xuống biển, năm mươi theo mẹ lên núi; người Việt nhận mình là con Rồng cháu Tiên.",
-   "nature": "literature",
-   "tags": [
-    "điển tích",
-    "sự tích"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.dien-tich.banh-chung-banh-day",
-   "title": "Sự tích bánh chưng bánh giầy",
-   "summary": "Lang Liêu làm bánh chưng vuông tượng đất, bánh giầy tròn tượng trời dâng vua cha và được truyền ngôi; giải thích tục gói bánh chưng ngày Tết.",
-   "nature": "literature",
-   "tags": [
-    "điển tích",
-    "sự tích"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.dien-tich.tao-quan",
-   "title": "Sự tích Táo quân",
-   "summary": "Câu chuyện hai ông một bà gắn bó với bếp lửa, được Ngọc Hoàng phong làm Táo quân; gốc của lễ cúng 23 tháng Chạp.",
-   "nature": "literature",
-   "tags": [
-    "điển tích",
-    "sự tích"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "van-hoc-dan-gian"
-    }
-   ]
-  },
-  {
-   "id": "k09-dan-gian.xin-xam",
-   "title": "Văn hóa xin xăm",
-   "summary": "Người đi lễ chùa, đền khấn điều muốn hỏi, lắc ống thẻ cho một thẻ rơi ra rồi gieo keo âm dương xem thẻ có 'ứng' không; thẻ được đọc theo sách giải xăm của nơi đó.",
-   "nature": "custom",
-   "tags": [
-    "xin xăm",
-    "gieo keo"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Mỗi đền chùa có bộ thẻ và sách giải riêng (phổ biến là xăm Quan Âm 100 thẻ). Bộ 36 thẻ trong KOTES là nội dung tự soạn, không thay cho thẻ của nơi thờ tự nào. Đây là sinh hoạt tín ngưỡng, kết quả chỉ để tham khảo."
-  },
-  {
-   "id": "k09-dan-gian.boi-kieu",
-   "title": "Bói Kiều",
-   "summary": "Thú chơi chữ của người xưa: khấn rồi giở ngẫu nhiên Truyện Kiều, lấy câu thơ gặp được để đoán việc. KOTES rút ngẫu nhiên một cặp lục bát trong toàn văn 3.254 câu.",
-   "nature": "custom",
-   "tags": [
-    "bói kiều",
-    "truyện kiều"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Lời khấn quen thuộc nhắc tới Từ Hải, Giác Duyên và Thúy Kiều. Đây là trò chơi văn chương, không nên dùng để quyết định việc hệ trọng."
-  },
-  {
-   "id": "k09-dan-gian.giai-mong.ran",
-   "title": "Mơ thấy rắn",
-   "summary": "Dân gian hay gắn với chuyện tình duyên hoặc người lạ; mỗi nơi giải một khác. Đây là quan niệm dân gian, không phải chẩn đoán.",
-   "nature": "belief",
-   "tags": [
-    "giải mộng",
-    "giấc mơ"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k09-dan-gian.giai-mong.rang-rung",
-   "title": "Mơ rụng răng",
-   "summary": "Nhiều người coi là điềm liên quan người thân; tâm lý học thường giải là lo âu, sợ mất kiểm soát. Đây là quan niệm dân gian, không phải chẩn đoán.",
-   "nature": "belief",
-   "tags": [
-    "giải mộng",
-    "giấc mơ"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k09-dan-gian.giai-mong.nuoc",
-   "title": "Mơ thấy nước",
-   "summary": "Nước trong được coi là tốt, nước đục là điềm lo; dân gian Việt hay gắn nước lớn với tiền bạc. Đây là quan niệm dân gian, không phải chẩn đoán.",
-   "nature": "belief",
-   "tags": [
-    "giải mộng",
-    "giấc mơ"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k09-dan-gian.giai-mong.nguoi-da-mat",
-   "title": "Mơ thấy người đã mất",
-   "summary": "Thường được hiểu là nhớ thương, nhắc con cháu thắp hương hoặc sửa sang mộ phần. Đây là quan niệm dân gian, không phải chẩn đoán.",
-   "nature": "belief",
-   "tags": [
-    "giải mộng",
-    "giấc mơ"
-   ],
-   "authored": "compiled",
-   "sources": []
-  }
- ]
+ "texts": [],
+ "updatedAt": "2026-12-17",
+ "checksum": "sha256:9124c79516ae912d2e46f45159610f55f2e2f691eb52430ca7d49e0bf533243c"
 }

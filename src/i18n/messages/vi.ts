@@ -512,6 +512,19 @@ export const vi = {
     variants: "Biến thể theo vùng",
     school: "Trường phái",
     link: "Mở",
+    confidence: {
+      verified: "Đã kiểm bằng test",
+      sourced: "Có nguồn",
+      disputed: "Các phái khác nhau",
+      unverified: "KOTES biên soạn, chưa xác minh",
+    },
+    review: {
+      "expert-reviewed": "Đã có chuyên gia rà soát",
+      "machine-checked": "Kiểm tự động",
+      unreviewed: "Chưa rà soát",
+    },
+    verifiedOn: "Nguồn kiểm lần cuối {date}",
+    updatedOn: "cập nhật {date}",
     packVersion: "Gói {id}, phiên bản {version}",
     regions: {
       bac: "Miền Bắc",

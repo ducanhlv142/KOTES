@@ -16,6 +16,9 @@
    "year": 2026,
    "license": "compiled-kotes",
    "kind": "compiled",
+   "distributable": true,
+   "authority": "compiled",
+   "status": "not-applicable",
    "note": "Viết bằng lời của KOTES, tổng hợp từ hiểu biết phổ thông; không chép văn bản có bản quyền. Cần người có chuyên môn rà soát trước khi dùng làm tài liệu tham khảo chính thức."
   },
   {
@@ -23,7 +26,401 @@
    "title": "Quy tắc an sao Tử Vi phổ biến trong sách Tử Vi tiếng Việt",
    "license": "reference",
    "kind": "reference",
+   "distributable": true,
+   "authority": "compiled",
+   "status": "needs-verification",
+   "verificationNote": "Quy tắc an sao (sự kiện, phương pháp) chưa đối chiếu với một cuốn sách cụ thể; đã kiểm tính nhất quán nội bộ bằng test.",
    "note": "Quy tắc an sao (sự kiện, phương pháp) được tổng hợp và cài đặt lại; không chép lời văn luận giải của sách nào. Các sách khác nhau ở một số sao, đã ghi trường phái ở từng bảng."
+  }
+ ],
+ "entries": [
+  {
+   "id": "k03-tu-vi.tong-quan",
+   "title": "Tử Vi Đẩu Số là gì",
+   "summary": "Môn lập lá số 12 cung theo năm, tháng, ngày, giờ sinh âm lịch và giới tính, rồi an hơn một trăm sao vào các cung để luận tính cách và vận hạn. Đây là quan niệm huyền học, không có cơ sở khoa học.",
+   "body": "KOTES chỉ dùng phần an sao làm dữ liệu; lời luận do AI hoặc mẫu soạn sẵn diễn đạt mềm, không phán chắc chuyện sức khỏe, tai nạn, tử vong hay tiền bạc.",
+   "nature": "belief",
+   "tags": [
+    "tử vi",
+    "lá số"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:967d90dd86a839d2cf0fc392b781ee943856568b9c59f1ff99471cab720fe791"
+  },
+  {
+   "id": "k03-tu-vi.quy-tac-an-sao",
+   "title": "Quy tắc lập lá số",
+   "summary": "An Mệnh, Thân; định cục theo nạp âm cung Mệnh; an Tử Vi theo cục và ngày sinh; an chòm Tử Vi, chòm Thiên Phủ; rồi các phụ tinh theo can năm, chi năm, tháng, giờ.",
+   "body": "Bảng chi tiết nằm trong phần tables của gói này và được test đối chiếu với code buildChart.",
+   "nature": "method",
+   "tags": [
+    "an sao",
+    "quy tắc"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "tu-vi-quy-tac-pho-bien"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:0933b62679f44f2bc1d9074af169d18d62a3e3af93e095a2bb7e970b85060b59"
+  },
+  {
+   "id": "k03-tu-vi.12-cung",
+   "title": "Mười hai cung",
+   "summary": "Mệnh, Huynh Đệ, Phu Thê, Tử Tức, Tài Bạch, Tật Ách, Thiên Di, Nô Bộc, Quan Lộc, Điền Trạch, Phúc Đức, Phụ Mẫu; mỗi cung tượng một mặt đời sống.",
+   "nature": "belief",
+   "tags": [
+    "cung"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "data": [
+    "Mệnh",
+    "Huynh Đệ",
+    "Phu Thê",
+    "Tử Tức",
+    "Tài Bạch",
+    "Tật Ách",
+    "Thiên Di",
+    "Nô Bộc",
+    "Quan Lộc",
+    "Điền Trạch",
+    "Phúc Đức",
+    "Phụ Mẫu"
+   ],
+   "checksum": "sha256:4e6954199faef066baf39dee3f77b01990069aa45fe4e99fd09ccf16a7de8443"
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.tu-vi",
+   "title": "Tử Vi",
+   "summary": "Đế tinh, tượng người đứng đầu, ưa được phù tá. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:0b35a8ce7b5929c2c0eec15ab88a247cadac5b379f2d494dd69581d681def61e"
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.thien-co",
+   "title": "Thiên Cơ",
+   "summary": "Mưu trí, linh hoạt, hay suy tính. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:a261a170af917a3335d0b48081fb3941404e1c25f28a4b44c9258a155ca15a95"
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.thai-duong",
+   "title": "Thái Dương",
+   "summary": "Mặt Trời, tượng sự rộng rãi, danh tiếng, người cha. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:c86638cfef9cec6e635d1486bdd9be38d011addd51573ce97f9c12eea0784ea7"
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.vu-khuc",
+   "title": "Vũ Khúc",
+   "summary": "Tài tinh, cương quyết, thiên về tiền bạc và hành động. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:7d2feffd1e71940bbb39c998a154d8316445580a45a4f15b42fa394030445d54"
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.thien-dong",
+   "title": "Thiên Đồng",
+   "summary": "Phúc tinh, hiền hòa, thích an nhàn. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:0d07903a0f43e1ef2a307f7914ea60a4201dd39d62953c528a870e5b7f6732eb"
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.liem-trinh",
+   "title": "Liêm Trinh",
+   "summary": "Mạnh mẽ, thẳng, có khi nóng nảy. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:b93c5f468fe62c5f54f0e6f5f1addc360a7b20bb91274208817af7cecbccb031"
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.thien-phu",
+   "title": "Thiên Phủ",
+   "summary": "Kho lẫm, tượng sự ổn định, giữ của. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:75ce3c4863db7f16b99cc05caf409f7cb0c2add8a9a41679bff631764a9b7e6c"
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.thai-am",
+   "title": "Thái Âm",
+   "summary": "Mặt Trăng, tượng sự dịu dàng, điền sản, người mẹ. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:1fb5f12f3b9c9637d346a47ce5f969a44920fef86b208ec34afe45e5a2191cf7"
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.tham-lang",
+   "title": "Tham Lang",
+   "summary": "Ham muốn, giao tế rộng, đa tài. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:908f08a980a75006ad8fc69325fe1363d2c2d977f46cfcf6c8a4e246ceb408fa"
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.cu-mon",
+   "title": "Cự Môn",
+   "summary": "Ám tinh, chủ lời nói, thị phi, tranh luận. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:8505b6e6b6b781303048a7681f91037f486e2ef48b16f8ce9f80c45c02186f29"
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.thien-tuong",
+   "title": "Thiên Tướng",
+   "summary": "Ấn tinh, chính trực, hay giúp người. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:5921d909964b88fbcac141a449263fec2264ec456c75f11c33f020f661741f4d"
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.thien-luong",
+   "title": "Thiên Lương",
+   "summary": "Ấm tinh, che chở, tượng người lớn tuổi, thầy thuốc. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:7d05f41fa326e4f5caeb5d54cdf96b35144d36c2090cf6e598514ad8c4c3bc81"
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.that-sat",
+   "title": "Thất Sát",
+   "summary": "Tướng tinh, quyết đoán, ưa thay đổi. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:219c6d1e4b95321a3ba6e8561f395296d4f7e46ead52755f80a3d56a19cfbf6b"
+  },
+  {
+   "id": "k03-tu-vi.chinh-tinh.pha-quan",
+   "title": "Phá Quân",
+   "summary": "Hao tinh, phá cũ dựng mới, mạo hiểm. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
+   "nature": "belief",
+   "tags": [
+    "chính tinh"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:453733ff9522c1b7c84a8e3f592e5297eb747baf1866d263349abfa8f628e386"
+  },
+  {
+   "id": "k03-tu-vi.tu-hoa",
+   "title": "Tứ hóa",
+   "summary": "Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ gắn vào bốn sao theo can năm sinh; tượng sự thuận lợi, quyền lực, danh tiếng và trở ngại.",
+   "nature": "belief",
+   "tags": [
+    "tứ hóa"
+   ],
+   "school": "Một số can có dị bản giữa các sách",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "tu-vi-quy-tac-pho-bien"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:cded9ccee57efac9549519987de305f518b7c6138af8854a6b7dbb032e7e71c3"
+  },
+  {
+   "id": "k03-tu-vi.tuan-triet",
+   "title": "Tuần, Triệt",
+   "summary": "Tuần không và Triệt không là hai cặp cung 'trống' theo can chi năm sinh; theo sách, sao ở đó bị giảm tác dụng.",
+   "nature": "belief",
+   "tags": [
+    "tuần",
+    "triệt"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "tu-vi-quy-tac-pho-bien"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:cad258fbde4a93b4631bcc0314d8f130870c1837867849d0fd31185a9dfdbd48"
+  },
+  {
+   "id": "k03-tu-vi.van-han",
+   "title": "Đại vận và tiểu vận",
+   "summary": "Đại vận mỗi cung 10 năm, khởi từ cung Mệnh với tuổi bằng số cục; tiểu vận mỗi năm một cung.",
+   "nature": "method",
+   "tags": [
+    "đại vận",
+    "tiểu vận"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "tu-vi-quy-tac-pho-bien"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:a682a53608406289d2692815b854445958f62068d91ffd697c4393c2e0e95841"
+  },
+  {
+   "id": "k03-tu-vi.vong-sao",
+   "title": "Các vòng sao",
+   "summary": "Vòng Tràng Sinh (12 sao theo cục), vòng Bác Sĩ (theo Lộc Tồn), vòng Thái Tuế (theo chi năm) đi qua đủ 12 cung.",
+   "nature": "method",
+   "tags": [
+    "tràng sinh",
+    "thái tuế",
+    "bác sĩ"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "tu-vi-quy-tac-pho-bien"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:81113d550e26c98545fd30aff92687c90849b5c2bb844fe0fc7a8ccc80b27a87"
+  },
+  {
+   "id": "k03-tu-vi.to-hop-sao",
+   "title": "Một số tổ hợp sao hay được nhắc",
+   "summary": "Tử Phủ (Tử Vi, Thiên Phủ), Sát Phá Tham (Thất Sát, Phá Quân, Tham Lang), Cơ Nguyệt Đồng Lương (Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương), Cự Nhật (Cự Môn, Thái Dương), Nhật Nguyệt.",
+   "body": "Mỗi tổ hợp được sách mô tả như một khuynh hướng (ổn định, biến động, nghiên cứu, ăn nói…). Ý nghĩa thay đổi theo cung, theo độ sáng và sao đi kèm; KOTES chưa tự động nhận diện cách cục.",
+   "nature": "belief",
+   "tags": [
+    "tổ hợp",
+    "cách cục"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:62c4eb79d92d226a21a63b4885097a914abe2bde9da1086679ef74b63fbe0532"
+  },
+  {
+   "id": "k03-tu-vi.truong-phai",
+   "title": "Khác biệt giữa các trường phái",
+   "summary": "Sách Tử Vi Việt và Trung Hoa khác nhau ở cách an một số sao (Hỏa Linh, Khôi Việt, Tứ Hóa can Canh và Nhâm), cách xử lý tháng nhuận, giờ Tý và bảng độ sáng.",
+   "body": "KOTES ghi trường phái đang dùng ở từng bảng (trường school) và không trộn hai cách trong cùng một lá số.",
+   "nature": "method",
+   "tags": [
+    "trường phái"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "tu-vi-quy-tac-pho-bien"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:bcd639b98174aa3883d1711ec48f2901c63c6c1892e76b4293d4ecc741faba44"
+  },
+  {
+   "id": "k03-tu-vi.bao-phu",
+   "title": "Phần Tử Vi KOTES chưa bao phủ",
+   "summary": "Chưa có độ sáng miếu, vượng, đắc, hãm; chưa có nhóm sao nhỏ (Thiên Khốc, Thiên Hư, Long Trì, Phượng Các, Tam Thai, Bát Tọa, Ân Quang, Thiên Quý, Cô Thần, Quả Tú…), lưu niên, Mệnh chủ, Thân chủ, nhận diện cách cục.",
+   "body": "Chi tiết trong docs/knowledge/tu-vi-coverage.md. Độ sáng sao khác nhau nhiều giữa các sách nên cần chọn một nguồn cụ thể có quyền dùng trước khi đưa vào.",
+   "nature": "method",
+   "tags": [
+    "bao phủ",
+    "giới hạn"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:3f7071e5ad8fc5ca4dfc6fc347e278d52784f5a115350d53e4ec58834ec13afa"
   }
  ],
  "tables": {
@@ -451,322 +848,7 @@
    "rule": "Một tuổi khởi tại cung theo nhóm tam hợp (bảng theo-tam-hop), nam đi thuận, nữ đi nghịch, mỗi năm một cung."
   }
  },
- "entries": [
-  {
-   "id": "k03-tu-vi.tong-quan",
-   "title": "Tử Vi Đẩu Số là gì",
-   "summary": "Môn lập lá số 12 cung theo năm, tháng, ngày, giờ sinh âm lịch và giới tính, rồi an hơn một trăm sao vào các cung để luận tính cách và vận hạn. Đây là quan niệm huyền học, không có cơ sở khoa học.",
-   "nature": "belief",
-   "tags": [
-    "tử vi",
-    "lá số"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "KOTES chỉ dùng phần an sao làm dữ liệu; lời luận do AI hoặc mẫu soạn sẵn diễn đạt mềm, không phán chắc chuyện sức khỏe, tai nạn, tử vong hay tiền bạc."
-  },
-  {
-   "id": "k03-tu-vi.quy-tac-an-sao",
-   "title": "Quy tắc lập lá số",
-   "summary": "An Mệnh, Thân; định cục theo nạp âm cung Mệnh; an Tử Vi theo cục và ngày sinh; an chòm Tử Vi, chòm Thiên Phủ; rồi các phụ tinh theo can năm, chi năm, tháng, giờ.",
-   "nature": "method",
-   "tags": [
-    "an sao",
-    "quy tắc"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "tu-vi-quy-tac-pho-bien"
-    }
-   ],
-   "body": "Bảng chi tiết nằm trong phần tables của gói này và được test đối chiếu với code buildChart."
-  },
-  {
-   "id": "k03-tu-vi.12-cung",
-   "title": "Mười hai cung",
-   "summary": "Mệnh, Huynh Đệ, Phu Thê, Tử Tức, Tài Bạch, Tật Ách, Thiên Di, Nô Bộc, Quan Lộc, Điền Trạch, Phúc Đức, Phụ Mẫu; mỗi cung tượng một mặt đời sống.",
-   "nature": "belief",
-   "tags": [
-    "cung"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "data": [
-    "Mệnh",
-    "Huynh Đệ",
-    "Phu Thê",
-    "Tử Tức",
-    "Tài Bạch",
-    "Tật Ách",
-    "Thiên Di",
-    "Nô Bộc",
-    "Quan Lộc",
-    "Điền Trạch",
-    "Phúc Đức",
-    "Phụ Mẫu"
-   ]
-  },
-  {
-   "id": "k03-tu-vi.chinh-tinh.tu-vi",
-   "title": "Tử Vi",
-   "summary": "Đế tinh, tượng người đứng đầu, ưa được phù tá. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
-   "nature": "belief",
-   "tags": [
-    "chính tinh"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k03-tu-vi.chinh-tinh.thien-co",
-   "title": "Thiên Cơ",
-   "summary": "Mưu trí, linh hoạt, hay suy tính. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
-   "nature": "belief",
-   "tags": [
-    "chính tinh"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k03-tu-vi.chinh-tinh.thai-duong",
-   "title": "Thái Dương",
-   "summary": "Mặt Trời, tượng sự rộng rãi, danh tiếng, người cha. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
-   "nature": "belief",
-   "tags": [
-    "chính tinh"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k03-tu-vi.chinh-tinh.vu-khuc",
-   "title": "Vũ Khúc",
-   "summary": "Tài tinh, cương quyết, thiên về tiền bạc và hành động. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
-   "nature": "belief",
-   "tags": [
-    "chính tinh"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k03-tu-vi.chinh-tinh.thien-dong",
-   "title": "Thiên Đồng",
-   "summary": "Phúc tinh, hiền hòa, thích an nhàn. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
-   "nature": "belief",
-   "tags": [
-    "chính tinh"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k03-tu-vi.chinh-tinh.liem-trinh",
-   "title": "Liêm Trinh",
-   "summary": "Mạnh mẽ, thẳng, có khi nóng nảy. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
-   "nature": "belief",
-   "tags": [
-    "chính tinh"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k03-tu-vi.chinh-tinh.thien-phu",
-   "title": "Thiên Phủ",
-   "summary": "Kho lẫm, tượng sự ổn định, giữ của. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
-   "nature": "belief",
-   "tags": [
-    "chính tinh"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k03-tu-vi.chinh-tinh.thai-am",
-   "title": "Thái Âm",
-   "summary": "Mặt Trăng, tượng sự dịu dàng, điền sản, người mẹ. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
-   "nature": "belief",
-   "tags": [
-    "chính tinh"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k03-tu-vi.chinh-tinh.tham-lang",
-   "title": "Tham Lang",
-   "summary": "Ham muốn, giao tế rộng, đa tài. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
-   "nature": "belief",
-   "tags": [
-    "chính tinh"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k03-tu-vi.chinh-tinh.cu-mon",
-   "title": "Cự Môn",
-   "summary": "Ám tinh, chủ lời nói, thị phi, tranh luận. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
-   "nature": "belief",
-   "tags": [
-    "chính tinh"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k03-tu-vi.chinh-tinh.thien-tuong",
-   "title": "Thiên Tướng",
-   "summary": "Ấn tinh, chính trực, hay giúp người. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
-   "nature": "belief",
-   "tags": [
-    "chính tinh"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k03-tu-vi.chinh-tinh.thien-luong",
-   "title": "Thiên Lương",
-   "summary": "Ấm tinh, che chở, tượng người lớn tuổi, thầy thuốc. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
-   "nature": "belief",
-   "tags": [
-    "chính tinh"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k03-tu-vi.chinh-tinh.that-sat",
-   "title": "Thất Sát",
-   "summary": "Tướng tinh, quyết đoán, ưa thay đổi. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
-   "nature": "belief",
-   "tags": [
-    "chính tinh"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k03-tu-vi.chinh-tinh.pha-quan",
-   "title": "Phá Quân",
-   "summary": "Hao tinh, phá cũ dựng mới, mạo hiểm. Đây là ý tượng truyền thống, tốt xấu còn tùy vị trí và sao đi kèm.",
-   "nature": "belief",
-   "tags": [
-    "chính tinh"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k03-tu-vi.tu-hoa",
-   "title": "Tứ hóa",
-   "summary": "Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ gắn vào bốn sao theo can năm sinh; tượng sự thuận lợi, quyền lực, danh tiếng và trở ngại.",
-   "nature": "belief",
-   "tags": [
-    "tứ hóa"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "tu-vi-quy-tac-pho-bien"
-    }
-   ],
-   "school": "Một số can có dị bản giữa các sách"
-  },
-  {
-   "id": "k03-tu-vi.tuan-triet",
-   "title": "Tuần, Triệt",
-   "summary": "Tuần không và Triệt không là hai cặp cung 'trống' theo can chi năm sinh; theo sách, sao ở đó bị giảm tác dụng.",
-   "nature": "belief",
-   "tags": [
-    "tuần",
-    "triệt"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "tu-vi-quy-tac-pho-bien"
-    }
-   ]
-  },
-  {
-   "id": "k03-tu-vi.van-han",
-   "title": "Đại vận và tiểu vận",
-   "summary": "Đại vận mỗi cung 10 năm, khởi từ cung Mệnh với tuổi bằng số cục; tiểu vận mỗi năm một cung.",
-   "nature": "method",
-   "tags": [
-    "đại vận",
-    "tiểu vận"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "tu-vi-quy-tac-pho-bien"
-    }
-   ]
-  },
-  {
-   "id": "k03-tu-vi.vong-sao",
-   "title": "Các vòng sao",
-   "summary": "Vòng Tràng Sinh (12 sao theo cục), vòng Bác Sĩ (theo Lộc Tồn), vòng Thái Tuế (theo chi năm) đi qua đủ 12 cung.",
-   "nature": "method",
-   "tags": [
-    "tràng sinh",
-    "thái tuế",
-    "bác sĩ"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "tu-vi-quy-tac-pho-bien"
-    }
-   ]
-  },
-  {
-   "id": "k03-tu-vi.to-hop-sao",
-   "title": "Một số tổ hợp sao hay được nhắc",
-   "summary": "Tử Phủ (Tử Vi, Thiên Phủ), Sát Phá Tham (Thất Sát, Phá Quân, Tham Lang), Cơ Nguyệt Đồng Lương (Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương), Cự Nhật (Cự Môn, Thái Dương), Nhật Nguyệt.",
-   "nature": "belief",
-   "tags": [
-    "tổ hợp",
-    "cách cục"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Mỗi tổ hợp được sách mô tả như một khuynh hướng (ổn định, biến động, nghiên cứu, ăn nói…). Ý nghĩa thay đổi theo cung, theo độ sáng và sao đi kèm; KOTES chưa tự động nhận diện cách cục."
-  },
-  {
-   "id": "k03-tu-vi.truong-phai",
-   "title": "Khác biệt giữa các trường phái",
-   "summary": "Sách Tử Vi Việt và Trung Hoa khác nhau ở cách an một số sao (Hỏa Linh, Khôi Việt, Tứ Hóa can Canh và Nhâm), cách xử lý tháng nhuận, giờ Tý và bảng độ sáng.",
-   "nature": "method",
-   "tags": [
-    "trường phái"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "tu-vi-quy-tac-pho-bien"
-    }
-   ],
-   "body": "KOTES ghi trường phái đang dùng ở từng bảng (trường school) và không trộn hai cách trong cùng một lá số."
-  },
-  {
-   "id": "k03-tu-vi.bao-phu",
-   "title": "Phần Tử Vi KOTES chưa bao phủ",
-   "summary": "Chưa có độ sáng miếu, vượng, đắc, hãm; chưa có nhóm sao nhỏ (Thiên Khốc, Thiên Hư, Long Trì, Phượng Các, Tam Thai, Bát Tọa, Ân Quang, Thiên Quý, Cô Thần, Quả Tú…), lưu niên, Mệnh chủ, Thân chủ, nhận diện cách cục.",
-   "nature": "method",
-   "tags": [
-    "bao phủ",
-    "giới hạn"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Chi tiết trong docs/knowledge/tu-vi-coverage.md. Độ sáng sao khác nhau nhiều giữa các sách nên cần chọn một nguồn cụ thể có quyền dùng trước khi đưa vào."
-  }
- ]
+ "texts": [],
+ "updatedAt": "2026-12-17",
+ "checksum": "sha256:cc23f06c80cc095b0acf34240ad39a41a16a71c436c161edf8cef3aaa44dcc2b"
 }

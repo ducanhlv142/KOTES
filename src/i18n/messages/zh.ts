@@ -502,6 +502,19 @@ export const zh: Messages = {
     variants: "地区差异",
     school: "流派",
     link: "打开",
+    confidence: {
+      verified: "已通过测试核对",
+      sourced: "有来源",
+      disputed: "各派说法不同",
+      unverified: "KOTES 编写，未经核实",
+    },
+    review: {
+      "expert-reviewed": "已经专家审阅",
+      "machine-checked": "自动检查",
+      unreviewed: "未经审阅",
+    },
+    verifiedOn: "来源最近核对：{date}",
+    updatedOn: "更新于 {date}",
     packVersion: "资料包 {id}，版本 {version}",
     regions: {
       bac: "北部",

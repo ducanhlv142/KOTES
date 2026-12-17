@@ -510,6 +510,19 @@ export const ko: Messages = {
     variants: "지역별 차이",
     school: "유파",
     link: "열기",
+    confidence: {
+      verified: "테스트로 검증됨",
+      sourced: "출처 있음",
+      disputed: "유파마다 다름",
+      unverified: "KOTES 작성, 미검증",
+    },
+    review: {
+      "expert-reviewed": "전문가 검토 완료",
+      "machine-checked": "자동 검사",
+      unreviewed: "검토 전",
+    },
+    verifiedOn: "출처 최종 확인 {date}",
+    updatedOn: "업데이트 {date}",
     packVersion: "팩 {id}, 버전 {version}",
     regions: {
       bac: "북부",

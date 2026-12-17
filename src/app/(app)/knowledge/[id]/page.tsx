@@ -86,6 +86,11 @@ export default async function KnowledgeEntryPage({
         {pack.title} · {NATURES[entry.nature]}
       </p>
       <h1 className="text-2xl font-bold">{entry.title}</h1>
+      <p
+        className={`mt-2 inline-block rounded-md px-2 py-0.5 text-xs ${entry.confidence === "unverified" ? "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100" : "bg-surface text-muted"}`}
+      >
+        {t.knowledge.confidence[entry.confidence]} · {t.knowledge.review[entry.review]}
+      </p>
       <p className="mt-3 text-[15px] leading-relaxed">{entry.summary}</p>
       {entry.body ? (
         <p className="mt-3 text-[15px] leading-relaxed whitespace-pre-line">{entry.body}</p>
@@ -131,11 +136,17 @@ export default async function KnowledgeEntryPage({
                 </>
               ) : null}
               {c.source.note ? <span className="block">{c.source.note}</span> : null}
+              {c.source.lastVerifiedAt ? (
+                <span className="block">
+                  {fmt(t.knowledge.verifiedOn, { date: c.source.lastVerifiedAt })}
+                </span>
+              ) : null}
             </li>
           ))}
         </ul>
         <p className="mt-2">
           {fmt(t.knowledge.packVersion, { id: pack.id, version: pack.version })}
+          {pack.updatedAt ? ` · ${fmt(t.knowledge.updatedOn, { date: pack.updatedAt })}` : ""}
         </p>
       </section>
     </div>

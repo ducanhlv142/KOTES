@@ -16,7 +16,154 @@
    "year": 2026,
    "license": "compiled-kotes",
    "kind": "compiled",
+   "distributable": true,
+   "authority": "compiled",
+   "status": "not-applicable",
    "note": "Viết bằng lời của KOTES, tổng hợp từ hiểu biết phổ thông; không chép văn bản có bản quyền. Cần người có chuyên môn rà soát trước khi dùng làm tài liệu tham khảo chính thức."
+  }
+ ],
+ "entries": [
+  {
+   "id": "k07-phong-thuy.bat-trach",
+   "title": "Bát Trạch",
+   "summary": "Chia người theo cung phi (số quái) thành Đông tứ mệnh và Tây tứ mệnh, mỗi người có bốn hướng tốt (Sinh Khí, Thiên Y, Diên Niên, Phục Vị) và bốn hướng xấu (Tuyệt Mệnh, Ngũ Quỷ, Lục Sát, Họa Hại).",
+   "body": "Đây là hệ thống quan niệm văn hóa, không phải kết luận khoa học; dùng để tham khảo. Sách khác nhau ở mốc đổi năm (Tết hay Lập xuân); KOTES dùng năm âm lịch.",
+   "nature": "belief",
+   "tags": [
+    "bát trạch",
+    "hướng nhà"
+   ],
+   "school": "Bát Trạch Minh Cảnh",
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:2040b6441f4866a6ae90fd6f09cf039e642355754af4e67c85bda10b48dccc1f"
+  },
+  {
+   "id": "k07-phong-thuy.cung-phi",
+   "title": "Cung phi",
+   "summary": "Số quái tính từ năm sinh âm lịch và giới tính, ứng với một trong tám quẻ; dùng trong Bát Trạch và xem hợp tuổi vợ chồng.",
+   "nature": "method",
+   "tags": [
+    "cung phi",
+    "số quái"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:137c9d7fe86c39d867ce141f68434db1619a6920e08c593425915c8af7da2074"
+  },
+  {
+   "id": "k07-phong-thuy.phuong-huong",
+   "title": "Phương hướng trong phong thủy",
+   "summary": "Tám hướng theo phương vị Hậu Thiên: Khảm Bắc, Ly Nam, Chấn Đông, Đoài Tây, Càn Tây Bắc, Khôn Tây Nam, Cấn Đông Bắc, Tốn Đông Nam. Hướng nhà thường đo theo hướng cửa chính nhìn ra.",
+   "nature": "method",
+   "tags": [
+    "phương hướng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:45909b9365593dc45b4215880ba8a97a08c07ee244df21c90474361e9b3258fb"
+  },
+  {
+   "id": "k07-phong-thuy.tam-tai",
+   "title": "Tam Tai",
+   "summary": "Ba năm liên tiếp được cho là kém thuận theo nhóm tam hợp của tuổi; nhiều người tránh làm việc lớn trong các năm này.",
+   "body": "Đây là hệ thống quan niệm văn hóa, không phải kết luận khoa học; dùng để tham khảo.",
+   "nature": "belief",
+   "tags": [
+    "tam tai",
+    "hạn"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:3dad32942659c6561dd81d8639a3705ea93d5ae1e79596c8d4fd7b22d3bb4886"
+  },
+  {
+   "id": "k07-phong-thuy.kim-lau",
+   "title": "Kim Lâu",
+   "summary": "Tuổi mụ chia 9 dư 1, 3, 6, 8 được cho là phạm Kim Lâu, thường xét khi cưới hỏi (tuổi cô dâu) và làm nhà.",
+   "body": "Đây là hệ thống quan niệm văn hóa, không phải kết luận khoa học; dùng để tham khảo. Một số nơi chỉ xét Kim Lâu cho cô dâu, nơi khác xét cả hai.",
+   "nature": "belief",
+   "tags": [
+    "kim lâu",
+    "cưới hỏi"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:def2b369f6711f25fdff9a2861c686d63e87a516bb5ff0e9776e1bebb75400a3"
+  },
+  {
+   "id": "k07-phong-thuy.hoang-oc",
+   "title": "Hoang Ốc",
+   "summary": "Vòng sáu cung (Nhất Cát, Nhì Nghi, Tam Địa Sát, Tứ Tấn Tài, Ngũ Thọ Tử, Lục Hoang Ốc) theo tuổi mụ, dùng khi xem tuổi làm nhà.",
+   "body": "Đây là hệ thống quan niệm văn hóa, không phải kết luận khoa học; dùng để tham khảo.",
+   "nature": "belief",
+   "tags": [
+    "hoang ốc",
+    "làm nhà"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:bcc3e9d27b8be148f0c8cf6c31696b1dda1306b3d043af5a783fcaa16550beb1"
+  },
+  {
+   "id": "k07-phong-thuy.cuu-dieu",
+   "title": "Cửu Diệu (sao hạn)",
+   "summary": "Chín sao luân phiên chiếu mệnh mỗi năm theo tuổi mụ và giới tính; La Hầu, Kế Đô, Thái Bạch thường bị coi là xấu, Thái Dương, Thái Âm, Mộc Đức là tốt.",
+   "body": "Đây là hệ thống quan niệm văn hóa, không phải kết luận khoa học; dùng để tham khảo. KOTES không khuyến khích chi tiền cúng giải hạn.",
+   "nature": "belief",
+   "tags": [
+    "sao hạn",
+    "cửu diệu"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:33ace65d6f9a37ff9518719cfa017f5ffeff986028ca6ef3be342f6d3ab26eca"
+  },
+  {
+   "id": "k07-phong-thuy.hop-xung",
+   "title": "Lục hợp, tam hợp, xung, hại",
+   "summary": "Quan hệ giữa các Địa Chi dùng khi xem tuổi hợp: tam hợp và lục hợp được coi là tốt; lục xung và lục hại là kém.",
+   "body": "Đây là hệ thống quan niệm văn hóa, không phải kết luận khoa học; dùng để tham khảo.",
+   "nature": "belief",
+   "tags": [
+    "hợp tuổi",
+    "xung"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:7ad5c1d2957469361f4ce3f367746eb29f65f7bd0c004eb677a5d183a53ca939"
+  },
+  {
+   "id": "k07-phong-thuy.xem-ngay",
+   "title": "Các phương pháp xem ngày giờ",
+   "summary": "Ngày hoàng đạo/hắc đạo theo 12 thần, 12 trực, giờ hoàng đạo, Lục Diệu (Khổng Minh), ngày kỵ như Tam Nương, Nguyệt Kỵ, Dương Công Kỵ Nhật.",
+   "body": "Đây là hệ thống quan niệm văn hóa, không phải kết luận khoa học; dùng để tham khảo. Các sách đôi khi cho kết quả trái nhau cho cùng một ngày.",
+   "nature": "belief",
+   "tags": [
+    "xem ngày",
+    "hoàng đạo"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:0d2da95cba27454221702ba0c7ab214b79fd8a2b2f3e5010c1f21ad119e429f3"
   }
  ],
  "tables": {
@@ -220,11 +367,11 @@
    ]
   },
   "kim-lau": {
-   "rule": "Tuổi mụ chia 9",
    "1": "Kim Lâu Thân",
    "3": "Kim Lâu Thê",
    "6": "Kim Lâu Tử",
-   "8": "Kim Lâu Lục Súc"
+   "8": "Kim Lâu Lục Súc",
+   "rule": "Tuổi mụ chia 9"
   },
   "hoang-oc": {
    "order": [
@@ -389,121 +536,7 @@
    ]
   ]
  },
- "entries": [
-  {
-   "id": "k07-phong-thuy.bat-trach",
-   "title": "Bát Trạch",
-   "summary": "Chia người theo cung phi (số quái) thành Đông tứ mệnh và Tây tứ mệnh, mỗi người có bốn hướng tốt (Sinh Khí, Thiên Y, Diên Niên, Phục Vị) và bốn hướng xấu (Tuyệt Mệnh, Ngũ Quỷ, Lục Sát, Họa Hại).",
-   "nature": "belief",
-   "tags": [
-    "bát trạch",
-    "hướng nhà"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Đây là hệ thống quan niệm văn hóa, không phải kết luận khoa học; dùng để tham khảo. Sách khác nhau ở mốc đổi năm (Tết hay Lập xuân); KOTES dùng năm âm lịch.",
-   "school": "Bát Trạch Minh Cảnh"
-  },
-  {
-   "id": "k07-phong-thuy.cung-phi",
-   "title": "Cung phi",
-   "summary": "Số quái tính từ năm sinh âm lịch và giới tính, ứng với một trong tám quẻ; dùng trong Bát Trạch và xem hợp tuổi vợ chồng.",
-   "nature": "method",
-   "tags": [
-    "cung phi",
-    "số quái"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k07-phong-thuy.phuong-huong",
-   "title": "Phương hướng trong phong thủy",
-   "summary": "Tám hướng theo phương vị Hậu Thiên: Khảm Bắc, Ly Nam, Chấn Đông, Đoài Tây, Càn Tây Bắc, Khôn Tây Nam, Cấn Đông Bắc, Tốn Đông Nam. Hướng nhà thường đo theo hướng cửa chính nhìn ra.",
-   "nature": "method",
-   "tags": [
-    "phương hướng"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k07-phong-thuy.tam-tai",
-   "title": "Tam Tai",
-   "summary": "Ba năm liên tiếp được cho là kém thuận theo nhóm tam hợp của tuổi; nhiều người tránh làm việc lớn trong các năm này.",
-   "nature": "belief",
-   "tags": [
-    "tam tai",
-    "hạn"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Đây là hệ thống quan niệm văn hóa, không phải kết luận khoa học; dùng để tham khảo."
-  },
-  {
-   "id": "k07-phong-thuy.kim-lau",
-   "title": "Kim Lâu",
-   "summary": "Tuổi mụ chia 9 dư 1, 3, 6, 8 được cho là phạm Kim Lâu, thường xét khi cưới hỏi (tuổi cô dâu) và làm nhà.",
-   "nature": "belief",
-   "tags": [
-    "kim lâu",
-    "cưới hỏi"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Đây là hệ thống quan niệm văn hóa, không phải kết luận khoa học; dùng để tham khảo. Một số nơi chỉ xét Kim Lâu cho cô dâu, nơi khác xét cả hai."
-  },
-  {
-   "id": "k07-phong-thuy.hoang-oc",
-   "title": "Hoang Ốc",
-   "summary": "Vòng sáu cung (Nhất Cát, Nhì Nghi, Tam Địa Sát, Tứ Tấn Tài, Ngũ Thọ Tử, Lục Hoang Ốc) theo tuổi mụ, dùng khi xem tuổi làm nhà.",
-   "nature": "belief",
-   "tags": [
-    "hoang ốc",
-    "làm nhà"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Đây là hệ thống quan niệm văn hóa, không phải kết luận khoa học; dùng để tham khảo."
-  },
-  {
-   "id": "k07-phong-thuy.cuu-dieu",
-   "title": "Cửu Diệu (sao hạn)",
-   "summary": "Chín sao luân phiên chiếu mệnh mỗi năm theo tuổi mụ và giới tính; La Hầu, Kế Đô, Thái Bạch thường bị coi là xấu, Thái Dương, Thái Âm, Mộc Đức là tốt.",
-   "nature": "belief",
-   "tags": [
-    "sao hạn",
-    "cửu diệu"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Đây là hệ thống quan niệm văn hóa, không phải kết luận khoa học; dùng để tham khảo. KOTES không khuyến khích chi tiền cúng giải hạn."
-  },
-  {
-   "id": "k07-phong-thuy.hop-xung",
-   "title": "Lục hợp, tam hợp, xung, hại",
-   "summary": "Quan hệ giữa các Địa Chi dùng khi xem tuổi hợp: tam hợp và lục hợp được coi là tốt; lục xung và lục hại là kém.",
-   "nature": "belief",
-   "tags": [
-    "hợp tuổi",
-    "xung"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Đây là hệ thống quan niệm văn hóa, không phải kết luận khoa học; dùng để tham khảo."
-  },
-  {
-   "id": "k07-phong-thuy.xem-ngay",
-   "title": "Các phương pháp xem ngày giờ",
-   "summary": "Ngày hoàng đạo/hắc đạo theo 12 thần, 12 trực, giờ hoàng đạo, Lục Diệu (Khổng Minh), ngày kỵ như Tam Nương, Nguyệt Kỵ, Dương Công Kỵ Nhật.",
-   "nature": "belief",
-   "tags": [
-    "xem ngày",
-    "hoàng đạo"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Đây là hệ thống quan niệm văn hóa, không phải kết luận khoa học; dùng để tham khảo. Các sách đôi khi cho kết quả trái nhau cho cùng một ngày."
-  }
- ]
+ "texts": [],
+ "updatedAt": "2026-12-17",
+ "checksum": "sha256:bdde750d9acb5d04749bf8b4f822680a5037942c935b3ae2388d18f7234d9394"
 }

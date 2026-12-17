@@ -514,6 +514,19 @@ export const ja: Messages = {
     variants: "地域による違い",
     school: "流派",
     link: "開く",
+    confidence: {
+      verified: "テストで検証済み",
+      sourced: "出典あり",
+      disputed: "流派により異なる",
+      unverified: "KOTES 編集・未検証",
+    },
+    review: {
+      "expert-reviewed": "専門家による確認済み",
+      "machine-checked": "自動チェック済み",
+      unreviewed: "未確認",
+    },
+    verifiedOn: "出典の最終確認 {date}",
+    updatedOn: "更新 {date}",
     packVersion: "パック {id}、バージョン {version}",
     regions: {
       bac: "北部",

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { testPack } from "./test-fixtures";
 import path from "node:path";
 import { KnowledgeBase } from "./base";
 import { loadKnowledgeBase, loadPackDir } from "./loader";
@@ -53,23 +54,7 @@ describe("gói tri thức có sẵn", async () => {
 });
 
 describe("phiên bản và xung đột", () => {
-  const base = (over: Partial<KnowledgePack>): KnowledgePack =>
-    packSchema.parse({
-      format: "kotes-knowledge-pack",
-      schemaVersion: 1,
-      id: "k02-thu",
-      version: "1.0.0",
-      domain: "K02",
-      title: "Thử",
-      description: "",
-      language: "vi",
-      license: "x",
-      sources: [{ id: "s", title: "S", license: "x", kind: "compiled" }],
-      entries: [
-        { id: "k02-thu.a", title: "A", summary: "aa", nature: "custom", authored: "compiled" },
-      ],
-      ...over,
-    });
+  const base = (over: Partial<KnowledgePack>): KnowledgePack => testPack(over);
 
   it("bản mới hơn thay bản cũ, bản cũ hơn bị bỏ", () => {
     const kb = new KnowledgeBase();
@@ -98,6 +83,8 @@ describe("phiên bản và xung đột", () => {
           summary: "a",
           nature: "custom",
           authored: "source",
+          confidence: "sourced",
+          review: "unreviewed",
           sources: [],
         },
         {
@@ -106,6 +93,8 @@ describe("phiên bản và xung đột", () => {
           summary: "b",
           nature: "custom",
           authored: "source",
+          confidence: "sourced",
+          review: "unreviewed",
           sources: [{ ref: "khong-co" }],
         },
       ],

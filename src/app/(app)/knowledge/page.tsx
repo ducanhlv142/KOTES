@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
-import { getKnowledge } from "@/modules/knowledge/loader";
+import { getKnowledge, searchKnowledge } from "@/modules/knowledge/loader";
 import { DOMAINS, NATURES } from "@/modules/knowledge/schema";
 import { getI18n, titleOf } from "@/i18n/server";
 import { fmt } from "@/i18n/format";
@@ -14,7 +14,7 @@ export default async function KnowledgePage({ searchParams }: PageProps<"/knowle
   const pack = typeof sp.pack === "string" ? sp.pack : undefined;
   const kb = await getKnowledge();
   const packs = kb.list();
-  const hits = q ? kb.search(q, { limit: 30, packId: pack }) : [];
+  const hits = q ? await searchKnowledge(q, { limit: 30, packId: pack }) : [];
 
   return (
     <div className="mx-auto max-w-3xl">

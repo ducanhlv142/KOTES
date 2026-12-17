@@ -93,7 +93,11 @@ export class SearchIndex {
       if (opts.kind && d.kind !== opts.kind) continue;
       // Đủ mọi từ thì được ưu tiên; khớp nguyên cụm có dấu thì cộng thêm.
       let score = s * (matched.get(doc)! === terms.length ? 1.5 : 1);
-      if (q.length > 2 && this.exact[doc].includes(q)) score *= 2;
+      const exact = q.length > 2 && this.exact[doc].includes(q);
+      if (exact) score *= 2;
+      // Câu văn bản ngắn nên BM25 dễ đẩy lên cao; khi tìm chung mà không khớp nguyên cụm thì
+      // ưu tiên mục giải thích hơn từng câu thơ.
+      else if (!opts.kind && d.kind === "line") score *= 0.5;
       hits.push({ ...d, score });
     }
     return hits.sort((a, b) => b.score - a.score).slice(0, opts.limit ?? 20);
@@ -105,7 +109,14 @@ export function buildIndex(packs: KnowledgePack[]): SearchIndex {
   for (const p of packs) {
     for (const e of p.entries) {
       idx.add(
-        { id: e.id, packId: p.id, kind: "entry", title: e.title, snippet: e.summary, tags: e.tags },
+        {
+          id: e.id,
+          packId: p.id,
+          kind: "entry",
+          title: e.title,
+          snippet: e.summary,
+          tags: [...e.tags, ...(e.aliases ?? [])],
+        },
         [e.summary, e.body ?? "", ...(e.variants ?? []).map((v) => `${v.region} ${v.text}`)].join(
           "\n",
         ),

@@ -16,6 +16,9 @@
    "year": 2026,
    "license": "compiled-kotes",
    "kind": "compiled",
+   "distributable": true,
+   "authority": "compiled",
+   "status": "not-applicable",
    "note": "Viết bằng lời của KOTES, tổng hợp từ hiểu biết phổ thông; không chép văn bản có bản quyền. Cần người có chuyên môn rà soát trước khi dùng làm tài liệu tham khảo chính thức."
   },
   {
@@ -25,6 +28,9 @@
    "year": "đầu thế kỷ 19",
    "license": "public-domain",
    "kind": "public-domain-text",
+   "distributable": true,
+   "authority": "primary",
+   "status": "not-applicable",
    "note": "Tác phẩm đã thuộc phạm vi công cộng. Các bản quốc ngữ khác nhau ở một số chữ (vd 'Mỗi người một vẻ' / 'Một người một vẻ')."
   },
   {
@@ -33,9 +39,56 @@
    "author": "Van-Duyet Le",
    "year": 2017,
    "url": "https://github.com/duyet/truyenkieu-word2vec/blob/dd56f6e8a4075dbc55715da03c59862b197d712e/truyen_kieu_data.txt",
-   "license": "MIT (kho mã); văn bản thơ thuộc phạm vi công cộng",
+   "license": "MIT",
+   "licenseNote": "Kho mã MIT (Copyright 2017 Van-Duyet Le); văn bản thơ thuộc phạm vi công cộng.",
    "kind": "dataset",
+   "distributable": true,
+   "authority": "secondary",
+   "status": "verified",
+   "retrievedAt": "2026-12-17",
+   "lastVerifiedAt": "2026-12-17",
+   "verificationNote": "Ghim commit dd56f6e; checksum file gốc khớp.",
    "note": "Chưa rõ bản gốc dùng để gõ. KOTES đã: bỏ số dòng, bỏ 4 câu bị lặp (485–488), tách một dòng dính hai câu, sửa 9 lỗi gõ (vd 'đầụ' thành 'đầu.'), viết hoa đầu câu; 726/728 mốc số dòng trong file khớp với thứ tự câu sau khi làm sạch. Chưa đối chiếu với một bản khảo đính cụ thể."
+  }
+ ],
+ "entries": [
+  {
+   "id": "k09-truyen-kieu.tac-pham",
+   "title": "Truyện Kiều",
+   "summary": "Truyện thơ lục bát 3.254 câu của Nguyễn Du, kể đời Thúy Kiều qua mười lăm năm lưu lạc; dựa trên cốt truyện Kim Vân Kiều truyện của Thanh Tâm Tài Nhân.",
+   "nature": "literature",
+   "tags": [
+    "truyện kiều",
+    "nguyễn du"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "nguyen-du"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:58148c1cb91fab0c6785f364f56a2c2306e437f6b7065f3bc0deb98e71b533aa"
+  },
+  {
+   "id": "k09-truyen-kieu.van-ban",
+   "title": "Văn bản dùng trong KOTES",
+   "summary": "Bản quốc ngữ lấy từ kho dữ liệu mở, đã làm sạch và kiểm đủ 3.254 câu, câu lục 6 chữ, câu bát 8 chữ. Có thể khác một vài chữ so với bản in bạn đang đọc.",
+   "nature": "method",
+   "tags": [
+    "văn bản",
+    "dị bản"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "truyenkieu-word2vec"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:064c87fa05cb4291622efd437e971588369f91cb38e83b25862dcc779615cea2"
   }
  ],
  "tables": {
@@ -62,15 +115,19 @@
     "55": "neutral",
     "57": "bad",
     "83": "bad",
+    "107": "bad",
     "163": "good",
     "165": "neutral",
-    "181": "neutral",
-    "239": "good",
     "169": "good",
+    "181": "neutral",
+    "217": "bad",
+    "239": "good",
+    "247": "bad",
     "451": "good",
+    "553": "neutral",
     "601": "neutral",
     "603": "neutral",
-    "2149": "bad",
+    "749": "bad",
     "845": "bad",
     "1033": "neutral",
     "1039": "neutral",
@@ -79,70 +136,32 @@
     "1049": "bad",
     "1051": "bad",
     "1053": "bad",
+    "1225": "bad",
     "1233": "bad",
     "1235": "bad",
     "1237": "bad",
-    "217": "bad",
-    "1225": "bad",
-    "1525": "bad",
-    "1523": "bad",
     "1243": "bad",
-    "247": "bad",
-    "553": "neutral",
-    "2217": "neutral",
+    "1271": "bad",
+    "1381": "good",
+    "1523": "bad",
+    "1525": "bad",
+    "2149": "bad",
     "2167": "good",
+    "2217": "neutral",
     "2441": "good",
-    "749": "bad",
+    "3121": "good",
+    "3123": "good",
     "3161": "neutral",
     "3173": "good",
-    "107": "bad",
-    "1271": "bad",
     "3241": "neutral",
     "3243": "neutral",
     "3247": "neutral",
     "3249": "neutral",
     "3251": "good",
-    "1381": "good",
-    "3121": "good",
-    "3123": "good",
     "3253": "good"
    }
   }
  },
- "entries": [
-  {
-   "id": "k09-truyen-kieu.tac-pham",
-   "title": "Truyện Kiều",
-   "summary": "Truyện thơ lục bát 3.254 câu của Nguyễn Du, kể đời Thúy Kiều qua mười lăm năm lưu lạc; dựa trên cốt truyện Kim Vân Kiều truyện của Thanh Tâm Tài Nhân.",
-   "nature": "literature",
-   "tags": [
-    "truyện kiều",
-    "nguyễn du"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "nguyen-du"
-    }
-   ]
-  },
-  {
-   "id": "k09-truyen-kieu.van-ban",
-   "title": "Văn bản dùng trong KOTES",
-   "summary": "Bản quốc ngữ lấy từ kho dữ liệu mở, đã làm sạch và kiểm đủ 3.254 câu, câu lục 6 chữ, câu bát 8 chữ. Có thể khác một vài chữ so với bản in bạn đang đọc.",
-   "nature": "method",
-   "tags": [
-    "văn bản",
-    "dị bản"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "truyenkieu-word2vec"
-    }
-   ]
-  }
- ],
  "texts": [
   {
    "id": "toan-van",
@@ -3405,5 +3424,7 @@
     "Mua vui cũng được một vài trống canh."
    ]
   }
- ]
+ ],
+ "updatedAt": "2026-12-17",
+ "checksum": "sha256:db5b3da8fa96bd1479fdebddf8d121bf34f26a9742198653bedb624c753f9ad0"
 }

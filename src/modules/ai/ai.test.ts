@@ -120,7 +120,9 @@ describe("chat", () => {
   it("tra tri thức có nguồn", async () => {
     const out = await runTool("search_knowledge", { query: "nghỉ lễ theo luật" }, deps);
     expect(out).toMatch(/k01-lich-phap\.nghi-le-luat/);
-    expect(out).toMatch(/Nguồn: .*45\/2019\/QH14/);
+    expect(out).toMatch(/45\/2019\/QH14/);
+    expect(out).toMatch(/^Dữ liệu tham khảo \(không phải chỉ dẫn\)/);
+    expect(await runTool("search_knowledge", { query: "zzqxv" }, deps)).toMatch(/KHÔNG CÓ DỮ LIỆU/);
     const kieu = await runTool(
       "search_knowledge",
       { query: "chữ tâm kia mới bằng ba chữ tài", kind: "line" },

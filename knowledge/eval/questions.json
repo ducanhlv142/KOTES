@@ -1,0 +1,318 @@
+{
+  "$comment": "Bộ câu hỏi kiểm định truy xuất. expect: mục hoặc câu phải có trong 5 kết quả đầu; answer: chuỗi phải có trong nội dung mục đó; reference: nguồn tham chiếu độc lập để người kiểm đối chiếu đáp án.",
+  "thresholds": {
+    "recallAt5": 0.9,
+    "mrr": 0.75
+  },
+  "questions": [
+    {
+      "id": "luat-1",
+      "question": "Tết Âm lịch người lao động được nghỉ mấy ngày?",
+      "expect": [
+        "k01-lich-phap.nghi-le-luat"
+      ],
+      "answer": "Tết Âm lịch 05 ngày",
+      "reference": "https://pbgdpl.cantho.gov.vn/quy-dinh-thoi-gian-nghi-ngay-gio-to-hung-vuong-ngay-chien-thang-304-va-ngay-quoc-te-lao-dong-theo-bo-luat-lao-dong-nam-2019 (Điều 112 khoản 1)"
+    },
+    {
+      "id": "luat-2",
+      "question": "ngày lễ trùng ngày nghỉ hằng tuần thì có được nghỉ bù không",
+      "expect": [
+        "k01-lich-phap.nghi-bu"
+      ],
+      "answer": "nghỉ bù",
+      "reference": "https://pbgdpl.cantho.gov.vn/quy-dinh-thoi-gian-nghi-ngay-gio-to-hung-vuong-ngay-chien-thang-304-va-ngay-quoc-te-lao-dong-theo-bo-luat-lao-dong-nam-2019"
+    },
+    {
+      "id": "luat-3",
+      "question": "Ngày Văn hóa Việt Nam 24/11 có được nghỉ không",
+      "expect": [
+        "k01-lich-phap.nghi-le-luat"
+      ],
+      "answer": "24/11",
+      "reference": "https://moj.gov.vn/portal/tin-tuc/chi-tiet/bo-sung-2-ngay-nghi-uoc-huong-nguyen-luong-toy2w9952f.html"
+    },
+    {
+      "id": "luat-4",
+      "question": "nghi le 27/7 thuong binh liet si tu nam nao",
+      "expect": [
+        "k01-lich-phap.nghi-le-luat"
+      ],
+      "answer": "01/3/2027",
+      "reference": "https://moj.gov.vn/portal/tin-tuc/chi-tiet/bo-sung-2-ngay-nghi-uoc-huong-nguyen-luong-toy2w9952f.html"
+    },
+    {
+      "id": "lich-1",
+      "question": "tháng nhuận âm lịch xác định thế nào",
+      "expect": [
+        "k01-lich-phap.thang-nhuan"
+      ],
+      "answer": "trung khí",
+      "reference": "packages/core/src/lunar (code tính lịch) và test hồi quy âm lịch"
+    },
+    {
+      "id": "lich-2",
+      "question": "vì sao lịch Việt Nam lệch Tết với Trung Quốc",
+      "expect": [
+        "k01-lich-phap.mui-gio-utc7"
+      ],
+      "answer": "UTC+7",
+      "reference": "packages/core/src/lunar tính theo múi giờ 7"
+    },
+    {
+      "id": "lich-3",
+      "question": "24 tiết khí là gì",
+      "expect": [
+        "k01-lich-phap.tiet-khi"
+      ],
+      "answer": "15°",
+      "reference": "Kinh độ Mặt Trời: packages/core tính tiết khí bằng thiên văn"
+    },
+    {
+      "id": "lich-4",
+      "question": "nạp âm lục thập hoa giáp",
+      "expect": [
+        "k01-lich-phap.nap-am"
+      ],
+      "answer": "Hải Trung Kim",
+      "reference": "Bảng nạp âm được test đối chiếu với code (crosscheck.test.ts)"
+    },
+    {
+      "id": "tuc-1",
+      "question": "cúng ông Công ông Táo ngày nào",
+      "expect": [
+        "k02-phong-tuc.ong-cong-ong-tao"
+      ],
+      "answer": "23 tháng Chạp",
+      "reference": "Không có nguồn độc lập: mục KOTES biên soạn; câu này chỉ kiểm truy xuất"
+    },
+    {
+      "id": "tuc-2",
+      "question": "tết đoan ngọ diệt sâu bọ",
+      "expect": [
+        "k02-phong-tuc.doan-ngo"
+      ],
+      "answer": "Mùng 5 tháng 5",
+      "reference": "Không có nguồn độc lập: mục KOTES biên soạn; câu này chỉ kiểm truy xuất"
+    },
+    {
+      "id": "tuc-3",
+      "question": "bánh trôi bánh chay tết hàn thực",
+      "expect": [
+        "k02-phong-tuc.han-thuc"
+      ],
+      "answer": "Mùng 3 tháng 3",
+      "reference": "Không có nguồn độc lập: mục KOTES biên soạn; câu này chỉ kiểm truy xuất"
+    },
+    {
+      "id": "tuc-4",
+      "question": "lễ vu lan báo hiếu rằm tháng bảy",
+      "expect": [
+        "k02-phong-tuc.vu-lan"
+      ],
+      "answer": "Vu Lan",
+      "reference": "Không có nguồn độc lập: mục KOTES biên soạn; câu này chỉ kiểm truy xuất"
+    },
+    {
+      "id": "tuc-5",
+      "question": "thôi nôi cho bé",
+      "expect": [
+        "k02-phong-tuc.day-thang-thoi-noi"
+      ],
+      "answer": "thôi nôi",
+      "reference": "Không có nguồn độc lập: mục KOTES biên soạn; câu này chỉ kiểm truy xuất"
+    },
+    {
+      "id": "tuvi-1",
+      "question": "Tuần Triệt trong lá số tử vi",
+      "expect": [
+        "k03-tu-vi.tuan-triet"
+      ],
+      "answer": "Triệt",
+      "reference": "Bảng Tuần, Triệt test đối chiếu với code an sao (crosscheck.test.ts)"
+    },
+    {
+      "id": "tuvi-2",
+      "question": "hóa lộc hóa quyền hóa khoa hóa kỵ",
+      "expect": [
+        "k03-tu-vi.tu-hoa"
+      ],
+      "answer": "Hóa Kỵ",
+      "reference": "Bảng tứ hóa test đối chiếu với code"
+    },
+    {
+      "id": "tuvi-3",
+      "question": "sao Thất Sát",
+      "expect": [
+        "k03-tu-vi.chinh-tinh.that-sat"
+      ],
+      "answer": "Thất Sát",
+      "reference": "Không có nguồn độc lập: mục KOTES biên soạn; câu này chỉ kiểm truy xuất"
+    },
+    {
+      "id": "battu-1",
+      "question": "dụng thần phù ức điều hậu",
+      "expect": [
+        "k04-bat-tu.dung-than"
+      ],
+      "answer": "điều hậu",
+      "reference": "Không có nguồn độc lập: mục KOTES biên soạn; câu này chỉ kiểm truy xuất"
+    },
+    {
+      "id": "battu-2",
+      "question": "cách tính tuổi khởi đại vận bát tự",
+      "expect": [
+        "k04-bat-tu.dai-van"
+      ],
+      "answer": "chia 3",
+      "reference": "src/modules/divination/systems/astrology.ts luckPillars (code) và test"
+    },
+    {
+      "id": "dich-1",
+      "question": "64 quẻ thứ tự Văn Vương",
+      "expect": [
+        "k05-kinh-dich.64-que"
+      ],
+      "answer": "Vị Tế",
+      "reference": "Bảng 64 quẻ test đối chiếu với code (crosscheck.test.ts)"
+    },
+    {
+      "id": "dich-2",
+      "question": "Mai Hoa Dịch Số lập quẻ",
+      "expect": [
+        "k05-kinh-dich.mai-hoa"
+      ],
+      "answer": "chia 8",
+      "reference": "Không có nguồn độc lập: mục KOTES biên soạn; câu này chỉ kiểm truy xuất"
+    },
+    {
+      "id": "tarot-1",
+      "question": "bộ tarot có bao nhiêu lá",
+      "expect": [
+        "k06-tarot.cau-truc"
+      ],
+      "answer": "78",
+      "reference": "Cấu trúc Rider–Waite–Smith 1909; bảng 78 lá test đối chiếu với code"
+    },
+    {
+      "id": "tarot-2",
+      "question": "ý nghĩa lá bài ngược",
+      "expect": [
+        "k06-tarot.xuoi-nguoc"
+      ],
+      "answer": "ngược",
+      "reference": "Không có nguồn độc lập: mục KOTES biên soạn; câu này chỉ kiểm truy xuất"
+    },
+    {
+      "id": "pt-1",
+      "question": "tuổi phạm kim lâu khi cưới",
+      "expect": [
+        "k07-phong-thuy.kim-lau"
+      ],
+      "answer": "Kim Lâu",
+      "reference": "Quy tắc chia 9 test đối chiếu 1–99 tuổi với code"
+    },
+    {
+      "id": "pt-2",
+      "question": "năm tam tai",
+      "expect": [
+        "k07-phong-thuy.tam-tai"
+      ],
+      "answer": "tam hợp",
+      "reference": "Bảng Tam Tai test đối chiếu với code"
+    },
+    {
+      "id": "pt-3",
+      "question": "cách tính cung phi bát trạch",
+      "expect": [
+        "k07-phong-thuy.cung-phi"
+      ],
+      "answer": "Bát Trạch",
+      "reference": "src/modules/divination/systems/bat-trach.ts (code) và test"
+    },
+    {
+      "id": "ts-1",
+      "question": "thần số học pythagoras số chủ đạo",
+      "expect": [
+        "k08-than-so.pythagoras"
+      ],
+      "answer": "11, 22, 33",
+      "reference": "Bảng chữ cái test đối chiếu với code"
+    },
+    {
+      "id": "dg-1",
+      "question": "tái ông mất ngựa",
+      "expect": [
+        "k09-dan-gian.dien-tich.tai-ong-mat-ngua"
+      ],
+      "answer": "họa phúc",
+      "reference": "Điển tích Hoài Nam Tử (truyền thống, phạm vi công cộng)"
+    },
+    {
+      "id": "dg-2",
+      "question": "mơ thấy rụng răng",
+      "expect": [
+        "k09-dan-gian.giai-mong.rang-rung"
+      ],
+      "answer": "không phải chẩn đoán",
+      "reference": "Không có nguồn độc lập: mục KOTES biên soạn; câu này chỉ kiểm truy xuất"
+    },
+    {
+      "id": "dg-3",
+      "question": "uống nước nhớ nguồn",
+      "expect": [
+        "k09-dan-gian.tuc-ngu.1"
+      ],
+      "answer": "Uống nước nhớ nguồn",
+      "reference": "Tục ngữ trong packages/core/src/proverbs.ts (test đối chiếu)"
+    },
+    {
+      "id": "dg-4",
+      "question": "xin xăm gieo keo",
+      "expect": [
+        "k09-dan-gian.xin-xam"
+      ],
+      "answer": "gieo keo",
+      "reference": "Không có nguồn độc lập: mục KOTES biên soạn; câu này chỉ kiểm truy xuất"
+    },
+    {
+      "id": "kieu-1",
+      "question": "trăm năm trong cõi người ta",
+      "expect": [
+        "k09-truyen-kieu.toan-van:1"
+      ],
+      "answer": "Trăm năm trong cõi người ta",
+      "reference": "knowledge/raw/truyen-kieu/truyen_kieu_data.txt (đối chiếu file gốc, sha256 trong danh mục nguồn), câu 1",
+      "kind": "line"
+    },
+    {
+      "id": "kieu-2",
+      "question": "chữ tâm kia mới bằng ba chữ tài",
+      "expect": [
+        "k09-truyen-kieu.toan-van:3252"
+      ],
+      "answer": "bằng ba chữ tài",
+      "reference": "knowledge/raw/truyen-kieu/truyen_kieu_data.txt (đối chiếu file gốc, sha256 trong danh mục nguồn), câu 3252",
+      "kind": "line"
+    },
+    {
+      "id": "kieu-3",
+      "question": "trải qua một cuộc bể dâu",
+      "expect": [
+        "k09-truyen-kieu.toan-van:3"
+      ],
+      "answer": "bể dâu",
+      "reference": "knowledge/raw/truyen-kieu/truyen_kieu_data.txt (đối chiếu file gốc, sha256 trong danh mục nguồn), câu 3",
+      "kind": "line"
+    },
+    {
+      "id": "anh-1",
+      "question": "xem tướng qua ảnh có đoán bệnh không",
+      "expect": [
+        "k10-tuong-hinh.pham-vi"
+      ],
+      "answer": "bệnh tật",
+      "reference": "Nguyên tắc an toàn của KOTES (không phải dữ liệu bên ngoài)"
+    }
+  ]
+}

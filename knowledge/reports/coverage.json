@@ -1,0 +1,517 @@
+{
+  "generatedAt": "2026-12-17",
+  "totals": {
+    "packs": 11,
+    "entries": 168,
+    "tables": 62,
+    "textLines": 3254,
+    "bytes": 338623
+  },
+  "packs": [
+    {
+      "id": "k01-lich-phap",
+      "domain": "K01",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-17",
+      "bytes": 25361,
+      "entries": 10,
+      "tables": 7,
+      "textLines": 0,
+      "sourced": 5,
+      "compiled": 5,
+      "confidence": {
+        "verified": 5,
+        "unverified": 3,
+        "sourced": 2
+      },
+      "review": {
+        "machine-checked": 5,
+        "unreviewed": 5
+      },
+      "nature": {
+        "computed": 5,
+        "belief": 2,
+        "method": 1,
+        "legal": 2
+      }
+    },
+    {
+      "id": "k02-phong-tuc",
+      "domain": "K02",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-17",
+      "bytes": 21242,
+      "entries": 18,
+      "tables": 0,
+      "textLines": 0,
+      "sourced": 0,
+      "compiled": 18,
+      "confidence": {
+        "unverified": 18
+      },
+      "review": {
+        "unreviewed": 18
+      },
+      "nature": {
+        "custom": 18
+      }
+    },
+    {
+      "id": "k03-tu-vi",
+      "domain": "K03",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-17",
+      "bytes": 24224,
+      "entries": 24,
+      "tables": 22,
+      "textLines": 0,
+      "sourced": 6,
+      "compiled": 18,
+      "confidence": {
+        "unverified": 18,
+        "sourced": 5,
+        "disputed": 1
+      },
+      "review": {
+        "unreviewed": 24
+      },
+      "nature": {
+        "belief": 19,
+        "method": 5
+      }
+    },
+    {
+      "id": "k04-bat-tu",
+      "domain": "K04",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-17",
+      "bytes": 11849,
+      "entries": 15,
+      "tables": 6,
+      "textLines": 0,
+      "sourced": 0,
+      "compiled": 15,
+      "confidence": {
+        "unverified": 15
+      },
+      "review": {
+        "unreviewed": 15
+      },
+      "nature": {
+        "method": 3,
+        "belief": 12
+      }
+    },
+    {
+      "id": "k05-kinh-dich",
+      "domain": "K05",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-17",
+      "bytes": 13995,
+      "entries": 7,
+      "tables": 2,
+      "textLines": 0,
+      "sourced": 2,
+      "compiled": 5,
+      "confidence": {
+        "sourced": 2,
+        "unverified": 5
+      },
+      "review": {
+        "unreviewed": 7
+      },
+      "nature": {
+        "belief": 2,
+        "method": 5
+      }
+    },
+    {
+      "id": "k06-tarot",
+      "domain": "K06",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-17",
+      "bytes": 18316,
+      "entries": 11,
+      "tables": 2,
+      "textLines": 0,
+      "sourced": 1,
+      "compiled": 10,
+      "confidence": {
+        "sourced": 1,
+        "unverified": 10
+      },
+      "review": {
+        "unreviewed": 11
+      },
+      "nature": {
+        "method": 4,
+        "belief": 7
+      }
+    },
+    {
+      "id": "k07-phong-thuy",
+      "domain": "K07",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-17",
+      "bytes": 13165,
+      "entries": 9,
+      "tables": 13,
+      "textLines": 0,
+      "sourced": 0,
+      "compiled": 9,
+      "confidence": {
+        "disputed": 1,
+        "unverified": 8
+      },
+      "review": {
+        "unreviewed": 9
+      },
+      "nature": {
+        "belief": 7,
+        "method": 2
+      }
+    },
+    {
+      "id": "k08-than-so",
+      "domain": "K08",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-17",
+      "bytes": 5461,
+      "entries": 4,
+      "tables": 5,
+      "textLines": 0,
+      "sourced": 0,
+      "compiled": 4,
+      "confidence": {
+        "unverified": 4
+      },
+      "review": {
+        "unreviewed": 4
+      },
+      "nature": {
+        "method": 3,
+        "belief": 1
+      }
+    },
+    {
+      "id": "k09-dan-gian",
+      "domain": "K09",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-17",
+      "bytes": 34766,
+      "entries": 64,
+      "tables": 1,
+      "textLines": 0,
+      "sourced": 58,
+      "compiled": 6,
+      "confidence": {
+        "sourced": 58,
+        "unverified": 6
+      },
+      "review": {
+        "unreviewed": 64
+      },
+      "nature": {
+        "literature": 58,
+        "custom": 2,
+        "belief": 4
+      }
+    },
+    {
+      "id": "k09-truyen-kieu",
+      "domain": "K09",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-17",
+      "bytes": 164068,
+      "entries": 2,
+      "tables": 1,
+      "textLines": 3254,
+      "sourced": 2,
+      "compiled": 0,
+      "confidence": {
+        "sourced": 2
+      },
+      "review": {
+        "unreviewed": 2
+      },
+      "nature": {
+        "literature": 1,
+        "method": 1
+      }
+    },
+    {
+      "id": "k10-tuong-hinh",
+      "domain": "K10",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-17",
+      "bytes": 6176,
+      "entries": 4,
+      "tables": 3,
+      "textLines": 0,
+      "sourced": 0,
+      "compiled": 4,
+      "confidence": {
+        "unverified": 4
+      },
+      "review": {
+        "unreviewed": 4
+      },
+      "nature": {
+        "method": 1,
+        "terminology": 3
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "kotes-bien-soan",
+      "title": "Nội dung KOTES biên soạn",
+      "license": "compiled-kotes",
+      "status": "not-applicable",
+      "lastVerifiedAt": null,
+      "distributable": true,
+      "usedBy": [
+        "k01-lich-phap",
+        "k02-phong-tuc",
+        "k03-tu-vi",
+        "k04-bat-tu",
+        "k05-kinh-dich",
+        "k06-tarot",
+        "k07-phong-thuy",
+        "k08-than-so",
+        "k09-dan-gian",
+        "k09-truyen-kieu",
+        "k10-tuong-hinh"
+      ]
+    },
+    {
+      "id": "ho-ngoc-duc",
+      "title": "Thuật toán tính âm lịch Việt Nam",
+      "license": "reference",
+      "status": "unreachable",
+      "lastVerifiedAt": null,
+      "distributable": false,
+      "usedBy": [
+        "k01-lich-phap"
+      ]
+    },
+    {
+      "id": "blld-2019",
+      "title": "Bộ luật Lao động, Luật số 45/2019/QH14",
+      "license": "law",
+      "status": "verified",
+      "lastVerifiedAt": "2026-12-17",
+      "distributable": true,
+      "usedBy": [
+        "k01-lich-phap"
+      ]
+    },
+    {
+      "id": "luat-sua-doi-2026",
+      "title": "Luật sửa đổi, bổ sung một số điều của Bộ luật Lao động và các luật liên quan (thông qua ngày 21/11/2026)",
+      "license": "law",
+      "status": "verified",
+      "lastVerifiedAt": "2026-12-17",
+      "distributable": true,
+      "usedBy": [
+        "k01-lich-phap"
+      ]
+    },
+    {
+      "id": "tu-vi-quy-tac-pho-bien",
+      "title": "Quy tắc an sao Tử Vi phổ biến trong sách Tử Vi tiếng Việt",
+      "license": "reference",
+      "status": "needs-verification",
+      "lastVerifiedAt": null,
+      "distributable": true,
+      "usedBy": [
+        "k03-tu-vi"
+      ]
+    },
+    {
+      "id": "chu-dich",
+      "title": "Chu Dịch (kinh văn gốc)",
+      "license": "public-domain",
+      "status": "not-applicable",
+      "lastVerifiedAt": null,
+      "distributable": true,
+      "usedBy": [
+        "k05-kinh-dich"
+      ]
+    },
+    {
+      "id": "rws-1909",
+      "title": "Bộ bài Rider–Waite–Smith (1909), tranh của Pamela Colman Smith, hướng dẫn của A. E. Waite",
+      "license": "public-domain",
+      "status": "not-applicable",
+      "lastVerifiedAt": null,
+      "distributable": true,
+      "usedBy": [
+        "k06-tarot"
+      ]
+    },
+    {
+      "id": "van-hoc-dan-gian",
+      "title": "Văn học dân gian Việt Nam (tục ngữ, thành ngữ, ca dao truyền miệng)",
+      "license": "public-domain",
+      "status": "not-applicable",
+      "lastVerifiedAt": null,
+      "distributable": true,
+      "usedBy": [
+        "k09-dan-gian"
+      ]
+    },
+    {
+      "id": "nguyen-du",
+      "title": "Đoạn trường tân thanh (Truyện Kiều)",
+      "license": "public-domain",
+      "status": "not-applicable",
+      "lastVerifiedAt": null,
+      "distributable": true,
+      "usedBy": [
+        "k09-truyen-kieu"
+      ]
+    },
+    {
+      "id": "truyenkieu-word2vec",
+      "title": "Văn bản Truyện Kiều trong kho truyenkieu-word2vec (truyen_kieu_data.txt)",
+      "license": "MIT",
+      "status": "verified",
+      "lastVerifiedAt": "2026-12-17",
+      "distributable": true,
+      "usedBy": [
+        "k09-truyen-kieu"
+      ]
+    }
+  ],
+  "freshness": [
+    {
+      "pack": "k01-lich-phap",
+      "source": "ho-ngoc-duc",
+      "level": "info",
+      "message": "Không truy cập được nguồn"
+    },
+    {
+      "pack": "k03-tu-vi",
+      "source": "tu-vi-quy-tac-pho-bien",
+      "level": "info",
+      "message": "Chưa đối chiếu với nguồn cụ thể"
+    }
+  ],
+  "disputed": [
+    {
+      "id": "k03-tu-vi.tu-hoa",
+      "school": "Một số can có dị bản giữa các sách"
+    },
+    {
+      "id": "k07-phong-thuy.bat-trach",
+      "school": "Bát Trạch Minh Cảnh"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "k01-cong-bao",
+      "domain": "K01",
+      "title": "Số hiệu và nguyên văn luật sửa đổi 2026 (ngày 27/7, 24/11)",
+      "reason": "Mới có tin của Bộ Tư pháp; chưa có bản Công báo để đối chiếu",
+      "blocker": "nguồn"
+    },
+    {
+      "id": "k02-nguon-hoc-thuat",
+      "domain": "K02",
+      "title": "Nguồn học thuật cho từng phong tục",
+      "reason": "Toàn bộ mục phong tục do KOTES biên soạn từ hiểu biết phổ thông, chưa đối chiếu sách nghiên cứu văn hóa",
+      "blocker": "rà soát"
+    },
+    {
+      "id": "k03-mieu-vuong",
+      "domain": "K03",
+      "title": "Bảng miếu, vượng, đắc, bình, hãm của các sao",
+      "reason": "Các sách khác nhau; cần chọn một nguồn cụ thể có quyền dùng",
+      "blocker": "nguồn"
+    },
+    {
+      "id": "k03-sao-phu",
+      "domain": "K03",
+      "title": "Nhóm sao nhỏ (Thiên Khốc, Thiên Hư, Long Trì, Phượng Các, Tam Thai, Bát Tọa…)",
+      "reason": "Chưa cài đặt và chưa có lá số mẫu có nguồn để test",
+      "blocker": "công việc"
+    },
+    {
+      "id": "k03-luu-nien",
+      "domain": "K03",
+      "title": "Lưu niên, Mệnh chủ, Thân chủ, nhận diện cách cục",
+      "reason": "Chưa cài đặt",
+      "blocker": "công việc"
+    },
+    {
+      "id": "k03-la-so-mau",
+      "domain": "K03",
+      "title": "Bộ lá số mẫu từ nguồn độc lập cho test hồi quy",
+      "reason": "Chưa có bộ lá số công khai ghi rõ ngày giờ sinh và cách an sao",
+      "blocker": "nguồn"
+    },
+    {
+      "id": "k05-hao-tu",
+      "domain": "K05",
+      "title": "Quái từ, hào từ 64 quẻ bằng tiếng Việt",
+      "reason": "Chưa có bản dịch tiếng Việt đã hết bảo hộ hoặc có giấy phép mở để đối chiếu từng câu",
+      "blocker": "giấy phép"
+    },
+    {
+      "id": "k06-hinh-bai",
+      "domain": "K06",
+      "title": "Hình 78 lá Tarot",
+      "reason": "Chưa có bản scan tranh gốc 1909 với giấy phép phân phối rõ ràng",
+      "blocker": "giấy phép"
+    },
+    {
+      "id": "k07-huyen-khong",
+      "domain": "K07",
+      "title": "Huyền Không phi tinh, Loan đầu",
+      "reason": "Chưa cài đặt; chỉ có Bát Trạch",
+      "blocker": "công việc"
+    },
+    {
+      "id": "k09-xam-quan-am",
+      "domain": "K09",
+      "title": "Lời giải 100 thẻ xăm Quan Âm",
+      "reason": "Chưa có bản đã hết bảo hộ; xin xăm dùng 36 thẻ KOTES tự soạn",
+      "blocker": "giấy phép"
+    },
+    {
+      "id": "k09-kieu-khao-dinh",
+      "domain": "K09",
+      "title": "Đối chiếu Truyện Kiều với một bản khảo đính",
+      "reason": "Văn bản lấy từ kho dữ liệu mở, chưa rõ bản gốc; một số chữ khác bản in quen thuộc",
+      "blocker": "nguồn"
+    },
+    {
+      "id": "kb-tieng-anh",
+      "domain": "K01–K10",
+      "title": "Nội dung tiếng Anh",
+      "reason": "Gói hiện chỉ có tiếng Việt (Tarot có tên lá tiếng Anh)",
+      "blocker": "công việc"
+    },
+    {
+      "id": "kb-chuyen-gia",
+      "domain": "K01–K10",
+      "title": "Chuyên gia rà soát",
+      "reason": "Chưa mục nào được người có chuyên môn rà soát",
+      "blocker": "rà soát"
+    }
+  ],
+  "eval": {
+    "questions": 34,
+    "recallAt1": 0.9705882352941176,
+    "recallAt5": 1,
+    "mrr": 0.9852941176470589,
+    "answerAccuracy": 1,
+    "thresholds": {
+      "recallAt5": 0.9,
+      "mrr": 0.75
+    },
+    "passed": true
+  },
+  "loadErrors": []
+}

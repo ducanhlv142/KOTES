@@ -59,3 +59,9 @@ next-env.d.ts
 /apps/mobile/dist
 /apps/mobile/ios
 /apps/mobile/android
+
+# kho tri thức: trạng thái pipeline, dữ liệu trung gian, chỉ mục vector
+/knowledge/.state/
+/knowledge/processed/
+/knowledge/indexes/
+__pycache__/

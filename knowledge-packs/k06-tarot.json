@@ -16,15 +16,241 @@
    "year": 2026,
    "license": "compiled-kotes",
    "kind": "compiled",
+   "distributable": true,
+   "authority": "compiled",
+   "status": "not-applicable",
    "note": "Viết bằng lời của KOTES, tổng hợp từ hiểu biết phổ thông; không chép văn bản có bản quyền. Cần người có chuyên môn rà soát trước khi dùng làm tài liệu tham khảo chính thức."
   },
   {
    "id": "rws-1909",
    "title": "Bộ bài Rider–Waite–Smith (1909), tranh của Pamela Colman Smith, hướng dẫn của A. E. Waite",
    "year": 1909,
-   "license": "public-domain (tranh gốc 1909 tại Hoa Kỳ)",
+   "license": "public-domain",
+   "licenseNote": "Tranh gốc 1909 thuộc phạm vi công cộng tại Hoa Kỳ; KOTES chỉ dùng cấu trúc và tên lá.",
    "kind": "reference",
+   "distributable": true,
+   "authority": "primary",
+   "status": "not-applicable",
    "note": "KOTES chỉ dùng cấu trúc 78 lá và tên tiếng Anh; không kèm hình. Bản in lại hoặc tranh vẽ mới có thể còn bản quyền."
+  }
+ ],
+ "entries": [
+  {
+   "id": "k06-tarot.cau-truc",
+   "title": "Cấu trúc bộ Tarot 78 lá",
+   "summary": "22 lá Ẩn chính (Major Arcana) đánh số 0–21 và 56 lá Ẩn phụ (Minor Arcana) chia bốn bộ, mỗi bộ 14 lá: Át đến 10 và bốn lá hoàng gia.",
+   "nature": "method",
+   "tags": [
+    "tarot",
+    "78 lá"
+   ],
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "rws-1909"
+    }
+   ],
+   "confidence": "sourced",
+   "review": "unreviewed",
+   "checksum": "sha256:432d5089bd9365712f066e77b28ed808f55dbebbf57f6c36dab78298ff8355ae"
+  },
+  {
+   "id": "k06-tarot.an-chinh",
+   "title": "Ẩn chính (Major Arcana)",
+   "summary": "Hai mươi hai lá từ The Fool đến The World, thường được đọc như các chặng lớn của một hành trình đời người.",
+   "nature": "belief",
+   "tags": [
+    "major arcana"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:0dd2351ac622920e04413b08e468167ff3be960fda2383941563aba1b3684897"
+  },
+  {
+   "id": "k06-tarot.bo.wands",
+   "title": "Bộ Gậy (Wands)",
+   "summary": "Gắn với nguyên tố Lửa: hành động, đam mê, công việc.",
+   "nature": "belief",
+   "tags": [
+    "minor arcana",
+    "gậy"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:c18fedc2237e952d0b375a4798daf6bf26d5e923a5b4c53c22078288f33480ed"
+  },
+  {
+   "id": "k06-tarot.bo.cups",
+   "title": "Bộ Cốc (Cups)",
+   "summary": "Gắn với nguyên tố Nước: cảm xúc, tình cảm, quan hệ.",
+   "nature": "belief",
+   "tags": [
+    "minor arcana",
+    "cốc"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:cb0e17da0e4f8e0c7eb2ffe2b810a94488654af0f070286e0eccf8076fd38d2c"
+  },
+  {
+   "id": "k06-tarot.bo.swords",
+   "title": "Bộ Kiếm (Swords)",
+   "summary": "Gắn với nguyên tố Khí: suy nghĩ, xung đột, sự thật.",
+   "nature": "belief",
+   "tags": [
+    "minor arcana",
+    "kiếm"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:f41e6d08945ba6130d5a1da7fb0eef06f8e600656f079a621e3ffa66bd8f2a52"
+  },
+  {
+   "id": "k06-tarot.bo.pentacles",
+   "title": "Bộ Tiền (Pentacles)",
+   "summary": "Gắn với nguyên tố Đất: tiền bạc, vật chất, sức bền.",
+   "nature": "belief",
+   "tags": [
+    "minor arcana",
+    "tiền"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:a69934d1dc02261a9ac97337dc895dac6320e722fec1ff6f7cfb9271d764b42e"
+  },
+  {
+   "id": "k06-tarot.la-hoang-gia",
+   "title": "Lá hoàng gia",
+   "summary": "Page (Tiểu Đồng), Knight (Hiệp Sĩ), Queen (Nữ Hoàng), King (Vua): thường đọc như người, vai trò hoặc mức trưởng thành của năng lượng bộ đó.",
+   "nature": "belief",
+   "tags": [
+    "court cards"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:adc2e7bab2f70bdedb12113129084abe91fa62a76b9496788973f95a5d644059"
+  },
+  {
+   "id": "k06-tarot.xuoi-nguoc",
+   "title": "Lá xuôi và lá ngược",
+   "summary": "Nhiều người đọc lá ngược là năng lượng bị chặn, đảo chiều hoặc hướng vào trong; một số người không dùng lá ngược. KOTES ghi cả hai nghĩa.",
+   "nature": "method",
+   "tags": [
+    "lá ngược"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:61070a4c73b26e008af392015c21294cf42cf93cc1dad41814ed66b7ba9f4876"
+  },
+  {
+   "id": "k06-tarot.trai-bai",
+   "title": "Các kiểu trải bài",
+   "summary": "Một lá cho thông điệp nhanh, ba lá cho dòng thời gian hoặc quan hệ, bốn lá chọn hướng, Celtic Cross mười lá cho tổng quan.",
+   "nature": "method",
+   "tags": [
+    "trải bài",
+    "spread"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "data": [
+    {
+     "id": "one",
+     "name": "Một lá",
+     "positions": [
+      "Thông điệp"
+     ]
+    },
+    {
+     "id": "three",
+     "name": "Ba lá theo thời gian",
+     "positions": [
+      "Quá khứ",
+      "Hiện tại",
+      "Xu hướng tới"
+     ]
+    },
+    {
+     "id": "love",
+     "name": "Ba lá tình cảm",
+     "positions": [
+      "Bạn",
+      "Người kia",
+      "Mối quan hệ"
+     ]
+    },
+    {
+     "id": "choice",
+     "name": "Chọn giữa hai hướng",
+     "positions": [
+      "Hiện trạng",
+      "Hướng A",
+      "Hướng B",
+      "Lời khuyên"
+     ]
+    },
+    {
+     "id": "celtic",
+     "name": "Celtic Cross",
+     "positions": [
+      "Hiện tại",
+      "Thử thách",
+      "Gốc rễ",
+      "Quá khứ gần",
+      "Mục tiêu",
+      "Tương lai gần",
+      "Bản thân",
+      "Môi trường",
+      "Hy vọng và nỗi sợ",
+      "Kết quả có thể"
+     ]
+    }
+   ],
+   "checksum": "sha256:dadac994a2cae8df08b242515d3f06b965f054fe997404d4e028343a0c88320a"
+  },
+  {
+   "id": "k06-tarot.to-hop",
+   "title": "Đọc tổ hợp lá",
+   "summary": "Khi nhiều lá cùng bộ xuất hiện, chủ đề của bộ đó nổi lên; nhiều Ẩn chính thường được hiểu là việc lớn; nhiều lá hoàng gia gợi tới nhiều người liên quan.",
+   "nature": "belief",
+   "tags": [
+    "tổ hợp"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:251cc28f50946b11a6593c9a912ac05b00c0067827f612da3e62d13ed0a81f6c"
+  },
+  {
+   "id": "k06-tarot.ban-quyen",
+   "title": "Hình ảnh và nội dung",
+   "summary": "Ý nghĩa ngắn trong KOTES do KOTES tự viết; KOTES không dùng hình lá bài. Muốn thêm hình cần bộ tranh đã hết bản quyền hoặc có giấy phép.",
+   "nature": "method",
+   "tags": [
+    "bản quyền"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:abf7ab3f5c4c674b6451dba0a98b6ab6f56eb0db0abb15fc81c12de777e0737f"
   }
  ],
  "tables": {
@@ -608,190 +834,7 @@
    }
   ]
  },
- "entries": [
-  {
-   "id": "k06-tarot.cau-truc",
-   "title": "Cấu trúc bộ Tarot 78 lá",
-   "summary": "22 lá Ẩn chính (Major Arcana) đánh số 0–21 và 56 lá Ẩn phụ (Minor Arcana) chia bốn bộ, mỗi bộ 14 lá: Át đến 10 và bốn lá hoàng gia.",
-   "nature": "method",
-   "tags": [
-    "tarot",
-    "78 lá"
-   ],
-   "authored": "source",
-   "sources": [
-    {
-     "ref": "rws-1909"
-    }
-   ]
-  },
-  {
-   "id": "k06-tarot.an-chinh",
-   "title": "Ẩn chính (Major Arcana)",
-   "summary": "Hai mươi hai lá từ The Fool đến The World, thường được đọc như các chặng lớn của một hành trình đời người.",
-   "nature": "belief",
-   "tags": [
-    "major arcana"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k06-tarot.bo.wands",
-   "title": "Bộ Gậy (Wands)",
-   "summary": "Gắn với nguyên tố Lửa: hành động, đam mê, công việc.",
-   "nature": "belief",
-   "tags": [
-    "minor arcana",
-    "gậy"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k06-tarot.bo.cups",
-   "title": "Bộ Cốc (Cups)",
-   "summary": "Gắn với nguyên tố Nước: cảm xúc, tình cảm, quan hệ.",
-   "nature": "belief",
-   "tags": [
-    "minor arcana",
-    "cốc"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k06-tarot.bo.swords",
-   "title": "Bộ Kiếm (Swords)",
-   "summary": "Gắn với nguyên tố Khí: suy nghĩ, xung đột, sự thật.",
-   "nature": "belief",
-   "tags": [
-    "minor arcana",
-    "kiếm"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k06-tarot.bo.pentacles",
-   "title": "Bộ Tiền (Pentacles)",
-   "summary": "Gắn với nguyên tố Đất: tiền bạc, vật chất, sức bền.",
-   "nature": "belief",
-   "tags": [
-    "minor arcana",
-    "tiền"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k06-tarot.la-hoang-gia",
-   "title": "Lá hoàng gia",
-   "summary": "Page (Tiểu Đồng), Knight (Hiệp Sĩ), Queen (Nữ Hoàng), King (Vua): thường đọc như người, vai trò hoặc mức trưởng thành của năng lượng bộ đó.",
-   "nature": "belief",
-   "tags": [
-    "court cards"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k06-tarot.xuoi-nguoc",
-   "title": "Lá xuôi và lá ngược",
-   "summary": "Nhiều người đọc lá ngược là năng lượng bị chặn, đảo chiều hoặc hướng vào trong; một số người không dùng lá ngược. KOTES ghi cả hai nghĩa.",
-   "nature": "method",
-   "tags": [
-    "lá ngược"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k06-tarot.trai-bai",
-   "title": "Các kiểu trải bài",
-   "summary": "Một lá cho thông điệp nhanh, ba lá cho dòng thời gian hoặc quan hệ, bốn lá chọn hướng, Celtic Cross mười lá cho tổng quan.",
-   "nature": "method",
-   "tags": [
-    "trải bài",
-    "spread"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "data": [
-    {
-     "id": "one",
-     "name": "Một lá",
-     "positions": [
-      "Thông điệp"
-     ]
-    },
-    {
-     "id": "three",
-     "name": "Ba lá theo thời gian",
-     "positions": [
-      "Quá khứ",
-      "Hiện tại",
-      "Xu hướng tới"
-     ]
-    },
-    {
-     "id": "love",
-     "name": "Ba lá tình cảm",
-     "positions": [
-      "Bạn",
-      "Người kia",
-      "Mối quan hệ"
-     ]
-    },
-    {
-     "id": "choice",
-     "name": "Chọn giữa hai hướng",
-     "positions": [
-      "Hiện trạng",
-      "Hướng A",
-      "Hướng B",
-      "Lời khuyên"
-     ]
-    },
-    {
-     "id": "celtic",
-     "name": "Celtic Cross",
-     "positions": [
-      "Hiện tại",
-      "Thử thách",
-      "Gốc rễ",
-      "Quá khứ gần",
-      "Mục tiêu",
-      "Tương lai gần",
-      "Bản thân",
-      "Môi trường",
-      "Hy vọng và nỗi sợ",
-      "Kết quả có thể"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "k06-tarot.to-hop",
-   "title": "Đọc tổ hợp lá",
-   "summary": "Khi nhiều lá cùng bộ xuất hiện, chủ đề của bộ đó nổi lên; nhiều Ẩn chính thường được hiểu là việc lớn; nhiều lá hoàng gia gợi tới nhiều người liên quan.",
-   "nature": "belief",
-   "tags": [
-    "tổ hợp"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k06-tarot.ban-quyen",
-   "title": "Hình ảnh và nội dung",
-   "summary": "Ý nghĩa ngắn trong KOTES do KOTES tự viết; KOTES không dùng hình lá bài. Muốn thêm hình cần bộ tranh đã hết bản quyền hoặc có giấy phép.",
-   "nature": "method",
-   "tags": [
-    "bản quyền"
-   ],
-   "authored": "compiled",
-   "sources": []
-  }
- ]
+ "texts": [],
+ "updatedAt": "2026-12-17",
+ "checksum": "sha256:0998eb98898bcbf225af552e3de2017b091a2bd0f62242555b493cd674b6ee2a"
 }

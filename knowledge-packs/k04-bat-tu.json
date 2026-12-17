@@ -16,7 +16,282 @@
    "year": 2026,
    "license": "compiled-kotes",
    "kind": "compiled",
+   "distributable": true,
+   "authority": "compiled",
+   "status": "not-applicable",
    "note": "Viết bằng lời của KOTES, tổng hợp từ hiểu biết phổ thông; không chép văn bản có bản quyền. Cần người có chuyên môn rà soát trước khi dùng làm tài liệu tham khảo chính thức."
+  }
+ ],
+ "entries": [
+  {
+   "id": "k04-bat-tu.tu-tru",
+   "title": "Tứ trụ",
+   "summary": "Bốn cặp Can Chi của năm, tháng, ngày, giờ sinh. Năm đổi ở Lập xuân, tháng theo tiết, ngày theo Can Chi liên tục, giờ chia 12 canh giờ.",
+   "body": "Đây là phần tính toán (có thể kiểm chứng); luận đoán dựa trên tứ trụ là quan niệm huyền học.",
+   "nature": "method",
+   "tags": [
+    "tứ trụ",
+    "bát tự"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:aff26ac226533179ea3082623cdc8c212c48dc20e1969707a11cb0254d9ae66e"
+  },
+  {
+   "id": "k04-bat-tu.nhat-chu",
+   "title": "Nhật chủ",
+   "summary": "Can của trụ ngày, xem như 'bản thân' người đó; các can khác được gọi tên theo quan hệ với nhật chủ (thập thần).",
+   "nature": "belief",
+   "tags": [
+    "nhật chủ"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:7671a1726c5a027abbdd32138321a4b75249e7828b865f39db2eb63a2c94a1a8"
+  },
+  {
+   "id": "k04-bat-tu.tang-can",
+   "title": "Tàng can",
+   "summary": "Mỗi Địa Chi chứa một đến ba Thiên Can ẩn; can chính mạnh nhất. Dùng khi cân nhắc ngũ hành và thập thần.",
+   "nature": "method",
+   "tags": [
+    "tàng can"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "data": {
+    "note": "Can chính đứng đầu",
+    "Tý": [
+     "Quý"
+    ],
+    "Sửu": [
+     "Kỷ",
+     "Quý",
+     "Tân"
+    ],
+    "Dần": [
+     "Giáp",
+     "Bính",
+     "Mậu"
+    ],
+    "Mão": [
+     "Ất"
+    ],
+    "Thìn": [
+     "Mậu",
+     "Ất",
+     "Quý"
+    ],
+    "Tỵ": [
+     "Bính",
+     "Mậu",
+     "Canh"
+    ],
+    "Ngọ": [
+     "Đinh",
+     "Kỷ"
+    ],
+    "Mùi": [
+     "Kỷ",
+     "Đinh",
+     "Ất"
+    ],
+    "Thân": [
+     "Canh",
+     "Nhâm",
+     "Mậu"
+    ],
+    "Dậu": [
+     "Tân"
+    ],
+    "Tuất": [
+     "Mậu",
+     "Tân",
+     "Đinh"
+    ],
+    "Hợi": [
+     "Nhâm",
+     "Giáp"
+    ]
+   },
+   "checksum": "sha256:643ab02d6ef7df48a73598fce0032c6e23968f05e2998fe386f3f913a296efb0"
+  },
+  {
+   "id": "k04-bat-tu.thap-than.ty-kien",
+   "title": "Tỷ Kiên",
+   "summary": "Ngang hàng cùng tính: anh em, bạn bè, sự tự lập.",
+   "nature": "belief",
+   "tags": [
+    "thập thần"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:e1e38b046e05a3b72638c260f565d17837204dbb634de895b48ebab9a9b4509c"
+  },
+  {
+   "id": "k04-bat-tu.thap-than.kiep-tai",
+   "title": "Kiếp Tài",
+   "summary": "Ngang hàng khác tính: cạnh tranh, chia sẻ tài lộc.",
+   "nature": "belief",
+   "tags": [
+    "thập thần"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:215fd3718a6f7da7032f9ba98a9911b65c3ecdc779448d4fa67e24eace952f18"
+  },
+  {
+   "id": "k04-bat-tu.thap-than.thuc-than",
+   "title": "Thực Thần",
+   "summary": "Ta sinh cùng tính: hưởng thụ, sáng tạo, nói năng ôn hòa.",
+   "nature": "belief",
+   "tags": [
+    "thập thần"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:9bc1502946189f8ed05d935828d7496c7a4215e9f7f63fb5bcaab07624fd1972"
+  },
+  {
+   "id": "k04-bat-tu.thap-than.thuong-quan",
+   "title": "Thương Quan",
+   "summary": "Ta sinh khác tính: tài năng bộc lộ, phá lệ.",
+   "nature": "belief",
+   "tags": [
+    "thập thần"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:cfe9c23346a360d0cebe1021f424d5243003b18f92fb98997563226ea1bf0bd2"
+  },
+  {
+   "id": "k04-bat-tu.thap-than.thien-tai",
+   "title": "Thiên Tài",
+   "summary": "Ta khắc cùng tính: tiền bạc linh hoạt, cơ hội.",
+   "nature": "belief",
+   "tags": [
+    "thập thần"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:f3781feb37cd74889bcc211c685d1dce85b0f2a6a82e591780d78d0e562629ed"
+  },
+  {
+   "id": "k04-bat-tu.thap-than.chinh-tai",
+   "title": "Chính Tài",
+   "summary": "Ta khắc khác tính: tiền bạc ổn định, chăm chỉ.",
+   "nature": "belief",
+   "tags": [
+    "thập thần"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:c7724f741c337c77a9ebda34ba38554168f855a46a32caa9ce2982f6cd6ecd2a"
+  },
+  {
+   "id": "k04-bat-tu.thap-than.that-sat",
+   "title": "Thất Sát",
+   "summary": "Khắc ta cùng tính: áp lực, quyết đoán.",
+   "nature": "belief",
+   "tags": [
+    "thập thần"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:c7b9a5aebbfe4e015496c419bc91ba35dfe6e6a13dac7741a2f45853ca2e8683"
+  },
+  {
+   "id": "k04-bat-tu.thap-than.chinh-quan",
+   "title": "Chính Quan",
+   "summary": "Khắc ta khác tính: kỷ luật, danh dự, chức vụ.",
+   "nature": "belief",
+   "tags": [
+    "thập thần"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:21b657f0cb9819e6325e3280899e38693b2147256e796a85f3aa092dca4074e9"
+  },
+  {
+   "id": "k04-bat-tu.thap-than.thien-an",
+   "title": "Thiên Ấn",
+   "summary": "Sinh ta cùng tính: học thuật riêng, trực giác.",
+   "nature": "belief",
+   "tags": [
+    "thập thần"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:7018170edf72d74abcf270bf329df68c7dc673c86429c20e7e328fcd22385eb0"
+  },
+  {
+   "id": "k04-bat-tu.thap-than.chinh-an",
+   "title": "Chính Ấn",
+   "summary": "Sinh ta khác tính: che chở, học vấn, mẹ.",
+   "nature": "belief",
+   "tags": [
+    "thập thần"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:71f64b6b777b94bdd6f133eb129ffc4e9309089eb1adc746e76f983205f82a16"
+  },
+  {
+   "id": "k04-bat-tu.dai-van",
+   "title": "Đại vận Bát tự",
+   "summary": "Dương nam, âm nữ đi thuận từ trụ tháng; âm nam, dương nữ đi nghịch. Số ngày từ lúc sinh tới tiết kế tiếp (hoặc tiết trước) chia 3 ra tuổi khởi vận, mỗi vận 10 năm.",
+   "body": "Một số sách làm tròn tuổi khởi vận theo năm, KOTES giữ tới tháng.",
+   "nature": "method",
+   "tags": [
+    "đại vận"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:f7184617a63d6cc54b63cf2766bdc6fd7c6f3f889066037b741f3a8b77ce2fb2"
+  },
+  {
+   "id": "k04-bat-tu.dung-than",
+   "title": "Dụng thần theo các trường phái",
+   "summary": "Dụng thần là hành cần bổ sung cho lá số cân bằng. Các cách thường nói: phù ức (nâng hành yếu, nén hành mạnh), điều hậu (điều hòa nóng lạnh theo mùa sinh), thông quan (hành trung gian khi hai hành đối khắc), tòng cách (thuận theo hành quá vượng).",
+   "body": "Các phái kết luận khác nhau cho cùng một lá số, nên KOTES chưa tự xác định dụng thần; chỉ đếm ngũ hành và liệt kê thập thần.",
+   "nature": "belief",
+   "tags": [
+    "dụng thần",
+    "trường phái"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:06f490c5c85d7be06bb5d08cf7bbde0d413fd71cc4656a52604558b85013a80b"
   }
  ],
  "tables": {
@@ -202,231 +477,7 @@
    "Sửu": 285
   }
  },
- "entries": [
-  {
-   "id": "k04-bat-tu.tu-tru",
-   "title": "Tứ trụ",
-   "summary": "Bốn cặp Can Chi của năm, tháng, ngày, giờ sinh. Năm đổi ở Lập xuân, tháng theo tiết, ngày theo Can Chi liên tục, giờ chia 12 canh giờ.",
-   "nature": "method",
-   "tags": [
-    "tứ trụ",
-    "bát tự"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Đây là phần tính toán (có thể kiểm chứng); luận đoán dựa trên tứ trụ là quan niệm huyền học."
-  },
-  {
-   "id": "k04-bat-tu.nhat-chu",
-   "title": "Nhật chủ",
-   "summary": "Can của trụ ngày, xem như 'bản thân' người đó; các can khác được gọi tên theo quan hệ với nhật chủ (thập thần).",
-   "nature": "belief",
-   "tags": [
-    "nhật chủ"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k04-bat-tu.tang-can",
-   "title": "Tàng can",
-   "summary": "Mỗi Địa Chi chứa một đến ba Thiên Can ẩn; can chính mạnh nhất. Dùng khi cân nhắc ngũ hành và thập thần.",
-   "nature": "method",
-   "tags": [
-    "tàng can"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "data": {
-    "note": "Can chính đứng đầu",
-    "Tý": [
-     "Quý"
-    ],
-    "Sửu": [
-     "Kỷ",
-     "Quý",
-     "Tân"
-    ],
-    "Dần": [
-     "Giáp",
-     "Bính",
-     "Mậu"
-    ],
-    "Mão": [
-     "Ất"
-    ],
-    "Thìn": [
-     "Mậu",
-     "Ất",
-     "Quý"
-    ],
-    "Tỵ": [
-     "Bính",
-     "Mậu",
-     "Canh"
-    ],
-    "Ngọ": [
-     "Đinh",
-     "Kỷ"
-    ],
-    "Mùi": [
-     "Kỷ",
-     "Đinh",
-     "Ất"
-    ],
-    "Thân": [
-     "Canh",
-     "Nhâm",
-     "Mậu"
-    ],
-    "Dậu": [
-     "Tân"
-    ],
-    "Tuất": [
-     "Mậu",
-     "Tân",
-     "Đinh"
-    ],
-    "Hợi": [
-     "Nhâm",
-     "Giáp"
-    ]
-   }
-  },
-  {
-   "id": "k04-bat-tu.thap-than.ty-kien",
-   "title": "Tỷ Kiên",
-   "summary": "Ngang hàng cùng tính: anh em, bạn bè, sự tự lập.",
-   "nature": "belief",
-   "tags": [
-    "thập thần"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k04-bat-tu.thap-than.kiep-tai",
-   "title": "Kiếp Tài",
-   "summary": "Ngang hàng khác tính: cạnh tranh, chia sẻ tài lộc.",
-   "nature": "belief",
-   "tags": [
-    "thập thần"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k04-bat-tu.thap-than.thuc-than",
-   "title": "Thực Thần",
-   "summary": "Ta sinh cùng tính: hưởng thụ, sáng tạo, nói năng ôn hòa.",
-   "nature": "belief",
-   "tags": [
-    "thập thần"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k04-bat-tu.thap-than.thuong-quan",
-   "title": "Thương Quan",
-   "summary": "Ta sinh khác tính: tài năng bộc lộ, phá lệ.",
-   "nature": "belief",
-   "tags": [
-    "thập thần"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k04-bat-tu.thap-than.thien-tai",
-   "title": "Thiên Tài",
-   "summary": "Ta khắc cùng tính: tiền bạc linh hoạt, cơ hội.",
-   "nature": "belief",
-   "tags": [
-    "thập thần"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k04-bat-tu.thap-than.chinh-tai",
-   "title": "Chính Tài",
-   "summary": "Ta khắc khác tính: tiền bạc ổn định, chăm chỉ.",
-   "nature": "belief",
-   "tags": [
-    "thập thần"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k04-bat-tu.thap-than.that-sat",
-   "title": "Thất Sát",
-   "summary": "Khắc ta cùng tính: áp lực, quyết đoán.",
-   "nature": "belief",
-   "tags": [
-    "thập thần"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k04-bat-tu.thap-than.chinh-quan",
-   "title": "Chính Quan",
-   "summary": "Khắc ta khác tính: kỷ luật, danh dự, chức vụ.",
-   "nature": "belief",
-   "tags": [
-    "thập thần"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k04-bat-tu.thap-than.thien-an",
-   "title": "Thiên Ấn",
-   "summary": "Sinh ta cùng tính: học thuật riêng, trực giác.",
-   "nature": "belief",
-   "tags": [
-    "thập thần"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k04-bat-tu.thap-than.chinh-an",
-   "title": "Chính Ấn",
-   "summary": "Sinh ta khác tính: che chở, học vấn, mẹ.",
-   "nature": "belief",
-   "tags": [
-    "thập thần"
-   ],
-   "authored": "compiled",
-   "sources": []
-  },
-  {
-   "id": "k04-bat-tu.dai-van",
-   "title": "Đại vận Bát tự",
-   "summary": "Dương nam, âm nữ đi thuận từ trụ tháng; âm nam, dương nữ đi nghịch. Số ngày từ lúc sinh tới tiết kế tiếp (hoặc tiết trước) chia 3 ra tuổi khởi vận, mỗi vận 10 năm.",
-   "nature": "method",
-   "tags": [
-    "đại vận"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Một số sách làm tròn tuổi khởi vận theo năm, KOTES giữ tới tháng."
-  },
-  {
-   "id": "k04-bat-tu.dung-than",
-   "title": "Dụng thần theo các trường phái",
-   "summary": "Dụng thần là hành cần bổ sung cho lá số cân bằng. Các cách thường nói: phù ức (nâng hành yếu, nén hành mạnh), điều hậu (điều hòa nóng lạnh theo mùa sinh), thông quan (hành trung gian khi hai hành đối khắc), tòng cách (thuận theo hành quá vượng).",
-   "nature": "belief",
-   "tags": [
-    "dụng thần",
-    "trường phái"
-   ],
-   "authored": "compiled",
-   "sources": [],
-   "body": "Các phái kết luận khác nhau cho cùng một lá số, nên KOTES chưa tự xác định dụng thần; chỉ đếm ngũ hành và liệt kê thập thần."
-  }
- ]
+ "texts": [],
+ "updatedAt": "2026-12-17",
+ "checksum": "sha256:6fc358a66e4d2b210b2532bd957ed59c31920648436fbdf93050acc810edfaa2"
 }
