@@ -14,6 +14,8 @@ import { daysUntil, dueReminders, nextRetryAt, type RuleInput } from "@/modules/
 import { digestMessage, reminderMessage } from "@/modules/notifications/message";
 import { PermanentSendError, send } from "@/modules/notifications/channels";
 import { pendingTasksFor } from "@/modules/events/assignments";
+import { dueLunarReminders, lunarReminderMessage } from "@/modules/reminders/lunar";
+import { isSoundId, type SoundId } from "@/core/sounds";
 
 const LEASE_MS = 10 * 60_000;
 const BATCH = 100;
@@ -99,7 +101,7 @@ export async function deliver(now: Date): Promise<{ sent: number; failed: number
     where: { status: { in: ["pending", "snoozed", "sending"] }, nextAttemptAt: { lte: now } },
     include: {
       rule: { include: { event: true } },
-      user: { select: { id: true, email: true, timezone: true } },
+      user: { select: { id: true, email: true, timezone: true, notifySound: true } },
     },
     orderBy: { nextAttemptAt: "asc" },
     take: BATCH,
@@ -135,6 +137,8 @@ export async function deliver(now: Date): Promise<{ sent: number; failed: number
       daysUntil: days,
       tasks: event.familyId ? await pendingTasksFor(d.userId, event.id, occDate.year) : [],
     });
+    // Âm thanh: riêng của sự kiện, không có thì theo cài đặt của người nhận.
+    msg.sound = soundOf(event.sound) ?? soundOf(d.user.notifySound);
 
     try {
       await send(
@@ -233,9 +237,76 @@ export async function digests(now: Date): Promise<number> {
   return count;
 }
 
+const soundOf = (v: string | null | undefined): SoundId | undefined =>
+  isSoundId(v) ? v : undefined;
+
+/** Nhắc mùng 1/Rằm theo cài đặt từng người; mỗi (ngày, số ngày nhắc trước, kênh) gửi một lần. */
+export async function lunarReminders(now: Date): Promise<number> {
+  const prefs = await db.lunarReminderPref.findMany({
+    where: { enabled: true },
+    include: { user: { select: { id: true, email: true, timezone: true, notifySound: true } } },
+  });
+  const byUser = new Map(prefs.map((p) => [p.userId, p]));
+  const due = dueLunarReminders(
+    prefs.map((p) => ({
+      userId: p.userId,
+      timezone: p.user.timezone,
+      days: JSON.parse(p.days) as number[],
+      daysBefore: JSON.parse(p.daysBefore) as number[],
+      timeOfDay: p.timeOfDay,
+      channels: JSON.parse(p.channels) as Channel[],
+    })),
+    now,
+  );
+  let count = 0;
+  for (const d of due) {
+    const p = byUser.get(d.userId)!;
+    const where = {
+      userId_kind_periodKey_channel: {
+        userId: d.userId,
+        kind: "lunar",
+        periodKey: d.periodKey,
+        channel: d.channel,
+      },
+    };
+    try {
+      await db.digestDispatch.create({
+        data: {
+          userId: d.userId,
+          kind: "lunar",
+          periodKey: d.periodKey,
+          channel: d.channel,
+          status: "sending",
+        },
+      });
+    } catch (e) {
+      if (isUniqueViolation(e)) continue; // đã gửi ở nhịp trước
+      throw e;
+    }
+    const msg = lunarReminderMessage(
+      d.occurrence,
+      d.lunar,
+      daysUntil(toIso(d.occurrence), now, p.user.timezone),
+    );
+    msg.sound = soundOf(p.sound) ?? soundOf(p.user.notifySound);
+    try {
+      await send(d.channel, { userId: d.userId, email: p.user.email }, msg);
+      await db.digestDispatch.update({ where, data: { status: "sent" } });
+      count++;
+    } catch (err) {
+      await db.digestDispatch.update({
+        where,
+        data: { status: "failed", error: (err as Error).message.slice(0, 500) },
+      });
+    }
+  }
+  return count;
+}
+
 export async function tick(now = new Date()): Promise<TickResult> {
   const scheduled = await schedule(now);
   const { sent, failed } = await deliver(now);
   const digestCount = await digests(now);
-  return { scheduled, sent, failed, digests: digestCount };
+  const lunarCount = await lunarReminders(now);
+  return { scheduled, sent: sent + lunarCount, failed, digests: digestCount };
 }

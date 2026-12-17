@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { MAX_YEAR, MIN_YEAR, daysInSolarMonth, leapMonthOfYear, lunarMonthLength } from "../lunar";
+import { SOUND_IDS } from "../sounds";
 
 export const EVENT_KINDS = [
   "memorial",
@@ -14,8 +15,11 @@ export const CHANNELS = ["push", "email", "telegram"] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
 export type Channel = (typeof CHANNELS)[number];
 
+/** Nhắc trước tối đa một năm. */
+export const MAX_DAYS_BEFORE = 365;
+
 export const reminderRuleSchema = z.object({
-  daysBefore: z.number().int().min(0).max(60),
+  daysBefore: z.number().int().min(0).max(MAX_DAYS_BEFORE),
   timeOfDay: z
     .string()
     .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Giờ nhắc dạng HH:MM")
@@ -60,10 +64,15 @@ export const eventInputSchema = z
     familyId: z.string().min(1).nullable().optional(),
     personId: z.string().min(1).nullable().optional(),
     reminders: z.array(reminderRuleSchema).max(10).optional(),
+    /** Âm thanh riêng của sự kiện trên app điện thoại; null = theo cài đặt chung. */
+    sound: z.enum(SOUND_IDS).nullable().optional(),
   })
   .superRefine((e, ctx) => {
     const issue = (path: string, message: string) =>
       ctx.addIssue({ code: "custom", path: [path], message });
+
+    const keys = (e.reminders ?? []).map((r) => `${r.daysBefore}@${r.timeOfDay}`);
+    if (new Set(keys).size !== keys.length) issue("reminders", "Có hai lời nhắc trùng ngày và giờ");
 
     if (e.recurrence === "once" && e.year == null) issue("year", "Sự kiện một lần cần có năm");
 

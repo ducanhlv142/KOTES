@@ -16,15 +16,10 @@ import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages";
 import { cn } from "@/lib/utils";
+import { ReminderEditor } from "@/components/reminder-editor";
+import { SoundPicker } from "@/components/sound-picker";
 import type { EventFormState } from "@/app/(app)/events/actions";
 import type { EventFormValues } from "@/modules/events/form-values";
-
-const REMINDER_CHOICES = [
-  { days: 7, key: "before7" },
-  { days: 3, key: "before3" },
-  { days: 1, key: "before1" },
-  { days: 0, key: "onDay" },
-] as const;
 
 const field =
   "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-base hover:border-muted focus:border-ink";
@@ -70,14 +65,13 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
     note: v.note.trim() || null,
     priority: v.priority,
     familyId: v.familyId,
-    reminders: [...v.reminderDays]
-      .sort((a, b) => b - a)
-      .map((daysBefore) => ({
-        daysBefore,
-        timeOfDay: v.reminderTime,
-        channels: v.channels,
-        enabled: true,
-      })),
+    reminders: v.reminders.map((r) => ({
+      daysBefore: r.daysBefore,
+      timeOfDay: r.time,
+      channels: v.channels,
+      enabled: true,
+    })),
+    sound: v.sound,
   };
 
   const check = eventInputSchema.safeParse(payload);
@@ -86,6 +80,8 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
     (check.success
       ? undefined
       : check.error.issues.find((i) => i.path.join(".") === path && path !== "title")?.message);
+
+  const occurrence = check.success ? (nextOccurrence(check.data, today)?.date ?? null) : null;
 
   const preview = (() => {
     if (!check.success) return null;
@@ -290,42 +286,14 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
 
       <fieldset>
         <legend className={labelCls}>{t.form.remind}</legend>
-        <div className="flex flex-wrap gap-2">
-          {REMINDER_CHOICES.map((c) => {
-            const on = v.reminderDays.includes(c.days);
-            return (
-              <button
-                key={c.days}
-                type="button"
-                aria-pressed={on}
-                onClick={() =>
-                  set(
-                    "reminderDays",
-                    on ? v.reminderDays.filter((d) => d !== c.days) : [...v.reminderDays, c.days],
-                  )
-                }
-                className={cn(
-                  "rounded-full border px-3 py-1.5 text-sm",
-                  on
-                    ? "border-accent/60 bg-accent/15 font-semibold text-accent-ink"
-                    : "border-line text-muted",
-                )}
-              >
-                {t.form[c.key]}
-              </button>
-            );
-          })}
-        </div>
+        <ReminderEditor
+          rows={v.reminders}
+          onChange={(rows) => set("reminders", rows)}
+          occurrence={occurrence}
+          today={today}
+          t={t}
+        />
         <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
-          <label className="flex items-center gap-2">
-            {t.form.at}
-            <input
-              type="time"
-              className="rounded-md border border-line bg-surface px-2 py-1"
-              value={v.reminderTime}
-              onChange={(e) => set("reminderTime", e.target.value || "07:00")}
-            />
-          </label>
           {(telegram ? (["push", "email", "telegram"] as const) : (["push", "email"] as const)).map(
             (ch) => (
               <label key={ch} className="flex items-center gap-2">
@@ -346,9 +314,18 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
         </div>
         <FieldError
           msg={
-            v.reminderDays.length > 0 && v.channels.length === 0 ? t.form.needChannel : undefined
+            v.reminders.length > 0 && v.channels.length === 0
+              ? t.form.needChannel
+              : issue("reminders")
           }
         />
+        <div className="mt-3">
+          <label htmlFor="sound" className="mb-1 block text-sm text-muted">
+            {t.sounds.label}
+          </label>
+          <SoundPicker id="sound" value={v.sound} onChange={(s) => set("sound", s)} t={t} inherit />
+          <p className="mt-1 text-xs text-muted">{t.sounds.webNote}</p>
+        </div>
       </fieldset>
 
       {families.length > 0 ? (
@@ -410,7 +387,7 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
 
       <button
         type="submit"
-        disabled={pending || (v.reminderDays.length > 0 && v.channels.length === 0)}
+        disabled={pending || (v.reminders.length > 0 && v.channels.length === 0)}
         className="btn-primary w-full rounded-lg py-3 font-semibold text-white disabled:opacity-50 sm:w-auto sm:px-8"
       >
         {pending ? t.common.saving : id ? t.form.saveChanges : t.form.create}

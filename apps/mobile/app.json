@@ -30,7 +30,15 @@
       [
         "expo-notifications",
         {
-          "color": "#c8102e"
+          "color": "#7357FF",
+          "sounds": [
+            "./assets/sounds/chuong_chua.wav",
+            "./assets/sounds/chieng.wav",
+            "./assets/sounds/mo_go.wav",
+            "./assets/sounds/chuong_gio.wav",
+            "./assets/sounds/dan_tranh.wav",
+            "./assets/sounds/sao_truc.wav"
+          ]
         }
       ],
       [

@@ -8,6 +8,9 @@ import { formatLunar, formatSolar, lunarMonthName } from "@kotes/core/vi";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { Button, Card, Chips, Field, Screen, T } from "@/ui/kit";
+import { ReminderEditor, timeOk, type ReminderRow } from "@/ui/reminder-editor";
+import { SoundPicker } from "@/ui/sound-picker";
+import type { SoundId } from "@kotes/core/sounds";
 import { useTheme } from "@/ui/theme";
 
 const KINDS = [
@@ -38,6 +41,8 @@ export default function NewEvent() {
   const [leap, setLeap] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [reminders, setReminders] = useState<ReminderRow[]>([3, 1, 0].map((daysBefore) => ({ daysBefore, time: "07:00" })));
+  const [sound, setSound] = useState<SoundId | null>(null);
 
   const y = Number(year) || null;
   const leapMonth = calendar === "lunar" && y && y >= 1900 && y <= 2100 ? leapMonthOfYear(y) : null;
@@ -49,6 +54,8 @@ export default function NewEvent() {
     month: Number(month),
     year: y,
     isLeapMonth: calendar === "lunar" && leap && leapMonth === Number(month),
+    reminders: reminders.map((r) => ({ daysBefore: r.daysBefore, timeOfDay: r.time, channels: ["push" as const], enabled: true })),
+    sound,
   };
   const check = eventInputSchema.safeParse(payload);
   const next = check.success && me ? nextOccurrence(check.data, me.today) : null;
@@ -105,10 +112,15 @@ export default function NewEvent() {
         </Card>
       ) : null}
       {error ? <T color={t.son}>{error}</T> : null}
-      <Button title="Tạo sự kiện" onPress={save} disabled={!check.success} loading={busy} />
-      <T muted size={13}>
-        Mặc định nhắc trước 3 ngày, 1 ngày và đúng ngày lúc 7 giờ sáng.
+      <T size={13} bold muted>
+        Nhắc tôi (gõ số ngày hoặc bấm − / +, giờ dạng 07:00)
       </T>
+      <ReminderEditor rows={reminders} onChange={setReminders} occurrence={next?.date ?? null} />
+      <T size={13} bold muted>
+        Âm thanh
+      </T>
+      <SoundPicker value={sound} onChange={setSound} inherit onError={setError} />
+      <Button title="Tạo sự kiện" onPress={save} disabled={!check.success || !reminders.every((r) => timeOk(r.time))} loading={busy} />
     </Screen>
   );
 }

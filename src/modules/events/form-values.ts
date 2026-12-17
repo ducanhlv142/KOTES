@@ -1,5 +1,12 @@
 import type { EventWithRules } from "./service";
 import type { Channel, EventKind } from "./schema";
+import { isSoundId, type SoundId } from "@/core/sounds";
+
+/** Một lời nhắc trong form: nhắc trước bao nhiêu ngày, lúc mấy giờ. */
+export interface ReminderRow {
+  daysBefore: number;
+  time: string;
+}
 
 /** Trạng thái form tạo/sửa sự kiện (phía client). */
 export interface EventFormValues {
@@ -16,9 +23,10 @@ export interface EventFormValues {
   feb29Policy: "feb28" | "mar1";
   note: string;
   priority: number;
-  reminderDays: number[];
-  reminderTime: string;
+  reminders: ReminderRow[];
   channels: Channel[];
+  /** Âm thanh riêng trên app điện thoại; null = theo cài đặt chung. */
+  sound: SoundId | null;
   familyId: string | null;
 }
 
@@ -37,9 +45,9 @@ export function emptyFormValues(): EventFormValues {
     feb29Policy: "feb28",
     note: "",
     priority: 0,
-    reminderDays: [3, 1, 0],
-    reminderTime: "07:00",
+    reminders: [3, 1, 0].map((daysBefore) => ({ daysBefore, time: "07:00" })),
     channels: ["push"],
+    sound: null,
     familyId: null,
   };
 }
@@ -62,9 +70,11 @@ export function eventToFormValues(e: EventWithRules): EventFormValues {
     feb29Policy: e.feb29Policy as EventFormValues["feb29Policy"],
     note: e.note ?? "",
     priority: e.priority,
-    reminderDays: rules.map((r) => r.daysBefore),
-    reminderTime: rules[0]?.timeOfDay ?? "07:00",
+    reminders: rules
+      .map((r) => ({ daysBefore: r.daysBefore, time: r.timeOfDay }))
+      .sort((a, b) => b.daysBefore - a.daysBefore || a.time.localeCompare(b.time)),
     channels: channels.size ? [...channels] : ["push"],
+    sound: isSoundId(e.sound) ? e.sound : null,
     familyId: e.familyId,
   };
 }

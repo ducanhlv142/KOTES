@@ -15,7 +15,8 @@
     "./events/agenda": "./src/events/agenda.ts",
     "./proverbs": "./src/proverbs.ts",
     "./i18n": "./src/i18n.ts",
-    "./moon": "./src/moon.ts"
+    "./moon": "./src/moon.ts",
+    "./sounds": "./src/sounds.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

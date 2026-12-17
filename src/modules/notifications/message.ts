@@ -3,6 +3,7 @@
 import { solarToJd, type LunarDate, type SolarDate } from "@/core/lunar";
 import { anniversaryLabel, type AgendaItem } from "@/modules/events/agenda";
 import { formatLunar, formatSolar, WEEKDAYS } from "@/lib/vi";
+import type { SoundId } from "@/core/sounds";
 
 export interface NotificationMessage {
   title: string;
@@ -11,6 +12,8 @@ export interface NotificationMessage {
   url: string;
   /** Gộp thông báo trùng trên máy (cùng sự kiện, cùng lần). */
   tag: string;
+  /** Âm thanh trên app điện thoại; trình duyệt bỏ qua (không đổi được tiếng). */
+  sound?: SoundId;
 }
 
 function whenText(days: number): string {

@@ -8,6 +8,7 @@ import type { Channel } from "@/modules/events/schema";
 import type { NotificationMessage } from "./message";
 import { sendTelegramText } from "./telegram";
 import { sendExpo } from "./expo";
+import { androidChannel, isSoundId, soundFile, type SoundId } from "@/core/sounds";
 
 export class PermanentSendError extends Error {}
 
@@ -20,6 +21,12 @@ export interface SendContext {
 
 if (pushConfigured) {
   webpush.setVapidDetails(env.VAPID_SUBJECT, env.VAPID_PUBLIC_KEY!, env.VAPID_PRIVATE_KEY!);
+}
+
+/** Âm thanh cho app iOS/Android: iOS đọc tên file, Android đọc kênh. */
+export function expoSound(id: SoundId | undefined): { sound: string; channelId: string } {
+  const s = id && isSoundId(id) ? id : "default";
+  return { sound: soundFile(s) ?? "default", channelId: androidChannel(s) };
 }
 
 /** Thông báo đẩy tới mọi thiết bị: trình duyệt (Web Push) và app iOS/Android (Expo). */
@@ -65,7 +72,7 @@ export async function sendPush(ctx: SendContext, msg: NotificationMessage): Prom
           to: d.token,
           title: msg.title,
           body: msg.body,
-          sound: "default" as const,
+          ...expoSound(msg.sound),
           data: { url: msg.url, dispatchId: ctx.dispatchId },
           ...(ctx.dispatchId ? { categoryId: "reminder" } : {}),
         })),

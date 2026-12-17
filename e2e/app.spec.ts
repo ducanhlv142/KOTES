@@ -152,3 +152,35 @@ test("đổi ngôn ngữ giao diện sang tiếng Trung rồi quay lại", async
   await page.getByRole("button", { name: "Tiếng Việt" }).click();
   await expect(page.getByRole("heading", { name: "Cài đặt", exact: true })).toBeVisible();
 });
+
+test("lời nhắc tùy ý: nhắc trước 10 ngày và 2 tuần, giờ riêng", async ({ page }) => {
+  await page.goto("/events/new");
+  await page.getByLabel("Tên sự kiện").fill(`Sinh nhật nhắc sớm ${tag()}`);
+  const days = page.getByLabel("Số ngày nhắc trước");
+  await expect(days).toHaveCount(3); // mặc định: 3, 1, 0
+  await days.first().fill("10");
+  await page.getByRole("button", { name: "Trước 2 tuần" }).click();
+  await expect(days).toHaveCount(4);
+  await page.getByRole("button", { name: "Tạo sự kiện" }).click();
+  await expect(page.getByRole("status")).toHaveText("Đã lưu sự kiện.");
+  const saved = await page
+    .getByLabel("Số ngày nhắc trước")
+    .evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value));
+  expect(saved).toEqual(["14", "10", "1", "0"]);
+});
+
+test("bật nhắc mùng 1, Rằm trong Cài đặt", async ({ page }) => {
+  await page.goto("/settings");
+  const on = page.getByLabel("Bật nhắc mùng 1, Rằm");
+  if (!(await on.isChecked())) await on.check();
+  const three = page.getByRole("button", { name: "Trước 3 ngày" });
+  if ((await three.getAttribute("aria-pressed")) !== "true") await three.click();
+  await page.getByRole("button", { name: "Lưu", exact: true }).click();
+  await expect(page.getByText("Đã lưu.")).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel("Bật nhắc mùng 1, Rằm")).toBeChecked();
+  await expect(page.getByRole("button", { name: "Trước 3 ngày" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});

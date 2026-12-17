@@ -5,7 +5,10 @@ export interface ExpoMessage {
   title: string;
   body: string;
   data?: Record<string, unknown>;
-  sound?: "default";
+  /** "default" hoặc tên file âm thanh đóng sẵn trong app (iOS). */
+  sound?: string;
+  /** Kênh Android; mỗi âm thanh một kênh (Android gắn âm thanh vào kênh). */
+  channelId?: string;
   categoryId?: string;
 }
 

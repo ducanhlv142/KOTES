@@ -64,6 +64,7 @@ function eventData(input: EventInput) {
     priority: input.priority,
     familyId: input.familyId ?? null,
     personId: input.personId ?? null,
+    sound: input.sound ?? null,
   };
 }
 

@@ -89,7 +89,7 @@ API (cần đăng nhập, trừ `GET /api/holidays`):
 
 | Method | Đường dẫn | Mô tả |
 | --- | --- | --- |
-| GET / POST | `/api/events` | Danh sách / tạo sự kiện (kèm `reminders`, mặc định nhắc trước 3, 1 ngày và đúng ngày lúc 07:00) |
+| GET / POST | `/api/events` | Danh sách / tạo sự kiện (kèm `reminders` nhắc trước 0–365 ngày với giờ riêng và `sound`; mặc định nhắc trước 3, 1 ngày và đúng ngày lúc 07:00) |
 | GET / PATCH / DELETE | `/api/events/:id` | Xem / sửa một phần / xóa |
 | GET | `/api/agenda?from=YYYY-MM-DD&days=30&holidays=1` | Sự kiện + ngày lễ sắp tới |
 | GET | `/api/holidays?year=2026` | Danh mục ngày lễ và ngày dương của năm |
@@ -115,6 +115,9 @@ Phân quyền: sự kiện cá nhân chỉ chủ sở hữu thấy; sự kiện 
 - Không gửi trùng: khóa duy nhất (rule, người nhận, ngày xảy ra, kênh) và "nhận việc" bằng cập nhật có điều kiện, chạy nhiều worker cùng lúc vẫn an toàn. Worker tắt quá 6 giờ thì bỏ lời nhắc cũ thay vì nhắc muộn.
 - Lỗi tạm thời thử lại sau 1, 5, 30, 120 phút; lỗi vĩnh viễn (chưa bật thông báo, chưa cấu hình) thì dừng.
 - Thông báo có nút **Nhắc lại sau 1 giờ** và **Đã chuẩn bị xong** (dừng mọi lời nhắc còn lại của lần đó).
+- **Lời nhắc tùy ý cho từng sự kiện:** tối đa 10 lời nhắc, mỗi lời nhắc chọn nhắc trước bao nhiêu ngày (0–365) hoặc chọn thẳng ngày trên lịch (hai ô tự đồng bộ theo lần xảy ra sắp tới), giờ nhắc riêng; có nút thêm nhanh (đúng ngày, 1 ngày, 3 ngày, 1–2 tuần, 30 ngày). Sửa được cả trên app điện thoại.
+- **Nhắc mùng 1 và Rằm** không cần tạo sự kiện (Cài đặt → Âm thanh và nhắc mùng 1, Rằm): chọn mùng 1 và/hoặc Rằm, nhắc đúng ngày hoặc trước N ngày (nhiều lần), giờ, kênh, âm thanh. Rằm tháng Giêng, tháng Bảy, tháng Tám có tên riêng. Gửi một lần cho mỗi (ngày, mốc nhắc, kênh) qua `DigestDispatch` loại `lunar`.
+- **Âm thanh thông báo trên app điện thoại:** chuông chùa, chiêng, mõ gỗ, chuông gió, đàn tranh, sáo trúc hoặc tiếng mặc định của máy; chọn mặc định trong Cài đặt hoặc riêng từng sự kiện, có nút nghe thử. Âm thanh do `scripts/gen-sounds.py` tổng hợp bằng code (không vướng bản quyền). iOS đọc tên file trong push, Android dùng kênh riêng cho từng âm thanh. Thông báo trên trình duyệt (kể cả web app trên Màn hình chính iPhone) không đổi được tiếng: trình duyệt và hệ điều hành tự quyết.
 - Bản tin 7 giờ sáng: hằng ngày và/hoặc sáng thứ hai; không có gì thì không gửi.
 - Bật Web Push: `npx web-push generate-vapid-keys`, điền `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` vào `.env`, chạy bản production (`pnpm build && pnpm start`), rồi vào **Cài đặt → Bật thông báo**. Trên iPhone phải "Thêm vào Màn hình chính" trước (iOS 16.4+), trang Cài đặt có hướng dẫn.
 - Email: đặt `EMAIL_SERVER`; khi dev chưa đặt thì nội dung email in ra console của worker.

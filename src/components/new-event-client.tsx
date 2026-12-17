@@ -54,7 +54,12 @@ export function NewEventClient({ action, initial, today, aiEnabled, families, te
         isLeapMonth: d.isLeapMonth === true,
         recurrence: (d.recurrence as EventFormValues["recurrence"]) ?? v.recurrence,
         note: typeof d.note === "string" ? d.note : v.note,
-        reminderDays: reminders?.length ? reminders : v.reminderDays,
+        reminders: reminders?.length
+          ? [...new Set(reminders)].map((daysBefore) => ({
+              daysBefore,
+              time: v.reminders[0]?.time ?? "07:00",
+            }))
+          : v.reminders,
       }));
       setVersion((n) => n + 1);
       setNotes([...json.issues, ...json.questions]);

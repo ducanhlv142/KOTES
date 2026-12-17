@@ -6,6 +6,8 @@ import { currentUser } from "@/lib/session";
 import { HOLIDAYS, type Holiday } from "@/core/holidays";
 import { getHolidayPrefs } from "@/modules/events/service";
 import { PushSetup } from "@/components/push-setup";
+import { NotifySettings } from "@/components/notify-settings";
+import { getNotifyPrefs } from "@/modules/reminders/prefs";
 import { SignOutButton } from "@/components/sign-out-button";
 import { cn } from "@/lib/utils";
 import {
@@ -74,6 +76,7 @@ export default async function SettingsPage() {
     db.icsToken.findMany({ where: { userId: user.id } }),
     db.telegramLink.findUnique({ where: { userId: user.id } }),
   ]);
+  const notifyPrefs = await getNotifyPrefs(user.id);
   const appTokens = await db.apiToken.findMany({
     where: { userId: user.id },
     orderBy: { createdAt: "desc" },
@@ -97,6 +100,10 @@ export default async function SettingsPage() {
 
       <Section title={s.pushTitle} description={s.pushDesc}>
         <PushSetup vapidPublicKey={pushConfigured ? env.VAPID_PUBLIC_KEY! : null} />
+      </Section>
+
+      <Section title={t.notify.title}>
+        <NotifySettings initial={notifyPrefs} telegram={!!telegram} />
       </Section>
 
       <Section title={s.digestTitle} description={s.digestDesc}>
