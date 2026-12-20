@@ -1,8 +1,10 @@
 # KOTES
 
+**Tiếng Việt** · [English](README.en.md)
+
 Lịch âm dương và trợ lý nhắc ngày cho gia đình Việt: **giỗ, sinh nhật, ngày cưới, lễ Tết, mùng 1 và Rằm**. KOTES tự tính ngày âm ra ngày dương mỗi năm và nhắc cả nhà trước khi tới, kèm huyền học, kho tri thức offline và trợ lý AI.
 
-Có bản web (cài được thành app trên Màn hình chính), app iOS/Android và app Windows/macOS. Giao diện tiếng Việt, Trung, Nhật, Hàn.
+Có bản web (cài được thành app trên Màn hình chính), app iOS/Android và app Windows/macOS. Giao diện tiếng Việt, Anh, Trung, Nhật, Hàn; lời nhắc gửi bằng tiếng Việt hoặc tiếng Anh theo ngôn ngữ người dùng.
 
 ## Mục lục
 
@@ -150,6 +152,7 @@ src/app              trang và API (Next.js App Router)
 src/modules          events, people, family, reminders, notifications, ai,
                      divination, knowledge, interop, apps
 src/worker           tiến trình gửi lời nhắc (chạy riêng)
+src/i18n             chữ giao diện (vi là gốc; en, zh, ja, ko phải đủ khóa như vi)
 packages/core        lõi dùng chung web/app: âm lịch, lặp sự kiện, ngày lễ,
                      múi giờ, pha trăng, âm thanh, chữ tiếng Việt
 apps/mobile          app iOS/Android (Expo)
@@ -161,6 +164,14 @@ prisma/              schema và migration
 scripts/             kotes.mjs (chạy một chạm), sinh icon, âm thanh, fixture âm lịch
 e2e/                 test E2E
 ```
+
+### Thêm ngôn ngữ
+
+1. Thêm mã vào `LOCALES` trong `packages/core/src/i18n.ts`, rồi thêm chữ cho lịch (thứ, tháng, tiết khí, tên ngày lễ, loại sự kiện).
+2. Chép `src/i18n/messages/en.ts` ra file mới, dịch, rồi khai báo trong `src/i18n/messages/index.ts`.
+3. `pnpm test` báo lỗi nếu thiếu khóa hoặc thiếu `{chỗ điền}`.
+
+Nội dung thông báo (`src/modules/notifications/message.ts`) hiện có tiếng Việt và tiếng Anh; ngôn ngữ khác nhận tiếng Việt.
 
 ### Biến môi trường
 
@@ -220,7 +231,7 @@ Bản Docker trong [DEPLOY.md](DEPLOY.md) dùng sẵn PostgreSQL.
 - Âm lịch: các mốc Tết, đổi qua lại mọi ngày 1900–2100, đối chiếu độc lập với thư viện thiên văn `ephem`.
 - Pha trăng tính trong `packages/core` lệch thư viện `astronomy-engine` dưới 0,5° suốt 10 năm.
 - Kho tri thức: bảng tra đối chiếu với code, bộ câu hỏi kiểm định có nguồn tham chiếu, chống chèn chỉ thị, chạy offline.
-- E2E chạy trên cả khung điện thoại và máy tính.
+- E2E chạy trên cả khung điện thoại và máy tính, bằng tiếng Việt và tiếng Anh.
 
 ## Tài liệu khác
 
@@ -230,6 +241,6 @@ Bản Docker trong [DEPLOY.md](DEPLOY.md) dùng sẵn PostgreSQL.
 
 ## Lộ trình
 
-Đã xong: lịch âm, sự kiện và lặp, giao diện và PWA, nhắc nhở và worker, AI, gia đình và gia phả, nhập/xuất, Telegram, ICS, E2E, Docker, huyền học, app iOS/Android và Windows/macOS, 4 ngôn ngữ, kho tri thức offline, giao diện Đêm trăng, lời nhắc tùy ý, nhắc mùng 1/Rằm, âm thanh thông báo.
+Đã xong: lịch âm, sự kiện và lặp, giao diện và PWA, nhắc nhở và worker, AI, gia đình và gia phả, nhập/xuất, Telegram, ICS, E2E, Docker, huyền học, app iOS/Android và Windows/macOS, 5 ngôn ngữ (thêm tiếng Anh), kho tri thức offline, giao diện Đêm trăng, lời nhắc tùy ý, nhắc mùng 1/Rằm, âm thanh thông báo.
 
 Tiếp theo: tích hợp vào Kuniveser, app điện thoại và máy tính đa ngôn ngữ, chuyên gia rà soát nội dung phong tục và huyền học.

@@ -119,6 +119,25 @@ describe("nội dung thông báo", () => {
     expect(m.body).toBe("Chủ nhật, 26/04/2026 (mùng 10 tháng Ba âm lịch). Giỗ lần thứ 21.");
     expect(m.url).toBe("/events/e1");
   });
+  it("lời nhắc tiếng Anh", () => {
+    const m = reminderMessage({
+      eventId: "e1",
+      title: "Grandpa",
+      kind: "memorial",
+      date: { year: 2026, month: 4, day: 26 },
+      lunar: { year: 2026, month: 3, day: 10, isLeap: false },
+      anniversary: 21,
+      daysUntil: 3,
+      tasks: ["Buy flowers"],
+      locale: "en",
+    });
+    expect(m.title).toBe("Grandpa, in 3 days");
+    expect(m.body).toBe(
+      "Sunday, Apr 26, 2026 (day 10 of lunar month 3). 21st death anniversary.\nYour tasks: Buy flowers.",
+    );
+    expect(m.actions?.snooze).toBe("Remind me in 1 hour");
+    expect(m.lang).toBe("en");
+  });
   it("bản tin rỗng thì không gửi", () => {
     expect(digestMessage("weekly", [], "2026-12-07")).toBeNull();
   });

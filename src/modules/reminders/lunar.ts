@@ -1,13 +1,18 @@
 // Nhắc mùng 1 và Rằm hằng tháng mà không cần tạo sự kiện. Hàm thuần: nhận `now` để test được.
 
 import { z } from "zod";
-import { solarToJd, solarToLunar, type LunarDate, type SolarDate } from "@/core/lunar";
+import { solarToLunar, type LunarDate, type SolarDate } from "@/core/lunar";
 import { addDays, toIso } from "@/core/recurrence";
 import { SOUND_IDS } from "@/core/sounds";
 import { localDateTime, zonedToUtc } from "@/core/time/zone";
 import { CHANNELS, type Channel } from "@/modules/events/schema";
-import type { NotificationMessage } from "@/modules/notifications/message";
-import { formatLunar, formatSolar, lunarMonthName, WEEKDAYS } from "@/lib/vi";
+import {
+  dateLine,
+  NOTIFY_TEXT,
+  type NotificationMessage,
+  type NotifyLocale,
+} from "@/modules/notifications/message";
+import { lunarMonthName } from "@/lib/vi";
 import { DEFAULT_GRACE_MS } from "./schedule";
 
 export const lunarPrefSchema = z.object({
@@ -92,7 +97,17 @@ export function dueLunarReminders(
 }
 
 /** Tên gọi: "Rằm tháng Bảy (lễ Vu Lan)", "Mùng 1 tháng Mười một nhuận"… */
-export function lunarDayTitle(l: LunarDate): string {
+export function lunarDayTitle(l: LunarDate, locale: NotifyLocale = "vi"): string {
+  if (locale === "en") {
+    if (!l.isLeap) {
+      if (l.month === 1 && l.day === 1) return "Lunar New Year's Day";
+      if (l.day === 15 && l.month === 1) return "Lantern Festival (full moon of month 1)";
+      if (l.day === 15 && l.month === 7) return "Vu Lan (full moon of month 7)";
+      if (l.day === 15 && l.month === 8) return "Mid-Autumn Festival";
+    }
+    const month = `${l.isLeap ? "leap " : ""}lunar month ${l.month}`;
+    return l.day === 15 ? `Full moon of ${month}` : `1st day of ${month}`;
+  }
   if (!l.isLeap) {
     if (l.month === 1 && l.day === 1) return "Mùng 1 Tết Nguyên Đán";
     if (l.day === 15 && l.month === 1) return "Rằm tháng Giêng (Tết Nguyên Tiêu)";
@@ -107,19 +122,14 @@ export function lunarReminderMessage(
   occurrence: SolarDate,
   lunar: LunarDate,
   daysUntil: number,
+  locale: NotifyLocale = "vi",
 ): NotificationMessage {
-  const when =
-    daysUntil <= 0
-      ? "hôm nay"
-      : daysUntil === 1
-        ? "ngày mai"
-        : daysUntil === 2
-          ? "ngày kia"
-          : `còn ${daysUntil} ngày`;
-  const weekday = WEEKDAYS[(solarToJd(occurrence) + 1) % 7];
+  const t = NOTIFY_TEXT[locale];
   return {
-    title: `${lunarDayTitle(lunar)}, ${when}`,
-    body: `${weekday}, ${formatSolar(occurrence)} (${formatLunar(lunar)} âm lịch).`,
+    title: `${lunarDayTitle(lunar, locale)}, ${t.when(daysUntil)}`,
+    body: `${dateLine(locale, occurrence, lunar)}.`,
+    actions: t.actions,
+    lang: locale,
     url: `/dashboard?d=${toIso(occurrence)}`,
     tag: `lunar-${toIso(occurrence)}`,
   };

@@ -5,15 +5,22 @@ import { CAN, CHI, SOLAR_TERMS } from "./lunar/cancchi";
 import type { CanChi, LunarDate, SolarDate } from "./lunar/types";
 import * as vi from "./vi";
 
-export const LOCALES = ["vi", "zh", "ja", "ko"] as const;
+export const LOCALES = ["vi", "en", "zh", "ja", "ko"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const LOCALE_NAMES: Record<Locale, string> = {
   vi: "Tiếng Việt",
+  en: "English",
   zh: "中文",
   ja: "日本語",
   ko: "한국어",
 };
-export const HTML_LANG: Record<Locale, string> = { vi: "vi", zh: "zh-Hans", ja: "ja", ko: "ko" };
+export const HTML_LANG: Record<Locale, string> = {
+  vi: "vi",
+  en: "en",
+  zh: "zh-Hans",
+  ja: "ja",
+  ko: "ko",
+};
 
 export function isLocale(v: unknown): v is Locale {
   return typeof v === "string" && (LOCALES as readonly string[]).includes(v);
@@ -24,7 +31,23 @@ const HAN_CHI = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", 
 const KO_CAN = ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"];
 const KO_CHI = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"];
 
-const ZODIAC: Record<Exclude<Locale, "vi">, string[]> = {
+type EastAsian = "zh" | "ja" | "ko";
+
+const ZODIAC: Record<EastAsian | "en", string[]> = {
+  en: [
+    "Rat",
+    "Ox",
+    "Tiger",
+    "Cat",
+    "Dragon",
+    "Snake",
+    "Horse",
+    "Goat",
+    "Monkey",
+    "Rooster",
+    "Dog",
+    "Pig",
+  ],
   zh: ["鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪"],
   ja: [
     "ねずみ",
@@ -44,7 +67,33 @@ const ZODIAC: Record<Exclude<Locale, "vi">, string[]> = {
 };
 
 // Cùng thứ tự với SOLAR_TERMS (bắt đầu từ Xuân phân).
-const TERMS: Record<Exclude<Locale, "vi">, string[]> = {
+const TERMS: Record<EastAsian | "en", string[]> = {
+  en: [
+    "Spring Equinox",
+    "Clear and Bright",
+    "Grain Rain",
+    "Start of Summer",
+    "Grain Buds",
+    "Grain in Ear",
+    "Summer Solstice",
+    "Minor Heat",
+    "Major Heat",
+    "Start of Autumn",
+    "End of Heat",
+    "White Dew",
+    "Autumn Equinox",
+    "Cold Dew",
+    "Frost's Descent",
+    "Start of Winter",
+    "Minor Snow",
+    "Major Snow",
+    "Winter Solstice",
+    "Minor Cold",
+    "Major Cold",
+    "Start of Spring",
+    "Rain Water",
+    "Awakening of Insects",
+  ],
   zh: [
     "春分",
     "清明",
@@ -127,6 +176,7 @@ const TERMS: Record<Exclude<Locale, "vi">, string[]> = {
 
 const WEEKDAYS: Record<Locale, string[]> = {
   vi: vi.WEEKDAYS,
+  en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
   zh: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
   ja: ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"],
   ko: ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"],
@@ -134,6 +184,7 @@ const WEEKDAYS: Record<Locale, string[]> = {
 /** Nhãn cột lịch, bắt đầu từ thứ hai. */
 const WEEKDAY_SHORT: Record<Locale, string[]> = {
   vi: vi.WEEKDAY_SHORT,
+  en: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
   zh: ["一", "二", "三", "四", "五", "六", "日"],
   ja: ["月", "火", "水", "木", "金", "土", "日"],
   ko: ["월", "화", "수", "목", "금", "토", "일"],
@@ -204,7 +255,21 @@ const GODS_VI = [
   "Tư Mệnh",
   "Câu Trận",
 ];
-const GODS: Record<Exclude<Locale, "vi">, string[]> = {
+const GODS: Record<EastAsian | "en", string[]> = {
+  en: [
+    "Azure Dragon",
+    "Bright Hall",
+    "Heavenly Punishment",
+    "Vermilion Bird",
+    "Golden Coffer",
+    "Heavenly Virtue",
+    "White Tiger",
+    "Jade Hall",
+    "Heavenly Prison",
+    "Black Tortoise",
+    "Life Controller",
+    "Hook Array",
+  ],
   zh: [
     "青龙",
     "明堂",
@@ -262,7 +327,21 @@ const TRUC_VI = [
   "Khai",
   "Bế",
 ];
-const TRUC: Record<Exclude<Locale, "vi">, string[]> = {
+const TRUC: Record<EastAsian | "en", string[]> = {
+  en: [
+    "Establish",
+    "Remove",
+    "Full",
+    "Balance",
+    "Settle",
+    "Initiate",
+    "Destruction",
+    "Danger",
+    "Success",
+    "Receive",
+    "Open",
+    "Close",
+  ],
   zh: ["建", "除", "满", "平", "定", "执", "破", "危", "成", "收", "开", "闭"],
   ja: ["建", "除", "満", "平", "定", "執", "破", "危", "成", "納", "開", "閉"],
   ko: ["건", "제", "만", "평", "정", "집", "파", "위", "성", "수", "개", "폐"],
@@ -312,6 +391,7 @@ export function calendarText(locale: Locale): CalendarText {
       truc: (x) => x,
     };
   }
+  if (locale === "en") return englishCalendar();
   const leap = { zh: "闰", ja: "閏", ko: "윤" }[locale];
   const lunarMonth = (m: number, isLeap = false) =>
     locale === "zh"
@@ -360,9 +440,96 @@ export function calendarText(locale: Locale): CalendarText {
   };
 }
 
+const EN_MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** 1st, 2nd, 3rd, 4th, 11th, 12th, 13th, 21st… */
+export function ordinal(n: number): string {
+  const t = n % 100;
+  if (t >= 11 && t <= 13) return `${n}th`;
+  return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
+}
+
+function englishCalendar(): CalendarText {
+  // Can Chi, giờ theo chi giữ tên tiếng Việt: đó là tên riêng, người dùng nước ngoài
+  // vẫn đọc được và khớp với nội dung huyền học (viết bằng tiếng Việt).
+  const lunarMonth = (m: number, isLeap = false) => `${isLeap ? "leap " : ""}month ${m}`;
+  const lunarDay = (d: number) => `day ${d}`;
+  const lunar = (l: LunarDate) => `${lunarDay(l.day)} of ${lunarMonth(l.month, l.isLeap)}`;
+  return {
+    locale: "en",
+    weekdays: WEEKDAYS.en,
+    weekdayShort: WEEKDAY_SHORT.en,
+    lunarMonth,
+    lunarDay,
+    lunar,
+    lunarLabeled: (l) => `${lunarDay(l.day)} of lunar ${lunarMonth(l.month, l.isLeap)}`,
+    lunarCompact: (l) => `lunar ${l.isLeap ? "leap " : ""}${l.month}/${l.day}`,
+    lunarTag: "lunar",
+    solar: (d, withYear = true) =>
+      `${EN_MONTHS[d.month - 1].slice(0, 3)} ${d.day}${withYear ? `, ${d.year}` : ""}`,
+    monthTitle: (y, m) => `${EN_MONTHS[m - 1]} ${y}`,
+    countdown: (n) => {
+      if (n === 0) return "Today";
+      if (n === 1) return "Tomorrow";
+      if (n === -1) return "Yesterday";
+      return n > 0 ? `In ${n} days` : `${-n} days ago`;
+    },
+    canChi: (cc) => cc.name,
+    zodiac: (chi) => ZODIAC.en[chiIdx(chi)] ?? chi,
+    solarTerm: (t) => TERMS.en[termIdx(t)] ?? t,
+    chi: (c) => c,
+    god: (g) => GODS.en[GODS_VI.indexOf(g)] ?? g,
+    truc: (x) => TRUC.en[TRUC_VI.indexOf(x)] ?? x,
+  };
+}
+
 // ───── Ngày lễ, loại sự kiện, nhãn kỷ niệm ─────
 
 const HOLIDAY_NAMES: Record<Exclude<Locale, "vi">, Record<string, string>> = {
+  en: {
+    "tet-duong-lich": "New Year's Day",
+    "thanh-lap-dang": "Communist Party of Vietnam Founding Day",
+    valentine: "Valentine's Day",
+    "quoc-te-phu-nu": "International Women's Day",
+    "giai-phong-mien-nam": "Reunification Day",
+    "quoc-te-lao-dong": "International Workers' Day",
+    "sinh-nhat-bac": "President Ho Chi Minh's Birthday",
+    "quoc-te-thieu-nhi": "International Children's Day",
+    "thuong-binh-liet-si": "War Invalids and Martyrs' Day",
+    "quoc-khanh": "National Day",
+    "phu-nu-viet-nam": "Vietnamese Women's Day",
+    "nha-giao-viet-nam": "Vietnamese Teachers' Day",
+    "van-hoa-viet-nam": "Vietnamese Culture Day",
+    "quan-doi-nhan-dan": "Vietnam People's Army Day",
+    "giang-sinh": "Christmas",
+    "giao-thua": "Lunar New Year's Eve",
+    "tet-nguyen-dan": "Lunar New Year (Tết)",
+    "ram-thang-gieng": "Lantern Festival (first full moon)",
+    "tet-han-thuc": "Cold Food Festival",
+    "gio-to-hung-vuong": "Hung Kings' Commemoration Day",
+    "phat-dan": "Vesak (Buddha's Birthday)",
+    "doan-ngo": "Mid-year Festival (Đoan Ngọ)",
+    "vu-lan": "Vu Lan (Ghost Festival)",
+    "trung-thu": "Mid-Autumn Festival",
+    "trung-cuu": "Double Ninth Festival",
+    "trung-thap": "Double Tenth Festival",
+    "ong-cong-ong-tao": "Kitchen Gods' Day",
+    "mung-1": "1st of the lunar month",
+    ram: "Full moon (15th)",
+  },
   zh: {
     "tet-duong-lich": "元旦",
     "thanh-lap-dang": "越南共产党成立日",
@@ -463,6 +630,14 @@ export function holidayName(locale: Locale, key: string, fallback: string): stri
 }
 
 const KIND_LABELS: Record<Exclude<Locale, "vi">, Record<string, string>> = {
+  en: {
+    memorial: "Death anniversary",
+    birthday: "Birthday",
+    wedding: "Wedding anniversary",
+    anniversary: "Anniversary",
+    holiday: "Holiday",
+    other: "Other",
+  },
   zh: {
     memorial: "忌日",
     birthday: "生日",
@@ -493,6 +668,7 @@ export function kindLabel(locale: Locale, kind: string): string {
 }
 
 const RECURRENCE: Record<Exclude<Locale, "vi">, Record<string, string>> = {
+  en: { yearly: "Every year", monthly: "Every month", once: "Once" },
   zh: { yearly: "每年", monthly: "每月", once: "一次" },
   ja: { yearly: "毎年", monthly: "毎月", once: "一回のみ" },
   ko: { yearly: "매년", monthly: "매월", once: "한 번" },
@@ -510,6 +686,12 @@ export function anniversaryText(locale: Locale, kind: string, n: number | null):
       birthday: `${n} tuổi`,
       wedding: `Kỷ niệm ${n} năm ngày cưới`,
       anniversary: `Kỷ niệm ${n} năm`,
+    },
+    en: {
+      memorial: `${ordinal(n)} death anniversary`,
+      birthday: `Turns ${n}`,
+      wedding: `${ordinal(n)} wedding anniversary`,
+      anniversary: `${ordinal(n)} anniversary`,
     },
     zh: {
       memorial: `第${n}周年忌`,

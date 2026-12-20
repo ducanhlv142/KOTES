@@ -108,8 +108,8 @@ self.addEventListener("push", (event) => {
   }
   const actions = data.dispatchId
     ? [
-        { action: "snooze", title: "Nhắc lại sau 1 giờ" },
-        { action: "done", title: "Đã chuẩn bị xong" },
+        { action: "snooze", title: data.actions?.snooze || "Nhắc lại sau 1 giờ" },
+        { action: "done", title: data.actions?.done || "Đã chuẩn bị xong" },
       ]
     : [];
   event.waitUntil(
@@ -119,7 +119,7 @@ self.addEventListener("push", (event) => {
       badge: "/icons/icon-192.png",
       tag: data.tag,
       renotify: Boolean(data.tag),
-      lang: "vi",
+      lang: data.lang || "vi",
       data: { url: data.url || "/dashboard", dispatchId: data.dispatchId },
       actions,
     }),

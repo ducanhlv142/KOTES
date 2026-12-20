@@ -11,7 +11,7 @@ const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1
 
 describe("bản dịch giao diện", () => {
   const base = new Map(leaves(MESSAGES.vi as unknown as Tree));
-  for (const loc of ["zh", "ja", "ko"] as const) {
+  for (const loc of ["en", "zh", "ja", "ko"] as const) {
     it(`${loc}: đủ khóa, không rỗng, giữ nguyên chỗ điền`, () => {
       const l = new Map(leaves(MESSAGES[loc] as unknown as Tree));
       expect([...l.keys()].sort()).toEqual([...base.keys()].sort());

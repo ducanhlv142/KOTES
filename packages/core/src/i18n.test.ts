@@ -30,8 +30,23 @@ describe("i18n lịch", () => {
     expect(calendarText("ko").monthTitle(2026, 12)).toBe("2026년 12월");
   });
   it("mọi ngày lễ đều có tên dịch", () => {
-    for (const loc of ["zh", "ja", "ko"] as const)
+    for (const loc of ["en", "zh", "ja", "ko"] as const)
       for (const h of HOLIDAYS) expect(holidayName(loc, h.key, "?")).not.toBe("?");
     expect(anniversaryText("ko", "memorial", 9)).toBe("9주기");
+  });
+  it("tiếng Anh", () => {
+    const en = calendarText("en");
+    expect(en.lunarLabeled(l)).toBe("day 4 of lunar month 11");
+    expect(en.lunarCompact({ day: 15, month: 6, year: 2025, isLeap: true })).toBe(
+      "lunar leap 6/15",
+    );
+    expect(en.solar({ year: 2026, month: 12, day: 20 })).toBe("Dec 20, 2026");
+    expect(en.monthTitle(2026, 2)).toBe("February 2026");
+    expect(en.countdown(8)).toBe("In 8 days");
+    expect(en.solarTerm("Đại tuyết")).toBe("Major Snow");
+    expect(en.zodiac("Mão")).toBe("Cat");
+    expect(anniversaryText("en", "memorial", 1)).toBe("1st death anniversary");
+    expect(anniversaryText("en", "wedding", 12)).toBe("12th wedding anniversary");
+    expect(anniversaryText("en", "anniversary", 23)).toBe("23rd anniversary");
   });
 });

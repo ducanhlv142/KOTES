@@ -110,7 +110,7 @@ export async function sendEmail(ctx: SendContext, msg: NotificationMessage): Pro
     from: env.EMAIL_FROM,
     to: ctx.email,
     subject: msg.title,
-    text: `${msg.body}\n\nXem trong KOTES: ${link}`,
+    text: `${msg.body}\n\n${msg.actions?.open ?? "Xem trong KOTES"}: ${link}`,
   });
 }
 

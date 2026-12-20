@@ -112,6 +112,17 @@ describe("nhắc mùng 1 và Rằm", () => {
     const msg = lunarReminderMessage(ram, { year: 2026, month: 11, day: 15, isLeap: false }, 1);
     expect(msg.title).toBe("Rằm tháng Mười một, ngày mai");
     expect(msg.body).toContain("15 tháng Mười một âm lịch");
+    const en = lunarReminderMessage(
+      ram,
+      { year: 2026, month: 11, day: 15, isLeap: false },
+      1,
+      "en",
+    );
+    expect(en.title).toBe("Full moon of lunar month 11, tomorrow");
+    expect(en.body).toContain("day 15 of lunar month 11");
+    expect(lunarDayTitle({ year: 2026, month: 8, day: 15, isLeap: false }, "en")).toBe(
+      "Mid-Autumn Festival",
+    );
   });
 
   it("cài đặt phải có ít nhất một ngày, một lần nhắc, một kênh", () => {

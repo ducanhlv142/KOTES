@@ -11,7 +11,7 @@ import type { Channel } from "@/modules/events/schema";
 import { buildAgenda } from "@/modules/events/agenda";
 import { getHolidayPrefs, getMemberships, toAgendaEvent } from "@/modules/events/service";
 import { daysUntil, dueReminders, nextRetryAt, type RuleInput } from "@/modules/reminders/schedule";
-import { digestMessage, reminderMessage } from "@/modules/notifications/message";
+import { digestMessage, notifyLocale, reminderMessage } from "@/modules/notifications/message";
 import { PermanentSendError, send } from "@/modules/notifications/channels";
 import { pendingTasksFor } from "@/modules/events/assignments";
 import { dueLunarReminders, lunarReminderMessage } from "@/modules/reminders/lunar";
@@ -101,7 +101,7 @@ export async function deliver(now: Date): Promise<{ sent: number; failed: number
     where: { status: { in: ["pending", "snoozed", "sending"] }, nextAttemptAt: { lte: now } },
     include: {
       rule: { include: { event: true } },
-      user: { select: { id: true, email: true, timezone: true, notifySound: true } },
+      user: { select: { id: true, email: true, timezone: true, notifySound: true, locale: true } },
     },
     orderBy: { nextAttemptAt: "asc" },
     take: BATCH,
@@ -136,6 +136,7 @@ export async function deliver(now: Date): Promise<{ sent: number; failed: number
       anniversary: occ?.anniversary ?? null,
       daysUntil: days,
       tasks: event.familyId ? await pendingTasksFor(d.userId, event.id, occDate.year) : [],
+      locale: notifyLocale(d.user.locale),
     });
     // Âm thanh: riêng của sự kiện, không có thì theo cài đặt của người nhận.
     msg.sound = soundOf(event.sound) ?? soundOf(d.user.notifySound);
@@ -179,7 +180,7 @@ export async function deliver(now: Date): Promise<{ sent: number; failed: number
 export async function digests(now: Date): Promise<number> {
   const prefs = await db.digestPref.findMany({
     where: { OR: [{ daily: true }, { weekly: true }] },
-    include: { user: { select: { id: true, email: true, timezone: true } } },
+    include: { user: { select: { id: true, email: true, timezone: true, locale: true } } },
   });
   let count = 0;
   for (const p of prefs) {
@@ -213,7 +214,7 @@ export async function digests(now: Date): Promise<number> {
         const items = buildAgenda(events.map(toAgendaEvent), today, to, {
           holidayPrefs: await getHolidayPrefs(p.userId),
         }).filter((i) => i.category !== "monthly");
-        const msg = digestMessage(kind, items, periodKey);
+        const msg = digestMessage(kind, items, periodKey, notifyLocale(p.user.locale));
         const where = {
           userId_kind_periodKey_channel: { userId: p.userId, kind, periodKey, channel },
         };
@@ -244,7 +245,9 @@ const soundOf = (v: string | null | undefined): SoundId | undefined =>
 export async function lunarReminders(now: Date): Promise<number> {
   const prefs = await db.lunarReminderPref.findMany({
     where: { enabled: true },
-    include: { user: { select: { id: true, email: true, timezone: true, notifySound: true } } },
+    include: {
+      user: { select: { id: true, email: true, timezone: true, notifySound: true, locale: true } },
+    },
   });
   const byUser = new Map(prefs.map((p) => [p.userId, p]));
   const due = dueLunarReminders(
@@ -287,6 +290,7 @@ export async function lunarReminders(now: Date): Promise<number> {
       d.occurrence,
       d.lunar,
       daysUntil(toIso(d.occurrence), now, p.user.timezone),
+      notifyLocale(p.user.locale),
     );
     msg.sound = soundOf(p.sound) ?? soundOf(p.user.notifySound);
     try {

@@ -1,6 +1,7 @@
 import { HttpError, handle, requireUserId } from "@/lib/http";
 import { PermanentSendError, sendPush } from "@/modules/notifications/channels";
 import { db } from "@/lib/db";
+import { NOTIFY_TEXT, notifyLocale } from "@/modules/notifications/message";
 import { isSoundId } from "@/core/sounds";
 
 /** POST: gửi một thông báo thử tới mọi thiết bị của người dùng. */
@@ -10,7 +11,7 @@ export const POST = handle(async (req: Request) => {
   const body = (await req.json().catch(() => ({}))) as { sound?: unknown };
   const user = await db.user.findUniqueOrThrow({
     where: { id: userId },
-    select: { notifySound: true },
+    select: { notifySound: true, locale: true },
   });
   const sound = isSoundId(body.sound)
     ? body.sound
@@ -21,8 +22,8 @@ export const POST = handle(async (req: Request) => {
     await sendPush(
       { userId, email: null },
       {
-        title: "KOTES đã bật thông báo",
-        body: "Bạn sẽ nhận lời nhắc giỗ, sinh nhật và ngày lễ ở đây.",
+        title: NOTIFY_TEXT[notifyLocale(user.locale)].testTitle,
+        body: NOTIFY_TEXT[notifyLocale(user.locale)].testBody,
         url: "/dashboard",
         tag: "test",
         sound,

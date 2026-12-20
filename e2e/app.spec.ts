@@ -184,3 +184,21 @@ test("bật nhắc mùng 1, Rằm trong Cài đặt", async ({ page }) => {
     "true",
   );
 });
+
+test("giao diện tiếng Anh: chọn English thì menu, lịch và form đổi sang tiếng Anh", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await context.addCookies([{ name: "kotes-locale", value: "en", url: baseURL! }]);
+  await page.goto("/dashboard");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { name: "Coming up" })).toBeVisible();
+  await page.goto("/calendar?m=2026-04&d=2026-04-26");
+  await expect(page.getByRole("heading", { name: "April 2026" })).toBeVisible();
+  await expect(page.locator("main aside")).toContainText("Hung Kings' Commemoration Day");
+  await page.goto("/events/new");
+  await expect(page.getByLabel("Event name")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Create event" })).toBeVisible();
+  await context.clearCookies({ name: "kotes-locale" });
+});
