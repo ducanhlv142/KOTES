@@ -24,7 +24,7 @@ export default async function JoinPage({ params }: PageProps<"/join/[token]">) {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 p-6">
-      <BrandMark size={52} />
+      <BrandMark size={52} className="h-[52px] w-auto self-start" />
       {problem || !invite ? (
         <p className="rounded-lg bg-son-soft p-4 text-sm text-son">{problem}</p>
       ) : (

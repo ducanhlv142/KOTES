@@ -27,10 +27,12 @@ export default function SignIn() {
         <View style={{ position: "absolute", top: -30, right: -20 }} pointerEvents="none">
           <Moon phase={moonPhase(todayLocal())} size={170} />
         </View>
+        {/* Logo KUVKO chính thức (kuvko-brand v1.0.0), giữ tỉ lệ 1200×351. */}
         <Image
-          source={require("../../assets/images/icon.png")}
-          accessibilityLabel="KOTES"
-          style={{ width: 64, height: 64, borderRadius: 16, borderWidth: 1, borderColor: t.hairline }}
+          source={require("../../assets/brand/kuvko-logo-horizontal-on-dark-1200w.png")}
+          accessibilityLabel="KUVKO"
+          resizeMode="contain"
+          style={{ width: 164, height: 48 }}
         />
         <T size={30} bold style={{ lineHeight: 36, marginTop: 24 }}>
           {m.signin.headline}

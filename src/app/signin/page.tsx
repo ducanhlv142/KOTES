@@ -10,7 +10,7 @@ import { LanguagePicker } from "@/components/language-picker";
 import { PasteSignInLink } from "@/components/paste-signin-link";
 import { Moon, moonPhaseOn } from "@/components/moon";
 import { cn } from "@/lib/utils";
-import { BrandMark } from "@/components/brand-mark";
+import { BrandLogo } from "@/components/brand-mark";
 
 export default async function SignInPage({
   searchParams,
@@ -73,7 +73,7 @@ export default async function SignInPage({
 
       <div className="mx-auto flex w-full max-w-sm flex-col gap-5">
         <h1 className="sr-only">KOTES</h1>
-        <BrandMark size={60} label="" className="brand-in" />
+        <BrandLogo height={52} className="brand-in h-[52px] w-auto self-start" />
         <p className="text-lg leading-relaxed text-pretty text-muted">{t.signin.tagline}</p>
         {sent ? (
           <p role="status" className="rounded-lg bg-kim-soft p-3 text-sm">

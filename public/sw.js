@@ -1,8 +1,8 @@
 // KOTES service worker — cache tay, không phụ thuộc thư viện.
 // - Trang (navigate): mạng trước, lưu bản sao; mất mạng thì trả bản đã lưu hoặc /offline.
-// - Tài nguyên tĩnh /_next/static, /icons, font: cache trước (tên file đã có hash).
+// - Tài nguyên tĩnh /_next/static, /brand (logo), font: cache trước (tên file đã có hash).
 // - API đọc (/api/agenda, /api/holidays): mạng trước, mất mạng dùng bản đã lưu.
-const VERSION = "v2";
+const VERSION = "v3";
 const STATIC = `kotes-static-${VERSION}`;
 const PAGES = `kotes-pages-${VERSION}`;
 const DATA = `kotes-data-${VERSION}`;
@@ -10,8 +10,10 @@ const PRECACHE = [
   "/offline",
   "/convert",
   "/manifest.webmanifest",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
+  "/brand/icon-192.png",
+  "/brand/icon-512.png",
+  "/brand/kuvko-symbol-on-dark.svg",
+  "/brand/kuvko-logo-horizontal-on-dark.svg",
 ];
 
 self.addEventListener("install", (event) => {
@@ -83,7 +85,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(networkFirst(request, PAGES, "/offline"));
     return;
   }
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/")) {
+  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/brand/")) {
     event.respondWith(cacheFirst(request));
     return;
   }
@@ -115,8 +117,8 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(data.title || "KOTES", {
       body: data.body || "",
-      icon: "/icons/icon-192.png",
-      badge: "/icons/icon-192.png",
+      icon: "/brand/icon-192.png",
+      badge: "/brand/icon-192.png",
       tag: data.tag,
       renotify: Boolean(data.tag),
       lang: data.lang || "vi",

@@ -7,7 +7,7 @@ import { CalendarDays, LayoutGrid, ListTodo, Plus, Settings, Sun } from "lucide-
 import { cn } from "@/lib/utils";
 import { navGroups, type Item, type NavFlags } from "@/components/nav-items";
 import { useI18n } from "@/i18n/client";
-import { BrandMark } from "@/components/brand-mark";
+import { BrandLogo } from "@/components/brand-mark";
 
 export type { NavFlags };
 
@@ -67,11 +67,8 @@ export function AppNav({
     <>
       {/* Máy tính: thanh bên */}
       <aside className="glass sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-white/5 md:flex">
-        <Link href="/dashboard" className="group flex items-start gap-3 px-4 pt-5 pb-4">
-          <BrandMark
-            size={38}
-            className="shrink-0 transition-transform duration-300 group-hover:-rotate-6"
-          />
+        <Link href="/dashboard" className="group flex flex-col items-start gap-3 px-4 pt-5 pb-4">
+          <BrandLogo height={26} className="h-[26px] w-auto" />
           <span className="min-w-0">
             <span className="block text-sm leading-snug font-semibold text-ink">{today.solar}</span>
             <span className="block text-sm leading-snug text-kim">{today.lunar}</span>

@@ -3,6 +3,10 @@
 /* KOTES — "Đêm trăng KUVKO": nền đêm sâu như logo, tím V làm màu nhấn của thương hiệu,
    đỏ son cho Chủ nhật và ngày lễ, vàng kim cho âm lịch và mùng 1/Rằm, trăng là điểm nhấn chính. */
 :root {
+  /* Màu thương hiệu KUVKO (kuvko-brand v1.0.0) */
+  --kuvko-black: #080b12;
+  --kuvko-violet: #7357ff;
+  --kuvko-white: #f5f7fa;
   --paper: #080b12; /* nền trang */
   --surface: #0f131d; /* thẻ */
   --surface-2: #161b29; /* khối nổi trong thẻ */

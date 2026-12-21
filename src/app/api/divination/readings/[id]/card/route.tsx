@@ -4,7 +4,13 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { handle, HttpError, requireUserId } from "@/lib/http";
 import { allSystems, getReading } from "@/modules/divination/service";
-import { BRAND, MARK_PATHS } from "@/components/brand-mark";
+
+/** Biểu tượng KUVKO chính thức (public/brand) dạng data URI để vẽ trong ảnh chia sẻ. */
+let symbol: Promise<string> | null = null;
+const brandSymbol = () =>
+  (symbol ??= readFile(join(process.cwd(), "public/brand/kuvko-symbol-on-dark.svg")).then(
+    (b) => `data:image/svg+xml;base64,${b.toString("base64")}`,
+  ));
 
 const FONT_DIR = join(process.cwd(), "node_modules/@fontsource/be-vietnam-pro/files");
 let fonts: { name: string; data: Buffer; weight: 400 | 800; style: "normal" }[] | null = null;
@@ -42,6 +48,7 @@ export const GET = handle(
     if (!system || system.mode !== "draw")
       throw new HttpError(400, "Chỉ chia sẻ được kết quả rút bài, gieo quẻ");
     const cards = (row.reading.cards ?? []).slice(0, 4);
+    const logo = await brandSymbol();
     return new ImageResponse(
       <div
         style={{
@@ -56,12 +63,8 @@ export const GET = handle(
           fontFamily: "BVP, BVPvi",
         }}
       >
-        <svg width={72} height={72} viewBox="-88 -148 918 918">
-          <rect x={-88} y={-148} width={918} height={918} rx={202} fill={BRAND.bg} />
-          <path d={MARK_PATHS.left} fill={BRAND.light} />
-          <path d={MARK_PATHS.right} fill={BRAND.light} />
-          <path d={MARK_PATHS.v} fill={BRAND.violet} />
-        </svg>
+        {/* eslint-disable-next-line @next/next/no-img-element -- ảnh trong ImageResponse */}
+        <img src={logo} alt="KUVKO" width={83} height={72} />
         <div style={{ fontSize: 36, marginTop: 12, color: "#e3b85c" }}>{system.name}</div>
         <div style={{ fontSize: 64, fontWeight: 800, marginTop: 40, lineHeight: 1.1 }}>
           {row.reading.title}

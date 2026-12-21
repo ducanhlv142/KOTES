@@ -1,52 +1,56 @@
-// Logo chung của hệ sinh thái (chữ V tím giữa hai chevron trắng), dùng thay chữ "KOTES".
-// Toạ độ dựng lại từ file logo gốc, đối xứng qua trục x = 371.
+// Logo KUVKO chính thức (public/brand, bản v1.0.0). Không vẽ lại: chỉ hiển thị file gốc.
+// Giao diện KOTES luôn tối nên dùng bản "on-dark".
+/* eslint-disable @next/next/no-img-element -- SVG tĩnh, không cần tối ưu ảnh */
 
-export const BRAND = { bg: "#080B12", violet: "#7357FF", light: "#F5F7FA" } as const;
+export const BRAND = { black: "#080B12", violet: "#7357FF", white: "#F5F7FA" } as const;
 
-export const MARK_PATHS = {
-  v: "M198 57H303L371 290L440 57H545L398 565H343Z",
-  left: "M62 57H88L186 157L253 395L88 565H62V437L190 312L62 185Z",
-  right: "M680 57H654L556 157L489 395L654 565H680V437L552 312L680 185Z",
-} as const;
+/** Tỉ lệ rộng/cao của biểu tượng và logo ngang (lấy từ viewBox của file gốc). */
+const SYMBOL_RATIO = 288.46 / 250;
+const LOGO_RATIO = 856.33 / 250;
 
-/** Khung bao của hình (toạ độ gốc 62–680 × 57–565). */
-const VIEW = { x: 62, y: 57, w: 618, h: 508 };
-
+/** Biểu tượng KUVKO. Từ 32 px trở xuống dùng bản "small" (nét dày hơn cho cỡ nhỏ). */
 export function BrandMark({
   size = 36,
-  tile = true,
   className,
-  label = "KOTES",
+  label = "KUVKO",
 }: {
+  /** Chiều cao, px. */
   size?: number;
-  /** Có nền ô vuông tối (dùng trên nền sáng). Không có nền thì dùng trên nền tối. */
-  tile?: boolean;
   className?: string;
-  /** Tên đọc cho trình đọc màn hình; "" để ẩn khi đã có chữ bên cạnh. */
+  /** Chữ thay thế; "" khi đã có chữ bên cạnh. */
   label?: string;
 }) {
-  const pad = tile ? 150 : 0;
-  const side = Math.max(VIEW.w, VIEW.h) + pad * 2;
-  const x = VIEW.x + VIEW.w / 2 - side / 2;
-  const y = VIEW.y + VIEW.h / 2 - side / 2;
+  const file = size <= 32 ? "kuvko-symbol-small-on-dark.svg" : "kuvko-symbol-on-dark.svg";
   return (
-    <svg
-      viewBox={`${x} ${y} ${side} ${side}`}
-      width={size}
+    <img
+      src={`/brand/${file}`}
+      alt={label}
+      width={Math.round(size * SYMBOL_RATIO)}
       height={size}
-      className={[tile ? "rounded-[22%] ring-1 ring-white/10" : "", className]
-        .filter(Boolean)
-        .join(" ")}
-      role={label ? "img" : undefined}
-      aria-label={label || undefined}
-      aria-hidden={label ? undefined : true}
-    >
-      {tile ? (
-        <rect x={x} y={y} width={side} height={side} rx={side * 0.22} fill={BRAND.bg} />
-      ) : null}
-      <path d={MARK_PATHS.left} fill={BRAND.light} />
-      <path d={MARK_PATHS.right} fill={BRAND.light} />
-      <path d={MARK_PATHS.v} fill={BRAND.violet} />
-    </svg>
+      className={className}
+      draggable={false}
+    />
+  );
+}
+
+/** Logo ngang (biểu tượng + chữ KUVKO) cho đầu thanh bên và trang đăng nhập. */
+export function BrandLogo({
+  height = 28,
+  className,
+  label = "KUVKO",
+}: {
+  height?: number;
+  className?: string;
+  label?: string;
+}) {
+  return (
+    <img
+      src="/brand/kuvko-logo-horizontal-on-dark.svg"
+      alt={label}
+      width={Math.round(height * LOGO_RATIO)}
+      height={height}
+      className={className}
+      draggable={false}
+    />
   );
 }

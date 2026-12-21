@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/kuvko-logo-horizontal-on-dark.svg" />
+    <img src="public/brand/kuvko-logo-horizontal-color.svg" alt="KUVKO" height="64" />
+  </picture>
+</p>
+
 # KOTES
 
 **Tiếng Việt** · [English](README.en.md)
@@ -160,6 +167,7 @@ apps/desktop         app Windows/macOS (Tauri 2)
 knowledge-packs/     gói tri thức (sinh từ knowledge/ bằng pipeline)
 knowledge/           dữ liệu gốc, script dựng gói, danh mục nguồn, bộ câu hỏi kiểm định
 divination-packs/    gói huyền học JSON nạp thêm
+public/brand/         logo KUVKO chính thức (kuvko-brand v1.0.0), không sửa tay
 prisma/              schema và migration
 scripts/             kotes.mjs (chạy một chạm), sinh icon, âm thanh, fixture âm lịch
 e2e/                 test E2E

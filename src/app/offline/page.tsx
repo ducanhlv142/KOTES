@@ -8,7 +8,7 @@ export default async function OfflinePage() {
   const { t } = await getI18n();
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 p-6 text-center">
-      <BrandMark size={64} className="mx-auto" />
+      <BrandMark size={64} className="mx-auto h-16 w-auto" />
       <h1 className="text-xl font-bold">{t.offline.title}</h1>
       <p className="text-sm text-muted">{t.offline.text}</p>
       <Link href="/convert" className="btn-primary rounded-lg py-2.5 font-semibold text-white">
