@@ -25,6 +25,8 @@ KOTES runs on the web (installable to the Home Screen), on iOS/Android and on Wi
 
 **Windows:** double-click `kotes.bat`. **macOS/Linux:** `./kotes.sh`.
 
+`kotes.bat` works in two places: inside the code folder it runs that code; copied on its own to the Desktop, it downloads the code to `%USERPROFILE%\KOTES` on first run. Before running it checks for Git and Node.js 22+ (installing them with winget if missing), then shows a menu: run, run with an HTTPS tunnel for iPhone, run without updating, rebuild, reinstall dependencies, development mode, edit `.env`, create a Desktop shortcut, open the folder. Passing options (e.g. `kotes.bat --tunnel`) skips the menu. CI runs this file on Windows whenever it changes.
+
 The first run takes a few minutes; later runs take seconds. Each time, the script:
 
 1. Pulls the latest code from git (skipped if you have uncommitted changes).
@@ -34,7 +36,7 @@ The first run takes a few minutes; later runs take seconds. Each time, the scrip
 5. Builds the app, **only when the source changed**.
 6. Starts the web server and the reminder worker, then opens your browser.
 
-If Node.js isn't installed, `kotes.bat` installs it with winget. Press Ctrl+C to stop.
+Press Ctrl+C to stop.
 
 | Option                                    | Effect                                                                               |
 | ----------------------------------------- | ------------------------------------------------------------------------------------ |

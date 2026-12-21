@@ -1,0 +1,63 @@
+# Thử kotes.bat trên Windows thật: kiểm tra Git/Node, chạy trong thư mục code,
+# và chép riêng ra chỗ khác để thử đường tự tải code về.
+name: Launcher (Windows)
+
+on:
+  push:
+    paths: ["kotes.bat", "scripts/local/**", ".github/workflows/launcher.yml"]
+  workflow_dispatch:
+
+jobs:
+  bat:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Trong thư mục code, có tham số (không hiện menu)
+        shell: cmd
+        env:
+          KOTES_DRY_RUN: "1"
+        run: call kotes.bat --tunnel > out1.txt 2>&1 & type out1.txt & findstr /l /c:"[thu] node" out1.txt
+      - name: Chép ra chỗ khác, tự tải code về KOTES_DIR
+        shell: cmd
+        env:
+          KOTES_DRY_RUN: "1"
+          KOTES_DIR: ${{ runner.temp }}\kotes-clone
+        run: |
+          git config --global url."https://x-access-token:${{ github.token }}@github.com/".insteadOf "https://github.com/"
+          mkdir "%RUNNER_TEMP%\desk"
+          copy kotes.bat "%RUNNER_TEMP%\desk\kotes.bat"
+          call "%RUNNER_TEMP%\desk\kotes.bat" --no-open > out2.txt 2>&1
+          type out2.txt
+          findstr /c:"Da tai code ve" out2.txt || exit /b 1
+          if not exist "%KOTES_DIR%\scripts\local\kotes.mjs" exit /b 1
+      - name: Chạy lần hai, code đã có thì không tải lại
+        shell: cmd
+        env:
+          KOTES_DRY_RUN: "1"
+          KOTES_DIR: ${{ runner.temp }}\kotes-clone
+        run: |
+          call "%RUNNER_TEMP%\desk\kotes.bat" --no-open > out3.txt 2>&1
+          type out3.txt
+          findstr /c:"Da tai code ve" out3.txt && exit /b 1
+          findstr /l /c:"[thu] node" out3.txt
+      - name: "Chạy thật: cài thư viện, tạo .env, CSDL, build, mở web"
+        shell: pwsh
+        run: |
+          $p = Start-Process cmd -ArgumentList '/c','kotes.bat --no-open --no-pull > run.log 2>&1' -PassThru -WindowStyle Hidden
+          $ok = $false
+          for ($i = 0; $i -lt 150; $i++) {
+            Start-Sleep 10
+            try { if ((Invoke-WebRequest http://localhost:3000/signin -UseBasicParsing -TimeoutSec 5).StatusCode -eq 200) { $ok = $true; break } } catch {}
+            if ($p.HasExited) { break }
+          }
+          Get-Content run.log -Tail 60
+          if ($ok) {
+            $icon = Invoke-WebRequest http://localhost:3000/brand/kuvko-symbol-on-dark.svg -UseBasicParsing
+            "logo: $($icon.StatusCode)"
+          }
+          Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force
+          if (-not $ok) { exit 1 }

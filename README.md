@@ -25,6 +25,22 @@ Có bản web (cài được thành app trên Màn hình chính), app iOS/Androi
 
 **Windows:** bấm đúp `kotes.bat`. **macOS/Linux:** `./kotes.sh`.
 
+`kotes.bat` dùng được ở 2 chỗ: để trong thư mục code thì chạy code ở đó; chép riêng ra Desktop thì lần đầu nó tự tải code về `%USERPROFILE%\KOTES`. Trước khi chạy, nó kiểm tra và tự cài Git, Node.js 22 trở lên bằng winget, rồi hiện menu:
+
+| Số  | Việc                                                        |
+| --- | ----------------------------------------------------------- |
+| 1   | Chạy KOTES trên máy này (thường dùng)                       |
+| 2   | Chạy và mở cho iPhone qua mạng (HTTPS)                      |
+| 3   | Chạy, không cập nhật bản mới từ GitHub                      |
+| 4   | Build lại rồi chạy (khi giao diện lỗi lạ)                   |
+| 5   | Cài lại thư viện, build lại rồi chạy (khi báo lỗi thư viện) |
+| 6   | Chế độ phát triển (sửa code thấy ngay)                      |
+| 7   | Sửa cấu hình `.env` (email, AI, Telegram…)                  |
+| 8   | Tạo lối tắt KOTES có icon trên Desktop                      |
+| 9   | Mở thư mục KOTES                                            |
+
+Gọi kèm tham số (vd `kotes.bat --tunnel`) thì chạy thẳng, không hiện menu. CI chạy thử file này trên Windows mỗi khi nó đổi.
+
 Lần đầu mất vài phút, các lần sau vài giây. Mỗi lần chạy, script tự:
 
 1. Kéo bản mới từ git (bỏ qua nếu m đang sửa code dở).
@@ -34,7 +50,7 @@ Lần đầu mất vài phút, các lần sau vài giây. Mỗi lần chạy, sc
 5. Build, **chỉ khi mã nguồn đổi**.
 6. Chạy web và tiến trình gửi lời nhắc, rồi mở trình duyệt.
 
-Máy chưa có Node.js thì `kotes.bat` tự cài bằng winget. Ctrl+C để tắt.
+Ctrl+C để tắt.
 
 | Tùy chọn                                  | Tác dụng                                                                    |
 | ----------------------------------------- | --------------------------------------------------------------------------- |
