@@ -6,12 +6,36 @@ import { db } from "@/lib/db";
 import { env } from "@/lib/env";
 import { cookies, headers } from "next/headers";
 import { isLocale, type Locale } from "@/core/i18n";
+import { createTransport } from "nodemailer";
+import { signinEmail } from "@/modules/notifications/signin-email";
+
+/**
+ * Ngôn ngữ của email đăng nhập: ngôn ngữ đang chọn trên máy, rồi ngôn ngữ đã lưu của tài khoản,
+ * rồi ngôn ngữ trình duyệt, cuối cùng tiếng Việt.
+ */
+async function emailLocale(email: string): Promise<Locale> {
+  const fromCookie = await cookieLocale();
+  if (fromCookie) return fromCookie;
+  const user = await db.user.findUnique({ where: { email }, select: { locale: true } });
+  if (isLocale(user?.locale) && user.locale !== "vi") return user.locale;
+  return (await signupLocale()) ?? (isLocale(user?.locale) ? user.locale : "vi");
+}
+
+/** Ngôn ngữ đang chọn trên máy này (cookie của ô chọn ngôn ngữ). */
+async function cookieLocale(): Promise<Locale | null> {
+  try {
+    const c = (await cookies()).get("kotes-locale")?.value;
+    return isLocale(c) ? c : null;
+  } catch {
+    return null;
+  }
+}
 
 /** Ngôn ngữ lúc đăng ký: ngôn ngữ đang chọn trên máy, không thì theo trình duyệt. */
 async function signupLocale(): Promise<Locale | null> {
   try {
-    const c = (await cookies()).get("kotes-locale")?.value;
-    if (isLocale(c)) return c;
+    const c = await cookieLocale();
+    if (c) return c;
     const accept = (await headers()).get("accept-language") ?? "";
     for (const part of accept.split(",")) {
       const code = part.trim().slice(0, 2).toLowerCase();
@@ -32,13 +56,26 @@ providers.push(
   Nodemailer({
     server: env.EMAIL_SERVER ?? { jsonTransport: true },
     from: env.EMAIL_FROM,
-    ...(env.EMAIL_SERVER
-      ? {}
-      : {
-          async sendVerificationRequest({ identifier, url }) {
-            console.log(`\n[KOTES dev] Magic link cho ${identifier}:\n${url}\n`);
-          },
-        }),
+    async sendVerificationRequest({ identifier, url, provider }) {
+      if (!env.EMAIL_SERVER) {
+        console.log(`\n[KOTES dev] Magic link cho ${identifier}:\n${url}\n`);
+        return;
+      }
+      const { subject, text, html } = signinEmail(
+        await emailLocale(identifier),
+        url,
+        new URL(url).host,
+      );
+      const result = await createTransport(provider.server).sendMail({
+        to: identifier,
+        from: provider.from,
+        subject,
+        text,
+        html,
+      });
+      const failed = result.rejected.concat(result.pending ?? []).filter(Boolean);
+      if (failed.length) throw new Error(`Email (${failed.join(", ")}) could not be sent`);
+    },
   }),
 );
 

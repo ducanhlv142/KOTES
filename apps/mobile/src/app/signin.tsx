@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Image, View } from "react-native";
 import { useAuth } from "@/lib/auth";
+import { LanguagePicker } from "@/ui/language-picker";
+import { useI18n } from "@/lib/i18n";
 import { DEFAULT_SERVER, getServer, saveServer } from "@/lib/api";
 import { Button, Field, Screen, T } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
@@ -16,6 +18,7 @@ function todayLocal() {
 export default function SignIn() {
   const { signIn, error } = useAuth();
   const t = useTheme();
+  const { t: m } = useI18n();
   const [server, setServer] = useState(getServer());
   const [busy, setBusy] = useState(false);
   return (
@@ -30,16 +33,16 @@ export default function SignIn() {
           style={{ width: 64, height: 64, borderRadius: 16, borderWidth: 1, borderColor: t.hairline }}
         />
         <T size={30} bold style={{ lineHeight: 36, marginTop: 24 }}>
-          Ngày giỗ, sinh nhật,{"\n"}lễ Tết theo{" "}
+          {m.signin.headline}
           <T size={30} bold color={t.kim}>
-            âm lịch
+            {m.signin.headlineAccent}
           </T>
         </T>
-        <T muted>KOTES tự tính ngày mỗi năm và nhắc cả nhà trước khi tới.</T>
+        <T muted>{m.signin.tagline}</T>
       </View>
-      <Field label="Địa chỉ máy chủ" value={server} onChangeText={setServer} autoCapitalize="none" autoCorrect={false} keyboardType="url" placeholder={DEFAULT_SERVER} />
+      <Field label={m.signin.server} value={server} onChangeText={setServer} autoCapitalize="none" autoCorrect={false} keyboardType="url" placeholder={DEFAULT_SERVER} />
       <Button
-        title="Đăng nhập"
+        title={m.signin.signIn}
         loading={busy}
         onPress={async () => {
           setBusy(true);
@@ -52,9 +55,10 @@ export default function SignIn() {
         }}
       />
       <T muted size={13}>
-        App mở trang đăng nhập của KOTES trong trình duyệt. Đăng nhập xong bấm &quot;Cho phép&quot; để quay lại app.
+        {m.signin.hint}
       </T>
       {error ? <T color={t.son}>{error}</T> : null}
+      <LanguagePicker />
     </Screen>
   );
 }

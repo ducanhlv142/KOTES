@@ -2,19 +2,13 @@ import { Link } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AccessibilityInfo, Animated, Easing, PanResponder, Pressable, View } from "react-native";
-import { MOON_NAME_VI, moonIllumination, moonName, moonPhase } from "@kotes/core/moon";
+import { moonIllumination, moonName, moonPhase } from "@kotes/core/moon";
 import { getDayInfo, solarToJd } from "@kotes/core/lunar";
 import { proverbOf } from "@kotes/core/proverbs";
 import { addDays, toIso } from "@kotes/core/recurrence";
-import {
-  countdownText,
-  formatLunar,
-  lunarMonthName,
-  solarMonthTitle,
-  WEEKDAY_SHORT,
-  WEEKDAYS,
-} from "@kotes/core/vi";
+import { anniversaryText, holidayName } from "@kotes/core/i18n";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { useApi } from "@/lib/use-api";
 import type { AgendaItem } from "@/lib/types";
 import { Screen, T } from "@/ui/kit";
@@ -88,6 +82,10 @@ function kindColor(i: AgendaItem, t: Theme) {
 export default function Today() {
   const t = useTheme();
   const { me } = useAuth();
+  const { locale, t: m, cal } = useI18n();
+  // Tên ngày lễ và nhãn "giỗ lần thứ N" theo ngôn ngữ đang chọn (máy chủ trả tiếng Việt).
+  const titleOf = (i: AgendaItem) => (i.source === "holiday" ? holidayName(locale, i.ref, i.title) : i.title);
+  const labelOf = (i: AgendaItem) => (locale === "vi" ? i.label : anniversaryText(locale, i.kind, i.anniversary));
   const today = me?.today ?? { year: 2026, month: 1, day: 1 };
   const [offset, setOffset] = useState(0);
   const offsetRef = useRef(0);
@@ -111,7 +109,7 @@ export default function Today() {
     const key = `${i.date.year}-${i.date.month}`;
     const last = groups.at(-1);
     if (last?.key === key) last.items.push(i);
-    else groups.push({ key, title: solarMonthTitle(i.date.year, i.date.month), items: [i] });
+    else groups.push({ key, title: cal.monthTitle(i.date.year, i.date.month), items: [i] });
   }
 
   return (
@@ -134,15 +132,15 @@ export default function Today() {
         >
           <Binding t={t} />
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 14, paddingTop: 8 }}>
-            <Pressable onPress={() => motion.flip(-1)} accessibilityLabel="Ngày trước" hitSlop={12}>
+            <Pressable onPress={() => motion.flip(-1)} accessibilityLabel={m.today.prevDay} hitSlop={12}>
               <T size={24} muted>
                 ‹
               </T>
             </Pressable>
             <T bold size={15}>
-              Tháng {day.month} năm {day.year}
+              {m.today.monthYear(day.month, day.year)}
             </T>
-            <Pressable onPress={() => motion.flip(1)} accessibilityLabel="Ngày sau" hitSlop={12}>
+            <Pressable onPress={() => motion.flip(1)} accessibilityLabel={m.today.nextDay} hitSlop={12}>
               <T size={24} muted>
                 ›
               </T>
@@ -167,13 +165,13 @@ export default function Today() {
               {day.day}
             </T>
             <T size={24} bold color={red ? t.son : t.ink}>
-              {WEEKDAYS[info.weekday]}
+              {cal.weekdays[info.weekday]}
             </T>
             <T size={14} muted style={{ marginTop: 4 }}>
               <T size={14} color={t.moon}>
-                {MOON_NAME_VI[moonName(phase)]}
+                {m.moon[moonName(phase)]}
               </T>
-              {` · sáng ${Math.round(moonIllumination(phase) * 100)}%`}
+              {` · ${m.today.lit(Math.round(moonIllumination(phase) * 100))}`}
             </T>
             {offset !== 0 ? (
               <Pressable
@@ -190,14 +188,14 @@ export default function Today() {
                 }}
               >
                 <T size={13} color={t.accentInk}>
-                  Về hôm nay
+                  {m.today.backToday}
                 </T>
               </Pressable>
             ) : null}
             {dayItems.map((i) => (
               <T key={`${i.source}-${i.ref}`} bold color={red ? t.son : t.ink} style={{ marginTop: 8 }}>
-                {i.title}
-                {i.label ? <T muted>, {i.label}</T> : null}
+                {titleOf(i)}
+                {labelOf(i) ? <T muted>, {labelOf(i)}</T> : null}
               </T>
             ))}
           </View>
@@ -216,15 +214,15 @@ export default function Today() {
                 {info.lunar.day}
               </T>
               <T size={13} bold color={t.kim}>
-                {lunarMonthName(info.lunar.month, info.lunar.isLeap).replace(/^t/, "T")}
+                {cal.lunarMonth(info.lunar.month, info.lunar.isLeap).replace(/^t/, "T").replace(/^m/, "M").replace(/^l/, "L")}
               </T>
             </View>
             <View style={{ flex: 1, gap: 3 }}>
               {[
-                ["Năm", `${info.yearCanChi.name} (${info.zodiac})`],
-                ["Tháng", info.monthCanChi.name],
-                ["Ngày", info.dayCanChi.name],
-                ["Tiết", info.solarTerm],
+                [m.common.year, `${cal.canChi(info.yearCanChi)} (${cal.zodiac(info.yearCanChi.chi)})`],
+                [m.common.month, cal.canChi(info.monthCanChi)],
+                [m.common.day, cal.canChi(info.dayCanChi)],
+                [m.today.term, cal.solarTerm(info.solarTerm)],
               ].map(([k, v]) => (
                 <T key={k} size={15}>
                   <T size={15} muted>
@@ -245,15 +243,15 @@ export default function Today() {
 
       <Link href={{ pathname: "/events/new", params: { date: toIso(day) } }} asChild>
         <Pressable style={{ borderWidth: 1, borderStyle: "dashed", borderColor: t.line, borderRadius: 12, padding: 13, alignItems: "center" }}>
-          <T muted>+ Thêm sự kiện vào ngày {day.day}/{day.month}</T>
+          <T muted>{m.today.addOn(day.day, day.month)}</T>
         </Pressable>
       </Link>
 
       <T size={24} bold style={{ marginTop: 8 }}>
-        Sắp tới
+        {m.today.upcoming}
       </T>
       {error ? <T color={t.son}>{error}</T> : null}
-      {soon.length === 0 && !error ? <T muted>Chưa có gì trong 60 ngày tới.</T> : null}
+      {soon.length === 0 && !error ? <T muted>{m.today.empty}</T> : null}
       {groups.map((g) => (
         <View key={g.key} style={{ gap: 6 }}>
           <T size={13} bold muted>
@@ -288,7 +286,7 @@ export default function Today() {
                     }}
                   >
                     <T size={11} color={days === 0 ? "#fff" : isRed ? t.son : t.muted}>
-                      {WEEKDAY_SHORT[(wd + 6) % 7]}
+                      {cal.weekdayShort[(wd + 6) % 7]}
                     </T>
                     <T size={19} bold color={days === 0 ? "#fff" : isRed ? t.son : t.ink}>
                       {i.date.day}
@@ -298,16 +296,16 @@ export default function Today() {
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
                       <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: kindColor(i, t) }} />
                       <T bold numberOfLines={1} style={{ flex: 1 }}>
-                        {i.title}
+                        {titleOf(i)}
                       </T>
                     </View>
                     <T size={13} color={t.kim} numberOfLines={1}>
-                      {formatLunar(i.lunar)} âm
-                      {i.label ? <T size={13} muted>, {i.label.toLowerCase()}</T> : null}
+                      {cal.lunarCompact(i.lunar)}
+                      {labelOf(i) ? <T size={13} muted>, {locale === "en" ? labelOf(i) : labelOf(i)!.toLowerCase()}</T> : null}
                     </T>
                   </View>
                   <T size={13} bold={days <= 2} color={days <= 2 ? t.accentInk : t.muted}>
-                    {countdownText(days)}
+                    {cal.countdown(days)}
                   </T>
                 </View>
               );

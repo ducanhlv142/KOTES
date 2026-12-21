@@ -2,7 +2,8 @@
 
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, View } from "react-native";
-import { SOUND_IDS, SOUND_NAME_VI, type SoundId } from "@kotes/core/sounds";
+import { SOUND_IDS, type SoundId } from "@kotes/core/sounds";
+import { useI18n } from "@/lib/i18n";
 import { previewSound } from "@/lib/notifications";
 import { T } from "./kit";
 import { useTheme } from "./theme";
@@ -20,6 +21,7 @@ export function SoundPicker({
   onError?: (msg: string) => void;
 }) {
   const t = useTheme();
+  const { t: m } = useI18n();
   const rows: (SoundId | null)[] = inherit ? [null, ...SOUND_IDS] : [...SOUND_IDS];
   return (
     <View style={{ borderRadius: 12, borderWidth: 1, borderColor: t.hairline, overflow: "hidden" }}>
@@ -44,13 +46,13 @@ export function SoundPicker({
             >
               <Ionicons name={on ? "radio-button-on" : "radio-button-off"} size={18} color={on ? t.accentInk : t.muted} />
               <T bold={on} color={on ? t.accentInk : t.ink}>
-                {id ? SOUND_NAME_VI[id] : "Theo cài đặt chung"}
+                {id ? m.sounds.names[id] : m.sounds.inherit}
               </T>
             </Pressable>
             {id && id !== "default" ? (
               <Pressable
                 onPress={() => previewSound(id).catch((e: Error) => onError?.(e.message))}
-                accessibilityLabel={`Nghe thử ${SOUND_NAME_VI[id]}`}
+                accessibilityLabel={m.sounds.play(m.sounds.names[id])}
                 hitSlop={8}
                 style={{ paddingHorizontal: 14, paddingVertical: 11 }}
               >

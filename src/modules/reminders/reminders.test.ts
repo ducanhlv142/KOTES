@@ -138,6 +138,30 @@ describe("nội dung thông báo", () => {
     expect(m.actions?.snooze).toBe("Remind me in 1 hour");
     expect(m.lang).toBe("en");
   });
+  it("lời nhắc tiếng Trung, Nhật, Hàn", () => {
+    const base = {
+      eventId: "e1",
+      title: "X",
+      kind: "memorial",
+      date: { year: 2026, month: 4, day: 26 },
+      lunar: { year: 2026, month: 3, day: 10, isLeap: false },
+      anniversary: 21,
+      daysUntil: 1,
+    };
+    const zh = reminderMessage({ ...base, locale: "zh", tasks: ["买花", "订餐"] });
+    expect(zh.title).toBe("X，明天");
+    expect(zh.body).toBe(
+      "星期日，2026/04/26（农历三月初十）。第21周年忌。\n你的分工：买花；订餐。",
+    );
+    const ja = reminderMessage({ ...base, locale: "ja" });
+    expect(ja.title).toBe("X（明日）");
+    expect(ja.body).toMatch(/^日曜日、.+（旧暦3月10日）。.+。$/);
+    expect(ja.actions?.done).toBe("準備完了");
+    const ko = reminderMessage({ ...base, locale: "ko" });
+    expect(ko.title).toBe("X, 내일");
+    expect(ko.body.startsWith("일요일, ")).toBe(true);
+    expect(ko.lang).toBe("ko");
+  });
   it("bản tin rỗng thì không gửi", () => {
     expect(digestMessage("weekly", [], "2026-12-07")).toBeNull();
   });

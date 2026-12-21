@@ -4,7 +4,7 @@
 
 Lịch âm dương và trợ lý nhắc ngày cho gia đình Việt: **giỗ, sinh nhật, ngày cưới, lễ Tết, mùng 1 và Rằm**. KOTES tự tính ngày âm ra ngày dương mỗi năm và nhắc cả nhà trước khi tới, kèm huyền học, kho tri thức offline và trợ lý AI.
 
-Có bản web (cài được thành app trên Màn hình chính), app iOS/Android và app Windows/macOS. Giao diện tiếng Việt, Anh, Trung, Nhật, Hàn; lời nhắc gửi bằng tiếng Việt hoặc tiếng Anh theo ngôn ngữ người dùng.
+Có bản web (cài được thành app trên Màn hình chính), app iOS/Android và app Windows/macOS. Web, app điện thoại và app máy tính đều có tiếng Việt, Anh, Trung, Nhật, Hàn; lời nhắc, bản tin và email đăng nhập gửi theo ngôn ngữ của từng người.
 
 ## Mục lục
 
@@ -171,7 +171,12 @@ e2e/                 test E2E
 2. Chép `src/i18n/messages/en.ts` ra file mới, dịch, rồi khai báo trong `src/i18n/messages/index.ts`.
 3. `pnpm test` báo lỗi nếu thiếu khóa hoặc thiếu `{chỗ điền}`.
 
-Nội dung thông báo (`src/modules/notifications/message.ts`) hiện có tiếng Việt và tiếng Anh; ngôn ngữ khác nhận tiếng Việt.
+Rồi thêm chữ cho các phần còn lại:
+
+- Lời nhắc và bản tin: `NOTIFY_TEXT` trong `src/modules/notifications/message.ts`, tên mùng 1/Rằm trong `src/modules/reminders/lunar.ts`.
+- Email đăng nhập: `src/modules/notifications/signin-email.ts`.
+- App điện thoại: `apps/mobile/src/lib/i18n.tsx` (TypeScript báo lỗi nếu thiếu khóa).
+- App máy tính: `apps/desktop/src/launcher.js`, `desktop-notify.js` và menu khay trong `src-tauri/src/lib.rs`.
 
 ### Biến môi trường
 
@@ -241,6 +246,6 @@ Bản Docker trong [DEPLOY.md](DEPLOY.md) dùng sẵn PostgreSQL.
 
 ## Lộ trình
 
-Đã xong: lịch âm, sự kiện và lặp, giao diện và PWA, nhắc nhở và worker, AI, gia đình và gia phả, nhập/xuất, Telegram, ICS, E2E, Docker, huyền học, app iOS/Android và Windows/macOS, 5 ngôn ngữ (thêm tiếng Anh), kho tri thức offline, giao diện Đêm trăng, lời nhắc tùy ý, nhắc mùng 1/Rằm, âm thanh thông báo.
+Đã xong: lịch âm, sự kiện và lặp, giao diện và PWA, nhắc nhở và worker, AI, gia đình và gia phả, nhập/xuất, Telegram, ICS, E2E, Docker, huyền học, app iOS/Android và Windows/macOS, 5 ngôn ngữ trên web, app và lời nhắc, kho tri thức offline, giao diện Đêm trăng, lời nhắc tùy ý, nhắc mùng 1/Rằm, âm thanh thông báo.
 
-Tiếp theo: tích hợp vào Kuniveser, app điện thoại và máy tính đa ngôn ngữ, chuyên gia rà soát nội dung phong tục và huyền học.
+Tiếp theo: tích hợp vào Kuniveser, chuyên gia rà soát nội dung phong tục và huyền học.

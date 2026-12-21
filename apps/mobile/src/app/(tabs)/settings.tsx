@@ -5,6 +5,8 @@ import { api, getServer } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { registerForPush } from "@/lib/notifications";
 import { useApi } from "@/lib/use-api";
+import { useI18n } from "@/lib/i18n";
+import { LanguagePicker } from "@/ui/language-picker";
 import { Button, Card, Screen, T } from "@/ui/kit";
 import { SoundPicker } from "@/ui/sound-picker";
 import { useTheme } from "@/ui/theme";
@@ -67,6 +69,8 @@ function Toggles<V extends string | number>({
 export default function Settings() {
   const t = useTheme();
   const { me, signOut } = useAuth();
+  const { t: m } = useI18n();
+  const s = m.settings;
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const { data } = useApi<NotifyPrefs>("/api/me/notify");
@@ -77,7 +81,7 @@ export default function Settings() {
     if (data) setPrefs(data);
   }, [data]);
 
-  const save = async (patch: Partial<NotifyPrefs>, ok = "Đã lưu.") => {
+  const save = async (patch: Partial<NotifyPrefs>, ok = m.common.saved) => {
     setSaving(true);
     try {
       setPrefs(await api<NotifyPrefs>("/api/me/notify", { method: "PUT", json: patch }));
@@ -97,37 +101,44 @@ export default function Settings() {
   return (
     <Screen>
       <T size={24} bold>
-        Cài đặt
+        {s.title}
       </T>
       <Card>
-        <T bold>Tài khoản</T>
-        <T>{me?.user.email}</T>
+        <T bold>{s.language}</T>
+        <LanguagePicker />
         <T muted size={13}>
-          Máy chủ: {getServer()}
+          {s.languageHint}
         </T>
       </Card>
       <Card>
-        <T bold>Thông báo</T>
+        <T bold>{s.account}</T>
+        <T>{me?.user.email}</T>
         <T muted size={13}>
-          Nhận lời nhắc giỗ, sinh nhật ngay trên điện thoại, có nút &quot;Nhắc lại sau 1 giờ&quot; và &quot;Đã chuẩn bị xong&quot;.
+          {s.server(getServer())}
+        </T>
+      </Card>
+      <Card>
+        <T bold>{s.notifications}</T>
+        <T muted size={13}>
+          {s.notifyHint}
         </T>
         <Button
-          title="Bật thông báo"
+          title={s.enable}
           loading={busy}
           onPress={async () => {
             setBusy(true);
             const r = await registerForPush().catch((e: Error) => ({ ok: false as const, reason: e.message }));
-            setMsg(r.ok ? "Đã bật thông báo cho máy này." : r.reason);
+            setMsg(r.ok ? s.enabled : r.reason);
             setBusy(false);
           }}
         />
         <Button
-          title="Gửi thông báo thử từ máy chủ"
+          title={s.sendTest}
           variant="ghost"
           onPress={async () => {
             try {
               await api("/api/push/test", { method: "POST", json: { sound: prefs?.sound } });
-              setMsg("Đã gửi, chờ vài giây.");
+              setMsg(s.sent);
             } catch (e) {
               setMsg((e as Error).message);
             }
@@ -138,20 +149,20 @@ export default function Settings() {
       {prefs && lunar ? (
         <>
           <Card>
-            <T bold>Âm thanh mặc định</T>
+            <T bold>{s.soundTitle}</T>
             <T muted size={13}>
-              Dùng cho mọi lời nhắc, trừ sự kiện đã chọn âm thanh riêng. Bấm ▷ để nghe thử.
+              {s.soundHint}
             </T>
             <SoundPicker
               value={prefs.sound}
-              onChange={(s) => s && save({ sound: s }, "Đã đổi âm thanh.")}
+              onChange={(snd) => snd && save({ sound: snd }, s.soundChanged)}
               onError={setMsg}
             />
           </Card>
 
           <Card>
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-              <T bold>Nhắc mùng 1 và Rằm</T>
+              <T bold>{s.lunarTitle}</T>
               <Switch
                 value={lunar.enabled}
                 onValueChange={(v) => setLunar({ enabled: v })}
@@ -159,24 +170,24 @@ export default function Settings() {
               />
             </View>
             <T muted size={13}>
-              Không cần tạo sự kiện. Hợp với ai thắp hương, ăn chay hay đi chùa vào mùng 1, ngày Rằm.
+              {s.lunarHint}
             </T>
             {lunar.enabled ? (
               <View style={{ gap: 12, marginTop: 4 }}>
                 <Toggles
                   value={lunar.days}
                   options={[
-                    { value: 1 as const, label: "Mùng 1" },
-                    { value: 15 as const, label: "Rằm (ngày 15)" },
+                    { value: 1 as const, label: s.mung1 },
+                    { value: 15 as const, label: s.ram },
                   ]}
                   onChange={(days) => setLunar({ days })}
                 />
                 <T size={13} bold muted>
-                  Nhắc vào
+                  {s.remindOn}
                 </T>
                 <Toggles
                   value={lunar.daysBefore}
-                  options={offsets.map((d) => ({ value: d, label: d === 0 ? "Đúng ngày" : `Trước ${d} ngày` }))}
+                  options={offsets.map((d) => ({ value: d, label: d === 0 ? m.reminders.onDay : s.before(d) }))}
                   onChange={(daysBefore) => setLunar({ daysBefore })}
                 />
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
@@ -184,13 +195,13 @@ export default function Settings() {
                     value={custom}
                     onChangeText={setCustom}
                     keyboardType="number-pad"
-                    placeholder="Số ngày khác (0–30)"
+                    placeholder={s.customPlaceholder}
                     placeholderTextColor={t.muted}
                     keyboardAppearance="dark"
                     style={{ flex: 1, borderWidth: 1, borderColor: t.line, borderRadius: 10, padding: 10, color: t.ink }}
                   />
                   <Button
-                    title="Thêm"
+                    title={m.common.add}
                     variant="ghost"
                     onPress={() => {
                       const v = Math.trunc(Number(custom));
@@ -202,7 +213,7 @@ export default function Settings() {
                   />
                 </View>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                  <T muted>Lúc</T>
+                  <T muted>{s.at}</T>
                   <TextInput
                     value={lunar.timeOfDay}
                     onChangeText={(v) => setLunar({ timeOfDay: v })}
@@ -217,23 +228,23 @@ export default function Settings() {
                 <Toggles
                   value={lunar.channels}
                   options={[
-                    { value: "push" as Channel, label: "Thông báo" },
-                    { value: "email" as Channel, label: "Email" },
+                    { value: "push" as Channel, label: s.push },
+                    { value: "email" as Channel, label: s.email },
                   ]}
                   onChange={(channels) => setLunar({ channels })}
                 />
                 <T size={13} bold muted>
-                  Âm thanh
+                  {m.common.sound}
                 </T>
                 <SoundPicker value={lunar.sound} onChange={(s) => setLunar({ sound: s })} inherit onError={setMsg} />
               </View>
             ) : null}
-            <Button title="Lưu nhắc mùng 1, Rằm" loading={saving} onPress={() => save({ lunar })} />
+            <Button title={s.saveLunar} loading={saving} onPress={() => save({ lunar })} />
           </Card>
         </>
       ) : null}
       {msg ? <T color={t.muted}>{msg}</T> : null}
-      <Button title="Đăng xuất" variant="ghost" onPress={signOut} />
+      <Button title={s.signOut} variant="ghost" onPress={signOut} />
     </Screen>
   );
 }

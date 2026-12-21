@@ -197,8 +197,16 @@ test("giao diện tiếng Anh: chọn English thì menu, lịch và form đổi 
   await page.goto("/calendar?m=2026-04&d=2026-04-26");
   await expect(page.getByRole("heading", { name: "April 2026" })).toBeVisible();
   await expect(page.locator("main aside")).toContainText("Hung Kings' Commemoration Day");
+  // App máy tính xin lịch theo ngôn ngữ trang: tên ngày lễ trả về bằng ngôn ngữ đó.
+  const agenda = await page.request.get("/api/agenda?from=2026-04-26&days=1&lang=ja");
+  const items = (await agenda.json()).items as { source: string; title: string }[];
+  expect(items.find((i) => i.source === "holiday")?.title).toMatch(/[\u3040-\u30ff\u4e00-\u9fff]/);
   await page.goto("/events/new");
   await expect(page.getByLabel("Event name")).toBeVisible();
   await expect(page.getByRole("button", { name: "Create event" })).toBeVisible();
+  // App điện thoại báo ngôn ngữ cho máy chủ để lời nhắc gửi đúng tiếng.
+  expect((await page.request.patch("/api/me", { data: { locale: "ko" } })).ok()).toBe(true);
+  expect((await page.request.patch("/api/me", { data: { locale: "xx" } })).status()).toBe(400);
+  expect((await page.request.patch("/api/me", { data: { locale: "vi" } })).ok()).toBe(true);
   await context.clearCookies({ name: "kotes-locale" });
 });

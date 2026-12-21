@@ -15,6 +15,18 @@ fn launcher_url() -> &'static str {
     }
 }
 
+/// Chữ trên menu khay theo ngôn ngữ của máy: (Mở KOTES, Đổi máy chủ…, Thoát).
+fn tray_labels() -> (&'static str, &'static str, &'static str) {
+    let lang = sys_locale::get_locale().unwrap_or_default().to_lowercase();
+    match lang.get(..2).unwrap_or("") {
+        "vi" => ("Mở KOTES", "Đổi máy chủ…", "Thoát"),
+        "zh" => ("打开 KOTES", "更换服务器…", "退出"),
+        "ja" => ("KOTES を開く", "サーバーを変更…", "終了"),
+        "ko" => ("KOTES 열기", "서버 변경…", "종료"),
+        _ => ("Open KOTES", "Change server…", "Quit"),
+    }
+}
+
 fn show_main(app: &AppHandle) {
     if let Some(w) = app.get_webview_window("main") {
         let _ = w.unminimize();
@@ -37,9 +49,10 @@ pub fn run() {
                 .initialization_script(NOTIFY_SCRIPT)
                 .build()?;
 
-            let open = MenuItem::with_id(app, "open", "Mở KOTES", true, None::<&str>)?;
-            let server = MenuItem::with_id(app, "server", "Đổi máy chủ…", true, None::<&str>)?;
-            let quit = MenuItem::with_id(app, "quit", "Thoát", true, None::<&str>)?;
+            let (open_label, server_label, quit_label) = tray_labels();
+            let open = MenuItem::with_id(app, "open", open_label, true, None::<&str>)?;
+            let server = MenuItem::with_id(app, "server", server_label, true, None::<&str>)?;
+            let quit = MenuItem::with_id(app, "quit", quit_label, true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&open, &server, &quit])?;
             TrayIconBuilder::new()
                 .icon(app.default_window_icon().expect("thiếu icon").clone())

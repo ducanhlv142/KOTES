@@ -2,7 +2,9 @@ import { Link } from "expo-router";
 import { useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
 import { monthGrid, shiftMonth } from "@kotes/core/calendar";
-import { formatLunar, lunarShort, WEEKDAY_SHORT, WEEKDAYS } from "@kotes/core/vi";
+import { lunarShort } from "@kotes/core/vi";
+import { holidayName } from "@kotes/core/i18n";
+import { useI18n } from "@/lib/i18n";
 import { getDayInfo } from "@kotes/core/lunar";
 import { useAuth } from "@/lib/auth";
 import { useApi } from "@/lib/use-api";
@@ -15,6 +17,7 @@ import { Moon } from "@/ui/moon";
 export default function CalendarScreen() {
   const t = useTheme();
   const { me } = useAuth();
+  const { locale, t: m, cal } = useI18n();
   const today = me?.today ?? { year: 2026, month: 1, day: 1 };
   const [ym, setYm] = useState({ year: today.year, month: today.month });
   const [selected, setSelected] = useState(`${today.year}-${String(today.month).padStart(2, "0")}-${String(today.day).padStart(2, "0")}`);
@@ -33,22 +36,22 @@ export default function CalendarScreen() {
   return (
     <Screen>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-        <Pressable onPress={() => setYm(shiftMonth(ym.year, ym.month, -1))} hitSlop={12} accessibilityLabel="Tháng trước">
+        <Pressable onPress={() => setYm(shiftMonth(ym.year, ym.month, -1))} hitSlop={12} accessibilityLabel={m.calendar.prevMonth}>
           <T size={24} muted>
             ‹
           </T>
         </Pressable>
         <T size={20} bold>
-          Tháng {ym.month}, {ym.year}
+          {cal.monthTitle(ym.year, ym.month)}
         </T>
-        <Pressable onPress={() => setYm(shiftMonth(ym.year, ym.month, 1))} hitSlop={12} accessibilityLabel="Tháng sau">
+        <Pressable onPress={() => setYm(shiftMonth(ym.year, ym.month, 1))} hitSlop={12} accessibilityLabel={m.calendar.nextMonth}>
           <T size={24} muted>
             ›
           </T>
         </Pressable>
       </View>
       <View style={{ flexDirection: "row" }}>
-        {WEEKDAY_SHORT.map((w, i) => (
+        {cal.weekdayShort.map((w, i) => (
           <T key={w} size={12} muted color={i === 6 ? t.son : undefined} style={{ flex: 1, textAlign: "center" }}>
             {w}
           </T>
@@ -65,7 +68,7 @@ export default function CalendarScreen() {
               <Pressable
                 key={c.iso}
                 onPress={() => setSelected(c.iso)}
-                accessibilityLabel={`${c.solar.day}/${c.solar.month}, âm ${c.lunar.day}/${c.lunar.month}`}
+                accessibilityLabel={m.calendar.cellLabel(cal.solar(c.solar, false), cal.lunar(c.lunar))}
                 style={{
                   flex: 1,
                   height: 58,
@@ -99,12 +102,12 @@ export default function CalendarScreen() {
       ))}
       {cell && sel ? (
         <Card>
-          <T muted>{WEEKDAYS[sel.weekday]}</T>
+          <T muted>{cal.weekdays[sel.weekday]}</T>
           <T size={24} bold>
-            {cell.solar.day}/{cell.solar.month}/{cell.solar.year}
+            {cal.solar(cell.solar)}
           </T>
           <T color={t.kim}>
-            {formatLunar(sel.lunar)}, năm {sel.yearCanChi.name}
+            {m.calendar.lunarYear(cal.lunar(sel.lunar), cal.canChi(sel.yearCanChi))}
           </T>
           {(byIso.get(cell.iso) ?? []).map((i) =>
             i.source === "event" ? (
@@ -113,7 +116,7 @@ export default function CalendarScreen() {
               </Link>
             ) : (
               <T key={i.ref} bold color={i.category === "public" ? t.son : undefined}>
-                {i.title}
+                {holidayName(locale, i.ref, i.title)}
               </T>
             ),
           )}

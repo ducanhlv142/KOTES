@@ -120,6 +120,15 @@ describe("nhắc mùng 1 và Rằm", () => {
     );
     expect(en.title).toBe("Full moon of lunar month 11, tomorrow");
     expect(en.body).toContain("day 15 of lunar month 11");
+    expect(lunarDayTitle({ year: 2026, month: 11, day: 15, isLeap: false }, "zh")).toBe(
+      "农历冬月十五",
+    );
+    expect(lunarDayTitle({ year: 2026, month: 8, day: 15, isLeap: false }, "ko")).toBe(
+      "추석 (음력 8월 15일)",
+    );
+    expect(
+      lunarReminderMessage(ram, { year: 2026, month: 11, day: 15, isLeap: false }, 0, "ja").title,
+    ).toBe("旧暦11月15日（満月）（今日）");
     expect(lunarDayTitle({ year: 2026, month: 8, day: 15, isLeap: false }, "en")).toBe(
       "Mid-Autumn Festival",
     );

@@ -4,7 +4,7 @@
 
 A lunar–solar calendar and reminder assistant for Vietnamese families: **death anniversaries (giỗ), birthdays, wedding days, Tết and other festivals, and the 1st and 15th of every lunar month**. KOTES converts lunar dates to solar dates every year and reminds the whole family ahead of time. It also includes divination tools, an offline knowledge base and an AI assistant.
 
-KOTES runs on the web (installable to the Home Screen), on iOS/Android and on Windows/macOS. The interface is available in Vietnamese, English, Chinese, Japanese and Korean. Reminders are sent in Vietnamese or English depending on the user's language.
+KOTES runs on the web (installable to the Home Screen), on iOS/Android and on Windows/macOS. The web, phone and desktop apps are available in Vietnamese, English, Chinese, Japanese and Korean; reminders, digests and sign-in emails follow each person's language.
 
 ## Contents
 
@@ -171,7 +171,12 @@ e2e/                 E2E tests
 2. Copy `src/i18n/messages/en.ts` to a new file, translate it and register it in `src/i18n/messages/index.ts`.
 3. `pnpm test` fails if any key or `{placeholder}` is missing.
 
-Notification text (`src/modules/notifications/message.ts`) currently has Vietnamese and English; other languages receive Vietnamese.
+Then add text for the remaining parts:
+
+- Reminders and digests: `NOTIFY_TEXT` in `src/modules/notifications/message.ts`, 1st/15th titles in `src/modules/reminders/lunar.ts`.
+- Sign-in email: `src/modules/notifications/signin-email.ts`.
+- Phone app: `apps/mobile/src/lib/i18n.tsx` (TypeScript fails if a key is missing).
+- Desktop app: `apps/desktop/src/launcher.js`, `desktop-notify.js` and the tray menu in `src-tauri/src/lib.rs`.
 
 ### Environment variables
 
@@ -210,7 +215,7 @@ Permissions: personal events are visible only to their owner; group events follo
 
 ### Phone and desktop apps
 
-The repo is a pnpm workspace: the web app at the root, shared `packages/core`, and `apps/mobile` and `apps/desktop` with their own READMEs. The phone and desktop apps are Vietnamese-only for now.
+The repo is a pnpm workspace: the web app at the root, shared `packages/core`, and `apps/mobile` and `apps/desktop` with their own READMEs. The phone app follows the device language (changeable in Settings); the desktop app wraps the web app, and its tray menu follows the system language.
 
 - Apps sign in through the server's `/connect` page; the server issues a `kt_…` token (only its hash is stored), revocable in Settings → Connected apps.
 - App notifications go through Expo push. iOS plays the sound named in the push; Android uses one channel per sound.
@@ -243,6 +248,6 @@ These documents are in Vietnamese.
 
 ## Roadmap
 
-Done: lunar calendar, events and recurrence, interface and PWA, reminders and worker, AI, family and family tree, import/export, Telegram, ICS, E2E, Docker, divination, iOS/Android and Windows/macOS apps, 5 interface languages, offline knowledge base, moonlit-night theme, custom reminders, 1st/15th lunar reminders, notification sounds.
+Done: lunar calendar, events and recurrence, interface and PWA, reminders and worker, AI, family and family tree, import/export, Telegram, ICS, E2E, Docker, divination, iOS/Android and Windows/macOS apps, 5 languages across web, apps and reminders, offline knowledge base, moonlit-night theme, custom reminders, 1st/15th lunar reminders, notification sounds.
 
-Next: integration into Kuniveser, multilingual phone and desktop apps, expert review of the customs and divination content, English versions of the divination texts and knowledge base.
+Next: integration into Kuniveser, expert review of the customs and divination content, English versions of the divination texts and knowledge base.

@@ -1,16 +1,23 @@
 import { DarkTheme, Redirect, Stack, ThemeProvider, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { ActivityIndicator, View } from "react-native";
+import { api, getToken } from "@/lib/api";
 import { AuthProvider, useAuth } from "@/lib/auth";
-import { listenForResponses } from "@/lib/notifications";
+import { I18nProvider, useI18n, type Locale } from "@/lib/i18n";
+import { listenForResponses, renameAndroidChannels } from "@/lib/notifications";
 import { useTheme } from "@/ui/theme";
 
 function Gate() {
   const { ready, me } = useAuth();
   const t = useTheme();
   const path = usePathname();
+  const { locale, t: m } = useI18n();
   useEffect(() => (me ? listenForResponses() : undefined), [me]);
+  // Ngôn ngữ của app là chuẩn: máy chủ lưu khác thì cập nhật để lời nhắc gửi đúng ngôn ngữ.
+  useEffect(() => {
+    if (me && me.user.locale !== locale) api("/api/me", { method: "PATCH", json: { locale } }).catch(() => {});
+  }, [me, locale]);
   if (!ready) {
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: t.paper }}>
@@ -23,8 +30,8 @@ function Gate() {
     <Stack screenOptions={{ headerTintColor: t.accentInk, headerStyle: { backgroundColor: t.paper }, headerTitleStyle: { color: t.ink }, contentStyle: { backgroundColor: t.paper } }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="signin" options={{ headerShown: false }} />
-      <Stack.Screen name="events/[id]" options={{ title: "Sự kiện" }} />
-      <Stack.Screen name="events/new" options={{ title: "Thêm sự kiện", presentation: "modal" }} />
+      <Stack.Screen name="events/[id]" options={{ title: m.screens.event }} />
+      <Stack.Screen name="events/new" options={{ title: m.screens.newEvent, presentation: "modal" }} />
     </Stack>
   );
 }
@@ -35,12 +42,18 @@ export default function RootLayout() {
     ...DarkTheme,
     colors: { ...DarkTheme.colors, background: "#080b12", card: "#0f131d", primary: "#7357ff", border: "#232939" },
   };
+  const onLocale = useCallback((l: Locale) => {
+    renameAndroidChannels();
+    if (getToken()) api("/api/me", { method: "PATCH", json: { locale: l } }).catch(() => {});
+  }, []);
   return (
     <ThemeProvider value={theme}>
       <StatusBar style="light" />
-      <AuthProvider>
-        <Gate />
-      </AuthProvider>
+      <I18nProvider onChange={onLocale}>
+        <AuthProvider>
+          <Gate />
+        </AuthProvider>
+      </I18nProvider>
     </ThemeProvider>
   );
 }

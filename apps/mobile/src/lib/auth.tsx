@@ -5,9 +5,10 @@ import * as Device from "expo-device";
 import * as WebBrowser from "expo-web-browser";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { ApiError, api, getServer, loadSession, saveToken } from "./api";
+import { currentMessages } from "./i18n";
 
 export interface Me {
-  user: { id: string; email: string; name: string | null; timezone: string; ai: boolean };
+  user: { id: string; email: string; name: string | null; timezone: string; ai: boolean; locale?: string };
   today: { year: number; month: number; day: number };
 }
 
@@ -50,13 +51,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signIn = useCallback(async () => {
     setError(null);
     const state = Crypto.randomUUID();
-    const name = Device.deviceName ?? Device.modelName ?? "Điện thoại";
+    const name = Device.deviceName ?? Device.modelName ?? currentMessages().system.phone;
     const url = `${getServer()}/connect?${new URLSearchParams({ redirect: REDIRECT, state, name })}`;
     const res = await WebBrowser.openAuthSessionAsync(url, REDIRECT);
     if (res.type !== "success") return;
     const back = new URL(res.url);
     if (back.searchParams.get("state") !== state) {
-      setError("Phiên đăng nhập không khớp, hãy thử lại.");
+      setError(currentMessages().system.stateMismatch);
       return;
     }
     const token = back.searchParams.get("token");

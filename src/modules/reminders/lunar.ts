@@ -9,10 +9,12 @@ import { CHANNELS, type Channel } from "@/modules/events/schema";
 import {
   dateLine,
   NOTIFY_TEXT,
+  sentences,
   type NotificationMessage,
   type NotifyLocale,
 } from "@/modules/notifications/message";
 import { lunarMonthName } from "@/lib/vi";
+import { calendarText } from "@/core/i18n";
 import { DEFAULT_GRACE_MS } from "./schedule";
 
 export const lunarPrefSchema = z.object({
@@ -97,7 +99,55 @@ export function dueLunarReminders(
 }
 
 /** Tên gọi: "Rằm tháng Bảy (lễ Vu Lan)", "Mùng 1 tháng Mười một nhuận"… */
+const LUNAR_TITLES: Record<
+  "zh" | "ja" | "ko",
+  {
+    tet: string;
+    m1: string;
+    m7: string;
+    m8: string;
+    day1(month: string): string;
+    day15(month: string): string;
+  }
+> = {
+  zh: {
+    tet: "春节（正月初一）",
+    m1: "元宵节（正月十五）",
+    m7: "中元节·盂兰盆（七月十五）",
+    m8: "中秋节（八月十五）",
+    day1: (m) => `农历${m}初一`,
+    day15: (m) => `农历${m}十五`,
+  },
+  ja: {
+    tet: "旧正月（テト）",
+    m1: "元宵節（旧暦1月15日）",
+    m7: "盂蘭盆（旧暦7月15日）",
+    m8: "中秋節（旧暦8月15日）",
+    day1: (m) => `旧暦${m}1日`,
+    day15: (m) => `旧暦${m}15日（満月）`,
+  },
+  ko: {
+    tet: "설날 (음력 1월 1일)",
+    m1: "정월대보름",
+    m7: "백중 (음력 7월 15일)",
+    m8: "추석 (음력 8월 15일)",
+    day1: (m) => `음력 ${m} 초하루`,
+    day15: (m) => `음력 ${m} 보름`,
+  },
+};
+
 export function lunarDayTitle(l: LunarDate, locale: NotifyLocale = "vi"): string {
+  if (locale === "zh" || locale === "ja" || locale === "ko") {
+    const x = LUNAR_TITLES[locale];
+    if (!l.isLeap) {
+      if (l.month === 1 && l.day === 1) return x.tet;
+      if (l.day === 15 && l.month === 1) return x.m1;
+      if (l.day === 15 && l.month === 7) return x.m7;
+      if (l.day === 15 && l.month === 8) return x.m8;
+    }
+    const month = calendarText(locale).lunarMonth(l.month, l.isLeap);
+    return l.day === 15 ? x.day15(month) : x.day1(month);
+  }
   if (locale === "en") {
     if (!l.isLeap) {
       if (l.month === 1 && l.day === 1) return "Lunar New Year's Day";
@@ -126,8 +176,8 @@ export function lunarReminderMessage(
 ): NotificationMessage {
   const t = NOTIFY_TEXT[locale];
   return {
-    title: `${lunarDayTitle(lunar, locale)}, ${t.when(daysUntil)}`,
-    body: `${dateLine(locale, occurrence, lunar)}.`,
+    title: t.title(lunarDayTitle(lunar, locale), t.when(daysUntil)),
+    body: sentences(locale, [dateLine(locale, occurrence, lunar)]),
     actions: t.actions,
     lang: locale,
     url: `/dashboard?d=${toIso(occurrence)}`,

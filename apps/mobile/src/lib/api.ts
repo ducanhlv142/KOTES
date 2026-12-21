@@ -1,6 +1,7 @@
 // Gọi API KOTES bằng token app (Authorization: Bearer). Địa chỉ máy chủ lưu trên máy, đổi được trong Cài đặt.
 import Constants from "expo-constants";
 import * as SecureStore from "expo-secure-store";
+import { currentLocale, currentMessages } from "./i18n";
 
 const TOKEN_KEY = "kotes.token";
 const SERVER_KEY = "kotes.server";
@@ -28,6 +29,7 @@ export async function saveServer(url: string) {
 }
 
 export const getServer = () => server;
+export const getToken = () => token;
 
 export class ApiError extends Error {
   constructor(
@@ -46,6 +48,7 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
       ...rest,
       headers: {
         Accept: "application/json",
+        "Accept-Language": currentLocale(),
         ...(json !== undefined ? { "Content-Type": "application/json" } : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...rest.headers,
@@ -53,10 +56,10 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
       body: json !== undefined ? JSON.stringify(json) : rest.body,
     });
   } catch {
-    throw new ApiError("Không kết nối được máy chủ. Kiểm tra mạng hoặc địa chỉ máy chủ.", 0);
+    throw new ApiError(currentMessages().system.network, 0);
   }
   if (res.status === 204) return undefined as T;
   const body = (await res.json().catch(() => ({}))) as { error?: string; details?: { message: string }[] };
-  if (!res.ok) throw new ApiError(body.details?.[0]?.message ?? body.error ?? `Lỗi ${res.status}`, res.status);
+  if (!res.ok) throw new ApiError(body.details?.[0]?.message ?? body.error ?? currentMessages().system.error(res.status), res.status);
   return body as T;
 }
