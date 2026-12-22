@@ -495,6 +495,14 @@ async function main() {
 
   const local = `http://localhost:${PORT}`;
   if (await waitHealthy(local)) {
+    // Địa chỉ trycloudflare mới cần vài giây tới cả phút mới tra được; đợi tới khi mở được
+    // rồi mới báo, khỏi mở ra trang lỗi 1033.
+    let publicReady = publicUrl === local;
+    if (!publicReady) {
+      c.ok("Đợi địa chỉ iPhone mở được (tối đa 90 giây)…");
+      publicReady = await waitHealthy(publicUrl, 90_000);
+      if (!publicReady) c.warn("Địa chỉ iPhone chưa mở được; đợi thêm một lúc rồi thử lại");
+    }
     console.log(`\n\x1b[1;32m  KOTES đang chạy\x1b[0m`);
     console.log(`  Trên máy này:  ${local}`);
     if (publicUrl !== local) {
@@ -505,7 +513,8 @@ async function main() {
       copyToClipboard(publicUrl);
     }
     console.log("  Tắt: Ctrl+C\n");
-    if (!flag("no-open")) openBrowser(publicUrl);
+    // Trên máy tính luôn mở localhost: nhanh, không phụ thuộc đường hầm.
+    if (!flag("no-open")) openBrowser(local);
   } else c.warn("Web chưa trả lời sau 2 phút; xem log ở trên");
 
   for (const p of children)

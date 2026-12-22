@@ -150,7 +150,7 @@ echo  ------------------------------------------
 echo   Chon cach chay:
 echo  ------------------------------------------
 echo   1. Chay KOTES tren may nay (thuong dung)
-echo   2. Chay va mo cho iPhone qua mang (HTTPS)
+echo   2. Chay va mo cho iPhone/may khac (HTTPS; co dinh neu da bam T)
 echo   3. Chay, khong cap nhat ban moi tu GitHub
 echo   4. Build lai roi chay (khi giao dien loi la)
 echo   5. Cai lai thu vien, build lai roi chay (khi bao loi thu vien)
