@@ -267,6 +267,7 @@ export const en: Messages = {
     catPublic: "Public holidays",
     catTraditional: "Traditional festivals",
     catObservance: "Observances",
+    catPopular: "Popular days",
     catMonthly: "Monthly",
     tgTitle: "Telegram",
     tgDesc:
@@ -605,6 +606,14 @@ export const en: Messages = {
     title: "More",
   },
   signin: {
+    verifyTitle: "Sign in to KOTES",
+    verifyButton: "Sign in",
+    verifyHint:
+      "The link works only once. Using KOTES from the iPhone Home Screen? Copy the link from the email and paste it into the “Paste the sign-in link” box in the app.",
+    verifyInvalid: "That sign-in link isn't right.",
+    newLink: "Get a new sign-in link",
+    errVerification: "That sign-in link was already used or has expired. Ask for a new one below.",
+    errGeneric: "Couldn't sign you in. Please try again.",
     limited:
       "You have asked for sign-in links several times. Check your inbox (and Spam), or try again in {minutes} minutes.",
     tagline:
@@ -655,5 +664,90 @@ export const en: Messages = {
     suggested: "Suggestions",
     online: "Includes results from OpenStreetMap",
     source: "Place data: GeoNames, OpenStreetMap",
+  },
+  seasons: {
+    soon: "{n} days until {name}",
+    today: "Today is {name}",
+    after: "{name} was {n} days ago",
+    hide: "Hide this card",
+    christmas: {
+      label: "Christmas",
+      greet: "Season's greetings",
+      line: "The streets are lit up. Set a reminder to pick gifts for the family before it slips your mind.",
+      cta: "Remind me to buy gifts",
+      ctaTitle: "Buy Christmas gifts",
+    },
+    newYear: {
+      label: "New Year",
+      greet: "A new year is coming",
+      line: "A fresh year full of days to remember. Look over the family's upcoming anniversaries and birthdays.",
+      cta: "See what's coming up",
+    },
+    tet: {
+      label: "Tết",
+      greet: "Lunar New Year is near",
+      line: "Cleaning, cooking, shopping and preparing the offerings. KOTES has the Tết customs ready to look up.",
+      cta: "Look up Tết customs",
+    },
+    valentine: {
+      label: "Valentine's",
+      greet: "Valentine's week",
+      line: "Save the day you met or your wedding day so you're reminded on time every year.",
+      cta: "Add an anniversary",
+      ctaTitle: "The day we met",
+    },
+    women: {
+      label: "Women's Day",
+      greet: "Celebrating women",
+      line: "Flowers and kind words for mum, your wife, the people you love.",
+      cta: "Remind me to buy flowers",
+      ctaTitle: "Buy flowers",
+    },
+    trungThu: {
+      label: "Mid-Autumn",
+      greet: "Mid-Autumn Festival",
+      line: "The roundest moon of the year, lanterns, mooncakes and a feast for the children.",
+      cta: "Look up Mid-Autumn customs",
+    },
+    vuLan: {
+      label: "Vu Lan",
+      greet: "Vu Lan season",
+      line: "A time to thank your parents. Call home, or wear a rose for them.",
+      cta: "Read about Vu Lan",
+    },
+    halloween: {
+      label: "Halloween",
+      greet: "Halloween night",
+      line: "Pumpkins, costumes and a little mystery. Draw a Tarot card for tonight?",
+      cta: "Draw a Tarot card",
+    },
+  },
+  appearance: {
+    title: "Appearance",
+    desc: "Language, seasonal theme and effects.",
+    seasonTitle: "Seasonal theme",
+    seasonDesc:
+      "Changes the background glow and decorations for each festival: Christmas snow, Tết blossoms, Mid-Autumn lanterns…",
+    auto: "Automatic by date",
+    off: "Off",
+    preview: "Or keep one season",
+    fx: "Falling effects",
+    fxHint:
+      "Snow, petals, lanterns… Turn off if your device is slow; always off when reduce motion is on.",
+    now: "Showing: {name}",
+    none: "No festival today, so the usual moonlit-night colours are shown.",
+  },
+  settingsNav: {
+    appearance: "Appearance",
+    notifications: "Notifications",
+    calendar: "Calendar & holidays",
+    connections: "Connections",
+    ai: "AI assistant",
+    data: "Data",
+    account: "Account",
+    holidaysOn: "{on} of {total} on",
+    allOn: "Turn all on",
+    allOff: "Turn all off",
+    subtitle: "Make KOTES work the way you and your family like.",
   },
 };

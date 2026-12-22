@@ -238,3 +238,20 @@ describe("ngày lễ", () => {
     );
   });
 });
+
+describe("ngày phổ biến", () => {
+  it("Valentine bật sẵn; Ngày của Mẹ, của Cha tính theo Chủ nhật trong tháng", async () => {
+    const { holidaysBetween, nthWeekdayJd } = await import("../holidays");
+    const keys = (y: number) =>
+      holidaysBetween({ year: y, month: 1, day: 1 }, { year: y, month: 12, day: 31 }).map(
+        (h) => `${h.holiday.key}@${h.iso}`,
+      );
+    const y2026 = keys(2026);
+    expect(y2026).toContain("valentine@2026-02-14");
+    expect(y2026).toContain("ngay-cua-me@2026-05-10");
+    expect(y2026).toContain("ngay-cua-cha@2026-06-21");
+    expect(y2026).toContain("dem-giang-sinh@2026-12-24");
+    expect(keys(2027)).toContain("ngay-cua-me@2027-05-09");
+    expect(nthWeekdayJd(2026, 2, 5, 0)).toBeNull();
+  });
+});

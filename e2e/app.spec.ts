@@ -1,3 +1,6 @@
+import { createHash, randomBytes } from "node:crypto";
+import { createClient } from "@libsql/client";
+import { E2E_DB } from "../playwright.config";
 import { expect, test } from "@playwright/test";
 
 test.describe.configure({ mode: "serial" });
@@ -272,4 +275,37 @@ test("hồ sơ ngày sinh: chọn ngày trên lịch, canh giờ, nơi sinh từ
   await expect(page.locator("#birthDate")).toHaveValue("14/02/2002");
   await expect(page.locator("#birthTime")).toHaveValue("22:00");
   await expect(page.locator("#place")).toHaveValue("Đà Nẵng, Việt Nam");
+});
+
+test("link đăng nhập: tải trước (như Safari, ứng dụng email) không làm hết hạn, bấm nút mới đăng nhập", async ({
+  browser,
+  baseURL,
+}) => {
+  const email = `verify-${Date.now()}@e2e.kotes`;
+  const raw = randomBytes(32).toString("hex");
+  const hashed = createHash("sha256").update(`${raw}e2e-secret-not-for-production`).digest("hex");
+  const db = createClient({ url: E2E_DB });
+  await db.execute({
+    sql: `INSERT INTO "VerificationToken" (identifier, token, expires) VALUES (?, ?, ?)`,
+    args: [email, hashed, Date.now() + 3_600_000],
+  });
+  db.close();
+  const callback = `${baseURL}/api/auth/callback/nodemailer?${new URLSearchParams({ callbackUrl: `${baseURL}/dashboard`, token: raw, email })}`;
+  const link = `${baseURL}/signin/verify?u=${encodeURIComponent(callback)}`;
+  const ctx = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+  // Lượt tải trước: chỉ mở trang xác nhận, link chưa bị dùng.
+  expect((await ctx.request.get(link)).ok()).toBe(true);
+  const page = await ctx.newPage();
+  await page.goto(link);
+  await expect(page.getByText(email)).toBeVisible();
+  await page.getByRole("button", { name: "Đăng nhập" }).click();
+  await expect(page).toHaveURL(/\/dashboard/);
+  // Dùng lại link lần nữa thì báo rõ đã dùng/hết hạn.
+  const again = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+  const p2 = await again.newPage();
+  await p2.goto(link);
+  await p2.getByRole("button", { name: "Đăng nhập" }).click();
+  await expect(p2.getByText(/đã được dùng hoặc đã hết hạn/)).toBeVisible();
+  await ctx.close();
+  await again.close();
 });

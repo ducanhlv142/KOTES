@@ -79,7 +79,8 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/auth") || url.pathname === "/signin") return;
+  // Không lưu trang đăng nhập (link xác nhận mang token trong địa chỉ).
+  if (url.pathname.startsWith("/api/auth") || url.pathname.startsWith("/signin")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(networkFirst(request, PAGES, "/offline"));

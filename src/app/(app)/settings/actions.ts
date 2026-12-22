@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireUserId } from "@/lib/http";
@@ -65,4 +66,39 @@ export async function revokeAppTokenAction(id: string): Promise<void> {
   const userId = await requireUserId();
   await db.apiToken.deleteMany({ where: { id, userId } });
   revalidatePath("/settings");
+}
+
+/** Bật/tắt cả một nhóm ngày lễ (luật, truyền thống, phổ biến…). */
+export async function toggleHolidayGroupAction(fd: FormData): Promise<void> {
+  const userId = await requireUserId();
+  const category = String(fd.get("category") ?? "");
+  const enabled = fd.get("enabled") === "1";
+  const { HOLIDAYS } = await import("@/core/holidays");
+  const keys = HOLIDAYS.filter((h) => h.category === category).map((h) => h.key);
+  for (const key of keys) await setHolidayPref(userId, key, enabled);
+  revalidatePath("/", "layout");
+}
+
+const YEAR = 60 * 60 * 24 * 365;
+
+/** Giao diện theo mùa: "auto", "off" hoặc giữ một mùa (lưu cookie, áp dụng ngay). */
+export async function setSeasonModeAction(fd: FormData): Promise<void> {
+  await requireUserId();
+  const { isSeasonId } = await import("@/core/seasons");
+  const { SEASON_COOKIE } = await import("@/lib/appearance");
+  const mode = String(fd.get("mode") ?? "auto");
+  if (mode !== "auto" && mode !== "off" && !isSeasonId(mode)) return;
+  (await cookies()).set(SEASON_COOKIE, mode, { path: "/", maxAge: YEAR, sameSite: "lax" });
+  revalidatePath("/", "layout");
+}
+
+export async function setEffectsAction(fd: FormData): Promise<void> {
+  await requireUserId();
+  const { FX_COOKIE } = await import("@/lib/appearance");
+  (await cookies()).set(FX_COOKIE, fd.get("enabled") === "1" ? "1" : "0", {
+    path: "/",
+    maxAge: YEAR,
+    sameSite: "lax",
+  });
+  revalidatePath("/", "layout");
 }

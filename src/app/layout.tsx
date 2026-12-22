@@ -14,6 +14,8 @@ import { ServiceWorker } from "@/components/service-worker";
 import { I18nProvider } from "@/i18n/client";
 import { getI18n } from "@/i18n/server";
 import { HTML_LANG } from "@/core/i18n";
+import { getAppearance } from "@/lib/appearance";
+import { SeasonLayer } from "@/components/season-layer";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -36,12 +38,14 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const { locale, t } = await getI18n();
+  const look = await getAppearance();
   return (
-    <html lang={HTML_LANG[locale]} className="h-full antialiased">
+    <html lang={HTML_LANG[locale]} className="h-full antialiased" data-season={look.season?.id}>
       <body className="flex min-h-full flex-col">
         <I18nProvider locale={locale} messages={t}>
           {children}
         </I18nProvider>
+        {look.fx ? <SeasonLayer season={look.season?.id ?? null} /> : null}
         <ServiceWorker />
       </body>
     </html>

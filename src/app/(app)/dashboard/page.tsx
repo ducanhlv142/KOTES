@@ -11,13 +11,15 @@ import { dailyCard } from "@/modules/divination/service";
 import { divinationEnabled } from "@/modules/divination/page-data";
 import { almanacOf } from "@/modules/divination/almanac";
 import { getI18n, titleOf } from "@/i18n/server";
+import { getAppearance } from "@/lib/appearance";
+import { SeasonBanner } from "@/components/season-banner";
 import { fmt } from "@/i18n/format";
 
 export const generateMetadata = titleOf("today");
 
 export default async function DashboardPage({ searchParams }: PageProps<"/dashboard">) {
   const user = await currentUser();
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   const { d } = await searchParams;
   const day = parseDayParam(d, user.today);
   const isToday = solarToJd(day) === solarToJd(user.today);
@@ -29,11 +31,17 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   ]);
   // Mùng 1/Rằm không cần chiếm chỗ trong danh sách sắp tới.
   const showDivination = await divinationEnabled(user.id);
+  const look = await getAppearance(user.timezone);
   const todayCard = dailyCard(user.id, toIso(user.today));
   const soon = upcoming.filter((i) => i.category !== "monthly").slice(0, 12);
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,25rem)_1fr] lg:items-start">
+      {look.season ? (
+        <div className="mx-auto -mb-3 w-full max-w-md lg:hidden">
+          <SeasonBanner season={look.season} t={t} locale={locale} />
+        </div>
+      ) : null}
       <div className="mx-auto w-full max-w-md lg:sticky lg:top-8">
         <TearSheet
           info={info}
@@ -83,6 +91,11 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
       </div>
 
       <section aria-labelledby="soon-title">
+        {look.season ? (
+          <div className="hidden lg:block">
+            <SeasonBanner season={look.season} t={t} locale={locale} />
+          </div>
+        ) : null}
         <div className="mb-4 flex items-baseline justify-between">
           <h2 id="soon-title" className="text-2xl font-bold">
             {t.dashboard.upcoming}

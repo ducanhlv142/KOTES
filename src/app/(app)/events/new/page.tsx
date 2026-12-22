@@ -14,13 +14,23 @@ export const generateMetadata = titleOf("newEvent");
 export default async function NewEventPage({ searchParams }: PageProps<"/events/new">) {
   const user = await currentUser();
   const { t } = await getI18n();
-  const { date } = await searchParams;
+  const { date, title, kind, cal } = await searchParams;
   const initial = emptyFormValues();
   // Mở từ một ngày trên lịch: điền sẵn ngày âm tương ứng (giỗ thường tính theo âm).
   const day = parseDayParam(date, user.today);
   const lunar = solarToLunar(day);
   initial.day = lunar.day;
   initial.month = lunar.month;
+  // Mở từ gợi ý theo mùa (vd "Mua quà Giáng sinh" ngày 25/12 dương lịch).
+  if (typeof title === "string") initial.title = title.slice(0, 120);
+  if (kind === "birthday" || kind === "wedding" || kind === "anniversary" || kind === "other")
+    initial.kind = kind;
+  if (cal === "solar") {
+    initial.calendar = "solar";
+    initial.day = day.day;
+    initial.month = day.month;
+    initial.reminders = [7, 3, 0].map((daysBefore) => ({ daysBefore, time: "08:00" }));
+  }
 
   return (
     <div className="mx-auto max-w-xl">

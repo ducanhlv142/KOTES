@@ -20,6 +20,201 @@
   --kim: #e9be6a;
   --kim-soft: #2a2214;
   --moon: #f3ecd8;
+  /* Quầng sáng nền và màu mùa lễ (đổi theo [data-season] bên dưới). */
+  --glow-top: rgb(115 87 255 / 0.2);
+  --glow-bottom: rgb(233 190 106 / 0.07);
+  --season: #b4a6ff;
+  --season-2: #e9be6a;
+}
+
+/* ───── Giao diện theo mùa: giữ tím thương hiệu, đổi quầng sáng nền và màu điểm xuyết ───── */
+[data-season="christmas"] {
+  --glow-top: rgb(214 50 74 / 0.24);
+  --glow-bottom: rgb(31 157 107 / 0.16);
+  --season: #ff6b7d;
+  --season-2: #4fd69c;
+}
+[data-season="new-year"] {
+  --glow-top: rgb(245 196 94 / 0.2);
+  --glow-bottom: rgb(255 120 200 / 0.12);
+  --season: #f7cf72;
+  --season-2: #ff9bd5;
+}
+[data-season="tet"] {
+  --glow-top: rgb(229 57 53 / 0.28);
+  --glow-bottom: rgb(246 195 68 / 0.18);
+  --season: #ff5a52;
+  --season-2: #ffd54a;
+}
+[data-season="valentine"] {
+  --glow-top: rgb(255 79 154 / 0.24);
+  --glow-bottom: rgb(255 140 180 / 0.12);
+  --season: #ff6fae;
+  --season-2: #ffc2dc;
+}
+[data-season="women"] {
+  --glow-top: rgb(255 126 179 / 0.2);
+  --glow-bottom: rgb(199 166 255 / 0.14);
+  --season: #ff8fc0;
+  --season-2: #c7a6ff;
+}
+[data-season="trung-thu"] {
+  --glow-top: rgb(255 179 71 / 0.22);
+  --glow-bottom: rgb(243 236 216 / 0.12);
+  --season: #ffb347;
+  --season-2: #ffe29a;
+}
+[data-season="vu-lan"] {
+  --glow-top: rgb(244 143 177 / 0.2);
+  --glow-bottom: rgb(255 241 246 / 0.08);
+  --season: #f8a5c2;
+  --season-2: #fff1f6;
+}
+[data-season="halloween"] {
+  --glow-top: rgb(255 122 26 / 0.22);
+  --glow-bottom: rgb(123 63 228 / 0.2);
+  --season: #ff8a3d;
+  --season-2: #a974ff;
+}
+
+/* Công tắc dùng trong Cài đặt: <button role=switch aria-checked> hoặc <input type=checkbox class=switch>. */
+.switch {
+  appearance: none;
+  position: relative;
+  display: inline-block;
+  width: 2.75rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  background: var(--muted);
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.switch[aria-checked="true"],
+.switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 18px -6px var(--accent);
+}
+.switch[aria-checked="true"]::after,
+.switch:checked::after {
+  transform: translateX(1.15rem);
+  background: #fff;
+}
+.switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Thẻ mùa lễ đầu trang Hôm nay. */
+.season-card {
+  background:
+    radial-gradient(
+      28rem 14rem at 100% 0%,
+      color-mix(in srgb, var(--season) 30%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      20rem 12rem at 0% 120%,
+      color-mix(in srgb, var(--season-2) 16%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      140deg,
+      color-mix(in srgb, var(--season) 12%, var(--surface)),
+      var(--surface) 65%
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 0 0 1px color-mix(in srgb, var(--season) 32%, transparent),
+    0 24px 60px -36px var(--season);
+}
+
+/* Hạt rơi/bay theo mùa (SeasonLayer). Máy bật giảm chuyển động thì ẩn hẳn. */
+.season-fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1; /* sau nội dung, trên nền */
+  overflow: hidden;
+}
+.season-fx > * {
+  position: absolute;
+  will-change: transform;
+}
+@keyframes fx-fall {
+  from {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--drift, 40px), 112vh, 0) rotate(var(--spin, 360deg));
+  }
+}
+@keyframes fx-rise {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--o, 0.8);
+  }
+  to {
+    transform: translate3d(var(--drift, 30px), -115vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+@keyframes fx-twinkle {
+  0%,
+  100% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+@keyframes fx-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes fx-fly {
+  from {
+    transform: translate3d(-10vw, 0, 0);
+  }
+  50% {
+    transform: translate3d(50vw, -6vh, 0);
+  }
+  to {
+    transform: translate3d(112vw, 2vh, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-fx {
+    display: none;
+  }
 }
 
 @theme inline {
@@ -51,11 +246,12 @@ body {
   -webkit-font-smoothing: antialiased;
   /* Trời đêm: quầng tím từ góc trên như ánh logo, quầng kim rất nhạt phía dưới. */
   background:
-    radial-gradient(60rem 40rem at 12% -10%, rgb(115 87 255 / 0.2), transparent 60%),
-    radial-gradient(50rem 36rem at 100% 110%, rgb(233 190 106 / 0.07), transparent 60%),
-    var(--paper);
+    radial-gradient(60rem 40rem at 12% -10%, var(--glow-top), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 110%, var(--glow-bottom), transparent 60%), var(--paper);
   background-attachment: fixed;
   min-height: 100dvh;
+  /* Lớp z-index âm (sao, hạt theo mùa) vẽ trên nền body nhưng dưới nội dung. */
+  isolation: isolate;
 }
 
 /* Sao rải rác, đứng yên, rất mờ. */

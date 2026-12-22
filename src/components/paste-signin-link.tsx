@@ -6,17 +6,10 @@
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";
 
-/** Chỉ nhận link đăng nhập của chính máy chủ này. */
-export function signInLinkTarget(raw: string, origin: string): string | null {
-  try {
-    const u = new URL(raw.trim());
-    if (u.origin !== origin) return null;
-    if (!u.pathname.startsWith("/api/auth/callback/")) return null;
-    return u.toString();
-  } catch {
-    return null;
-  }
-}
+import { callbackTarget } from "@/lib/signin-link";
+
+/** Chỉ nhận link đăng nhập của chính máy chủ này (link xác nhận hoặc link callback). */
+export const signInLinkTarget = callbackTarget;
 
 export function PasteSignInLink() {
   const { t } = useI18n();

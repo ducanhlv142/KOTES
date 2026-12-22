@@ -28,6 +28,7 @@ export const SOUND_NAME_VI: Record<SoundId, string> = {
 export const soundFile = (id: SoundId): string | null => (id === "default" ? null : `${id}.wav`);
 
 /** Kênh thông báo Android cho từng âm thanh (Android gắn âm thanh vào kênh, không đổi được sau khi tạo). */
-export const androidChannel = (id: SoundId): string => (id === "default" ? "reminders" : `reminders_${id}`);
+export const androidChannel = (id: SoundId): string =>
+  id === "default" ? "reminders" : `reminders_${id}`;
 
 export const isSoundId = (v: unknown): v is SoundId => SOUND_IDS.includes(v as SoundId);

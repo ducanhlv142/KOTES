@@ -16,7 +16,8 @@
     "./proverbs": "./src/proverbs.ts",
     "./i18n": "./src/i18n.ts",
     "./moon": "./src/moon.ts",
-    "./sounds": "./src/sounds.ts"
+    "./sounds": "./src/sounds.ts",
+    "./seasons": "./src/seasons.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

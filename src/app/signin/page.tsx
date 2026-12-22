@@ -17,7 +17,13 @@ import { BrandLogo } from "@/components/brand-mark";
 export default async function SignInPage({
   searchParams,
 }: {
-  searchParams: Promise<{ sent?: string; type?: string; next?: string; wait?: string }>;
+  searchParams: Promise<{
+    sent?: string;
+    type?: string;
+    next?: string;
+    wait?: string;
+    error?: string;
+  }>;
 }) {
   const sp = await searchParams;
   const { next } = sp;
@@ -80,6 +86,11 @@ export default async function SignInPage({
         {sent ? (
           <p role="status" className="rounded-lg bg-kim-soft p-3 text-sm">
             {t.signin.sent}
+          </p>
+        ) : null}
+        {sp.error ? (
+          <p role="alert" className="rounded-lg bg-son-soft p-3 text-sm text-son">
+            {sp.error === "Verification" ? t.signin.errVerification : t.signin.errGeneric}
           </p>
         ) : null}
         {sp.wait ? (

@@ -16,14 +16,32 @@ import {
   revokeIcsTokenAction,
   saveDigestAction,
   saveTimezoneAction,
+  setEffectsAction,
+  setSeasonModeAction,
   toggleAiAction,
   toggleHolidayAction,
+  toggleHolidayGroupAction,
   unlinkTelegramAction,
 } from "./actions";
 import { getI18n, titleOf } from "@/i18n/server";
 import { holidayName } from "@/core/i18n";
 import { fmt } from "@/i18n/format";
 import { LanguagePicker } from "@/components/language-picker";
+import { SettingRow, SettingsSection, SwitchForm, SwitchInput } from "@/components/settings/ui";
+import { SEASON_MSG_KEY } from "@/components/season-banner";
+import { getAppearance } from "@/lib/appearance";
+import { SEASON_IDS, type SeasonId } from "@/core/seasons";
+import {
+  Bell,
+  CalendarDays,
+  Database,
+  Download,
+  Link2,
+  Palette,
+  Sparkles,
+  Upload,
+  UserRound,
+} from "lucide-react";
 
 export const generateMetadata = titleOf("settings");
 
@@ -31,6 +49,7 @@ const CATEGORY_KEYS = {
   public: "catPublic",
   traditional: "catTraditional",
   observance: "catObservance",
+  popular: "catPopular",
   monthly: "catMonthly",
 } as const satisfies Record<Holiday["category"], string>;
 
@@ -43,27 +62,27 @@ const COMMON_ZONES = [
   "America/Los_Angeles",
 ];
 
-function Section({
-  title,
-  description,
-  children,
-}: {
-  title: string;
-  description?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="rounded-xl bg-surface p-5">
-      <h2 className="text-lg font-bold">{title}</h2>
-      {description ? (
-        <p className="mt-0.5 mb-4 text-sm text-muted">{description}</p>
-      ) : (
-        <div className="mb-4" />
-      )}
-      {children}
-    </section>
+const SEASON_SWATCH: Record<SeasonId, [string, string]> = {
+  christmas: ["#e23b4e", "#1f9d6b"],
+  "new-year": ["#f7cf72", "#7357ff"],
+  tet: ["#e53935", "#ffd54a"],
+  valentine: ["#ff6fae", "#ffc2dc"],
+  women: ["#c7a6ff", "#ff8fc0"],
+  "trung-thu": ["#ffb347", "#fff1c9"],
+  "vu-lan": ["#f48fb1", "#3c7a5a"],
+  halloween: ["#ff7a1a", "#5b2a86"],
+};
+
+const chip = (on: boolean) =>
+  cn(
+    "rounded-full border px-3 py-1.5 text-sm transition-colors",
+    on
+      ? "border-accent/60 bg-accent/15 font-semibold text-accent-ink"
+      : "border-line text-muted hover:border-ink/30 hover:text-ink",
   );
-}
+
+const ghostBtn =
+  "rounded-lg border border-line px-4 py-2 text-sm font-medium transition-colors hover:border-ink/40";
 
 export default async function SettingsPage() {
   const user = await currentUser();
@@ -90,244 +109,404 @@ export default async function SettingsPage() {
   const zones = Intl.supportedValuesOf("timeZone");
   const groups = Object.keys(CATEGORY_KEYS) as Holiday["category"][];
 
+  const look = await getAppearance(user.timezone);
+  const nav = t.settingsNav;
+  const ap = t.appearance;
+  const sections = [
+    { id: "appearance", label: nav.appearance, icon: Palette },
+    { id: "notifications", label: nav.notifications, icon: Bell },
+    { id: "calendar", label: nav.calendar, icon: CalendarDays },
+    { id: "connections", label: nav.connections, icon: Link2 },
+    { id: "ai", label: nav.ai, icon: Sparkles },
+    { id: "data", label: nav.data, icon: Database },
+    { id: "account", label: nav.account, icon: UserRound },
+  ];
+  const seasonLabel = (id: SeasonId) => t.seasons[SEASON_MSG_KEY[id]].label;
+  const enabledCount = HOLIDAYS.filter((h) => holidayPrefs[h.key] ?? h.defaultEnabled).length;
+  const initial = (user.name ?? user.email ?? "K").trim().charAt(0).toUpperCase();
+
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
-      <h1 className="text-2xl font-bold">{s.title}</h1>
-
-      <Section title={s.language} description={s.languageDesc}>
-        <LanguagePicker current={locale} label={s.language} />
-      </Section>
-
-      <Section title={s.pushTitle} description={s.pushDesc}>
-        <PushSetup vapidPublicKey={pushConfigured ? env.VAPID_PUBLIC_KEY! : null} />
-      </Section>
-
-      <Section title={t.notify.title}>
-        <NotifySettings initial={notifyPrefs} telegram={!!telegram} />
-      </Section>
-
-      <Section title={s.digestTitle} description={s.digestDesc}>
-        <form action={saveDigestAction} className="space-y-3 text-sm">
-          <label className="flex items-center gap-2">
-            <input type="checkbox" name="daily" defaultChecked={digest?.daily ?? false} />
-            {s.digestDaily}
-          </label>
-          <label className="flex items-center gap-2">
-            <input type="checkbox" name="weekly" defaultChecked={digest?.weekly ?? true} />
-            {s.digestWeekly}
-          </label>
-          <fieldset className="flex gap-4 pt-1">
-            <legend className="sr-only">{s.sendVia}</legend>
-            <span className="text-muted">{s.sendVia}</span>
-            <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                name="channels"
-                value="push"
-                defaultChecked={digestChannels.includes("push")}
-              />
-              {s.viaPush}
-            </label>
-            <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                name="channels"
-                value="email"
-                defaultChecked={digestChannels.includes("email")}
-              />
-              {s.viaEmail}
-            </label>
-          </fieldset>
-          <button className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40">
-            {s.saveDigest}
-          </button>
-        </form>
-      </Section>
-
-      <Section title={s.tzTitle} description={s.tzDesc}>
-        <form action={saveTimezoneAction} className="flex flex-wrap gap-2 text-sm">
-          <select
-            name="timezone"
-            defaultValue={user.timezone}
-            className="min-w-0 flex-1 rounded-md border border-line bg-surface px-3 py-2"
+    <div className="mx-auto max-w-5xl">
+      <header className="season-card relative mb-6 overflow-hidden rounded-2xl p-5 sm:p-7">
+        <div className="relative z-10 flex flex-wrap items-center gap-4">
+          <span
+            className="grid size-14 place-items-center rounded-2xl bg-[var(--season,var(--accent))] text-2xl font-bold text-black/80 shadow-[0_10px_30px_-12px_var(--season,var(--accent))]"
+            aria-hidden
           >
-            <optgroup label={s.tzCommon}>
-              {COMMON_ZONES.map((z) => (
-                <option key={`c-${z}`} value={z}>
-                  {z === "Asia/Ho_Chi_Minh" ? s.tzVietnam : z}
-                </option>
-              ))}
-            </optgroup>
-            <optgroup label={s.tzAll}>
-              {zones.map((z) => (
-                <option key={z} value={z}>
-                  {z}
-                </option>
-              ))}
-            </optgroup>
-          </select>
-          <button className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40">
-            {s.saveTz}
-          </button>
-        </form>
-      </Section>
+            {initial}
+          </span>
+          <div className="min-w-0 flex-1">
+            <h1 className="text-2xl font-bold sm:text-3xl">{s.title}</h1>
+            <p className="mt-1 text-sm text-ink/75">{nav.subtitle}</p>
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs">
+            <span className="rounded-full bg-black/25 px-3 py-1.5">
+              {fmt(nav.holidaysOn, { on: enabledCount, total: HOLIDAYS.length })}
+            </span>
+            <span className="rounded-full bg-black/25 px-3 py-1.5">
+              {look.season ? fmt(ap.now, { name: seasonLabel(look.season.id) }) : user.timezone}
+            </span>
+          </div>
+        </div>
+      </header>
 
-      <Section title={s.holidaysTitle} description={s.holidaysDesc}>
-        <div className="space-y-4">
-          {groups.map((cat) => (
-            <div key={cat}>
-              <p className="mb-2 text-sm font-medium text-muted">{s[CATEGORY_KEYS[cat]]}</p>
+      <div className="lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:items-start lg:gap-8">
+        <nav
+          aria-label={s.title}
+          className="glass sticky top-0 z-10 -mx-4 mb-5 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 py-2.5 lg:top-6 lg:mx-0 lg:mb-0 lg:flex-col lg:gap-1 lg:rounded-2xl lg:p-2"
+        >
+          {sections.map(({ id, label, icon: Icon }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="flex shrink-0 items-center gap-2 rounded-full border border-line px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent/50 hover:text-ink lg:rounded-xl lg:border-transparent lg:px-3 lg:py-2 lg:hover:bg-white/5"
+            >
+              <Icon className="size-4" aria-hidden />
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="space-y-5">
+          <SettingsSection
+            id="appearance"
+            icon={Palette}
+            tone="#a78bfa"
+            title={ap.title}
+            description={ap.desc}
+          >
+            <SettingRow label={s.language} hint={s.languageDesc} stack>
+              <LanguagePicker current={locale} label={s.language} />
+            </SettingRow>
+            <SettingRow label={ap.seasonTitle} hint={ap.seasonDesc} stack>
               <div className="flex flex-wrap gap-2">
-                {HOLIDAYS.filter((h) => h.category === cat).map((h) => {
-                  const on = holidayPrefs[h.key] ?? h.defaultEnabled;
+                {(["auto", "off"] as const).map((m) => (
+                  <form key={m} action={setSeasonModeAction}>
+                    <input type="hidden" name="mode" value={m} />
+                    <button aria-pressed={look.mode === m} className={chip(look.mode === m)}>
+                      {m === "auto" ? ap.auto : ap.off}
+                    </button>
+                  </form>
+                ))}
+              </div>
+              <p className="pt-1 text-xs text-muted">{ap.preview}</p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {SEASON_IDS.map((id) => {
+                  const [a, b] = SEASON_SWATCH[id];
+                  const on = look.mode === id;
                   return (
-                    <form key={h.key} action={toggleHolidayAction}>
-                      <input type="hidden" name="key" value={h.key} />
-                      <input type="hidden" name="enabled" value={on ? "0" : "1"} />
+                    <form key={id} action={setSeasonModeAction}>
+                      <input type="hidden" name="mode" value={id} />
                       <button
                         aria-pressed={on}
                         className={cn(
-                          "rounded-full border px-3 py-1.5 text-sm",
+                          "flex w-full items-center gap-2.5 rounded-xl border p-2 text-left text-sm transition-colors",
                           on
-                            ? "border-kim bg-kim-soft font-medium"
-                            : "border-line text-muted line-through decoration-muted/50",
+                            ? "border-accent bg-accent/10 font-semibold"
+                            : "border-line hover:border-ink/30",
                         )}
                       >
-                        {holidayName(locale, h.key, h.name)}
+                        <span
+                          className="size-8 shrink-0 rounded-lg"
+                          style={{ background: `linear-gradient(135deg, ${a}, ${b})` }}
+                          aria-hidden
+                        />
+                        <span className="min-w-0 truncate">{seasonLabel(id)}</span>
                       </button>
                     </form>
                   );
                 })}
               </div>
-            </div>
-          ))}
-        </div>
-      </Section>
+              <p className="text-xs text-muted">
+                {look.season ? fmt(ap.now, { name: seasonLabel(look.season.id) }) : ap.none}
+              </p>
+            </SettingRow>
+            <SettingRow label={ap.fx} hint={ap.fxHint}>
+              <SwitchForm action={setEffectsAction} on={look.fx} label={ap.fx} />
+            </SettingRow>
+          </SettingsSection>
 
-      <Section title={s.tgTitle} description={s.tgDesc}>
-        {!telegramConfigured ? (
-          <p className="text-sm text-muted">{s.tgNotConfigured}</p>
-        ) : telegram ? (
-          <form
-            action={unlinkTelegramAction}
-            className="flex items-center justify-between gap-4 text-sm"
+          <SettingsSection
+            id="notifications"
+            icon={Bell}
+            tone="#f7cf72"
+            title={nav.notifications}
+            description={s.pushDesc}
           >
-            <span>{s.tgLinked}</span>
-            <button className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40">
-              {s.tgUnlink}
-            </button>
-          </form>
-        ) : (
-          <div className="space-y-2 text-sm">
-            <a
-              href={tgLink ?? "#"}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-primary inline-block rounded-lg px-4 py-2 font-semibold text-white"
-            >
-              {s.tgLink}
-            </a>
-            <p className="text-muted">{s.tgHint}</p>
-          </div>
-        )}
-      </Section>
-
-      <Section title={s.icsTitle} description={s.icsDesc}>
-        <ul className="space-y-3 text-sm">
-          {icsTokens.map((tok) => {
-            const https = new URL(`/api/ics/${tok.token}.ics`, base).toString();
-            return (
-              <li key={tok.id} className="space-y-1">
-                <code className="block rounded bg-paper p-2 text-xs break-all">{https}</code>
-                <div className="flex gap-4">
-                  <a
-                    href={https.replace(/^https?:/, "webcal:")}
-                    className="text-son underline underline-offset-4"
+            <SettingRow label={s.pushTitle} stack>
+              <PushSetup vapidPublicKey={pushConfigured ? env.VAPID_PUBLIC_KEY! : null} />
+            </SettingRow>
+            <SettingRow label={t.notify.title} stack>
+              <NotifySettings initial={notifyPrefs} telegram={!!telegram} />
+            </SettingRow>
+            <SettingRow label={s.digestTitle} hint={s.digestDesc} stack>
+              <form action={saveDigestAction} className="space-y-1">
+                <SwitchInput name="daily" defaultChecked={digest?.daily ?? false}>
+                  {s.digestDaily}
+                </SwitchInput>
+                <SwitchInput name="weekly" defaultChecked={digest?.weekly ?? true}>
+                  {s.digestWeekly}
+                </SwitchInput>
+                <fieldset className="mt-2 rounded-xl bg-black/15 px-3 py-2">
+                  <legend className="sr-only">{s.sendVia}</legend>
+                  <p className="pt-1 text-xs text-muted">{s.sendVia}</p>
+                  <SwitchInput
+                    name="channels"
+                    value="push"
+                    defaultChecked={digestChannels.includes("push")}
                   >
-                    {s.icsOpen}
-                  </a>
-                  <form action={revokeIcsTokenAction.bind(null, tok.id)}>
-                    <button className="text-muted hover:text-son">{s.icsRevoke}</button>
-                  </form>
+                    {s.viaPush}
+                  </SwitchInput>
+                  <SwitchInput
+                    name="channels"
+                    value="email"
+                    defaultChecked={digestChannels.includes("email")}
+                  >
+                    {s.viaEmail}
+                  </SwitchInput>
+                </fieldset>
+                <div className="pt-2">
+                  <button className={ghostBtn}>{s.saveDigest}</button>
                 </div>
-              </li>
-            );
-          })}
-        </ul>
-        <form action={createIcsTokenAction} className="mt-3">
-          <button className="rounded-lg border border-line px-4 py-2 text-sm font-medium hover:border-ink/40">
-            {icsTokens.length ? s.icsMore : s.icsCreate}
-          </button>
-        </form>
-        <p className="mt-2 text-xs text-muted">{s.icsWarning}</p>
-      </Section>
+              </form>
+            </SettingRow>
+          </SettingsSection>
 
-      <Section title={s.dataTitle} description={s.dataDesc}>
-        <div className="flex flex-wrap gap-2 text-sm">
-          <a
-            href="/api/export?format=json"
-            className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40"
+          <SettingsSection
+            id="calendar"
+            icon={CalendarDays}
+            tone="#ff6b6b"
+            title={nav.calendar}
+            description={s.holidaysDesc}
           >
-            {s.dataJson}
-          </a>
-          <a
-            href="/api/export?format=csv"
-            className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40"
-          >
-            {s.dataCsv}
-          </a>
-          <Link
-            href="/events/import"
-            className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40"
-          >
-            {s.dataImport}
-          </Link>
-        </div>
-      </Section>
+            <SettingRow label={s.tzTitle} hint={s.tzDesc} stack>
+              <form action={saveTimezoneAction} className="flex flex-wrap gap-2 text-sm">
+                <select
+                  name="timezone"
+                  defaultValue={user.timezone}
+                  className="min-w-0 flex-1 rounded-lg border border-line bg-surface-2 px-3 py-2"
+                >
+                  <optgroup label={s.tzCommon}>
+                    {COMMON_ZONES.map((z) => (
+                      <option key={`c-${z}`} value={z}>
+                        {z === "Asia/Ho_Chi_Minh" ? s.tzVietnam : z}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label={s.tzAll}>
+                    {zones.map((z) => (
+                      <option key={z} value={z}>
+                        {z}
+                      </option>
+                    ))}
+                  </optgroup>
+                </select>
+                <button className={ghostBtn}>{s.saveTz}</button>
+              </form>
+            </SettingRow>
+            {groups.map((cat) => {
+              const list = HOLIDAYS.filter((h) => h.category === cat);
+              const on = list.filter((h) => holidayPrefs[h.key] ?? h.defaultEnabled).length;
+              return (
+                <div key={cat} className="border-t border-line/60 pt-4">
+                  <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-sm font-semibold">
+                      {s[CATEGORY_KEYS[cat]]}
+                      <span className="ml-2 text-xs font-normal text-muted">
+                        {fmt(nav.holidaysOn, { on, total: list.length })}
+                      </span>
+                    </p>
+                    <form action={toggleHolidayGroupAction} className="flex gap-1">
+                      <input type="hidden" name="category" value={cat} />
+                      <button
+                        name="enabled"
+                        value="1"
+                        className="rounded-md px-2 py-1 text-xs text-muted hover:bg-white/5 hover:text-ink"
+                        disabled={on === list.length}
+                      >
+                        {nav.allOn}
+                      </button>
+                      <button
+                        name="enabled"
+                        value="0"
+                        className="rounded-md px-2 py-1 text-xs text-muted hover:bg-white/5 hover:text-ink"
+                        disabled={on === 0}
+                      >
+                        {nav.allOff}
+                      </button>
+                    </form>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {list.map((h) => {
+                      const enabled = holidayPrefs[h.key] ?? h.defaultEnabled;
+                      return (
+                        <form key={h.key} action={toggleHolidayAction}>
+                          <input type="hidden" name="key" value={h.key} />
+                          <input type="hidden" name="enabled" value={enabled ? "0" : "1"} />
+                          <button
+                            aria-pressed={enabled}
+                            className={cn(
+                              "rounded-full border px-3 py-1.5 text-sm transition-colors",
+                              enabled
+                                ? cat === "public"
+                                  ? "border-son/60 bg-son/15 font-medium"
+                                  : cat === "popular"
+                                    ? "border-pink-400/60 bg-pink-400/15 font-medium"
+                                    : "border-kim bg-kim-soft font-medium"
+                                : "border-line text-muted line-through decoration-muted/50 hover:text-ink",
+                            )}
+                          >
+                            {holidayName(locale, h.key, h.name)}
+                          </button>
+                        </form>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </SettingsSection>
 
-      <Section title={s.aiTitle} description={s.aiDesc}>
-        {aiConfigured ? (
-          <form action={toggleAiAction} className="flex items-center justify-between gap-4 text-sm">
-            <span>{user.aiEnabled ? s.aiOn : s.aiOff}</span>
-            <input type="hidden" name="enabled" value={user.aiEnabled ? "0" : "1"} />
-            <button className="rounded-lg border border-line px-4 py-2 font-medium hover:border-ink/40">
-              {user.aiEnabled ? s.aiTurnOff : s.aiTurnOn}
-            </button>
-          </form>
-        ) : (
-          <p className="text-sm text-muted">{s.aiNotConfigured}</p>
-        )}
-      </Section>
-
-      <Section title={s.appsTitle} description={s.appsDesc}>
-        {appTokens.length === 0 ? (
-          <p className="text-sm text-muted">{s.appsNone}</p>
-        ) : (
-          <ul className="divide-y divide-line text-sm">
-            {appTokens.map((tok) => (
-              <li key={tok.id} className="flex items-center justify-between gap-3 py-2">
-                <span>
-                  {tok.name}
-                  <span className="block text-xs text-muted">
-                    {fmt(s.appsConnected, { date: dateFmt(tok.createdAt) })}
-                    {tok.lastUsedAt ? fmt(s.appsLastUsed, { date: dateFmt(tok.lastUsedAt) }) : ""}
-                  </span>
-                </span>
-                <form action={revokeAppTokenAction.bind(null, tok.id)}>
-                  <button className="text-son hover:underline">{s.appsRevoke}</button>
+          <SettingsSection
+            id="connections"
+            icon={Link2}
+            tone="#38bdf8"
+            title={nav.connections}
+            description={s.appsDesc}
+          >
+            <SettingRow label={s.tgTitle} hint={s.tgDesc} stack>
+              {!telegramConfigured ? (
+                <p className="text-sm text-muted">{s.tgNotConfigured}</p>
+              ) : telegram ? (
+                <form
+                  action={unlinkTelegramAction}
+                  className="flex items-center justify-between gap-4 text-sm"
+                >
+                  <span className="text-emerald-300">● {s.tgLinked}</span>
+                  <button className={ghostBtn}>{s.tgUnlink}</button>
                 </form>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Section>
+              ) : (
+                <div className="space-y-2 text-sm">
+                  <a
+                    href={tgLink ?? "#"}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-primary inline-block rounded-lg px-4 py-2 font-semibold text-white"
+                  >
+                    {s.tgLink}
+                  </a>
+                  <p className="text-xs text-muted">{s.tgHint}</p>
+                </div>
+              )}
+            </SettingRow>
+            <SettingRow label={s.icsTitle} hint={s.icsDesc} stack>
+              <ul className="space-y-3 text-sm">
+                {icsTokens.map((tok) => {
+                  const https = new URL(`/api/ics/${tok.token}.ics`, base).toString();
+                  return (
+                    <li key={tok.id} className="space-y-1.5 rounded-xl bg-black/20 p-3">
+                      <code className="block text-xs break-all text-muted">{https}</code>
+                      <div className="flex gap-4">
+                        <a
+                          href={https.replace(/^https?:/, "webcal:")}
+                          className="text-accent-ink underline underline-offset-4"
+                        >
+                          {s.icsOpen}
+                        </a>
+                        <form action={revokeIcsTokenAction.bind(null, tok.id)}>
+                          <button className="text-muted hover:text-son">{s.icsRevoke}</button>
+                        </form>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+              <form action={createIcsTokenAction}>
+                <button className={ghostBtn}>{icsTokens.length ? s.icsMore : s.icsCreate}</button>
+              </form>
+              <p className="text-xs text-muted">{s.icsWarning}</p>
+            </SettingRow>
+            <SettingRow label={s.appsTitle} stack>
+              {appTokens.length === 0 ? (
+                <p className="text-sm text-muted">{s.appsNone}</p>
+              ) : (
+                <ul className="divide-y divide-line text-sm">
+                  {appTokens.map((tok) => (
+                    <li key={tok.id} className="flex items-center justify-between gap-3 py-2">
+                      <span>
+                        {tok.name}
+                        <span className="block text-xs text-muted">
+                          {fmt(s.appsConnected, { date: dateFmt(tok.createdAt) })}
+                          {tok.lastUsedAt
+                            ? fmt(s.appsLastUsed, { date: dateFmt(tok.lastUsedAt) })
+                            : ""}
+                        </span>
+                      </span>
+                      <form action={revokeAppTokenAction.bind(null, tok.id)}>
+                        <button className="text-son hover:underline">{s.appsRevoke}</button>
+                      </form>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </SettingRow>
+          </SettingsSection>
 
-      <Section title={s.accountTitle}>
-        <div className="flex items-center justify-between text-sm">
-          <span>{user.email}</span>
-          <SignOutButton />
+          <SettingsSection
+            id="ai"
+            icon={Sparkles}
+            tone="#7357ff"
+            title={s.aiTitle}
+            description={s.aiDesc}
+          >
+            {aiConfigured ? (
+              <SettingRow label={user.aiEnabled ? s.aiOn : s.aiOff}>
+                <SwitchForm action={toggleAiAction} on={user.aiEnabled} label={s.aiTitle} />
+              </SettingRow>
+            ) : (
+              <p className="text-sm text-muted">{s.aiNotConfigured}</p>
+            )}
+          </SettingsSection>
+
+          <SettingsSection
+            id="data"
+            icon={Database}
+            tone="#34d399"
+            title={s.dataTitle}
+            description={s.dataDesc}
+          >
+            <div className="grid gap-2 sm:grid-cols-3">
+              <a href="/api/export?format=json" className={cn(ghostBtn, "flex items-center gap-2")}>
+                <Download className="size-4" aria-hidden />
+                {s.dataJson}
+              </a>
+              <a href="/api/export?format=csv" className={cn(ghostBtn, "flex items-center gap-2")}>
+                <Download className="size-4" aria-hidden />
+                {s.dataCsv}
+              </a>
+              <Link href="/events/import" className={cn(ghostBtn, "flex items-center gap-2")}>
+                <Upload className="size-4" aria-hidden />
+                {s.dataImport}
+              </Link>
+            </div>
+          </SettingsSection>
+
+          <SettingsSection id="account" icon={UserRound} tone="#94a3b8" title={s.accountTitle}>
+            <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+              <span className="flex items-center gap-3">
+                <span
+                  className="grid size-9 place-items-center rounded-full bg-surface-2 font-bold"
+                  aria-hidden
+                >
+                  {initial}
+                </span>
+                {user.email}
+              </span>
+              <SignOutButton />
+            </div>
+          </SettingsSection>
         </div>
-      </Section>
+      </div>
     </div>
   );
 }

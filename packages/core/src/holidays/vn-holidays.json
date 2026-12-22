@@ -23,6 +23,15 @@
     "calendar": "solar",
     "month": 2,
     "day": 14,
+    "category": "popular",
+    "defaultEnabled": true
+  },
+  {
+    "key": "thay-thuoc-viet-nam",
+    "name": "Ngày Thầy thuốc Việt Nam",
+    "calendar": "solar",
+    "month": 2,
+    "day": 27,
     "category": "observance",
     "defaultEnabled": false
   },
@@ -34,6 +43,24 @@
     "day": 8,
     "category": "observance",
     "defaultEnabled": true
+  },
+  {
+    "key": "valentine-trang",
+    "name": "Valentine Trắng",
+    "calendar": "solar",
+    "month": 3,
+    "day": 14,
+    "category": "popular",
+    "defaultEnabled": false
+  },
+  {
+    "key": "ca-thang-tu",
+    "name": "Ngày Cá tháng Tư",
+    "calendar": "solar",
+    "month": 4,
+    "day": 1,
+    "category": "popular",
+    "defaultEnabled": false
   },
   {
     "key": "giai-phong-mien-nam",
@@ -54,6 +81,19 @@
     "defaultEnabled": true
   },
   {
+    "key": "ngay-cua-me",
+    "name": "Ngày của Mẹ",
+    "calendar": "solar",
+    "month": 5,
+    "day": 1,
+    "nthWeekday": {
+      "n": 2,
+      "weekday": 0
+    },
+    "category": "popular",
+    "defaultEnabled": true
+  },
+  {
     "key": "sinh-nhat-bac",
     "name": "Ngày sinh Chủ tịch Hồ Chí Minh",
     "calendar": "solar",
@@ -68,6 +108,28 @@
     "calendar": "solar",
     "month": 6,
     "day": 1,
+    "category": "observance",
+    "defaultEnabled": true
+  },
+  {
+    "key": "ngay-cua-cha",
+    "name": "Ngày của Cha",
+    "calendar": "solar",
+    "month": 6,
+    "day": 1,
+    "nthWeekday": {
+      "n": 3,
+      "weekday": 0
+    },
+    "category": "popular",
+    "defaultEnabled": true
+  },
+  {
+    "key": "gia-dinh-viet-nam",
+    "name": "Ngày Gia đình Việt Nam",
+    "calendar": "solar",
+    "month": 6,
+    "day": 28,
     "category": "observance",
     "defaultEnabled": true
   },
@@ -91,12 +153,39 @@
     "defaultEnabled": true
   },
   {
+    "key": "doanh-nhan-viet-nam",
+    "name": "Ngày Doanh nhân Việt Nam",
+    "calendar": "solar",
+    "month": 10,
+    "day": 13,
+    "category": "observance",
+    "defaultEnabled": false
+  },
+  {
     "key": "phu-nu-viet-nam",
     "name": "Ngày Phụ nữ Việt Nam",
     "calendar": "solar",
     "month": 10,
     "day": 20,
     "category": "observance",
+    "defaultEnabled": true
+  },
+  {
+    "key": "halloween",
+    "name": "Halloween",
+    "calendar": "solar",
+    "month": 10,
+    "day": 31,
+    "category": "popular",
+    "defaultEnabled": true
+  },
+  {
+    "key": "quoc-te-nam-gioi",
+    "name": "Ngày Quốc tế Nam giới",
+    "calendar": "solar",
+    "month": 11,
+    "day": 19,
+    "category": "popular",
     "defaultEnabled": true
   },
   {
@@ -128,12 +217,30 @@
     "defaultEnabled": false
   },
   {
+    "key": "dem-giang-sinh",
+    "name": "Đêm Giáng sinh",
+    "calendar": "solar",
+    "month": 12,
+    "day": 24,
+    "category": "popular",
+    "defaultEnabled": true
+  },
+  {
     "key": "giang-sinh",
     "name": "Lễ Giáng sinh",
     "calendar": "solar",
     "month": 12,
     "day": 25,
     "category": "observance",
+    "defaultEnabled": true
+  },
+  {
+    "key": "giao-thua-duong-lich",
+    "name": "Đêm Giao thừa Dương lịch",
+    "calendar": "solar",
+    "month": 12,
+    "day": 31,
+    "category": "popular",
     "defaultEnabled": true
   },
   {

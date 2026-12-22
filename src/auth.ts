@@ -8,6 +8,7 @@ import { cookies, headers } from "next/headers";
 import { isLocale, type Locale } from "@/core/i18n";
 import { createTransport } from "nodemailer";
 import { signinEmail } from "@/modules/notifications/signin-email";
+import { confirmLink } from "@/lib/signin-link";
 import { take } from "@/lib/rate-limit";
 
 /**
@@ -58,6 +59,9 @@ providers.push(
     server: env.EMAIL_SERVER ?? { jsonTransport: true },
     from: env.EMAIL_FROM,
     async sendVerificationRequest({ identifier, url, provider }) {
+      // Gửi link tới trang xác nhận (bấm nút mới đăng nhập), để trình duyệt hay ứng dụng email
+      // tải trước link không làm nó hết hạn.
+      const link = confirmLink(url);
       // Chốt chặn thứ hai cho ai gọi thẳng /api/auth/signin/nodemailer, bỏ qua form đăng nhập.
       if (
         !take(`signin:send:${identifier.toLowerCase()}`, [
@@ -67,12 +71,12 @@ providers.push(
       )
         throw new Error("Too many sign-in emails for this address");
       if (!env.EMAIL_SERVER) {
-        console.log(`\n[KOTES dev] Magic link cho ${identifier}:\n${url}\n`);
+        console.log(`\n[KOTES dev] Magic link cho ${identifier}:\n${link}\n`);
         return;
       }
       const { subject, text, html } = signinEmail(
         await emailLocale(identifier),
-        url,
+        link,
         new URL(url).host,
       );
       const result = await createTransport(provider.server).sendMail({
@@ -94,7 +98,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   session: { strategy: "database" },
   // Auth.js nối thêm "?provider=…&type=email" vào verifyRequest, nên trang đăng nhập nhận biết
   // "đã gửi link" qua type=email thay vì tự đặt query.
-  pages: { signIn: "/signin", verifyRequest: "/signin" },
+  pages: { signIn: "/signin", verifyRequest: "/signin", error: "/signin" },
   events: {
     // Để lời nhắc gửi đúng ngôn ngữ người dùng thấy lúc đăng ký (worker đọc User.locale).
     async createUser({ user }) {

@@ -7,7 +7,8 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { daysInSolarMonth, jdToSolar, solarToJd, solarToLunar, type SolarDate } from "@/core/lunar";
-import { HTML_LANG } from "@/core/i18n";
+import { holidaysBetween } from "@/core/holidays";
+import { HTML_LANG, holidayName } from "@/core/i18n";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
 import { datePattern, formatDateInput, parseDateInput } from "@/lib/date-input";
@@ -243,6 +244,21 @@ function Calendar({
     });
   }, [focus.year, focus.month]);
 
+  // Ngày lễ đang bật mặc định (Valentine, Quốc khánh…) trong 6 tuần đang xem, trừ mùng 1/Rằm.
+  const holidays = useMemo(() => {
+    const map = new Map<string, { name: string; category: string }[]>();
+    for (const h of holidaysBetween(cells[0].s, cells[41].s)) {
+      if (h.holiday.category === "monthly") continue;
+      const list = map.get(h.iso) ?? [];
+      list.push({
+        name: holidayName(locale, h.holiday.key, h.holiday.name),
+        category: h.holiday.category,
+      });
+      map.set(h.iso, list);
+    }
+    return map;
+  }, [cells, locale]);
+
   // Đưa con trỏ bàn phím vào ngày đang chọn mỗi khi đổi.
   const focusIso = toIso(focus);
   useEffect(() => {
@@ -462,6 +478,7 @@ function Calendar({
               const out = iso < min || iso > max;
               const sunday = weekday(s) === 0;
               const special = lunar.day === 1 || lunar.day === 15;
+              const hol = holidays.get(iso);
               return (
                 <button
                   key={iso}
@@ -471,7 +488,8 @@ function Calendar({
                   disabled={out}
                   aria-pressed={selected}
                   aria-current={isToday ? "date" : undefined}
-                  aria-label={`${cal.weekdays[weekday(s)]}, ${cal.solar(s)}, ${p.lunar} ${cal.lunar(lunar)}`}
+                  aria-label={`${cal.weekdays[weekday(s)]}, ${cal.solar(s)}, ${p.lunar} ${cal.lunar(lunar)}${hol ? `, ${hol.map((x) => x.name).join(", ")}` : ""}`}
+                  title={hol?.map((x) => x.name).join(", ")}
                   onClick={() => onPick(iso)}
                   onFocus={() => iso !== focusIso && setFocus(s)}
                   className={cn(
@@ -487,7 +505,9 @@ function Calendar({
                   <span
                     className={cn(
                       "text-[15px] tabular-nums",
-                      !selected && sunday && "text-son",
+                      !selected &&
+                        (sunday || hol?.some((x) => x.category === "public")) &&
+                        "text-son",
                       selected && "font-semibold",
                     )}
                   >
@@ -507,6 +527,21 @@ function Calendar({
                       ? `${lunar.day}/${lunar.month}${lunar.isLeap ? "*" : ""}`
                       : lunar.day}
                   </span>
+                  {hol ? (
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "absolute top-1 right-1.5 size-1.5 rounded-full",
+                        selected
+                          ? "bg-white"
+                          : hol.some((x) => x.category === "public")
+                            ? "bg-son"
+                            : hol.some((x) => x.category === "popular")
+                              ? "bg-pink-400"
+                              : "bg-kim",
+                      )}
+                    />
+                  ) : null}
                 </button>
               );
             })}
@@ -517,6 +552,14 @@ function Calendar({
       {sel && selLunar ? (
         <p className="mt-3 border-t border-line pt-2.5 text-xs text-kim/90">
           {cal.weekdays[weekday(sel)]}, {cal.lunarLabeled(selLunar)}
+          {holidays.get(value)?.length ? (
+            <span className="block font-medium text-pink-300">
+              {holidays
+                .get(value)!
+                .map((x) => x.name)
+                .join(" · ")}
+            </span>
+          ) : null}
         </p>
       ) : null}
       <div
