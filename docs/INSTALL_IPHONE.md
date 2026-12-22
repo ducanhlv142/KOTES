@@ -48,6 +48,10 @@ Mỗi lần chạy lại `--tunnel` địa chỉ sẽ đổi, nên phải thêm 
 
 Từ đó chọn **2** (hoặc `--tunnel`) sẽ dùng địa chỉ cố định này. Muốn quay về Cloudflare: `.\kotes.bat --no-fixed --tunnel`.
 
+### Đăng nhập bằng Google (tùy chọn)
+
+Chạy `kotes.bat`, bấm **G**. Cửa sổ in sẵn các dòng "Authorized redirect URI" để dán vào Google Cloud, rồi hỏi Client ID và Client secret, lưu vào `.env`. Muốn dùng Google trên điện thoại thì đặt địa chỉ cố định (**T**) trước: Google chỉ chấp nhận địa chỉ đã đăng ký, còn `trycloudflare.com` đổi mỗi lần chạy nên nút Google tự ẩn.
+
 ## Cách A. Web app trên Màn hình chính
 
 1. Trên iPhone mở **Safari** (bắt buộc Safari), vào địa chỉ máy chủ.

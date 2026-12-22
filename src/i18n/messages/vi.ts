@@ -602,6 +602,8 @@ export const vi = {
     verifyInvalid: "Link đăng nhập không đúng.",
     newLink: "Xin link đăng nhập mới",
     errVerification: "Link đăng nhập đã được dùng hoặc đã hết hạn. Xin link mới bên dưới.",
+    errNotLinked: "Email này đã có tài khoản. Hãy đăng nhập bằng link gửi về email.",
+    orEmail: "hoặc dùng email",
     errGeneric: "Chưa đăng nhập được. Thử lại nhé.",
     limited:
       "Bạn đã xin link đăng nhập nhiều lần. Kiểm tra hộp thư (cả mục Spam), hoặc thử lại sau {minutes} phút.",

@@ -9,6 +9,7 @@ import { isLocale, type Locale } from "@/core/i18n";
 import { createTransport } from "nodemailer";
 import { signinEmail } from "@/modules/notifications/signin-email";
 import { confirmLink } from "@/lib/signin-link";
+import { googleOwnsEmail } from "@/lib/google-signin";
 import { take } from "@/lib/rate-limit";
 
 /**
@@ -51,7 +52,15 @@ async function signupLocale(): Promise<Locale | null> {
 
 const providers = [];
 if (env.AUTH_GOOGLE_ID && env.AUTH_GOOGLE_SECRET) {
-  providers.push(Google({ clientId: env.AUTH_GOOGLE_ID, clientSecret: env.AUTH_GOOGLE_SECRET }));
+  providers.push(
+    Google({
+      clientId: env.AUTH_GOOGLE_ID,
+      clientSecret: env.AUTH_GOOGLE_SECRET,
+      // Ghép vào tài khoản đã tạo bằng link email cùng địa chỉ. An toàn vì tài khoản đó chỉ có khi
+      // chủ hộp thư đã bấm link, và callback signIn bên dưới chỉ cho ghép email Google quản lý.
+      allowDangerousEmailAccountLinking: true,
+    }),
+  );
 }
 // Magic link: nếu chưa cấu hình SMTP thì in link ra console (chỉ dùng dev).
 providers.push(
@@ -108,6 +117,20 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
   callbacks: {
+    async signIn({ account, profile }) {
+      if (account?.provider !== "google") return true;
+      if (!profile?.email || profile.email_verified !== true) return false;
+      if (googleOwnsEmail(profile)) return true;
+      const user = await db.user.findUnique({
+        where: { email: profile.email },
+        select: {
+          accounts: { where: { provider: "google" }, select: { providerAccountId: true } },
+        },
+      });
+      if (!user || user.accounts.some((a) => a.providerAccountId === account.providerAccountId))
+        return true;
+      return "/signin?error=OAuthAccountNotLinked";
+    },
     session({ session, user }) {
       session.user.id = user.id;
       return session;

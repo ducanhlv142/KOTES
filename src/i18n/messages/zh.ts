@@ -590,6 +590,8 @@ export const zh: Messages = {
     verifyInvalid: "登录链接不正确。",
     newLink: "获取新的登录链接",
     errVerification: "登录链接已被使用或已过期。请在下方重新获取。",
+    errNotLinked: "该邮箱已有账号，请使用邮件中的登录链接。",
+    orEmail: "或使用邮箱",
     errGeneric: "登录失败，请重试。",
     limited: "你已多次申请登录链接。请检查收件箱（包括垃圾邮件），或在 {minutes} 分钟后再试。",
     tagline: "按农历和公历记住忌日、生日和节日。KOTES 每年自动换算日期，提前提醒全家。",

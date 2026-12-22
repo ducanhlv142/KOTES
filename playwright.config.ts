@@ -1,3 +1,4 @@
+import { pathToFileURL } from "node:url";
 import { defineConfig, devices } from "@playwright/test";
 
 // E2E: build trước (`pnpm build`), rồi `pnpm e2e`. Dùng CSDL SQLite riêng ở e2e/.data.
@@ -33,6 +34,10 @@ export default defineConfig({
       AUTH_SECRET: "e2e-secret-not-for-production",
       AUTH_URL: `http://localhost:${PORT}`,
       AUTH_TRUST_HOST: "true",
+      // Google giả (e2e/fake-google.mjs): thử trọn luồng đăng nhập Google mà không gọi ra ngoài.
+      AUTH_GOOGLE_ID: "e2e.apps.googleusercontent.com",
+      AUTH_GOOGLE_SECRET: "e2e-google-secret",
+      NODE_OPTIONS: `--import=${pathToFileURL("e2e/fake-google.mjs").href}`,
       // Không tra OpenStreetMap trong test: kết quả chỉ từ kho GeoNames, chạy được khi mất mạng.
       PLACES_ONLINE: "0",
     },

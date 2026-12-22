@@ -11,6 +11,7 @@
 //
 // Tùy chọn:
 //   --setup-fixed bật địa chỉ cố định qua Tailscale Funnel (làm một lần; sau đó --tunnel dùng nó)
+//   --setup-google hỏi mã đăng nhập Google rồi ghi vào .env (làm một lần)
 //   --no-fixed    tắt địa chỉ cố định, quay về đường hầm Cloudflare
 //   --tunnel      mở đường hầm Cloudflare để iPhone truy cập qua HTTPS (tự cài cloudflared trên Windows)
 //   --dev         chạy chế độ phát triển (pnpm dev, không build)
@@ -28,6 +29,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
+import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -237,6 +239,40 @@ function stopTailscale() {
   if (bin) spawnSync(bin, ["funnel", "reset"], { stdio: "ignore", shell: WIN });
 }
 
+// ---------- Đăng nhập Google ----------
+/** Hướng dẫn tạo mã ở Google Cloud, hỏi Client ID/Secret ngay tại cửa sổ này rồi ghi vào .env. */
+async function setupGoogle(file, fixedUrl) {
+  c.step("Đăng nhập bằng Google");
+  const uris = [`http://localhost:${PORT}`, fixedUrl].filter(Boolean);
+  console.log(`  1. Trình duyệt mở Google Cloud. Tạo project nếu chưa có, điền tên app KOTES, chọn External.
+  2. Create client → Web application.
+  3. Mục "Authorized redirect URIs", bấm Add URI và dán từng dòng dưới đây:`);
+  for (const u of uris) console.log(`\x1b[1;36m       ${u}/api/auth/callback/google\x1b[0m`);
+  console.log("  4. Bấm Create, chép Client ID và Client secret vào đây (Enter để bỏ qua).\n");
+  if (!fixedUrl)
+    c.warn("Chưa có địa chỉ cố định: trên iPhone chưa dùng được Google. Chọn T trước, rồi G lại.");
+  if (!flag("no-open")) openBrowser("https://console.cloud.google.com/auth/clients");
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const id = (await rl.question("  Client ID: ")).trim();
+    if (!id) return c.skip("Bỏ qua, chưa đổi gì");
+    if (!/^[\w-]+\.apps\.googleusercontent\.com$/.test(id))
+      return c.warn(
+        "Client ID phải kết thúc bằng .apps.googleusercontent.com; chưa lưu, chạy G lại",
+      );
+    const secret = (await rl.question("  Client secret: ")).trim();
+    if (!/^[\w-]{10,}$/.test(secret))
+      return c.warn("Client secret không đúng dạng; chưa lưu, chạy G lại");
+    writeFileSync(
+      file,
+      setEnv(setEnv(readEnv(file), "AUTH_GOOGLE_ID", id), "AUTH_GOOGLE_SECRET", secret),
+    );
+    c.ok("Đã lưu vào .env. Trang đăng nhập sẽ có nút Google");
+  } finally {
+    rl.close();
+  }
+}
+
 // ---------- Cloudflare Tunnel ----------
 function cloudflaredPath() {
   if (has("cloudflared")) return "cloudflared";
@@ -409,7 +445,14 @@ async function main() {
   } else c.skip("Không đổi, bỏ qua");
 
   // 3. .env
-  ensureEnv();
+  const env = ensureEnv();
+  // Đã đặt địa chỉ cố định thì cài Google xong chạy luôn bằng địa chỉ đó.
+  const tunnel = flag("tunnel") || (flag("setup-google") && state.tunnel === "tailscale");
+  if (flag("setup-google")) {
+    const bin = state.tunnel === "tailscale" ? tailscalePath(false) : null;
+    const dns = bin ? tailscaleStatus(bin).dns : "";
+    await setupGoogle(env, dns && `https://${dns}`);
+  }
 
   // 4. CSDL
   c.step("Cơ sở dữ liệu");
@@ -466,7 +509,7 @@ async function main() {
     saveState(state);
     c.ok("Đã tắt địa chỉ cố định (Tailscale Funnel)");
   }
-  if (flag("setup-fixed") || (state.tunnel === "tailscale" && flag("tunnel"))) {
+  if (flag("setup-fixed") || (state.tunnel === "tailscale" && tunnel)) {
     c.step("Địa chỉ cố định cho iPhone (Tailscale)");
     const url = startTailscale({ install: flag("setup-fixed") });
     if (url) {
@@ -478,7 +521,7 @@ async function main() {
       c.ok(`${url}  (không đổi giữa các lần chạy)`);
     } else c.warn("Dùng tạm đường hầm Cloudflare (địa chỉ đổi mỗi lần chạy)");
   }
-  if (flag("tunnel") && publicUrl.startsWith("http://localhost")) {
+  if (tunnel && publicUrl.startsWith("http://localhost")) {
     c.step("Đường hầm HTTPS cho iPhone");
     const url = await startTunnel(children);
     if (url) {

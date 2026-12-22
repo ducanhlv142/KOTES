@@ -613,6 +613,8 @@ export const en: Messages = {
     verifyInvalid: "That sign-in link isn't right.",
     newLink: "Get a new sign-in link",
     errVerification: "That sign-in link was already used or has expired. Ask for a new one below.",
+    errNotLinked: "This email already has an account. Sign in with the link sent to your email.",
+    orEmail: "or use email",
     errGeneric: "Couldn't sign you in. Please try again.",
     limited:
       "You have asked for sign-in links several times. Check your inbox (and Spam), or try again in {minutes} minutes.",

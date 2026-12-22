@@ -600,6 +600,8 @@ export const ko: Messages = {
     verifyInvalid: "로그인 링크가 올바르지 않습니다.",
     newLink: "새 로그인 링크 받기",
     errVerification: "이미 사용했거나 만료된 로그인 링크입니다. 아래에서 새 링크를 받으세요.",
+    errNotLinked: "이미 가입된 이메일입니다. 이메일로 받은 링크로 로그인하세요.",
+    orEmail: "또는 이메일로",
     errGeneric: "로그인하지 못했습니다. 다시 시도해 주세요.",
     limited:
       "로그인 링크를 여러 번 요청했습니다. 받은편지함(스팸함 포함)을 확인하거나 {minutes}분 뒤에 다시 시도해 주세요.",

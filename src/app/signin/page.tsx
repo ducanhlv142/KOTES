@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { clientIp, SIGNIN_EMAIL, SIGNIN_IP, take } from "@/lib/rate-limit";
 import { auth, signIn } from "@/auth";
 import { env } from "@/lib/env";
+import { googleButton } from "@/lib/google-signin";
 import { getDayInfo } from "@/core/lunar";
 import { proverbOf } from "@/core/proverbs";
 import { todayIn } from "@/lib/dates";
@@ -34,7 +35,13 @@ export default async function SignInPage({
       ? next
       : "/dashboard";
   if ((await auth())?.user) redirect(target);
-  const hasGoogle = Boolean(env.AUTH_GOOGLE_ID && env.AUTH_GOOGLE_SECRET);
+  const h = await headers();
+  const google =
+    env.AUTH_GOOGLE_ID && env.AUTH_GOOGLE_SECRET
+      ? googleButton(h.get("x-forwarded-host") ?? h.get("host") ?? "", env.AUTH_URL)
+      : "hidden";
+  const googleClass =
+    "press block w-full rounded-lg border border-line bg-surface px-3 py-3 text-center font-semibold hover:border-ink/40";
   const { t, cal, locale } = await getI18n();
   const info = getDayInfo(todayIn());
   const red = info.weekday === 0;
@@ -90,7 +97,11 @@ export default async function SignInPage({
         ) : null}
         {sp.error ? (
           <p role="alert" className="rounded-lg bg-son-soft p-3 text-sm text-son">
-            {sp.error === "Verification" ? t.signin.errVerification : t.signin.errGeneric}
+            {sp.error === "Verification"
+              ? t.signin.errVerification
+              : sp.error === "OAuthAccountNotLinked"
+                ? t.signin.errNotLinked
+                : t.signin.errGeneric}
           </p>
         ) : null}
         {sp.wait ? (
@@ -99,6 +110,33 @@ export default async function SignInPage({
           </p>
         ) : null}
         {sent ? <PasteSignInLink /> : null}
+        {google !== "hidden" && !sent ? (
+          <>
+            {google === "button" ? (
+              <form
+                action={async () => {
+                  "use server";
+                  await signIn("google", { redirectTo: target });
+                }}
+              >
+                <button className={googleClass}>{t.signin.google}</button>
+              </form>
+            ) : (
+              <a
+                href={new URL(
+                  `/signin?next=${encodeURIComponent(target)}`,
+                  env.AUTH_URL,
+                ).toString()}
+                className={googleClass}
+              >
+                {t.signin.google}
+              </a>
+            )}
+            <p className="flex items-center gap-3 text-sm text-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">
+              {t.signin.orEmail}
+            </p>
+          </>
+        ) : null}
         <form
           action={async (fd) => {
             "use server";
@@ -134,18 +172,6 @@ export default async function SignInPage({
             {t.signin.sendLink}
           </button>
         </form>
-        {hasGoogle ? (
-          <form
-            action={async () => {
-              "use server";
-              await signIn("google", { redirectTo: target });
-            }}
-          >
-            <button className="w-full rounded-lg border border-line bg-surface px-3 py-2.5 font-medium hover:border-ink/40">
-              {t.signin.google}
-            </button>
-          </form>
-        ) : null}
         <a
           href="/convert"
           className="tap text-sm text-muted underline underline-offset-4 hover:text-ink"
