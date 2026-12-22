@@ -158,9 +158,10 @@ echo   6. Che do phat trien (sua code thay ngay)
 echo   7. Sua cau hinh .env (email, AI, Telegram...)
 echo   8. Tao loi tat KOTES tren Desktop
 echo   9. Mo thu muc KOTES
+echo   T. Dat dia chi co dinh cho iPhone (Tailscale, lam 1 lan)
 echo   0. Thoat
 echo.
-choice /c 1234567890 /n /m "  Bam so (1-9, 0): "
+choice /c 1234567890T /n /m "  Bam so (1-9, T, 0): "
 set "PICK=%errorlevel%"
 set "ARGS="
 if "%PICK%"=="1" goto run
@@ -172,6 +173,7 @@ if "%PICK%"=="6" (set "ARGS=--dev" & goto run)
 if "%PICK%"=="7" goto edit_env
 if "%PICK%"=="8" goto shortcut
 if "%PICK%"=="9" (start "" explorer "%KOTES_DIR%" & goto menu)
+if "%PICK%"=="11" (set "ARGS=--setup-fixed --tunnel" & goto run)
 exit /b 0
 
 :edit_env

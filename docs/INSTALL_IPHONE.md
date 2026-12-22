@@ -35,7 +35,18 @@ Không cần VPS hay tên miền, nhưng laptop phải bật và địa chỉ đ
 
    Không đặt thì link đăng nhập in ra cửa sổ `kotes.bat`; chép link đó gửi sang điện thoại (Zalo, Ghi chú…) rồi dán vào app như bước A4.
 
-Mỗi lần chạy lại `--tunnel` địa chỉ sẽ đổi, nên phải thêm lại app vào Màn hình chính. Muốn địa chỉ cố định thì dùng VPS ở trên.
+Mỗi lần chạy lại `--tunnel` địa chỉ sẽ đổi, nên phải thêm lại app vào Màn hình chính. Muốn địa chỉ cố định thì xem mục dưới.
+
+### Địa chỉ cố định trên laptop: Tailscale Funnel (miễn phí)
+
+Địa chỉ dạng `https://ten-may.ten-tailnet.ts.net`, giữ nguyên qua mọi lần tắt bật, nên chỉ thêm vào Màn hình chính một lần và thông báo đẩy không bị mất. Laptop vẫn phải bật thì iPhone mới vào được.
+
+1. Chạy `kotes.bat`, bấm **T** (hoặc `.\kotes.bat --setup-fixed --tunnel`). Script tự cài Tailscale bằng winget nếu thiếu.
+2. Lần đầu trình duyệt mở trang đăng nhập Tailscale: tạo tài khoản (đăng nhập bằng Google cũng được).
+3. Nếu cửa sổ in link `https://login.tailscale.com/...` để bật Funnel: mở link, bấm cho phép. Làm một lần.
+4. Cửa sổ in **Trên iPhone: https://….ts.net**. Mở bằng Safari, thêm vào Màn hình chính.
+
+Từ đó chọn **2** (hoặc `--tunnel`) sẽ dùng địa chỉ cố định này. Muốn quay về Cloudflare: `.\kotes.bat --no-fixed --tunnel`.
 
 ## Cách A. Web app trên Màn hình chính
 

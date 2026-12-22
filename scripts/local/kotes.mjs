@@ -10,6 +10,8 @@
 //   6. Chạy web + tiến trình gửi lời nhắc, mở trình duyệt.
 //
 // Tùy chọn:
+//   --setup-fixed bật địa chỉ cố định qua Tailscale Funnel (làm một lần; sau đó --tunnel dùng nó)
+//   --no-fixed    tắt địa chỉ cố định, quay về đường hầm Cloudflare
 //   --tunnel      mở đường hầm Cloudflare để iPhone truy cập qua HTTPS (tự cài cloudflared trên Windows)
 //   --dev         chạy chế độ phát triển (pnpm dev, không build)
 //   --port 3000   đổi cổng
@@ -161,6 +163,80 @@ function ensureEnv() {
   return file;
 }
 
+// ---------- Tailscale Funnel: địa chỉ HTTPS cố định ----------
+function tailscalePath(install) {
+  if (has("tailscale")) return "tailscale";
+  const known = WIN
+    ? [`${process.env.ProgramFiles}\\Tailscale\\tailscale.exe`]
+    : ["/Applications/Tailscale.app/Contents/MacOS/Tailscale", "/usr/bin/tailscale"];
+  const found = known.find((p) => existsSync(p));
+  if (found || !install) return found ?? null;
+  if (!WIN) {
+    c.warn("Chưa có Tailscale. Cài ở https://tailscale.com/download rồi chạy lại.");
+    return null;
+  }
+  c.ok("Cài Tailscale bằng winget…");
+  run(
+    "winget",
+    [
+      "install",
+      "--id",
+      "tailscale.tailscale",
+      "-e",
+      "--accept-source-agreements",
+      "--accept-package-agreements",
+    ],
+    { allowFail: true },
+  );
+  return known.find((p) => existsSync(p)) ?? null;
+}
+
+function tailscaleStatus(bin) {
+  const r = spawnSync(bin, ["status", "--json"], { shell: WIN, encoding: "utf8" });
+  try {
+    const j = JSON.parse(r.stdout);
+    return {
+      running: j.BackendState === "Running",
+      dns: String(j.Self?.DNSName ?? "").replace(/\.$/, ""),
+    };
+  } catch {
+    return { running: false, dns: "" };
+  }
+}
+
+/**
+ * Bật Funnel cho cổng web, trả về https://<máy>.<tailnet>.ts.net (không đổi giữa các lần chạy).
+ * Lần đầu: đăng nhập Tailscale và cho phép Funnel qua link nó in ra (bấm một lần).
+ */
+function startTailscale({ install = false } = {}) {
+  const bin = tailscalePath(install);
+  if (!bin) return null;
+  let st = tailscaleStatus(bin);
+  if (!st.running) {
+    c.ok("Đăng nhập Tailscale (trình duyệt sẽ mở; đăng nhập xong quay lại đây)…");
+    spawnSync(bin, ["up"], { stdio: "inherit", shell: WIN });
+    st = tailscaleStatus(bin);
+  }
+  if (!st.running || !st.dns) {
+    c.warn(
+      "Tailscale chưa đăng nhập; mở ứng dụng Tailscale ở khay hệ thống để đăng nhập rồi chạy lại.",
+    );
+    return null;
+  }
+  // --bg: Funnel chạy nền và giữ qua khởi động lại máy. Lần đầu nó in link để cho phép Funnel.
+  const r = spawnSync(bin, ["funnel", "--bg", String(PORT)], { stdio: "inherit", shell: WIN });
+  if (r.status !== 0) {
+    c.warn("Chưa bật được Funnel. Mở link Tailscale vừa in ở trên, bấm cho phép rồi chạy lại.");
+    return null;
+  }
+  return `https://${st.dns}`;
+}
+
+function stopTailscale() {
+  const bin = tailscalePath(false);
+  if (bin) spawnSync(bin, ["funnel", "reset"], { stdio: "ignore", shell: WIN });
+}
+
 // ---------- Cloudflare Tunnel ----------
 function cloudflaredPath() {
   if (has("cloudflared")) return "cloudflared";
@@ -170,7 +246,7 @@ function cloudflaredPath() {
       `${process.env.ProgramFiles}\\cloudflared\\cloudflared.exe`,
       `${process.env.LOCALAPPDATA}\\Microsoft\\WinGet\\Links\\cloudflared.exe`,
     ])
-      if (existsSync(p)) return `"${p}"`;
+      if (existsSync(p)) return p;
     c.ok("Cài cloudflared bằng winget…");
     run(
       "winget",
@@ -384,12 +460,30 @@ async function main() {
 
   const envFile = path.join(ROOT, ".env");
   let publicUrl = `http://localhost:${PORT}`;
-  if (flag("tunnel")) {
+  if (flag("no-fixed") && state.tunnel === "tailscale") {
+    stopTailscale();
+    state.tunnel = undefined;
+    saveState(state);
+    c.ok("Đã tắt địa chỉ cố định (Tailscale Funnel)");
+  }
+  if (flag("setup-fixed") || (state.tunnel === "tailscale" && flag("tunnel"))) {
+    c.step("Địa chỉ cố định cho iPhone (Tailscale)");
+    const url = startTailscale({ install: flag("setup-fixed") });
+    if (url) {
+      publicUrl = url;
+      if (state.tunnel !== "tailscale") {
+        state.tunnel = "tailscale";
+        saveState(state);
+      }
+      c.ok(`${url}  (không đổi giữa các lần chạy)`);
+    } else c.warn("Dùng tạm đường hầm Cloudflare (địa chỉ đổi mỗi lần chạy)");
+  }
+  if (flag("tunnel") && publicUrl.startsWith("http://localhost")) {
     c.step("Đường hầm HTTPS cho iPhone");
     const url = await startTunnel(children);
     if (url) {
       publicUrl = url;
-      c.ok(url);
+      c.ok(`${url}  (đổi mỗi lần chạy; chọn T trong menu để có địa chỉ cố định)`);
     }
   }
   // Auth.js dùng AUTH_URL để tạo link đăng nhập: khớp với địa chỉ đang mở.
