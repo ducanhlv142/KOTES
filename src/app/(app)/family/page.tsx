@@ -64,7 +64,7 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
             <ul className="mt-4 divide-y divide-line">
               {f.members.map((m) => (
                 <li key={m.userId} className="flex flex-wrap items-center gap-2 py-2 text-sm">
-                  <span className="min-w-0 flex-1 truncate">
+                  <span className="min-w-0 flex-1 basis-full truncate sm:basis-auto">
                     {m.user.name ?? m.user.email}
                     {m.userId === user.id ? <span className="text-muted">{f_.you}</span> : null}
                   </span>
@@ -111,7 +111,7 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
                     type="email"
                     placeholder={f_.inviteEmail}
                     aria-label={f_.inviteEmailLabel}
-                    className={`${input} min-w-0 flex-1`}
+                    className={`${input} min-w-0 flex-1 basis-full sm:basis-auto`}
                   />
                   <select name="role" defaultValue="editor" aria-label={f_.role} className={input}>
                     <option value="editor">{f_.editor}</option>

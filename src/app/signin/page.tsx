@@ -40,7 +40,7 @@ export default async function SignInPage({
   const red = info.weekday === 0;
 
   return (
-    <main className="mx-auto grid min-h-dvh w-full max-w-4xl items-center gap-10 p-6 md:grid-cols-2 md:gap-16">
+    <main className="safe-page mx-auto grid min-h-dvh w-full max-w-4xl items-center gap-10 p-6 md:grid-cols-2 md:gap-16">
       {/* Tờ lịch hôm nay, để người mới hiểu ngay app làm gì. */}
       <div className="sheet-stack mx-auto w-full max-w-xs pb-3" aria-hidden>
         <div className="sheet-enter relative overflow-hidden rounded-2xl bg-surface text-center shadow-[0_30px_60px_-30px_rgb(0_0_0/0.8),0_0_80px_-40px_rgb(115_87_255/0.5)]">

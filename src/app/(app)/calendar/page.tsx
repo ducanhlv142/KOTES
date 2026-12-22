@@ -42,7 +42,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
   const lunarSpan = `${cal.lunar(inMonth[0].lunar)} – ${cal.lunarLabeled(inMonth.at(-1)!.lunar)}`;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_18rem] lg:items-start">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
       <section aria-labelledby="month-title">
         <div className="mb-3 flex items-center gap-2">
           <Link

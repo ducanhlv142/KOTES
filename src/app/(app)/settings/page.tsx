@@ -153,7 +153,7 @@ export default async function SettingsPage() {
       <div className="lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:items-start lg:gap-8">
         <nav
           aria-label={s.title}
-          className="glass sticky top-0 z-10 -mx-4 mb-5 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 py-2.5 lg:top-6 lg:mx-0 lg:mb-0 lg:flex-col lg:gap-1 lg:rounded-2xl lg:p-2"
+          className="glass sticky top-[env(safe-area-inset-top)] z-10 -mx-4 mb-5 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 py-2.5 lg:top-6 lg:mx-0 lg:mb-0 lg:flex-col lg:gap-1 lg:rounded-2xl lg:p-2"
         >
           {sections.map(({ id, label, icon: Icon }) => (
             <a

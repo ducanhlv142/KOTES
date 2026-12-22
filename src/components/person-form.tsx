@@ -56,7 +56,7 @@ function DateParts({ prefix, v }: { prefix: "birth" | "death"; v: PersonValues }
           </label>
         ))}
       </div>
-      <div className="grid grid-cols-[5rem_1fr_7rem] gap-2">
+      <div className="grid grid-cols-[minmax(5.75rem,1fr)_minmax(0,1.5fr)_minmax(4.5rem,1fr)] gap-2">
         <select
           name={`${prefix}Day`}
           defaultValue={v[`${prefix}Day`]}

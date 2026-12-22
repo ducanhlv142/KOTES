@@ -23,7 +23,7 @@ export default async function JoinPage({ params }: PageProps<"/join/[token]">) {
   const problem = !invite ? t.join.invalid : inviteProblem(invite, user?.email ?? "");
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 p-6">
+    <main className="safe-page mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-4 p-6">
       <BrandMark size={52} className="h-[52px] w-auto self-start" />
       {problem || !invite ? (
         <p className="rounded-lg bg-son-soft p-4 text-sm text-son">{problem}</p>

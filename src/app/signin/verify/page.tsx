@@ -24,7 +24,7 @@ export default async function VerifyPage({
   const email = url?.searchParams.get("email");
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-6 py-12">
+    <main className="safe-page mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-6 py-12">
       <BrandLogo height={40} className="h-10 w-auto self-start" />
       {url ? (
         <>
