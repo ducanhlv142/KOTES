@@ -8,6 +8,7 @@ import { cookies, headers } from "next/headers";
 import { isLocale, type Locale } from "@/core/i18n";
 import { createTransport } from "nodemailer";
 import { signinEmail } from "@/modules/notifications/signin-email";
+import { take } from "@/lib/rate-limit";
 
 /**
  * Ngôn ngữ của email đăng nhập: ngôn ngữ đang chọn trên máy, rồi ngôn ngữ đã lưu của tài khoản,
@@ -57,6 +58,14 @@ providers.push(
     server: env.EMAIL_SERVER ?? { jsonTransport: true },
     from: env.EMAIL_FROM,
     async sendVerificationRequest({ identifier, url, provider }) {
+      // Chốt chặn thứ hai cho ai gọi thẳng /api/auth/signin/nodemailer, bỏ qua form đăng nhập.
+      if (
+        !take(`signin:send:${identifier.toLowerCase()}`, [
+          { limit: 5, windowMs: 10 * 60_000 },
+          { limit: 15, windowMs: 24 * 60 * 60_000 },
+        ]).ok
+      )
+        throw new Error("Too many sign-in emails for this address");
       if (!env.EMAIL_SERVER) {
         console.log(`\n[KOTES dev] Magic link cho ${identifier}:\n${url}\n`);
         return;

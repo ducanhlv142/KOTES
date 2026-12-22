@@ -594,6 +594,8 @@ export const vi = {
     title: "Khác",
   },
   signin: {
+    limited:
+      "Bạn đã xin link đăng nhập nhiều lần. Kiểm tra hộp thư (cả mục Spam), hoặc thử lại sau {minutes} phút.",
     tagline:
       "Ngày giỗ, sinh nhật và lễ Tết theo cả âm lịch lẫn dương lịch. KOTES tự tính ngày mỗi năm và nhắc cả nhà trước khi tới.",
     sent: "Đã gửi link đăng nhập. Hãy kiểm tra email của bạn.",

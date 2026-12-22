@@ -210,3 +210,33 @@ test("giao diện tiếng Anh: chọn English thì menu, lịch và form đổi 
   expect((await page.request.patch("/api/me", { data: { locale: "vi" } })).ok()).toBe(true);
   await context.clearCookies({ name: "kotes-locale" });
 });
+
+test("bảo mật: header chống nhúng, CSP có nonce, chặn spam link đăng nhập", async ({
+  browser,
+  baseURL,
+}) => {
+  test.setTimeout(120_000);
+  const ctx = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+  const page = await ctx.newPage();
+  const res = await page.goto(`${baseURL}/signin`);
+  const h = res!.headers();
+  expect(h["x-frame-options"]).toBe("DENY");
+  expect(h["x-content-type-options"]).toBe("nosniff");
+  expect(h["x-powered-by"]).toBeUndefined();
+  expect(h["content-security-policy"]).toMatch(/script-src 'self' 'nonce-[^']+' 'strict-dynamic'/);
+  expect(h["content-security-policy"]).toContain("frame-ancestors 'none'");
+  // Trang vẫn chạy JavaScript dưới CSP: đổi ngôn ngữ là tính năng phía trình duyệt.
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.getByRole("button", { name: "Email me a sign-in link" })).toBeVisible();
+  // Lần thứ 4 trong 10 phút cho cùng email thì bị chặn.
+  const email = `spam-${Date.now()}@kotes.local`;
+  for (let i = 0; i < 4; i++) {
+    await page.goto(`${baseURL}/signin`);
+    await page.getByPlaceholder("you@example.com").fill(email);
+    await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+    await page.waitForURL(/verify-request|\/signin\?.*wait=/, { timeout: 25_000 });
+  }
+  await expect(page).toHaveURL(/wait=10/);
+  await expect(page.getByText(/try again in 10 minutes/)).toBeVisible();
+  await ctx.close();
+});

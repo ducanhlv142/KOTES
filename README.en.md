@@ -231,6 +231,13 @@ The repo is a pnpm workspace: the web app at the root, shared `packages/core`, a
 - App notifications go through Expo push. iOS plays the sound named in the push; Android uses one channel per sound.
 - GitHub Actions: **CI** (lint, typecheck, test, build, E2E, Docker, knowledge base rebuild), **Mobile (Expo)** (typecheck, bundle; EAS build on manual run), **Desktop (Tauri)** (Windows and macOS builds on manual run or a `v*` tag).
 
+### Security
+
+- **Headers:** a per-request nonce CSP (`src/proxy.ts`), clickjacking protection, `nosniff`, HSTS and a camera/microphone/location permissions policy (`next.config.ts`).
+- **Sign-in:** single-use email links; each address can request 3 links per 10 minutes and 10 per day, each IP 10 per 10 minutes (`src/lib/rate-limit.ts`). App tokens are stored hashed.
+- **Data:** owner and group-role permissions, Zod validation of all input, photos sent to AI are not stored.
+- **Dependencies:** `pnpm audit --prod` is clean; patches for transitive packages live under `overrides` in `pnpm-workspace.yaml`.
+
 ### Switching to PostgreSQL
 
 ```bash

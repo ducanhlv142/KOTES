@@ -582,6 +582,7 @@ export const zh: Messages = {
     title: "更多",
   },
   signin: {
+    limited: "你已多次申请登录链接。请检查收件箱（包括垃圾邮件），或在 {minutes} 分钟后再试。",
     tagline: "按农历和公历记住忌日、生日和节日。KOTES 每年自动换算日期，提前提醒全家。",
     sent: "登录链接已发送，请查看你的邮箱。",
     email: "电子邮件",

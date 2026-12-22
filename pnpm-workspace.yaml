@@ -9,3 +9,12 @@ ignoredBuiltDependencies:
 onlyBuiltDependencies:
   - prisma
   - "@prisma/engines"
+
+# Vá lỗ hổng trong thư viện phụ (pnpm audit), giữ cùng API với bản cũ.
+# Chạy lại `pnpm audit --prod` sau khi nâng Prisma/Expo; bỏ dòng nào đã thừa.
+overrides:
+  mysql2@<3.25.0: ^3.27.0
+  effect@<3.22.1: ^3.22.6
+  minimatch@>=7 <11.0.8: ^11.0.21
+  css-what@<8.1.0: ^8.1.0
+  plist@<5.0.1: ^5.2.2

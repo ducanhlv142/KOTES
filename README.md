@@ -245,6 +245,13 @@ Repo là pnpm workspace: web ở gốc, `packages/core` dùng chung, `apps/mobil
 - Thông báo cho app đi qua Expo push. iOS phát âm thanh theo tên file trong push, Android dùng kênh riêng cho từng âm thanh.
 - GitHub Actions: **CI** (lint, typecheck, test, build, E2E, Docker, dựng lại kho tri thức), **Mobile (Expo)** (typecheck, đóng gói; build EAS khi chạy tay), **Desktop (Tauri)** (build Windows và macOS khi chạy tay hoặc đẩy tag `v*`).
 
+### Bảo mật
+
+- **Header:** CSP có nonce cho từng lượt tải trang (`src/proxy.ts`), chặn nhúng khung (clickjacking), `nosniff`, HSTS, giới hạn quyền camera/micro/vị trí (`next.config.ts`).
+- **Đăng nhập:** link email dùng một lần; mỗi email xin tối đa 3 link/10 phút, 10 link/ngày, mỗi IP 10 lần/10 phút (`src/lib/rate-limit.ts`). Token app chỉ lưu bản băm.
+- **Dữ liệu:** phân quyền theo chủ sở hữu và vai trò nhóm, kiểm tra dữ liệu gửi lên bằng Zod, ảnh gửi AI không lưu.
+- **Thư viện:** `pnpm audit --prod` sạch; bản vá cho thư viện phụ nằm ở mục `overrides` trong `pnpm-workspace.yaml`.
+
 ### Đổi sang PostgreSQL
 
 ```bash

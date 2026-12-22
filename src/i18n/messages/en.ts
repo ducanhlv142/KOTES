@@ -605,6 +605,8 @@ export const en: Messages = {
     title: "More",
   },
   signin: {
+    limited:
+      "You have asked for sign-in links several times. Check your inbox (and Spam), or try again in {minutes} minutes.",
     tagline:
       "Death anniversaries, birthdays and festivals on both the lunar and solar calendars. KOTES works out the dates every year and reminds the whole family ahead of time.",
     sent: "Sign-in link sent. Check your email.",

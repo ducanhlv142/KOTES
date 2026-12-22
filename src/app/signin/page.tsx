@@ -1,4 +1,6 @@
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { clientIp, SIGNIN_EMAIL, SIGNIN_IP, take } from "@/lib/rate-limit";
 import { auth, signIn } from "@/auth";
 import { env } from "@/lib/env";
 import { getDayInfo } from "@/core/lunar";
@@ -15,7 +17,7 @@ import { BrandLogo } from "@/components/brand-mark";
 export default async function SignInPage({
   searchParams,
 }: {
-  searchParams: Promise<{ sent?: string; type?: string; next?: string }>;
+  searchParams: Promise<{ sent?: string; type?: string; next?: string; wait?: string }>;
 }) {
   const sp = await searchParams;
   const { next } = sp;
@@ -80,11 +82,32 @@ export default async function SignInPage({
             {t.signin.sent}
           </p>
         ) : null}
+        {sp.wait ? (
+          <p role="alert" className="rounded-lg bg-son-soft p-3 text-sm text-son">
+            {fmt(t.signin.limited, { minutes: Number(sp.wait) || 10 })}
+          </p>
+        ) : null}
         {sent ? <PasteSignInLink /> : null}
         <form
           action={async (fd) => {
             "use server";
-            await signIn("nodemailer", { email: String(fd.get("email")), redirectTo: target });
+            const email = String(fd.get("email") ?? "")
+              .trim()
+              .toLowerCase();
+            // Chặn spam link đăng nhập: giới hạn theo email và theo IP.
+            const ip = clientIp(await headers());
+            for (const [key, rules] of [
+              [`signin:email:${email}`, SIGNIN_EMAIL],
+              [`signin:ip:${ip}`, SIGNIN_IP],
+            ] as const) {
+              const r = take(key, rules);
+              if (!r.ok) {
+                const q = new URLSearchParams({ wait: String(Math.ceil(r.retryAfter / 60)) });
+                if (next) q.set("next", next);
+                redirect(`/signin?${q}`);
+              }
+            }
+            await signIn("nodemailer", { email, redirectTo: target });
           }}
           className="flex flex-col gap-3"
         >
