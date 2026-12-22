@@ -14,7 +14,7 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
     "db:provider": "node scripts/db-provider.mjs",
-    "worker": "tsx src/worker/index.ts",
+    "worker": "tsx --env-file-if-exists=.env src/worker/index.ts",
     "postinstall": "prisma generate",
     "telegram:webhook": "node --env-file=.env scripts/telegram-webhook.mjs",
     "e2e": "playwright test",

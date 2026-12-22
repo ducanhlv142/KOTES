@@ -21,7 +21,7 @@
 //
 // Chỉ dùng thư viện có sẵn của Node để chạy được cả khi chưa cài gì.
 
-import { spawn, spawnSync } from "node:child_process";
+import { spawn as rawSpawn, spawnSync as rawSpawnSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -32,6 +32,16 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 const STATE_DIR = path.join(ROOT, ".kotes-local");
 const STATE_FILE = path.join(STATE_DIR, "state.json");
 const WIN = process.platform === "win32";
+
+// Windows cần shell để chạy pnpm.cmd, nhưng Node 24 cảnh báo (DEP0190) khi vừa bật shell vừa
+// truyền mảng tham số. Khi có shell thì tự ghép một dòng lệnh, có ngoặc kép cho tham số có dấu cách.
+const quote = (a) => (/^[\w@%+=:,./\\-]+$/.test(a) ? a : `"${String(a).replace(/"/g, '""')}"`);
+const shellArgs = (cmd, args, opts) =>
+  opts?.shell && args?.length
+    ? [[cmd, ...args].map(quote).join(" "), [], opts]
+    : [cmd, args ?? [], opts];
+const spawn = (cmd, args, opts) => rawSpawn(...shellArgs(cmd, args, opts));
+const spawnSync = (cmd, args, opts) => rawSpawnSync(...shellArgs(cmd, args, opts));
 
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(`--${name}`);
@@ -265,8 +275,8 @@ function openBrowser(url) {
 
 function copyToClipboard(text) {
   try {
-    if (WIN) spawnSync("clip", { input: text, shell: true });
-    else if (process.platform === "darwin") spawnSync("pbcopy", { input: text });
+    if (WIN) spawnSync("clip", [], { input: text, shell: true });
+    else if (process.platform === "darwin") spawnSync("pbcopy", [], { input: text });
   } catch {
     /* không sao */
   }
