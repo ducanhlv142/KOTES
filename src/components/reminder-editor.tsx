@@ -136,7 +136,7 @@ export function ReminderEditor({
             type="button"
             disabled={rows.length >= MAX_ROWS}
             onClick={() => add(n)}
-            className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-xs text-muted hover:border-accent hover:text-accent-ink disabled:opacity-40"
+            className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-xs text-muted hover:border-accent hover:text-accent-ink disabled:opacity-40"
           >
             <Plus className="size-3" aria-hidden />
             {quickLabel(n)}

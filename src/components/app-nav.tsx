@@ -126,7 +126,7 @@ export function AppNav({
 
       {/* Điện thoại: thanh dưới, nút thêm sự kiện ở giữa, chừa vùng an toàn của iPhone */}
       <nav
-        className="glass fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-white/5 pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="glass glass-solid fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-white/5 pb-[env(safe-area-inset-bottom)] md:hidden"
         aria-label={t.nav.main}
       >
         {MOBILE.map(({ href, key, icon: Icon }) =>

@@ -252,6 +252,7 @@ body {
   min-height: 100dvh;
   /* Lớp z-index âm (sao, hạt theo mùa) vẽ trên nền body nhưng dưới nội dung. */
   isolation: isolate;
+  overflow-wrap: break-word;
 }
 
 /* Sao rải rác, đứng yên, rất mờ. */
@@ -576,4 +577,55 @@ body {
 .safe-page {
   padding-top: max(1.5rem, env(safe-area-inset-top));
   padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+/* Hàng chọn ngày / tháng / năm: màn hẹp hoặc cỡ chữ lớn thì ô năm tự xuống dòng thay vì cắt chữ. */
+.date-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.date-row > * {
+  width: auto;
+  min-width: 0;
+  flex: 1 1 4.5rem;
+}
+.date-row > :nth-child(1) {
+  flex-basis: 5.5rem;
+}
+.date-row > :nth-child(2) {
+  flex: 2 1 10rem;
+}
+
+/* Thanh dính trên/dưới ở điện thoại: gần như đặc để chữ phía sau không lẫn vào nhãn. */
+.glass-solid {
+  background: rgb(15 19 29 / 0.94);
+}
+
+input:placeholder-shown,
+select {
+  text-overflow: ellipsis;
+}
+
+/* Màn hẹp: bớt hạt và mờ hơn để không rối chữ. */
+@media (max-width: 40rem) {
+  .season-fx {
+    opacity: 0.55;
+  }
+  .season-fx > :nth-child(2n) {
+    display: none;
+  }
+}
+
+/* Nới vùng chạm cho nút/link nhỏ trên máy cảm ứng, không đổi bố cục. */
+@media (pointer: coarse) {
+  .tap {
+    position: relative;
+  }
+  .tap::after,
+  .switch::before {
+    content: "";
+    position: absolute;
+    inset: -0.7rem -0.4rem;
+  }
 }

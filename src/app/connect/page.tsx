@@ -38,7 +38,7 @@ export default async function ConnectPage({ searchParams }: PageProps<"/connect"
   }
 
   return (
-    <main className="safe-page mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-4 p-6">
+    <main className="safe-page mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-4 p-6">
       <BrandMark size={52} className="h-[52px] w-auto self-start" />
       <h1 className="text-xl font-bold">{fmt(t.connect.title, { name })}</h1>
       <p className="text-sm text-muted">{t.connect.text}</p>

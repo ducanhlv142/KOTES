@@ -51,7 +51,7 @@ export async function MonthGrid({ weeks, itemsByIso, selectedIso, todayIso, href
                     aria-current={selected ? "date" : undefined}
                     aria-label={`${fmt(t.calendar.cellLabel, { solar: `${cell.solar.day}/${cell.solar.month}`, lunar: `${cell.lunar.day}/${cell.lunar.month}` })}${items.length ? `, ${fmt(t.calendar.items, { n: items.length })}` : ""}`}
                     className={cn(
-                      "flex h-16 flex-col rounded-md px-1.5 py-1 md:h-24",
+                      "flex h-16 flex-col rounded-md px-1 py-1 sm:px-1.5 md:h-24",
                       cell.inMonth ? "bg-surface" : "opacity-40",
                       selected && "shadow-[0_0_24px_-4px_rgb(115_87_255/0.7)] ring-2 ring-accent",
                       cell.iso === todayIso && !selected && "ring-1 ring-ink/40",
@@ -60,7 +60,7 @@ export async function MonthGrid({ weeks, itemsByIso, selectedIso, todayIso, href
                     <span className="flex flex-col md:flex-row md:items-baseline md:justify-between">
                       <span
                         className={cn(
-                          "text-lg leading-none font-bold md:text-xl",
+                          "text-[min(1.125rem,5vw)] leading-none font-bold md:text-xl",
                           red && "text-son",
                         )}
                       >

@@ -192,7 +192,6 @@ export function DivinationRunner({
                     name={f.name}
                     type="file"
                     accept="image/jpeg,image/png,image/webp,image/gif"
-                    capture="environment"
                     required={f.required}
                     className="block w-full text-sm"
                   />

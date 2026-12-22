@@ -64,16 +64,16 @@ export async function AgendaList({
                     </span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-2 leading-snug font-semibold">
+                    <p className="flex items-start gap-2 leading-snug font-semibold">
                       <span
-                        className={cn("size-2 shrink-0 rounded-full", kindTone(i))}
+                        className={cn("mt-[0.45em] size-2 shrink-0 rounded-full", kindTone(i))}
                         aria-hidden
                       />
-                      <span className="truncate">
+                      <span className="line-clamp-2 min-w-0 wrap-anywhere">
                         {i.source === "holiday" ? holidayName(locale, i.ref, i.title) : i.title}
                       </span>
                     </p>
-                    <p className="mt-0.5 truncate text-sm text-muted">
+                    <p className="mt-0.5 text-sm text-muted">
                       <span className="text-kim">{cal.lunarCompact(i.lunar)}</span>
                       {anniversaryText(locale, i.kind, i.anniversary)
                         ? `, ${anniversaryText(locale, i.kind, i.anniversary)!.toLowerCase()}`

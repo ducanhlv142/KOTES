@@ -153,7 +153,7 @@ export default async function SettingsPage() {
       <div className="lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:items-start lg:gap-8">
         <nav
           aria-label={s.title}
-          className="glass sticky top-[env(safe-area-inset-top)] z-10 -mx-4 mb-5 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 py-2.5 lg:top-6 lg:mx-0 lg:mb-0 lg:flex-col lg:gap-1 lg:rounded-2xl lg:p-2"
+          className="glass glass-solid sticky top-[env(safe-area-inset-top)] z-10 -mx-4 mb-5 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 py-2.5 lg:top-6 lg:mx-0 lg:mb-0 lg:flex-col lg:gap-1 lg:rounded-2xl lg:p-2"
         >
           {sections.map(({ id, label, icon: Icon }) => (
             <a
@@ -190,7 +190,7 @@ export default async function SettingsPage() {
                 ))}
               </div>
               <p className="pt-1 text-xs text-muted">{ap.preview}</p>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2">
                 {SEASON_IDS.map((id) => {
                   const [a, b] = SEASON_SWATCH[id];
                   const on = look.mode === id;
@@ -211,7 +211,7 @@ export default async function SettingsPage() {
                           style={{ background: `linear-gradient(135deg, ${a}, ${b})` }}
                           aria-hidden
                         />
-                        <span className="min-w-0 truncate">{seasonLabel(id)}</span>
+                        <span className="min-w-0 leading-tight">{seasonLabel(id)}</span>
                       </button>
                     </form>
                   );
@@ -284,7 +284,7 @@ export default async function SettingsPage() {
                 <select
                   name="timezone"
                   defaultValue={user.timezone}
-                  className="min-w-0 flex-1 rounded-lg border border-line bg-surface-2 px-3 py-2"
+                  className="min-w-0 grow basis-64 rounded-lg border border-line bg-surface-2 px-3 py-2"
                 >
                   <optgroup label={s.tzCommon}>
                     {COMMON_ZONES.map((z) => (
@@ -321,7 +321,7 @@ export default async function SettingsPage() {
                       <button
                         name="enabled"
                         value="1"
-                        className="rounded-md px-2 py-1 text-xs text-muted hover:bg-white/5 hover:text-ink"
+                        className="tap rounded-md px-2 py-1 text-xs text-muted hover:bg-white/5 hover:text-ink"
                         disabled={on === list.length}
                       >
                         {nav.allOn}
@@ -329,7 +329,7 @@ export default async function SettingsPage() {
                       <button
                         name="enabled"
                         value="0"
-                        className="rounded-md px-2 py-1 text-xs text-muted hover:bg-white/5 hover:text-ink"
+                        className="tap rounded-md px-2 py-1 text-xs text-muted hover:bg-white/5 hover:text-ink"
                         disabled={on === 0}
                       >
                         {nav.allOff}
@@ -409,12 +409,12 @@ export default async function SettingsPage() {
                       <div className="flex gap-4">
                         <a
                           href={https.replace(/^https?:/, "webcal:")}
-                          className="text-accent-ink underline underline-offset-4"
+                          className="tap text-accent-ink underline underline-offset-4"
                         >
                           {s.icsOpen}
                         </a>
                         <form action={revokeIcsTokenAction.bind(null, tok.id)}>
-                          <button className="text-muted hover:text-son">{s.icsRevoke}</button>
+                          <button className="tap text-muted hover:text-son">{s.icsRevoke}</button>
                         </form>
                       </div>
                     </li>

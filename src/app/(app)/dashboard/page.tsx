@@ -76,7 +76,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
                 {todayCard.name}
                 {todayCard.reversed ? ` ${t.dashboard.reversed}` : ""}
               </span>
-              <span className="block truncate text-sm text-muted">{todayCard.keywords}</span>
+              <span className="line-clamp-2 text-sm text-muted">{todayCard.keywords}</span>
             </span>
           </Link>
         ) : null}
@@ -100,7 +100,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
           <h2 id="soon-title" className="text-2xl font-bold">
             {t.dashboard.upcoming}
           </h2>
-          <Link href="/events" className="text-sm text-muted hover:text-ink">
+          <Link href="/events" className="tap text-sm text-muted hover:text-ink">
             {t.dashboard.allEvents}
           </Link>
         </div>

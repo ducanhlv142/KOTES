@@ -216,7 +216,7 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
           ))}
         </div>
 
-        <div className="grid grid-cols-[minmax(5.75rem,1fr)_minmax(0,1.5fr)_minmax(4.5rem,1fr)] gap-2">
+        <div className="date-row">
           <select
             aria-label={t.common.day}
             className={field}

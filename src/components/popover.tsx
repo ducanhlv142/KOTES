@@ -32,9 +32,18 @@ export function usePopover() {
         setOpen(false);
       }
     };
+    // Android: nút/cử chỉ Quay lại đóng bảng chọn thay vì rời trang (mất dữ liệu đang nhập).
+    const Watcher = (
+      window as Window & { CloseWatcher?: new () => EventTarget & { destroy(): void } }
+    ).CloseWatcher;
+    const watcher = Watcher ? new Watcher() : null;
+    const close = () => setOpen(false);
+    watcher?.addEventListener("close", close);
     document.addEventListener("pointerdown", down);
     document.addEventListener("keydown", key);
     return () => {
+      watcher?.removeEventListener("close", close);
+      watcher?.destroy();
       document.removeEventListener("pointerdown", down);
       document.removeEventListener("keydown", key);
     };
@@ -43,6 +52,8 @@ export function usePopover() {
 }
 
 const MOBILE = 640;
+/** Thấp hơn mức này (điện thoại xoay ngang) thì cũng trượt từ đáy, vì thả xuống sẽ ra ngoài màn hình. */
+const SHORT = 520;
 
 export function Popover({
   open,
@@ -67,7 +78,7 @@ export function Popover({
 
   const place = useCallback(() => {
     if (!anchor.current) return;
-    const small = window.innerWidth < MOBILE;
+    const small = window.innerWidth < MOBILE || window.innerHeight < SHORT;
     setMobile(small);
     if (small) return;
     const a = anchor.current.getBoundingClientRect();
@@ -104,7 +115,7 @@ export function Popover({
         className={cn(
           "fixed z-[61] border border-line bg-surface shadow-2xl shadow-black/60",
           mobile
-            ? "sheet-up inset-x-0 bottom-0 max-h-[88dvh] overflow-auto rounded-t-2xl p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+            ? "sheet-up inset-x-0 bottom-0 mx-auto max-h-[88dvh] max-w-lg overflow-auto rounded-t-2xl p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
             : cn("popover-in rounded-xl p-3", pos?.up && "origin-bottom-left"),
         )}
       >

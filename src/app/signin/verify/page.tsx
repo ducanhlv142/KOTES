@@ -24,13 +24,13 @@ export default async function VerifyPage({
   const email = url?.searchParams.get("email");
 
   return (
-    <main className="safe-page mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-6 py-12">
+    <main className="safe-page mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-6 px-6 py-12">
       <BrandLogo height={40} className="h-10 w-auto self-start" />
       {url ? (
         <>
           <div>
             <h1 className="text-2xl font-bold">{t.signin.verifyTitle}</h1>
-            {email ? <p className="mt-2 text-muted">{email}</p> : null}
+            {email ? <p className="mt-2 wrap-anywhere text-muted">{email}</p> : null}
           </div>
           {/* Form GET: trình quét link không tự gửi form nên link chỉ được dùng khi người bấm. */}
           <form action={url.pathname} method="get">

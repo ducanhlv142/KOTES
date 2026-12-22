@@ -32,9 +32,9 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <div className="flex items-baseline justify-between">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h1 className="text-2xl font-bold">{f_.title}</h1>
-        <Link href="/people" className="text-sm text-son underline underline-offset-4">
+        <Link href="/people" className="tap text-sm text-son underline underline-offset-4">
           {f_.peopleLink}
         </Link>
       </div>
@@ -135,7 +135,7 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
                           })}
                         </span>
                         <form action={revokeInviteAction.bind(null, i.id)}>
-                          <button className="text-son hover:underline">{f_.revoke}</button>
+                          <button className="tap text-son hover:underline">{f_.revoke}</button>
                         </form>
                       </li>
                     ))}

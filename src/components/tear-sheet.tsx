@@ -119,10 +119,10 @@ export async function TearSheet({
 
           <div className="tear-line mx-4" aria-hidden />
 
-          <div className="grid grid-cols-[7.5rem_1fr] items-center gap-x-4 px-5 py-5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-4 px-5 py-5">
             <div
               className={cn(
-                "rounded-lg py-3 text-center",
+                "shrink-0 grow basis-28 rounded-lg px-1 py-3 text-center",
                 highlight
                   ? "bg-kim-soft text-kim shadow-[0_0_30px_-10px_rgb(233_190_106/0.6)]"
                   : "bg-surface-2 text-kim",
@@ -133,7 +133,7 @@ export async function TearSheet({
                 {cal.lunarMonth(info.lunar.month, info.lunar.isLeap)}
               </p>
             </div>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[15px]">
+            <dl className="grid min-w-0 grow-[999] basis-40 grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[15px]">
               <dt className="text-muted">{t.common.year}</dt>
               <dd className="font-medium">
                 {cal.canChi(info.yearCanChi)}{" "}

@@ -77,7 +77,6 @@ export function ImportClient({ ai }: { ai: boolean }) {
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp,image/gif"
-              capture="environment"
               className="sr-only"
               onChange={(e) => pick(e.target.files?.[0], "image")}
             />

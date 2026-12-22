@@ -148,7 +148,7 @@ export default async function SignInPage({
         ) : null}
         <a
           href="/convert"
-          className="text-sm text-muted underline underline-offset-4 hover:text-ink"
+          className="tap text-sm text-muted underline underline-offset-4 hover:text-ink"
         >
           {t.signin.convertNoLogin}
         </a>
