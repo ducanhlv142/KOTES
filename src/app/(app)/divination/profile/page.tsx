@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { currentUser } from "@/lib/session";
 import { getProfile } from "@/modules/divination/service";
-import { PLACES } from "@/modules/divination/places";
+import { placeValue } from "@/modules/divination/places";
+import { DateField } from "@/components/date-field";
+import { PlaceField } from "@/components/place-field";
+import { TimeField } from "@/components/time-field";
 import { saveDivinationProfile } from "./actions";
 import { getI18n, titleOf } from "@/i18n/server";
 
@@ -26,26 +29,18 @@ export default async function ProfilePage() {
           <input name="fullName" defaultValue={p?.fullName ?? user.name ?? ""} className={field} />
         </label>
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block">
-            <span className="mb-1 block text-sm font-medium">{t.divination.birthDate}</span>
-            <input
-              name="birthDate"
-              type="date"
-              min="1900-01-01"
-              max="2100-12-31"
-              defaultValue={p?.birthDate ?? ""}
-              className={field}
-            />
-          </label>
-          <label className="block">
-            <span className="mb-1 block text-sm font-medium">{t.divination.birthTime}</span>
-            <input
-              name="birthTime"
-              type="time"
-              defaultValue={p?.birthTime ?? ""}
-              className={field}
-            />
-          </label>
+          <div>
+            <label htmlFor="birthDate" className="mb-1 block text-sm font-medium">
+              {t.divination.birthDate}
+            </label>
+            <DateField id="birthDate" name="birthDate" defaultValue={p?.birthDate ?? ""} />
+          </div>
+          <div>
+            <label htmlFor="birthTime" className="mb-1 block text-sm font-medium">
+              {t.divination.birthTime}
+            </label>
+            <TimeField id="birthTime" name="birthTime" defaultValue={p?.birthTime ?? ""} chi />
+          </div>
           <label className="block">
             <span className="mb-1 block text-sm font-medium">{t.person.gender}</span>
             <select name="gender" defaultValue={p?.gender ?? ""} className={field}>
@@ -54,17 +49,12 @@ export default async function ProfilePage() {
               <option value="female">{t.person.female}</option>
             </select>
           </label>
-          <label className="block">
-            <span className="mb-1 block text-sm font-medium">{t.divination.birthPlace}</span>
-            <select name="place" defaultValue={p?.place ?? ""} className={field}>
-              <option value="">{t.divination.unknown}</option>
-              {PLACES.map((pl) => (
-                <option key={pl.id} value={pl.id}>
-                  {pl.name}
-                </option>
-              ))}
-            </select>
+        </div>
+        <div>
+          <label htmlFor="place" className="mb-1 block text-sm font-medium">
+            {t.divination.birthPlace}
           </label>
+          <PlaceField id="place" name="place" defaultValue={placeValue(p?.place)} />
         </div>
         <label className="flex items-start gap-2 text-sm">
           <input

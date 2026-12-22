@@ -102,6 +102,8 @@ Calculations are done by tested code; the AI (or pre-written text when AI is off
 | From a photo  | Palm reading, tea leaves/coffee grounds, face reading (requires separate consent; photos are not stored)                                                                                               |
 | JSON packs    | Drop a file into `divination-packs/` and the app loads it without a rebuild                                                                                                                            |
 
+Birthplaces come from 54,000 GeoNames places (every place over 5,000 people plus every town in Vietnam), searchable with or without accents, by older names (Saigon) or in Chinese characters; if nothing matches, the server also asks OpenStreetMap. Dates and times are picked on a calendar that shows lunar days and a 12 double-hour chart, or typed.
+
 Readings can be saved as an image to share (without the question or personal data).
 
 ### Offline knowledge base
@@ -170,6 +172,7 @@ knowledge-packs/     knowledge packs (generated from knowledge/ by the pipeline)
 knowledge/           source data, pack build scripts, source catalog, evaluation set
 divination-packs/    extra divination packs in JSON
 public/brand/         official KUVKO logo files (kuvko-brand v1.0.0), never edited by hand
+data/places.tsv.gz   54,000 birthplaces (GeoNames, built by scripts/gen-places.mjs)
 prisma/              schema and migrations
 scripts/             kotes.mjs (one-click launcher), icon, sound and lunar fixture generators
 e2e/                 E2E tests
@@ -192,17 +195,18 @@ Then add text for the remaining parts:
 
 See `.env.example`. Main groups:
 
-| Variable                                                                   | Used for                                                                 |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `DATABASE_URL`                                                             | Database (default SQLite `file:./dev.db`)                                |
-| `AUTH_SECRET`, `AUTH_URL`, `AUTH_TRUST_HOST`                               | Sign-in                                                                  |
-| `EMAIL_SERVER`, `EMAIL_FROM`                                               | Sign-in links and email reminders                                        |
-| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`                   | Browser notifications (generate with `npx web-push generate-vapid-keys`) |
-| `EXPO_ACCESS_TOKEN`                                                        | iOS/Android app notifications (when Expo push security is on)            |
-| `ANTHROPIC_API_KEY`, `AI_MODEL`, `AI_LIMIT_HOUR`, `AI_LIMIT_DAY`           | AI with Claude                                                           |
-| `AI_PROVIDER=local`, `LOCAL_AI_URL`, `LOCAL_AI_MODEL`, `LOCAL_EMBED_MODEL` | AI and semantic search with a local model                                |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET`   | Telegram bot                                                             |
-| `KNOWLEDGE_PACKS_DIR`, `DIVINATION_PACKS_DIR`                              | Extra knowledge / divination pack folders                                |
+| Variable                                                                   | Used for                                                                         |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                                             | Database (default SQLite `file:./dev.db`)                                        |
+| `AUTH_SECRET`, `AUTH_URL`, `AUTH_TRUST_HOST`                               | Sign-in                                                                          |
+| `EMAIL_SERVER`, `EMAIL_FROM`                                               | Sign-in links and email reminders                                                |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`                   | Browser notifications (generate with `npx web-push generate-vapid-keys`)         |
+| `EXPO_ACCESS_TOKEN`                                                        | iOS/Android app notifications (when Expo push security is on)                    |
+| `ANTHROPIC_API_KEY`, `AI_MODEL`, `AI_LIMIT_HOUR`, `AI_LIMIT_DAY`           | AI with Claude                                                                   |
+| `AI_PROVIDER=local`, `LOCAL_AI_URL`, `LOCAL_AI_MODEL`, `LOCAL_EMBED_MODEL` | AI and semantic search with a local model                                        |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET`   | Telegram bot                                                                     |
+| `PLACES_ONLINE`                                                            | Set to `0` to search birthplaces only in the offline list, without OpenStreetMap |
+| `KNOWLEDGE_PACKS_DIR`, `DIVINATION_PACKS_DIR`                              | Extra knowledge / divination pack folders                                        |
 
 ### Main API
 

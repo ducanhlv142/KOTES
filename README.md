@@ -116,6 +116,8 @@ Tính toán do code làm, có test; AI (hoặc lời giải soạn sẵn khi kh�
 | Qua ảnh  | Chỉ tay, bã trà/cà phê, tướng mặt (phải đồng ý riêng; ảnh không được lưu)                                                                                      |
 | Gói JSON | Thả file vào `divination-packs/`, app tự nạp, không cần build                                                                                                  |
 
+Nơi sinh tìm trong 54.000 địa danh của GeoNames (mọi nơi từ 5.000 dân và mọi thị xã, thị trấn ở Việt Nam), gõ có dấu, không dấu, tên cũ (Sài Gòn) hay chữ Hán đều ra; không thấy thì máy chủ tra thêm OpenStreetMap. Ngày, giờ chọn trên lịch có ngày âm và bảng 12 canh giờ, hoặc gõ tay.
+
 Kết quả bói tải được thành ảnh để chia sẻ (không kèm câu hỏi hay dữ liệu cá nhân). Phần Tử Vi đã và chưa làm: [docs/knowledge/tu-vi-coverage.md](docs/knowledge/tu-vi-coverage.md).
 
 ### Kho tri thức offline
@@ -184,6 +186,7 @@ knowledge-packs/     gói tri thức (sinh từ knowledge/ bằng pipeline)
 knowledge/           dữ liệu gốc, script dựng gói, danh mục nguồn, bộ câu hỏi kiểm định
 divination-packs/    gói huyền học JSON nạp thêm
 public/brand/         logo KUVKO chính thức (kuvko-brand v1.0.0), không sửa tay
+data/places.tsv.gz   54.000 địa danh cho nơi sinh (GeoNames, sinh bằng scripts/gen-places.mjs)
 prisma/              schema và migration
 scripts/             kotes.mjs (chạy một chạm), sinh icon, âm thanh, fixture âm lịch
 e2e/                 test E2E
@@ -216,6 +219,7 @@ Xem `.env.example`. Các nhóm chính:
 | `ANTHROPIC_API_KEY`, `AI_MODEL`, `AI_LIMIT_HOUR`, `AI_LIMIT_DAY`           | AI bằng Claude                                                           |
 | `AI_PROVIDER=local`, `LOCAL_AI_URL`, `LOCAL_AI_MODEL`, `LOCAL_EMBED_MODEL` | AI và tìm kiếm ngữ nghĩa bằng mô hình chạy trên máy                      |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET`   | Bot Telegram                                                             |
+| `PLACES_ONLINE`                                                            | Đặt `0` để tìm nơi sinh chỉ trong kho offline, không tra OpenStreetMap   |
 | `KNOWLEDGE_PACKS_DIR`, `DIVINATION_PACKS_DIR`                              | Thư mục gói tri thức / huyền học nạp thêm                                |
 
 ### API chính

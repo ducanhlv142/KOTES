@@ -12,7 +12,10 @@ const schema = z.object({
   birthDate: opt(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)),
   birthTime: opt(z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)),
   gender: z.enum(["male", "female", ""]).transform((v) => v || null),
-  place: opt(z.string()).refine((v) => !v || Boolean(getPlace(v)), "Nơi sinh không hợp lệ"),
+  // Lưu lại dạng JSON chuẩn (tên, tọa độ, múi giờ) đã kiểm tra.
+  place: opt(z.string().max(600))
+    .refine((v) => !v || Boolean(getPlace(v)), "Nơi sinh không hợp lệ")
+    .transform((v) => (v ? JSON.stringify(getPlace(v)) : null)),
 });
 
 export async function saveDivinationProfile(fd: FormData): Promise<void> {

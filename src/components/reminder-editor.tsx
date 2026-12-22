@@ -11,6 +11,8 @@ import type { ReminderRow } from "@/modules/events/form-values";
 import type { Messages } from "@/i18n/messages";
 import { fmt } from "@/i18n/format";
 import { cn } from "@/lib/utils";
+import { DateField } from "./date-field";
+import { TimeField } from "./time-field";
 
 const MAX_ROWS = 10;
 const QUICK = [0, 1, 3, 7, 14, 30] as const;
@@ -83,33 +85,38 @@ export function ReminderEditor({
                   {r.daysBefore === 0 ? t.form.remindOnDayShort : t.form.remindDaysBefore}
                 </span>
               </label>
-              <label className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5">
                 <span className="text-muted">{t.form.remindOnDate}</span>
-                <input
-                  type="date"
-                  className={input}
+                <DateField
                   aria-label={t.form.remindDateLabel}
                   disabled={occJd === null}
                   value={dateIso}
                   max={occurrence ? toIso(occurrence) : undefined}
-                  onChange={(e) => {
-                    if (!e.target.value || occJd === null) return;
-                    const [y, m, d] = e.target.value.split("-").map(Number);
+                  required
+                  compact
+                  className="w-44"
+                  onChange={(v) => {
+                    if (!v || occJd === null) return;
+                    const [y, m, d] = v.split("-").map(Number);
                     const n = occJd - solarToJd({ year: y, month: m, day: d });
                     update(i, { daysBefore: Math.max(0, Math.min(MAX_DAYS_BEFORE, n)) });
                   }}
                 />
-              </label>
+              </div>
               {past ? <span className="text-xs text-kim">{t.form.remindPast}</span> : null}
-              <label className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5">
                 <span className="text-muted">{t.form.at}</span>
-                <input
-                  type="time"
-                  className={input}
+                <TimeField
+                  aria-label={t.form.at}
                   value={r.time}
-                  onChange={(e) => update(i, { time: e.target.value || "07:00" })}
+                  onChange={(v) => update(i, { time: v || "07:00" })}
+                  step={5}
+                  presets={["06:00", "07:00", "08:00", "12:00", "19:00", "20:00"]}
+                  required
+                  compact
+                  className="w-28"
                 />
-              </label>
+              </div>
               <button
                 type="button"
                 onClick={() => onChange(rows.filter((_, j) => j !== i))}

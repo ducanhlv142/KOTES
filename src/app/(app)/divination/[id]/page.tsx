@@ -5,7 +5,7 @@ import { HttpError } from "@/lib/http";
 import { currentUser } from "@/lib/session";
 import { describe } from "@/modules/divination/registry";
 import { findSystem, getProfile } from "@/modules/divination/service";
-import { PLACES } from "@/modules/divination/places";
+import { placeValue } from "@/modules/divination/places";
 import { DivinationRunner } from "@/components/divination-runner";
 
 export default async function SystemPage({ params }: PageProps<"/divination/[id]">) {
@@ -32,9 +32,8 @@ export default async function SystemPage({ params }: PageProps<"/divination/[id]
           birthTime: p?.birthTime ?? undefined,
           gender: p?.gender ?? undefined,
           fullName: p?.fullName ?? user.name ?? undefined,
-          place: p?.place ?? undefined,
+          place: placeValue(p?.place) || undefined,
         }}
-        places={PLACES.map(({ id: pid, name }) => ({ id: pid, name }))}
         ai={user.ai}
         disclaimer={t.divination.disclaimer}
       />

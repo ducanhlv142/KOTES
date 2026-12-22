@@ -10,6 +10,7 @@ import { fmt } from "@/i18n/format";
 import type { NotifyPrefs } from "@/modules/reminders/prefs";
 import { SoundPicker } from "@/components/sound-picker";
 import { cn } from "@/lib/utils";
+import { TimeField } from "./time-field";
 
 const PRESETS = [0, 1, 2, 3, 7] as const;
 const chip = (on: boolean) =>
@@ -159,15 +160,19 @@ export function NotifySettings({ initial, telegram }: { initial: NotifyPrefs; te
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <label className="flex items-center gap-2">
-              {n.at}
-              <input
-                type="time"
+            <div className="flex items-center gap-2">
+              <span>{n.at}</span>
+              <TimeField
+                aria-label={n.at}
                 value={lunar.timeOfDay}
-                onChange={(e) => setLunar({ ...lunar, timeOfDay: e.target.value || "06:00" })}
-                className="rounded-md border border-line bg-surface px-2 py-1"
+                onChange={(v) => setLunar({ ...lunar, timeOfDay: v || "06:00" })}
+                step={5}
+                presets={["05:00", "06:00", "07:00", "18:00", "19:00"]}
+                required
+                compact
+                className="w-32"
               />
-            </label>
+            </div>
             {(telegram
               ? (["push", "email", "telegram"] as const)
               : (["push", "email"] as const)

@@ -240,3 +240,36 @@ test("bảo mật: header chống nhúng, CSP có nonce, chặn spam link đăng
   await expect(page.getByText(/try again in 10 minutes/)).toBeVisible();
   await ctx.close();
 });
+
+test("hồ sơ ngày sinh: chọn ngày trên lịch, canh giờ, nơi sinh từ kho địa danh", async ({
+  page,
+}) => {
+  await page.goto("/divination/profile");
+  // Lịch: bấm tiêu đề để chọn năm → tháng → ngày.
+  await page.getByRole("button", { name: "Mở lịch chọn ngày" }).click();
+  await page.getByRole("button", { name: "Chọn năm" }).click();
+  while (!(await page.getByRole("option", { name: "2002" }).isVisible()))
+    await page.getByRole("button", { name: "12 năm trước" }).click();
+  await page.getByRole("option", { name: "2002" }).click();
+  await page.getByRole("option", { name: "Tháng 2" }).click();
+  await page.getByRole("button", { name: /14\/02\/2002|Thứ năm, 14/ }).click();
+  await expect(page.locator("#birthDate")).toHaveValue("14/02/2002");
+  // Giờ: chọn canh giờ Hợi (21–23 giờ) → 22:00.
+  await page.getByRole("button", { name: "Mở bảng chọn giờ" }).click();
+  await page.getByRole("button", { name: /^Hợi/ }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(page.locator("#birthTime")).toHaveValue("22:00");
+  // Nơi sinh: gõ không dấu, chọn trong gợi ý.
+  await page.locator("#place").fill("da nang");
+  await page
+    .getByRole("option", { name: /Đà Nẵng/ })
+    .first()
+    .click();
+  await expect(page.locator("#place")).toHaveValue("Đà Nẵng, Việt Nam");
+  await page.getByRole("button", { name: "Lưu" }).click();
+  await page.waitForLoadState("networkidle");
+  await page.reload();
+  await expect(page.locator("#birthDate")).toHaveValue("14/02/2002");
+  await expect(page.locator("#birthTime")).toHaveValue("22:00");
+  await expect(page.locator("#place")).toHaveValue("Đà Nẵng, Việt Nam");
+});

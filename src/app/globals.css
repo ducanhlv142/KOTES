@@ -261,6 +261,24 @@ textarea {
     transform: translateY(4px);
   }
 }
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+.sheet-up {
+  animation: sheet-up 220ms var(--ease-out) both;
+}
+.popover-in {
+  animation: popover-in 160ms var(--ease-out) both;
+  transform-origin: top left;
+}
 .page-in {
   animation: page-in 200ms var(--ease-out) both;
 }

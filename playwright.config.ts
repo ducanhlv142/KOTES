@@ -33,6 +33,8 @@ export default defineConfig({
       AUTH_SECRET: "e2e-secret-not-for-production",
       AUTH_URL: `http://localhost:${PORT}`,
       AUTH_TRUST_HOST: "true",
+      // Không tra OpenStreetMap trong test: kết quả chỉ từ kho GeoNames, chạy được khi mất mạng.
+      PLACES_ONLINE: "0",
     },
   },
 });

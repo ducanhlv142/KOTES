@@ -6,6 +6,9 @@ import { Download, Sparkles } from "lucide-react";
 import type { SystemInfo } from "@/modules/divination/registry";
 import type { Reading } from "@/modules/divination/types";
 import { ReadingView } from "./reading-view";
+import { DateField } from "./date-field";
+import { PlaceField } from "./place-field";
+import { TimeField } from "./time-field";
 
 export interface ProfileDefaults {
   birthDate?: string;
@@ -20,13 +23,11 @@ const field = "w-full rounded-md border border-line bg-surface px-3 py-2 text-ba
 export function DivinationRunner({
   system,
   profile,
-  places,
   ai,
   disclaimer,
 }: {
   system: SystemInfo;
   profile: ProfileDefaults;
-  places: { id: string; name: string }[];
   ai: boolean;
   disclaimer: string;
 }) {
@@ -99,29 +100,19 @@ export function DivinationRunner({
               return (
                 <div key={f.name}>
                   {label}
-                  <input
-                    id={id}
-                    name={f.name}
-                    type="date"
-                    min="1900-01-01"
-                    max="2100-12-31"
-                    required={f.required}
-                    defaultValue={def}
-                    className={field}
-                  />
+                  <DateField id={id} name={f.name} required={f.required} defaultValue={def ?? ""} />
                 </div>
               );
             case "time":
               return (
                 <div key={f.name}>
                   {label}
-                  <input
+                  <TimeField
                     id={id}
                     name={f.name}
-                    type="time"
                     required={f.required}
-                    defaultValue={def}
-                    className={field}
+                    defaultValue={def ?? ""}
+                    chi
                   />
                 </div>
               );
@@ -189,20 +180,7 @@ export function DivinationRunner({
               return (
                 <div key={f.name}>
                   {label}
-                  <select
-                    id={id}
-                    name={f.name}
-                    required={f.required}
-                    defaultValue={def ?? ""}
-                    className={field}
-                  >
-                    <option value="">{t.divination.unknown}</option>
-                    {places.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name}
-                      </option>
-                    ))}
-                  </select>
+                  <PlaceField id={id} name={f.name} required={f.required} defaultValue={def} />
                 </div>
               );
             case "image":
