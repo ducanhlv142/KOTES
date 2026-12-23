@@ -126,3 +126,13 @@ Expo Go không nhận thông báo đẩy.
 | Không có nút Bật thông báo | Phải mở từ Màn hình chính, iOS 16.4 trở lên, máy chủ có `VAPID_*` và chạy `pnpm start` (không phải `pnpm dev`) |
 | Không nhận lời nhắc | Kiểm tra `pnpm worker` (hoặc service `worker` trong Docker) đang chạy; thử **Gửi thông báo thử** ở Cài đặt |
 | App EAS không mở được | Chưa bật Chế độ nhà phát triển, hoặc iPhone chưa đăng ký trước khi build |
+
+## Cài thử app bằng file IPA (Sideloadly)
+
+Bản app riêng, cài qua cáp bằng Apple ID miễn phí. Hết hạn sau 7 ngày, cài lại thì dùng tiếp, dữ liệu nằm trên máy chủ nên không mất.
+
+1. GitHub → **Actions → Mobile (Expo) → Run workflow**, bỏ tick APK, tick **IPA**. Khoảng 20 phút, dùng máy Mac nên tốn hạn mức GitHub gấp khoảng 10 lần bản Android. Tải `kotes-iphone` ở phần Artifacts, giải nén ra `KOTES.ipa`.
+2. Cài [Sideloadly](https://sideloadly.io) trên Windows, cắm iPhone bằng cáp, bấm **Tin cậy** trên iPhone.
+3. Kéo `KOTES.ipa` vào Sideloadly, nhập Apple ID (nên dùng một Apple ID phụ), bấm **Start**.
+4. iPhone: **Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị** → tin cậy Apple ID vừa dùng. Rồi **Quyền riêng tư & Bảo mật → Chế độ nhà phát triển** → bật, máy khởi động lại.
+5. Mở KOTES, dán địa chỉ `https://….ts.net`, đăng nhập, vào Cài đặt bật thông báo (điện thoại tự hẹn giờ nhắc).
