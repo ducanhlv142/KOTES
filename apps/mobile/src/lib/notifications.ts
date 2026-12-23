@@ -1,5 +1,4 @@
 // Thông báo đẩy qua Expo: xin quyền, đăng ký token với máy chủ, nút "Nhắc lại sau 1 giờ" / "Đã chuẩn bị xong".
-import Constants from "expo-constants";
 import * as Device from "expo-device";
 import * as Notifications from "expo-notifications";
 import { router } from "expo-router";
@@ -7,6 +6,7 @@ import { Platform } from "react-native";
 import { androidChannel, SOUND_IDS, soundFile, type SoundId } from "@kotes/core/sounds";
 import { api } from "./api";
 import { currentMessages } from "./i18n";
+import { easProjectId, enableLocalReminders } from "./local-reminders";
 
 /**
  * Android gắn âm thanh vào kênh thông báo và không cho đổi sau khi tạo,
@@ -49,9 +49,9 @@ Notifications.setNotificationHandler({
   }),
 });
 
-export async function registerForPush(): Promise<{ ok: true } | { ok: false; reason: string }> {
+export async function registerForPush(): Promise<{ ok: true; local?: number } | { ok: false; reason: string }> {
   const m = currentMessages();
-  if (!Device.isDevice) return { ok: false, reason: m.system.simulator };
+  if (easProjectId && !Device.isDevice) return { ok: false, reason: m.system.simulator };
   await ensureAndroidChannels();
   await Notifications.setNotificationCategoryAsync("reminder", [
     { identifier: "snooze", buttonTitle: m.system.snooze, options: { opensAppToForeground: false } },
@@ -60,9 +60,8 @@ export async function registerForPush(): Promise<{ ok: true } | { ok: false; rea
   let { status } = await Notifications.getPermissionsAsync();
   if (status !== "granted") status = (await Notifications.requestPermissionsAsync()).status;
   if (status !== "granted") return { ok: false, reason: m.system.notAllowed };
-  const projectId = Constants.expoConfig?.extra?.eas?.projectId as string | undefined;
-  if (!projectId) return { ok: false, reason: m.system.noEas };
-  const { data } = await Notifications.getExpoPushTokenAsync({ projectId });
+  if (!easProjectId) return { ok: true, local: await enableLocalReminders() };
+  const { data } = await Notifications.getExpoPushTokenAsync({ projectId: easProjectId });
   await api("/api/devices", { method: "POST", json: { token: data, platform: Platform.OS === "ios" ? "ios" : "android" } });
   return { ok: true };
 }

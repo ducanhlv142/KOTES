@@ -9,6 +9,7 @@ import { anniversaryText, kindLabel, recurrenceLabel } from "@kotes/core/i18n";
 import { useI18n } from "@/lib/i18n";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { syncLocalReminders } from "@/lib/local-reminders";
 import { useApi } from "@/lib/use-api";
 import type { ApiEvent } from "@/lib/types";
 import { Button, Card, Screen, T } from "@/ui/kit";
@@ -90,6 +91,7 @@ export default function EventDetail() {
                     sound,
                   },
                 });
+                void syncLocalReminders();
                 setMsg(m.detail.savedReminders);
               } catch (err) {
                 setMsg((err as Error).message);
@@ -116,6 +118,7 @@ export default function EventDetail() {
                 style: "destructive",
                 onPress: async () => {
                   await api(`/api/events/${encodeURIComponent(e.id)}`, { method: "DELETE" });
+                  void syncLocalReminders();
                   router.back();
                 },
               },

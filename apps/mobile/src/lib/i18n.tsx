@@ -136,6 +136,9 @@ const vi = {
       `${month} năm ${year} không có ngày ${day}`,
   },
   settings: {
+    localHint: "Điện thoại tự nhắc đúng giờ, kể cả khi máy chủ tắt. Sự kiện thêm trên web sẽ được cập nhật khi bạn mở app.",
+    localEnabled: (n: number) => `Đã bật. Máy này sẽ tự nhắc ${n} lần sắp tới.`,
+    localTest: "Thử thông báo",
     title: "Cài đặt",
     language: "Ngôn ngữ",
     languageHint:
@@ -167,6 +170,9 @@ const vi = {
     signOut: "Đăng xuất",
   },
   signin: {
+    serverHint: "Dán địa chỉ KOTES của bạn (dòng “Trên iPhone” trong cửa sổ kotes.bat).",
+    serverInvalid: "Địa chỉ chưa đúng, ví dụ https://ten-may.xxx.ts.net",
+    serverDown: "Không thấy KOTES ở địa chỉ này. Kiểm tra máy chủ đang chạy chưa rồi thử lại.",
     headline: "Ngày giỗ, sinh nhật,\nlễ Tết theo ",
     headlineAccent: "âm lịch",
     tagline: "KOTES tự tính ngày mỗi năm và nhắc cả nhà trước khi tới.",
@@ -183,7 +189,6 @@ const vi = {
     channelWith: (name: string) => `Lời nhắc: ${name}`,
     notAllowed: "Bạn chưa cho phép thông báo. Bật lại trong Cài đặt của máy.",
     simulator: "Thông báo đẩy chỉ chạy trên máy thật, không chạy trên máy ảo.",
-    noEas: "App chưa gắn với dự án EAS (chạy eas init).",
     snooze: "Nhắc lại sau 1 giờ",
     done: "Đã chuẩn bị xong",
   },
@@ -307,6 +312,9 @@ const en: Messages = {
     noDay: (month, year, day) => `Lunar ${month} of ${year} has no day ${day}`,
   },
   settings: {
+    localHint: "Your phone reminds you on time, even when the server is off. Events added on the web are picked up when you open the app.",
+    localEnabled: (n) => `On. This phone will show the next ${n} reminders by itself.`,
+    localTest: "Try a notification",
     title: "Settings",
     language: "Language",
     languageHint:
@@ -338,6 +346,9 @@ const en: Messages = {
     signOut: "Sign out",
   },
   signin: {
+    serverHint: "Paste your KOTES address (the “iPhone” line in the kotes.bat window).",
+    serverInvalid: "That address doesn't look right, e.g. https://my-pc.xxx.ts.net",
+    serverDown: "KOTES wasn't found at this address. Check that the server is running and try again.",
     headline: "Death anniversaries, birthdays\nand festivals on the ",
     headlineAccent: "lunar calendar",
     tagline: "KOTES works out the dates every year and reminds the whole family ahead of time.",
@@ -354,7 +365,6 @@ const en: Messages = {
     channelWith: (name) => `Reminders: ${name}`,
     notAllowed: "Notifications aren't allowed. Turn them on in your phone's Settings.",
     simulator: "Push notifications only work on a real device, not a simulator.",
-    noEas: "The app isn't linked to an EAS project yet (run eas init).",
     snooze: "Remind me in 1 hour",
     done: "All prepared",
   },
@@ -470,6 +480,9 @@ const zh: Messages = {
     noDay: (month, year, day) => `${year}年农历${month}没有${day}日`,
   },
   settings: {
+    localHint: "手机会自己按时提醒，服务器关闭时也一样。在网页上添加的事件会在打开 App 时更新。",
+    localEnabled: (n) => `已开启。这台手机会自动提醒接下来的 ${n} 次。`,
+    localTest: "试一下通知",
     title: "设置",
     language: "语言",
     languageHint: "发到手机的提醒也使用这种语言。谚语、占卜内容和知识库仍为越南语。",
@@ -498,6 +511,9 @@ const zh: Messages = {
     signOut: "退出登录",
   },
   signin: {
+    serverHint: "粘贴你的 KOTES 地址（kotes.bat 窗口中的 iPhone 一行）。",
+    serverInvalid: "地址不正确，例如 https://my-pc.xxx.ts.net",
+    serverDown: "在该地址找不到 KOTES。请确认服务器正在运行后重试。",
     headline: "忌日、生日和\n节日，按",
     headlineAccent: "农历",
     tagline: "KOTES 每年自动推算日期，提前提醒全家人。",
@@ -514,7 +530,6 @@ const zh: Messages = {
     channelWith: (name) => `提醒：${name}`,
     notAllowed: "尚未允许通知。请在手机设置中开启。",
     simulator: "推送通知只能在真机上使用，模拟器不支持。",
-    noEas: "App 尚未关联 EAS 项目（运行 eas init）。",
     snooze: "1小时后再提醒",
     done: "已准备好",
   },
@@ -636,6 +651,9 @@ const ja: Messages = {
     noDay: (month, year, day) => `${year}年の旧暦${month}に${day}日はありません`,
   },
   settings: {
+    localHint: "サーバーが止まっていても、スマートフォンが時間どおりにお知らせします。ウェブで追加した予定は、アプリを開いたときに反映されます。",
+    localEnabled: (n) => `オンにしました。この端末が今後 ${n} 件をお知らせします。`,
+    localTest: "通知を試す",
     title: "設定",
     language: "言語",
     languageHint:
@@ -668,6 +686,9 @@ const ja: Messages = {
     signOut: "ログアウト",
   },
   signin: {
+    serverHint: "KOTES のアドレスを貼り付けてください（kotes.bat ウィンドウの iPhone の行）。",
+    serverInvalid: "アドレスが正しくありません。例: https://my-pc.xxx.ts.net",
+    serverDown: "このアドレスに KOTES が見つかりません。サーバーが動いているか確認して、もう一度お試しください。",
     headline: "命日、誕生日、\n祝祭日を",
     headlineAccent: "旧暦で",
     tagline: "KOTES が毎年の日付を計算し、家族みんなに前もってお知らせします。",
@@ -684,7 +705,6 @@ const ja: Messages = {
     channelWith: (name) => `リマインダー：${name}`,
     notAllowed: "通知が許可されていません。端末の設定でオンにしてください。",
     simulator: "プッシュ通知は実機でのみ動作し、シミュレーターでは使えません。",
-    noEas: "アプリが EAS プロジェクトに紐づいていません（eas init を実行）。",
     snooze: "1時間後に再通知",
     done: "準備完了",
   },
@@ -800,6 +820,9 @@ const ko: Messages = {
     noDay: (month, year, day) => `${year}년 음력 ${month}에는 ${day}일이 없습니다`,
   },
   settings: {
+    localHint: "서버가 꺼져 있어도 휴대폰이 제시간에 알려 줍니다. 웹에서 추가한 일정은 앱을 열 때 반영됩니다.",
+    localEnabled: (n) => `켰습니다. 이 휴대폰이 다음 알림 ${n}개를 직접 알려 줍니다.`,
+    localTest: "알림 테스트",
     title: "설정",
     language: "언어",
     languageHint:
@@ -831,6 +854,9 @@ const ko: Messages = {
     signOut: "로그아웃",
   },
   signin: {
+    serverHint: "KOTES 주소를 붙여 넣으세요(kotes.bat 창의 iPhone 줄).",
+    serverInvalid: "주소가 올바르지 않습니다. 예: https://my-pc.xxx.ts.net",
+    serverDown: "이 주소에서 KOTES를 찾을 수 없습니다. 서버가 실행 중인지 확인한 뒤 다시 시도해 주세요.",
     headline: "기일, 생일,\n명절을 ",
     headlineAccent: "음력으로",
     tagline: "KOTES가 해마다 날짜를 계산해 온 가족에게 미리 알려 드립니다.",
@@ -847,7 +873,6 @@ const ko: Messages = {
     channelWith: (name) => `알림: ${name}`,
     notAllowed: "알림이 허용되지 않았습니다. 기기 설정에서 켜 주세요.",
     simulator: "푸시 알림은 실제 기기에서만 동작하며 시뮬레이터에서는 쓸 수 없습니다.",
-    noEas: "앱이 아직 EAS 프로젝트와 연결되지 않았습니다(eas init 실행).",
     snooze: "1시간 뒤 다시 알림",
     done: "준비 완료",
   },

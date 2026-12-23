@@ -2,7 +2,7 @@
   "expo": {
     "name": "KOTES",
     "slug": "kotes",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "kotes",
@@ -22,7 +22,11 @@
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.USE_EXACT_ALARM"
+      ]
     },
     "plugins": [
       "expo-router",
@@ -55,7 +59,7 @@
       "reactCompiler": true
     },
     "extra": {
-      "apiUrl": "https://kotes.example.com",
+      "apiUrl": "",
       "eas": {
         "projectId": ""
       }

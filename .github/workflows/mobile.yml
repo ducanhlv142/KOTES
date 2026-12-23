@@ -8,6 +8,10 @@ on:
     paths: ["apps/mobile/**", "packages/core/**"]
   workflow_dispatch:
     inputs:
+      apk:
+        description: "Đóng gói file APK Android (không cần tài khoản Expo)"
+        type: boolean
+        default: true
       platform:
         description: "Build bằng EAS (cần secret EXPO_TOKEN và đã chạy eas init)"
         type: choice
@@ -51,3 +55,64 @@ jobs:
       - run: npx eas-cli@latest build --platform ${{ inputs.platform }} --profile preview --non-interactive --no-wait
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+
+  # APK cài thẳng (sideload). Ký bằng khóa debug của mẫu Expo: khóa cố định nên cài đè bản mới được,
+  # nhưng không dùng để đưa lên Google Play.
+  apk:
+    if: github.event_name == 'workflow_dispatch' && inputs.apk
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: pnpm install --frozen-lockfile --filter "@kotes/mobile..." --ignore-scripts
+      - name: Số bản build (cài đè cần số lớn dần)
+        run: node -e 'const f="app.json",fs=require("fs"),a=JSON.parse(fs.readFileSync(f));a.expo.android.versionCode=Number(process.env.GITHUB_RUN_NUMBER);fs.writeFileSync(f,JSON.stringify(a,null,2))'
+      - run: pnpm exec expo prebuild --platform android --no-install
+        env:
+          CI: "1"
+      # Máy ảo ở bước sau là x86_64; tách APK theo loại chip để bản cho điện thoại gọn hơn.
+      - name: Gradle
+        working-directory: apps/mobile/android
+        run: |
+          cat >> app/build.gradle <<'GRADLE'
+          android { splits { abi { enable true; reset(); include "arm64-v8a", "armeabi-v7a", "x86_64"; universalApk false } } }
+          GRADLE
+          ./gradlew :app:assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64
+          mkdir -p /tmp/apk && cp app/build/outputs/apk/release/*.apk /tmp/apk/ && ls -la /tmp/apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kotes-android
+          path: /tmp/apk/*-arm*.apk
+          retention-days: 14
+      - name: Bật KVM cho máy ảo
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Cài và mở thử trên máy ảo Android
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash apps/mobile/scripts/smoke-android.sh /tmp/apk /tmp/smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kotes-android-smoke
+          path: /tmp/smoke
+          retention-days: 7

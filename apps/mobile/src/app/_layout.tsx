@@ -1,10 +1,11 @@
 import { DarkTheme, Redirect, Stack, ThemeProvider, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useCallback, useEffect } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, AppState, View } from "react-native";
 import { api, getToken } from "@/lib/api";
 import { AuthProvider, useAuth } from "@/lib/auth";
 import { I18nProvider, useI18n, type Locale } from "@/lib/i18n";
+import { syncLocalReminders } from "@/lib/local-reminders";
 import { listenForResponses, renameAndroidChannels } from "@/lib/notifications";
 import { useTheme } from "@/ui/theme";
 
@@ -14,6 +15,15 @@ function Gate() {
   const path = usePathname();
   const { locale, t: m } = useI18n();
   useEffect(() => (me ? listenForResponses() : undefined), [me]);
+  // Mỗi lần mở app: cập nhật lịch nhắc trên máy (sự kiện có thể vừa đổi trên web).
+  useEffect(() => {
+    if (!me) return;
+    void syncLocalReminders();
+    const sub = AppState.addEventListener("change", (s) => {
+      if (s === "active") void syncLocalReminders();
+    });
+    return () => sub.remove();
+  }, [me]);
   // Ngôn ngữ của app là chuẩn: máy chủ lưu khác thì cập nhật để lời nhắc gửi đúng ngôn ngữ.
   useEffect(() => {
     if (me && me.user.locale !== locale) api("/api/me", { method: "PATCH", json: { locale } }).catch(() => {});
@@ -44,7 +54,10 @@ export default function RootLayout() {
   };
   const onLocale = useCallback((l: Locale) => {
     renameAndroidChannels();
-    if (getToken()) api("/api/me", { method: "PATCH", json: { locale: l } }).catch(() => {});
+    if (getToken())
+      api("/api/me", { method: "PATCH", json: { locale: l } })
+        .then(syncLocalReminders)
+        .catch(() => {});
   }, []);
   return (
     <ThemeProvider value={theme}>

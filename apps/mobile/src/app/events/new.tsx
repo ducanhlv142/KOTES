@@ -8,6 +8,7 @@ import { kindLabel } from "@kotes/core/i18n";
 import { useI18n } from "@/lib/i18n";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { syncLocalReminders } from "@/lib/local-reminders";
 import { Button, Card, Chips, Field, Screen, T } from "@/ui/kit";
 import { ReminderEditor, timeOk, type ReminderRow } from "@/ui/reminder-editor";
 import { SoundPicker } from "@/ui/sound-picker";
@@ -61,6 +62,7 @@ export default function NewEvent() {
     setError(null);
     try {
       const r = await api<{ event: { id: string } }>("/api/events", { method: "POST", json: payload });
+      void syncLocalReminders();
       router.replace({ pathname: "/events/[id]", params: { id: r.event.id } });
     } catch (err) {
       setError((err as Error).message);

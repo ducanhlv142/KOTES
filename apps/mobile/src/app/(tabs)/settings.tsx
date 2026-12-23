@@ -3,7 +3,8 @@ import { Pressable, Switch, TextInput, View } from "react-native";
 import type { SoundId } from "@kotes/core/sounds";
 import { api, getServer } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { registerForPush } from "@/lib/notifications";
+import { LOCAL_MODE, syncLocalReminders } from "@/lib/local-reminders";
+import { previewSound, registerForPush } from "@/lib/notifications";
 import { useApi } from "@/lib/use-api";
 import { useI18n } from "@/lib/i18n";
 import { LanguagePicker } from "@/ui/language-picker";
@@ -85,6 +86,7 @@ export default function Settings() {
     setSaving(true);
     try {
       setPrefs(await api<NotifyPrefs>("/api/me/notify", { method: "PUT", json: patch }));
+      void syncLocalReminders();
       setMsg(ok);
     } catch (e) {
       setMsg((e as Error).message);
@@ -120,7 +122,7 @@ export default function Settings() {
       <Card>
         <T bold>{s.notifications}</T>
         <T muted size={13}>
-          {s.notifyHint}
+          {LOCAL_MODE ? s.localHint : s.notifyHint}
         </T>
         <Button
           title={s.enable}
@@ -128,15 +130,16 @@ export default function Settings() {
           onPress={async () => {
             setBusy(true);
             const r = await registerForPush().catch((e: Error) => ({ ok: false as const, reason: e.message }));
-            setMsg(r.ok ? s.enabled : r.reason);
+            setMsg(!r.ok ? r.reason : r.local === undefined ? s.enabled : s.localEnabled(r.local));
             setBusy(false);
           }}
         />
         <Button
-          title={s.sendTest}
+          title={LOCAL_MODE ? s.localTest : s.sendTest}
           variant="ghost"
           onPress={async () => {
             try {
+              if (LOCAL_MODE) return await previewSound(prefs?.sound ?? "default");
               await api("/api/push/test", { method: "POST", json: { sound: prefs?.sound } });
               setMsg(s.sent);
             } catch (e) {

@@ -6,7 +6,8 @@ import { currentLocale, currentMessages } from "./i18n";
 const TOKEN_KEY = "kotes.token";
 const SERVER_KEY = "kotes.server";
 
-export const DEFAULT_SERVER: string = (Constants.expoConfig?.extra?.apiUrl as string | undefined) ?? "https://kotes.example.com";
+/** Địa chỉ máy chủ điền sẵn khi đóng gói (extra.apiUrl); để trống thì người dùng tự nhập. */
+export const DEFAULT_SERVER: string = (Constants.expoConfig?.extra?.apiUrl as string | undefined) ?? "";
 
 let token: string | null = null;
 let server: string = DEFAULT_SERVER;
@@ -26,6 +27,29 @@ export async function saveToken(t: string | null) {
 export async function saveServer(url: string) {
   server = url.replace(/\/+$/, "");
   await SecureStore.setItemAsync(SERVER_KEY, server);
+}
+
+/** Địa chỉ người dùng gõ → "https://máy-chủ" (thêm https://, bỏ đường dẫn thừa); null nếu không hợp lệ. */
+export function normalizeServer(raw: string): string | null {
+  const s = raw.trim();
+  if (!s) return null;
+  const m = /^(?:(https?):\/\/)?([^\s/?#]+)/i.exec(s);
+  if (!m || !/^(localhost|[\w-]+(\.[\w-]+)+)(:\d+)?$/i.test(m[2])) return null;
+  return `${(m[1] ?? "https").toLowerCase()}://${m[2].toLowerCase()}`;
+}
+
+/** Máy chủ KOTES có đang chạy ở địa chỉ này không. */
+export async function serverAlive(url: string): Promise<boolean> {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 12_000);
+  try {
+    const res = await fetch(`${url}/api/health`, { signal: ctl.signal });
+    return ((await res.json()) as { ok?: boolean }).ok === true;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export const getServer = () => server;

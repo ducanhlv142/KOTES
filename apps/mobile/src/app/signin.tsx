@@ -3,7 +3,7 @@ import { Image, View } from "react-native";
 import { useAuth } from "@/lib/auth";
 import { LanguagePicker } from "@/ui/language-picker";
 import { useI18n } from "@/lib/i18n";
-import { DEFAULT_SERVER, getServer, saveServer } from "@/lib/api";
+import { getServer, normalizeServer, saveServer, serverAlive } from "@/lib/api";
 import { Button, Field, Screen, T } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
 import { Moon } from "@/ui/moon";
@@ -21,6 +21,7 @@ export default function SignIn() {
   const { t: m } = useI18n();
   const [server, setServer] = useState(getServer());
   const [busy, setBusy] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   return (
     <Screen>
       <View style={{ marginTop: 48, gap: 14 }}>
@@ -42,14 +43,22 @@ export default function SignIn() {
         </T>
         <T muted>{m.signin.tagline}</T>
       </View>
-      <Field label={m.signin.server} value={server} onChangeText={setServer} autoCapitalize="none" autoCorrect={false} keyboardType="url" placeholder={DEFAULT_SERVER} />
+      <Field label={m.signin.server} value={server} onChangeText={setServer} autoCapitalize="none" autoCorrect={false} keyboardType="url" placeholder="https://ten-may.xxx.ts.net" />
+      <T muted size={13}>
+        {m.signin.serverHint}
+      </T>
       <Button
         title={m.signin.signIn}
         loading={busy}
         onPress={async () => {
+          const url = normalizeServer(server);
+          if (!url) return setServerError(m.signin.serverInvalid);
+          setServerError(null);
           setBusy(true);
           try {
-            await saveServer(server.trim() || DEFAULT_SERVER);
+            if (!(await serverAlive(url))) return setServerError(m.signin.serverDown);
+            setServer(url);
+            await saveServer(url);
             await signIn();
           } finally {
             setBusy(false);
@@ -59,7 +68,7 @@ export default function SignIn() {
       <T muted size={13}>
         {m.signin.hint}
       </T>
-      {error ? <T color={t.son}>{error}</T> : null}
+      {(serverError ?? error) ? <T color={t.son}>{serverError ?? error}</T> : null}
       <LanguagePicker />
     </Screen>
   );

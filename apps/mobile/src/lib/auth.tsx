@@ -6,6 +6,7 @@ import * as WebBrowser from "expo-web-browser";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { ApiError, api, getServer, loadSession, saveToken } from "./api";
 import { currentMessages } from "./i18n";
+import { disableLocalReminders } from "./local-reminders";
 
 export interface Me {
   user: { id: string; email: string; name: string | null; timezone: string; ai: boolean; locale?: string };
@@ -68,6 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     await api("/api/app-logout", { method: "POST" }).catch(() => {});
+    await disableLocalReminders();
     await saveToken(null);
     setMe(null);
   }, []);
