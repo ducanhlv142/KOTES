@@ -10,9 +10,15 @@ cd apps/mobile
 npx expo start                  # quét QR bằng app Expo Go (Android/iPhone)
 ```
 
-Đổi `extra.apiUrl` trong `app.json` thành địa chỉ máy chủ của bạn (hoặc nhập ở màn hình đăng nhập). Đăng nhập mở trang `/connect` của máy chủ trong trình duyệt, bấm "Cho phép" để quay về app (scheme `kotes://`).
+Nhập địa chỉ máy chủ ở màn hình đăng nhập (hoặc điền sẵn `extra.apiUrl` trong `app.json`). Đăng nhập mở trang `/connect` của máy chủ trong trình duyệt, bấm "Cho phép" để quay về app (scheme `kotes://`).
 
 Thông báo đẩy không chạy trong Expo Go trên mọi nền tảng; cần bản build (bên dưới) và máy thật.
+
+## Build APK trên GitHub (không cần tài khoản Expo)
+
+**Actions → Mobile (Expo) → Run workflow** (giữ dấu tick APK). Xong thì tải `kotes-android` ở phần Artifacts. Cách cài: [docs/INSTALL_ANDROID.md](../../docs/INSTALL_ANDROID.md).
+
+Bản này không có dịch vụ đẩy; app tự hẹn giờ nhắc trên máy (`src/lib/local-reminders.ts`). Có `extra.eas.projectId` thì app chuyển sang nhận thông báo đẩy từ máy chủ.
 
 ## Build bằng EAS (không cần máy Mac)
 
