@@ -12,6 +12,10 @@ on:
         description: "Đóng gói file APK Android (không cần tài khoản Expo)"
         type: boolean
         default: true
+      ipa:
+        description: "Đóng gói file IPA iPhone chưa ký, cài bằng Sideloadly (máy Mac, tốn phút gấp khoảng 10 lần)"
+        type: boolean
+        default: false
       platform:
         description: "Build bằng EAS (cần secret EXPO_TOKEN và đã chạy eas init)"
         type: choice
@@ -116,3 +120,58 @@ jobs:
           name: kotes-android-smoke
           path: /tmp/smoke
           retention-days: 7
+
+  # IPA chưa ký: Sideloadly/AltStore ký lại bằng Apple ID của người cài (Apple ID miễn phí: 7 ngày).
+  ipa:
+    if: github.event_name == 'workflow_dispatch' && inputs.ipa
+    needs: check
+    runs-on: macos-26
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - name: Chọn Xcode (Expo SDK 58 cần 26.4 trở lên)
+        working-directory: /
+        run: |
+          best=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc" | sed -E 's/.*Xcode_([0-9.]+)\.app/\1/' | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)
+          echo "Xcode $best"
+          [ "$(printf '26.4\n%s\n' "$best" | sort -t. -k1,1n -k2,2n | head -1)" = "26.4" ] || { echo "Máy này không có Xcode 26.4+"; ls /Applications; exit 1; }
+          sudo xcode-select -s "/Applications/Xcode_$best.app"
+          xcodebuild -version
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter "@kotes/mobile..." --ignore-scripts
+      - name: Số bản build
+        run: node -e 'const f="app.json",fs=require("fs"),a=JSON.parse(fs.readFileSync(f));a.expo.ios.buildNumber=process.env.GITHUB_RUN_NUMBER;fs.writeFileSync(f,JSON.stringify(a,null,2))'
+      - run: pnpm exec expo prebuild --platform ios --no-install
+        env:
+          CI: "1"
+      - run: pod install
+        working-directory: apps/mobile/ios
+      - name: Build
+        working-directory: apps/mobile/ios
+        run: |
+          set -o pipefail
+          xcodebuild -workspace KOTES.xcworkspace -scheme KOTES -configuration Release -sdk iphoneos \
+            -destination "generic/platform=iOS" -derivedDataPath /tmp/dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" COMPILER_INDEX_STORE_ENABLE=NO \
+            build > /tmp/xcodebuild.log 2>&1 || { grep -nE "error:|fatal|FAILED" /tmp/xcodebuild.log | head -40; tail -40 /tmp/xcodebuild.log; exit 1; }
+      - name: Đóng gói IPA
+        run: |
+          APP=/tmp/dd/Build/Products/Release-iphoneos/KOTES.app
+          test -f "$APP/main.jsbundle"
+          plutil -extract CFBundleIdentifier raw "$APP/Info.plist"
+          plutil -extract MinimumOSVersion raw "$APP/Info.plist"
+          lipo -archs "$APP/KOTES"
+          mkdir -p /tmp/ipa/Payload && cp -R "$APP" /tmp/ipa/Payload/
+          cd /tmp/ipa && zip -qry KOTES.ipa Payload && ls -la KOTES.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kotes-iphone
+          path: /tmp/ipa/KOTES.ipa
+          retention-days: 14
