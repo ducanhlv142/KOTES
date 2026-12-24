@@ -7,6 +7,7 @@ import { anniversaryText, kindLabel, recurrenceLabel } from "@/core/i18n";
 import { fmt } from "@/i18n/format";
 import { listEvents, toAgendaEvent } from "@/modules/events/service";
 import { cn } from "@/lib/utils";
+import { FilterList } from "@/components/filter-list";
 import { getI18n, titleOf } from "@/i18n/server";
 
 export const generateMetadata = titleOf("events");
@@ -48,11 +49,19 @@ export default async function EventsPage() {
           <p className="mt-1 text-sm text-muted">{t.events.emptyText}</p>
         </div>
       ) : (
-        <ul className="divide-y divide-line overflow-hidden rounded-xl bg-surface">
-          {rows.map(({ e, next }) => {
+        <FilterList
+          labels={{ search: t.events.search, all: t.events.allKinds, empty: t.events.noMatch }}
+          kinds={[...new Set(rows.map(({ e }) => e.kind))].map((k) => ({
+            value: k,
+            label: kindLabel(locale, k),
+          }))}
+          items={rows.map(({ e, next }) => {
             const days = next ? next.jd - base : null;
-            return (
-              <li key={e.id}>
+            return {
+              key: e.id,
+              kind: e.kind,
+              text: `${e.title} ${e.note ?? ""}`,
+              node: (
                 <Link
                   href={`/events/${e.id}`}
                   className="flex items-center gap-3 px-3 py-3 hover:bg-paper/60"
@@ -121,10 +130,10 @@ export default async function EventsPage() {
                     </p>
                   ) : null}
                 </Link>
-              </li>
-            );
+              ),
+            };
           })}
-        </ul>
+        />
       )}
     </div>
   );

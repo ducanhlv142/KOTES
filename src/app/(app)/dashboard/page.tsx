@@ -44,6 +44,31 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:items-start">
+      <div className="-mb-4 empty:hidden lg:col-span-2">
+        {merged ? (
+          <p role="status" className="mb-6 rounded-lg bg-kim-soft p-3 text-sm">
+            {t.guest.merged}
+          </p>
+        ) : null}
+        {eventCount === 0 ? (
+          <StartCard t={t} />
+        ) : (
+          <div className="grid gap-x-4 empty:hidden lg:grid-cols-2">
+            {pushConfigured ? <PushNudge vapidPublicKey={env.VAPID_PUBLIC_KEY!} /> : null}
+            {user.guest ? (
+              <Dismissible id="guest" days={30} label={t.nudge.hide} className="mb-6">
+                <p>{t.guest.banner}</p>
+                <Link
+                  href="/signin"
+                  className="tap mt-2 inline-block font-semibold text-accent-ink underline underline-offset-4"
+                >
+                  {t.guest.bannerCta}
+                </Link>
+              </Dismissible>
+            ) : null}
+          </div>
+        )}
+      </div>
       {look.season ? (
         <div className="mx-auto -mb-3 w-full max-w-md lg:hidden">
           <SeasonBanner season={look.season} t={t} locale={locale} />
@@ -103,29 +128,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             <SeasonBanner season={look.season} t={t} locale={locale} />
           </div>
         ) : null}
-        {merged ? (
-          <p role="status" className="mb-6 rounded-lg bg-kim-soft p-3 text-sm">
-            {t.guest.merged}
-          </p>
-        ) : null}
-        {eventCount === 0 ? (
-          <StartCard t={t} />
-        ) : (
-          <>
-            {pushConfigured ? <PushNudge vapidPublicKey={env.VAPID_PUBLIC_KEY!} /> : null}
-            {user.guest ? (
-              <Dismissible id="guest" days={30} label={t.nudge.hide} className="mb-6">
-                <p>{t.guest.banner}</p>
-                <Link
-                  href="/signin"
-                  className="tap mt-2 inline-block font-semibold text-accent-ink underline underline-offset-4"
-                >
-                  {t.guest.bannerCta}
-                </Link>
-              </Dismissible>
-            ) : null}
-          </>
-        )}
         <div className="mb-4 flex items-baseline justify-between">
           <h2 id="soon-title" className="text-2xl font-bold">
             {t.dashboard.upcoming}

@@ -159,6 +159,7 @@ test("đổi ngôn ngữ giao diện sang tiếng Trung rồi quay lại", async
 test("lời nhắc tùy ý: nhắc trước 10 ngày và 2 tuần, giờ riêng", async ({ page }) => {
   await page.goto("/events/new");
   await page.getByLabel("Tên sự kiện").fill(`Sinh nhật nhắc sớm ${tag()}`);
+  await page.getByRole("button", { name: "Tùy chỉnh từng lời nhắc" }).click();
   const days = page.getByLabel("Số ngày nhắc trước");
   await expect(days).toHaveCount(3); // mặc định: 3, 1, 0
   await days.first().fill("10");
@@ -166,6 +167,9 @@ test("lời nhắc tùy ý: nhắc trước 10 ngày và 2 tuần, giờ riêng"
   await expect(days).toHaveCount(4);
   await page.getByRole("button", { name: "Tạo sự kiện" }).click();
   await expect(page.getByRole("status")).toHaveText("Đã lưu sự kiện.");
+  await expect(page.getByText("Trước 2 tuần lúc 07:00")).toBeVisible();
+  await page.getByRole("link", { name: "Sửa" }).click();
+  await expect(days).toHaveCount(4);
   const saved = await page
     .getByLabel("Số ngày nhắc trước")
     .evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value));
@@ -230,13 +234,13 @@ test("bảo mật: header chống nhúng, CSP có nonce, chặn spam link đăng
   expect(h["content-security-policy"]).toContain("frame-ancestors 'none'");
   // Trang vẫn chạy JavaScript dưới CSP: đổi ngôn ngữ là tính năng phía trình duyệt.
   await page.getByRole("button", { name: "English" }).click();
-  await expect(page.getByRole("button", { name: "Email me a sign-in link" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Email me a sign-in code" })).toBeVisible();
   // Lần thứ 4 trong 10 phút cho cùng email thì bị chặn.
   const email = `spam-${Date.now()}@kotes.local`;
   for (let i = 0; i < 4; i++) {
     await page.goto(`${baseURL}/signin`);
     await page.getByPlaceholder("you@example.com").fill(email);
-    await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+    await page.getByRole("button", { name: "Email me a sign-in code" }).click();
     await page.waitForURL(/verify-request|\/signin\?.*wait=/, { timeout: 25_000 });
   }
   await expect(page).toHaveURL(/wait=10/);

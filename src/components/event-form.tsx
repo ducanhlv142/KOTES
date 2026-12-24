@@ -50,6 +50,13 @@ export function EventForm({
   const { t, cal, locale } = useI18n();
   const [v, setV] = useState(initial);
   const [state, formAction, pending] = useActionState(action, {});
+  // Mở sẵn phần tùy chọn khi sự kiện đang dùng tới nó, để không giấu mất cài đặt đã chọn.
+  const [moreOpen, setMoreOpen] = useState(
+    initial.recurrence !== "yearly" ||
+      initial.note !== "" ||
+      initial.priority > 0 ||
+      initial.sound !== null,
+  );
   const set = <K extends keyof EventFormValues>(k: K, val: EventFormValues[K]) =>
     setV((p) => ({ ...p, [k]: val }));
 
@@ -91,11 +98,13 @@ export function EventForm({
       ? undefined
       : check.error.issues.find((i) => i.path.join(".") === path && path !== "title")?.message);
 
-  const occurrence = check.success ? (nextOccurrence(check.data, today)?.date ?? null) : null;
+  // Lần tới chỉ phụ thuộc ngày: tính được ngay cả khi chưa gõ tên.
+  const dated = eventInputSchema.safeParse({ ...payload, title: v.title.trim() || "…" });
+  const occurrence = dated.success ? (nextOccurrence(dated.data, today)?.date ?? null) : null;
 
   const preview = (() => {
-    if (!check.success) return null;
-    const o = nextOccurrence(check.data, today);
+    if (!dated.success) return null;
+    const o = nextOccurrence(dated.data, today);
     if (!o) return t.form.passed;
     const days = solarToJd(o.date) - solarToJd(today);
     const label = anniversaryText(locale, v.kind, o.anniversary);
@@ -104,6 +113,10 @@ export function EventForm({
     }${label ? `. ${label}` : ""}${o.adjusted ? t.form.previewAdjusted : ""}.`;
   })();
 
+  /** Chỉ có một cách nhắc thì khỏi hỏi. */
+  const channelChoices = CHANNELS.filter(
+    (ch) => ch === "push" || (ch === "email" ? email : telegram) || initial.channels.includes(ch),
+  );
   const maxDay = v.calendar === "lunar" ? 30 : 31;
 
   /** Đổi lịch âm ↔ dương: nếu có đủ năm thì quy đổi luôn ngày cho đúng. */
@@ -156,14 +169,22 @@ export function EventForm({
           className={field}
           value={v.title}
           onChange={(e) => set("title", e.target.value)}
-          placeholder={t.form.titlePlaceholder}
+          placeholder={
+            v.kind === "memorial"
+              ? t.form.titlePlaceholder
+              : v.kind === "birthday"
+                ? t.form.titlePlaceholderBirthday
+                : v.kind === "wedding"
+                  ? t.form.titlePlaceholderWedding
+                  : t.form.titlePlaceholderOther
+          }
           required
           maxLength={200}
         />
         <FieldError msg={state.fieldErrors?.title} />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div>
         <div>
           <label htmlFor="kind" className={labelCls}>
             {t.form.kind}
@@ -181,23 +202,6 @@ export function EventForm({
                   {kindLabel(locale, k)}
                 </option>
               ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="recurrence" className={labelCls}>
-            {t.form.recurrence}
-          </label>
-          <select
-            id="recurrence"
-            className={field}
-            value={v.recurrence}
-            onChange={(e) => set("recurrence", e.target.value as EventFormValues["recurrence"])}
-          >
-            {Object.keys(RECURRENCE_LABELS).map((k) => (
-              <option key={k} value={k}>
-                {recurrenceLabel(locale, k)}
-              </option>
-            ))}
           </select>
         </div>
       </div>
@@ -304,23 +308,23 @@ export function EventForm({
           t={t}
         />
         <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
-          {CHANNELS.filter(
-            (ch) => ch === "push" || (ch === "email" ? email : telegram) || v.channels.includes(ch),
-          ).map((ch) => (
-            <label key={ch} className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked={v.channels.includes(ch)}
-                onChange={(e) =>
-                  set(
-                    "channels",
-                    e.target.checked ? [...v.channels, ch] : v.channels.filter((c) => c !== ch),
-                  )
-                }
-              />
-              {t.form[ch]}
-            </label>
-          ))}
+          {(channelChoices.length > 1 || v.channels.length === 0 ? channelChoices : []).map(
+            (ch) => (
+              <label key={ch} className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={v.channels.includes(ch)}
+                  onChange={(e) =>
+                    set(
+                      "channels",
+                      e.target.checked ? [...v.channels, ch] : v.channels.filter((c) => c !== ch),
+                    )
+                  }
+                />
+                {t.form[ch]}
+              </label>
+            ),
+          )}
         </div>
         <FieldError
           msg={
@@ -329,13 +333,6 @@ export function EventForm({
               : issue("reminders")
           }
         />
-        <div className="mt-3">
-          <label htmlFor="sound" className="mb-1 block text-sm text-muted">
-            {t.sounds.label}
-          </label>
-          <SoundPicker id="sound" value={v.sound} onChange={(s) => set("sound", s)} t={t} inherit />
-          <p className="mt-1 text-xs text-muted">{t.sounds.webNote}</p>
-        </div>
       </fieldset>
 
       {families.length > 0 ? (
@@ -359,28 +356,68 @@ export function EventForm({
         </div>
       ) : null}
 
-      <div>
-        <label htmlFor="note" className={labelCls}>
-          {t.form.note}
-        </label>
-        <textarea
-          id="note"
-          rows={3}
-          className={field}
-          value={v.note}
-          onChange={(e) => set("note", e.target.value)}
-          placeholder={t.form.notePlaceholder}
-        />
-      </div>
+      <details
+        className="group rounded-lg border border-line px-4 py-3"
+        open={moreOpen}
+        onToggle={(e) => setMoreOpen(e.currentTarget.open)}
+      >
+        <summary className="cursor-pointer text-sm font-medium">{t.form.more}</summary>
+        <div className="mt-4 space-y-5">
+          <div>
+            <label htmlFor="recurrence" className={labelCls}>
+              {t.form.recurrence}
+            </label>
+            <select
+              id="recurrence"
+              className={field}
+              value={v.recurrence}
+              onChange={(e) => set("recurrence", e.target.value as EventFormValues["recurrence"])}
+            >
+              {Object.keys(RECURRENCE_LABELS).map((k) => (
+                <option key={k} value={k}>
+                  {recurrenceLabel(locale, k)}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="note" className={labelCls}>
+              {t.form.note}
+            </label>
+            <textarea
+              id="note"
+              rows={3}
+              className={field}
+              value={v.note}
+              onChange={(e) => set("note", e.target.value)}
+              placeholder={t.form.notePlaceholder}
+            />
+          </div>
 
-      <label className="flex items-center gap-2 text-sm">
-        <input
-          type="checkbox"
-          checked={v.priority >= 2}
-          onChange={(e) => set("priority", e.target.checked ? 2 : 0)}
-        />
-        {t.form.important}
-      </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={v.priority >= 2}
+              onChange={(e) => set("priority", e.target.checked ? 2 : 0)}
+            />
+            {t.form.important}
+          </label>
+
+          <div className="mt-3">
+            <label htmlFor="sound" className="mb-1 block text-sm text-muted">
+              {t.sounds.label}
+            </label>
+            <SoundPicker
+              id="sound"
+              value={v.sound}
+              onChange={(s) => set("sound", s)}
+              t={t}
+              inherit
+            />
+            <p className="mt-1 text-xs text-muted">{t.sounds.webNote}</p>
+          </div>
+        </div>
+      </details>
 
       {preview ? (
         <p className="rounded-lg bg-kim-soft p-3 text-sm" aria-live="polite">

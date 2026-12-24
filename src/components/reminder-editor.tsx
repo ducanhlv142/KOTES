@@ -3,6 +3,7 @@
 // Danh sách lời nhắc của một sự kiện. Mỗi dòng: nhắc trước N ngày (hoặc chọn thẳng ngày trên lịch,
 // hai ô tự đồng bộ theo lần xảy ra sắp tới) và giờ nhắc riêng.
 
+import { useState } from "react";
 import { Plus, X } from "lucide-react";
 import { jdToSolar, solarToJd, type SolarDate } from "@/core/lunar";
 import { toIso } from "@/core/recurrence";
@@ -16,6 +17,12 @@ import { TimeField } from "./time-field";
 
 const MAX_ROWS = 10;
 const QUICK = [0, 1, 3, 7, 14, 30] as const;
+
+/** Mọi lời nhắc cùng một giờ và đều là mốc có sẵn thì chỉ cần hàng nút chọn. */
+const isSimple = (rows: ReminderRow[]) =>
+  rows.every((r) => (QUICK as readonly number[]).includes(r.daysBefore)) &&
+  new Set(rows.map((r) => r.time)).size <= 1 &&
+  new Set(rows.map((r) => r.daysBefore)).size === rows.length;
 
 const input =
   "rounded-md border border-line bg-surface px-2 py-1.5 text-sm tabular-nums focus:border-accent";
@@ -34,6 +41,7 @@ export function ReminderEditor({
   today: SolarDate;
   t: Messages;
 }) {
+  const [custom, setCustom] = useState(() => !isSimple(rows));
   const occJd = occurrence ? solarToJd(occurrence) : null;
   const todayJd = solarToJd(today);
   const sorted = (r: ReminderRow[]) =>
@@ -50,6 +58,56 @@ export function ReminderEditor({
       : n % 7 === 0 && n < 30
         ? fmt(t.form.remindWeeks, { n: n / 7 })
         : fmt(t.form.remindDays, { n });
+
+  if (!custom) {
+    const time = rows[0]?.time ?? "07:00";
+    return (
+      <div className="space-y-3">
+        <div className="flex flex-wrap gap-2">
+          {[...QUICK].reverse().map((n) => (
+            <button
+              key={n}
+              type="button"
+              aria-pressed={has(n)}
+              onClick={() => (has(n) ? onChange(rows.filter((r) => r.daysBefore !== n)) : add(n))}
+              className={cn(
+                "rounded-full border px-3.5 py-2 text-sm transition-colors",
+                has(n)
+                  ? "border-accent/60 bg-accent/15 font-semibold text-accent-ink"
+                  : "border-line text-muted hover:border-ink/30 hover:text-ink",
+              )}
+            >
+              {quickLabel(n)}
+            </button>
+          ))}
+        </div>
+        {rows.length ? (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+            <span className="text-muted">{t.form.remindTime}</span>
+            <TimeField
+              aria-label={t.form.remindTime}
+              value={time}
+              onChange={(v) => onChange(rows.map((r) => ({ ...r, time: v || "07:00" })))}
+              step={5}
+              presets={["06:00", "07:00", "08:00", "12:00", "19:00", "20:00"]}
+              required
+              compact
+              className="w-28"
+            />
+          </div>
+        ) : (
+          <p className="text-sm text-muted">{t.form.remindNone}</p>
+        )}
+        <button
+          type="button"
+          onClick={() => setCustom(true)}
+          className="tap text-sm text-muted underline underline-offset-4 hover:text-ink"
+        >
+          {t.form.remindCustom}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-2">
