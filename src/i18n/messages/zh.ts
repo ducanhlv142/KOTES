@@ -2,6 +2,8 @@ import type { Messages } from "./index";
 
 export const zh: Messages = {
   common: {
+    unreachable: "未保存：无法连接 KOTES。你填写的内容还在，请检查网络后重试。",
+    updated: "KOTES 刚刚更新，此页面已过期。请刷新后重试。",
     save: "保存",
     saving: "保存中…",
     cancel: "取消",
@@ -120,6 +122,14 @@ export const zh: Messages = {
     shared: "{name} 组",
     note: "备注",
     backView: "‹ 返回事件",
+  },
+  problem: {
+    title: "此页面出错了",
+    text: "你的数据没有丢失。可能是网络不稳定，或运行 KOTES 的电脑已关机。",
+    retry: "重试",
+    home: "回到今天",
+    missing: "找不到此页面",
+    missingText: "内容可能已被删除，或你已没有查看权限。",
   },
   dashboard: {
     upcoming: "即将到来",
@@ -457,6 +467,11 @@ export const zh: Messages = {
     intro: "添加前请逐行检查。照片只用于识别，不会保存。",
   },
   family: {
+    inviteLink: "邀请链接",
+    shareLink: "分享链接",
+    linkCopied: "链接已复制，粘贴到聊天中即可发送。",
+    leaveConfirm: "退出 {name}？你将看不到群组的日子，重新加入需要新的邀请。",
+    removeConfirm: "将 {name} 移出群组？",
     title: "家庭",
     peopleLink: "家谱与亲人",
     joined: "你已加入 {name} 群组。",
@@ -558,6 +573,8 @@ export const zh: Messages = {
     accept: "加入群组",
   },
   offline: {
+    savedCopy: "无法连接 KOTES，当前显示的是本机保存的副本，暂时不能修改。",
+    retry: "刷新",
     title: "没有网络连接",
     text: "此页面尚未保存在本机。之前打开过的页面和日期转换工具仍可使用。",
     open: "打开日期转换工具",

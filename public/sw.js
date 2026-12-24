@@ -2,7 +2,7 @@
 // - Trang (navigate): mạng trước, lưu bản sao; mất mạng thì trả bản đã lưu hoặc /offline.
 // - Tài nguyên tĩnh /_next/static, /brand (logo), font: cache trước (tên file đã có hash).
 // - API đọc (/api/agenda, /api/holidays): mạng trước, mất mạng dùng bản đã lưu.
-const VERSION = "v3";
+const VERSION = "v4";
 const STATIC = `kotes-static-${VERSION}`;
 const PAGES = `kotes-pages-${VERSION}`;
 const DATA = `kotes-data-${VERSION}`;
@@ -44,15 +44,32 @@ function cacheable(res) {
   return res && res.ok && res.type === "basic" && !res.redirected;
 }
 
+// Máy chủ tắt nhưng đường hầm (Tailscale, Cloudflare) còn sống: nhận trang lỗi 502-530 thay vì mất mạng.
+function serverDown(res) {
+  return res.status >= 502;
+}
+
+const SLOW_MS = 8000;
+
 async function networkFirst(request, cacheName, fallbackUrl) {
   const cache = await caches.open(cacheName);
-  try {
-    const res = await fetch(request);
+  const saved = await cache.match(request, { ignoreVary: true });
+  const network = fetch(request).then((res) => {
+    if (serverDown(res)) throw new Error("server down");
     if (cacheable(res)) cache.put(request, res.clone());
     return res;
+  });
+  try {
+    if (!saved) return await network;
+    // Đã có bản lưu thì chỉ chờ một lúc, mạng về sau vẫn cập nhật bản lưu.
+    let timer;
+    const slow = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error("slow")), SLOW_MS);
+    });
+    network.catch(() => {});
+    return await Promise.race([network, slow]).finally(() => clearTimeout(timer));
   } catch {
-    const hit = await cache.match(request, { ignoreVary: true });
-    if (hit) return hit;
+    if (saved) return saved;
     if (fallbackUrl) {
       // Chuyển hướng (không trả HTML của /offline dưới URL khác, kẻo router Next lệch trang).
       if (new URL(request.url).pathname === fallbackUrl) {

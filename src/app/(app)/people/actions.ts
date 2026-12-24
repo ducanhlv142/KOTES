@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ZodError } from "zod";
+import { getLocale } from "@/i18n/server";
+import { translateMessage } from "@/i18n/server-messages";
 import { HttpError, requireUserId } from "@/lib/http";
 import { personInputSchema } from "@/modules/people/schema";
 import { createPerson, deletePerson, updatePerson } from "@/modules/people/service";
@@ -46,14 +48,16 @@ export async function savePersonAction(_: PersonFormState, fd: FormData): Promis
     if (id) await updatePerson(userId, id, input);
     else await createPerson(userId, input);
   } catch (err) {
+    const locale = await getLocale();
+    const say = (m: string) => translateMessage(locale, m);
     if (err instanceof ZodError) {
       const fieldErrors: Record<string, string> = {};
-      for (const i of err.issues) fieldErrors[String(i.path[0] ?? "form")] ??= i.message;
-      return { error: "Kiểm tra lại các trường được đánh dấu.", fieldErrors };
+      for (const i of err.issues) fieldErrors[String(i.path[0] ?? "form")] ??= say(i.message);
+      return { error: say("Kiểm tra lại các trường được đánh dấu."), fieldErrors };
     }
-    if (err instanceof HttpError) return { error: err.message };
+    if (err instanceof HttpError) return { error: say(err.message) };
     console.error(err);
-    return { error: "Không lưu được. Thử lại sau." };
+    return { error: say("Không lưu được. Thử lại sau.") };
   }
   revalidatePath("/", "layout");
   redirect("/people");

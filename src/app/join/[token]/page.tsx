@@ -6,6 +6,7 @@ import { inviteProblem } from "@/modules/family/rules";
 import { getInvite } from "@/modules/family/service";
 import { acceptInviteAction } from "@/app/(app)/family/actions";
 import type { FamilyRole } from "@/modules/events/access";
+import { translateMessage } from "@/i18n/server-messages";
 import { getI18n, titleOf } from "@/i18n/server";
 import { fmt } from "@/i18n/format";
 import { DeviceTimezone } from "@/components/device-timezone";
@@ -17,7 +18,7 @@ import { BrandMark } from "@/components/brand-mark";
 export const generateMetadata = titleOf("join");
 
 export default async function JoinPage({ params }: PageProps<"/join/[token]">) {
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   const { token } = await params;
   const session = await auth();
   const signinHref = `/signin?next=${encodeURIComponent(`/join/${token}`)}`;
@@ -40,7 +41,9 @@ export default async function JoinPage({ params }: PageProps<"/join/[token]">) {
       <BrandMark size={52} className="h-[52px] w-auto self-start" />
       {problem || !invite ? (
         <>
-          <p className="rounded-lg bg-son-soft p-4 text-sm text-son">{problem}</p>
+          <p className="rounded-lg bg-son-soft p-4 text-sm text-son">
+            {problem && translateMessage(locale, problem)}
+          </p>
           {invite?.email && guest ? (
             <Link
               href={signinHref}

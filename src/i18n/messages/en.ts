@@ -4,6 +4,9 @@ import type { Messages } from ".";
 
 export const en: Messages = {
   common: {
+    unreachable:
+      "Not saved: KOTES can't be reached. What you entered is still here, so check your connection and try again.",
+    updated: "KOTES was just updated and this page is out of date. Reload it and try again.",
     save: "Save",
     saving: "Saving…",
     cancel: "Cancel",
@@ -129,6 +132,14 @@ export const en: Messages = {
     shared: "Group: {name}",
     note: "Note",
     backView: "‹ Back to event",
+  },
+  problem: {
+    title: "This page ran into a problem",
+    text: "Your data is safe. The connection may be unstable, or the computer running KOTES may be off.",
+    retry: "Try again",
+    home: "Go to Today",
+    missing: "This page doesn't exist",
+    missingText: "It may have been deleted, or you may no longer have access.",
   },
   dashboard: {
     upcoming: "Coming up",
@@ -479,6 +490,12 @@ export const en: Messages = {
     intro: "Review each line before adding. Photos are only read, never stored.",
   },
   family: {
+    inviteLink: "Invitation link",
+    shareLink: "Share link",
+    linkCopied: "Link copied. Paste it into a message to send it.",
+    leaveConfirm:
+      "Leave {name}? You'll no longer see the group's dates, and you'll need a new invitation to rejoin.",
+    removeConfirm: "Remove {name} from the group?",
     title: "Family",
     peopleLink: "Family tree and relatives",
     joined: "You joined {name}.",
@@ -585,6 +602,9 @@ export const en: Messages = {
     accept: "Join group",
   },
   offline: {
+    savedCopy:
+      "You're viewing a saved copy because KOTES can't be reached. Changes can't be saved right now.",
+    retry: "Reload",
     title: "No internet connection",
     text: "This page hasn't been saved on this device. Pages you opened before and the date converter still work.",
     open: "Open the date converter",

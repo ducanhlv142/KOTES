@@ -1,6 +1,8 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useState } from "react";
+import { translateMessage } from "@/i18n/server-messages";
+import { useFormAction } from "@/components/use-form-action";
 import {
   leapMonthOfYear,
   lunarToSolar,
@@ -49,7 +51,7 @@ export function EventForm({
 }: Props) {
   const { t, cal, locale } = useI18n();
   const [v, setV] = useState(initial);
-  const [state, formAction, pending] = useActionState(action, {});
+  const { state, onSubmit, pending } = useFormAction(action, {});
   // Mở sẵn phần tùy chọn khi sự kiện đang dùng tới nó, để không giấu mất cài đặt đã chọn.
   const [moreOpen, setMoreOpen] = useState(
     initial.recurrence !== "yearly" ||
@@ -92,11 +94,13 @@ export function EventForm({
   };
 
   const check = eventInputSchema.safeParse(payload);
-  const issue = (path: string) =>
-    state.fieldErrors?.[path] ??
-    (check.success
+  const issue = (path: string) => {
+    if (state.fieldErrors?.[path]) return state.fieldErrors[path];
+    const found = check.success
       ? undefined
-      : check.error.issues.find((i) => i.path.join(".") === path && path !== "title")?.message);
+      : check.error.issues.find((i) => i.path.join(".") === path && path !== "title");
+    return found && translateMessage(locale, found.message);
+  };
 
   // Lần tới chỉ phụ thuộc ngày: tính được ngay cả khi chưa gõ tên.
   const dated = eventInputSchema.safeParse({ ...payload, title: v.title.trim() || "…" });
@@ -156,7 +160,7 @@ export function EventForm({
   }
 
   return (
-    <form action={formAction} className="space-y-6 sm:rounded-xl sm:bg-surface sm:p-7">
+    <form onSubmit={onSubmit} className="space-y-6 sm:rounded-xl sm:bg-surface sm:p-7">
       {id ? <input type="hidden" name="id" value={id} /> : null}
       <input type="hidden" name="payload" value={JSON.stringify(payload)} />
 

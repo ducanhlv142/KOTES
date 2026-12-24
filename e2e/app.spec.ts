@@ -76,7 +76,7 @@ test("tạo nhóm gia đình và link mời", async ({ page }) => {
     .locator("section", { has: page.getByRole("heading", { name: `Nhà E2E ${tag()}` }) })
     .getByRole("button", { name: "Mời" })
     .click();
-  await expect(page.getByText(/\/join\//)).toBeVisible();
+  await expect(page.getByLabel("Link mời")).toHaveValue(/\/join\//);
 });
 
 test("link ICS trả về lịch (không cần đăng nhập)", async ({ page, playwright }) => {

@@ -44,26 +44,40 @@ export function parseQuery<S extends ZodType>(req: Request, schema: S): z.infer<
   return schema.parse(Object.fromEntries(new URL(req.url).searchParams));
 }
 
+/** Câu báo lỗi theo ngôn ngữ người gọi; không xác định được (test, ngoài request) thì giữ tiếng Việt. */
+async function translator(): Promise<(m: string) => string> {
+  const [{ getLocale }, { translateMessage }] = await Promise.all([
+    import("@/i18n/server"),
+    import("@/i18n/server-messages"),
+  ]);
+  const locale = await getLocale().catch(() => "vi" as const);
+  return (m) => translateMessage(locale, m);
+}
+
 /** Bọc handler: chuyển HttpError/ZodError thành JSON lỗi thống nhất. */
 export function handle<A extends unknown[]>(fn: (...args: A) => Promise<Response>) {
   return async (...args: A): Promise<Response> => {
     try {
       return await fn(...args);
     } catch (err) {
+      const say = await translator();
       if (err instanceof HttpError) {
-        return Response.json({ error: err.message, details: err.details }, { status: err.status });
+        return Response.json(
+          { error: say(err.message), details: err.details },
+          { status: err.status },
+        );
       }
       if (err instanceof ZodError) {
         return Response.json(
           {
-            error: "Dữ liệu không hợp lệ",
-            details: err.issues.map((i) => ({ path: i.path.join("."), message: i.message })),
+            error: say("Dữ liệu không hợp lệ"),
+            details: err.issues.map((i) => ({ path: i.path.join("."), message: say(i.message) })),
           },
           { status: 400 },
         );
       }
       console.error(err);
-      return Response.json({ error: "Lỗi máy chủ" }, { status: 500 });
+      return Response.json({ error: say("Lỗi máy chủ") }, { status: 500 });
     }
   };
 }

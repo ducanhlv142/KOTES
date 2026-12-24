@@ -2,6 +2,9 @@ import type { Messages } from "./index";
 
 export const ja: Messages = {
   common: {
+    unreachable:
+      "KOTES に接続できず保存できませんでした。入力内容は残っています。接続を確認してもう一度お試しください。",
+    updated: "KOTES が更新され、このページは古くなりました。再読み込みしてもう一度お試しください。",
     save: "保存",
     saving: "保存中…",
     cancel: "キャンセル",
@@ -126,6 +129,14 @@ export const ja: Messages = {
     shared: "グループ: {name}",
     note: "メモ",
     backView: "‹ 予定に戻る",
+  },
+  problem: {
+    title: "このページで問題が起きました",
+    text: "データは失われていません。接続が不安定か、KOTES を動かしているパソコンの電源が切れている可能性があります。",
+    retry: "もう一度試す",
+    home: "今日のページへ",
+    missing: "ページが見つかりません",
+    missingText: "削除されたか、見る権限がなくなった可能性があります。",
   },
   dashboard: {
     upcoming: "これから",
@@ -473,6 +484,12 @@ export const ja: Messages = {
     intro: "追加する前に一行ずつ確認してください。写真は読み取りだけに使い、保存しません。",
   },
   family: {
+    inviteLink: "招待リンク",
+    shareLink: "リンクを共有",
+    linkCopied: "リンクをコピーしました。メッセージに貼り付けて送ってください。",
+    leaveConfirm:
+      "{name} から抜けますか？グループの予定が見えなくなり、戻るには新しい招待が必要です。",
+    removeConfirm: "{name} をグループから外しますか？",
     title: "家族",
     peopleLink: "家系図と親族",
     joined: "{name} グループに参加しました。",
@@ -576,6 +593,9 @@ export const ja: Messages = {
     accept: "参加する",
   },
   offline: {
+    savedCopy:
+      "KOTES に接続できないため、保存済みの内容を表示しています。今は変更を保存できません。",
+    retry: "再読み込み",
     title: "ネットワークに接続されていません",
     text: "このページは端末に保存されていません。以前開いたページと日付変換ツールは使えます。",
     open: "日付変換ツールを開く",

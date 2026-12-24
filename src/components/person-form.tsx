@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useState } from "react";
+import { useFormAction } from "@/components/use-form-action";
 import type { PersonFormState } from "@/app/(app)/people/actions";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
@@ -116,7 +117,7 @@ export function PersonForm({
   families: { id: string; name: string }[];
 }) {
   const { t } = useI18n();
-  const [state, formAction, pending] = useActionState(action, {});
+  const { state, onSubmit, pending } = useFormAction(action, {});
   const [familyId, setFamilyId] = useState(initial.familyId);
   const [dead, setDead] = useState(initial.dead);
   // Chỉ chọn người thân cùng phạm vi gia phả.
@@ -141,7 +142,7 @@ export function PersonForm({
   );
 
   return (
-    <form action={formAction} className="space-y-6">
+    <form onSubmit={onSubmit} className="space-y-6">
       {id ? <input type="hidden" name="id" value={id} /> : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

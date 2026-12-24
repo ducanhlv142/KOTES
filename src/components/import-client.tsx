@@ -1,6 +1,7 @@
 "use client";
 import { fmt } from "@/i18n/format";
 import { useI18n } from "@/i18n/client";
+import { translateMessage } from "@/i18n/server-messages";
 
 import { useState } from "react";
 import { Camera, FileUp } from "lucide-react";
@@ -9,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 /** Nhập sự kiện từ ảnh (AI) hoặc file CSV/JSON: xem trước, chọn dòng, rồi mới lưu. */
 export function ImportClient({ ai }: { ai: boolean }) {
-  const { t, cal } = useI18n();
+  const { t, cal, locale } = useI18n();
   const [rows, setRows] = useState<ImportRow[]>([]);
   const [picked, setPicked] = useState<Set<number>>(new Set());
   const [busy, setBusy] = useState<string | null>(null);
@@ -146,7 +147,7 @@ export function ImportClient({ ai }: { ai: boolean }) {
                   ) : null}
                   {r.errors.map((e) => (
                     <p key={e} className={r.input ? "text-kim" : "text-son"}>
-                      {e}
+                      {translateMessage(locale, e)}
                     </p>
                   ))}
                 </div>

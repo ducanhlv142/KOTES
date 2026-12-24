@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Shell } from "@/components/shell";
 import { SignOutButton } from "@/components/sign-out-button";
 import { SessionKeepAlive } from "@/components/session-keep-alive";
+import { SavedCopyBanner } from "@/components/saved-copy-banner";
 import { displayName } from "@/lib/guest";
 import { getDayInfo } from "@/core/lunar";
 import { todayIn } from "@/lib/dates";
@@ -25,6 +26,7 @@ export async function AppShell({
   divination?: boolean;
 }) {
   const { t, cal } = await getI18n();
+  const now = new Date().getTime();
   const info = getDayInfo(user?.today ?? todayIn());
   const today = {
     solar: `${cal.weekdays[info.weekday]} ${cal.solar(info.solar, false)}`,
@@ -60,6 +62,7 @@ export async function AppShell({
         </div>
       }
     >
+      <SavedCopyBanner renderedAt={now} />
       {children}
       {user ? <SessionKeepAlive /> : null}
     </Shell>

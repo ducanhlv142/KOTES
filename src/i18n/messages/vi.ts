@@ -2,6 +2,9 @@
 
 export const vi = {
   common: {
+    unreachable:
+      "Chưa lưu được vì không nối được tới KOTES. Những gì bạn nhập vẫn còn đây, kiểm tra mạng rồi thử lại.",
+    updated: "KOTES vừa được cập nhật nên trang này đã cũ. Tải lại trang rồi làm lại.",
     save: "Lưu",
     saving: "Đang lưu…",
     cancel: "Hủy",
@@ -126,6 +129,14 @@ export const vi = {
     shared: "Nhóm {name}",
     note: "Ghi chú",
     backView: "‹ Quay lại sự kiện",
+  },
+  problem: {
+    title: "Trang này gặp lỗi",
+    text: "Dữ liệu của bạn không mất. Có thể mạng chập chờn hoặc máy chạy KOTES đang tắt.",
+    retry: "Thử lại",
+    home: "Về trang Hôm nay",
+    missing: "Không tìm thấy trang này",
+    missingText: "Nội dung có thể đã bị xóa, hoặc bạn không còn quyền xem.",
   },
   dashboard: {
     upcoming: "Sắp tới",
@@ -471,6 +482,12 @@ export const vi = {
     intro: "Xem lại từng dòng trước khi thêm. Ảnh chỉ dùng để đọc, không được lưu.",
   },
   family: {
+    inviteLink: "Link mời",
+    shareLink: "Gửi link",
+    linkCopied: "Đã chép link. Dán vào Zalo hoặc tin nhắn để gửi.",
+    leaveConfirm:
+      "Rời nhóm {name}? Bạn sẽ không còn thấy các ngày của nhóm. Muốn vào lại cần link mời mới.",
+    removeConfirm: "Xóa {name} khỏi nhóm?",
     title: "Gia đình",
     peopleLink: "Gia phả và người thân",
     joined: "Bạn đã vào nhóm {name}.",
@@ -574,6 +591,8 @@ export const vi = {
     accept: "Vào nhóm",
   },
   offline: {
+    savedCopy: "Đang xem bản đã lưu trên máy vì không nối được tới KOTES. Chưa sửa hay thêm được.",
+    retry: "Tải lại",
     title: "Không có kết nối mạng",
     text: "Trang này chưa được lưu trên máy. Các trang đã mở trước đó và công cụ đổi ngày âm dương vẫn dùng được.",
     open: "Mở công cụ đổi ngày",

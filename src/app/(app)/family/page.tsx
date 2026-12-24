@@ -91,7 +91,14 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
                     <span className="text-muted">{role(m.role)}</span>
                   )}
                   {owner || m.userId === user.id ? (
-                    <ActionForm action={removeMemberAction}>
+                    <ActionForm
+                      action={removeMemberAction}
+                      confirm={
+                        m.userId === user.id
+                          ? fmt(f_.leaveConfirm, { name: f.name })
+                          : fmt(f_.removeConfirm, { name: displayName(m.user, t.guest.name) })
+                      }
+                    >
                       <input type="hidden" name="familyId" value={f.id} />
                       <input type="hidden" name="userId" value={m.userId} />
                       <button className="px-2 py-1.5 text-sm text-son hover:underline">

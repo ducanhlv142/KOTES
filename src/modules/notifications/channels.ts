@@ -21,7 +21,14 @@ export interface SendContext {
 }
 
 if (pushConfigured) {
-  webpush.setVapidDetails(env.VAPID_SUBJECT, env.VAPID_PUBLIC_KEY!, env.VAPID_PRIVATE_KEY!);
+  try {
+    webpush.setVapidDetails(env.VAPID_SUBJECT, env.VAPID_PUBLIC_KEY!, env.VAPID_PRIVATE_KEY!);
+  } catch (err) {
+    // Khóa dán thiếu ký tự: chỉ mất thông báo đẩy, đừng làm sập mọi trang có gửi thông báo.
+    console.error(
+      `[KOTES] Khóa VAPID trong .env không hợp lệ, thông báo đẩy sẽ không gửi được: ${(err as Error).message}`,
+    );
+  }
 }
 
 /** Âm thanh cho app iOS/Android: iOS đọc tên file, Android đọc kênh. */

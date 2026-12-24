@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ZodError } from "zod";
+import { getLocale } from "@/i18n/server";
+import { translateMessage } from "@/i18n/server-messages";
 import { HttpError, requireUserId } from "@/lib/http";
 import { eventInputSchema } from "@/modules/events/schema";
 import { createEvent, deleteEvent, updateEvent } from "@/modules/events/service";
@@ -27,14 +29,16 @@ export async function saveEventAction(
         : await createEvent(userId, eventInputSchema.parse(payload));
     savedId = saved.id;
   } catch (err) {
+    const locale = await getLocale();
+    const say = (m: string) => translateMessage(locale, m);
     if (err instanceof ZodError) {
       const fieldErrors: Record<string, string> = {};
-      for (const i of err.issues) fieldErrors[i.path.join(".") || "form"] ??= i.message;
-      return { error: "Kiểm tra lại các trường được đánh dấu.", fieldErrors };
+      for (const i of err.issues) fieldErrors[i.path.join(".") || "form"] ??= say(i.message);
+      return { error: say("Kiểm tra lại các trường được đánh dấu."), fieldErrors };
     }
-    if (err instanceof HttpError) return { error: err.message };
+    if (err instanceof HttpError) return { error: say(err.message) };
     console.error(err);
-    return { error: "Không lưu được sự kiện. Thử lại sau." };
+    return { error: say("Không lưu được sự kiện. Thử lại sau.") };
   }
   revalidatePath("/", "layout");
   redirect(`/events/${savedId}?saved=1`);

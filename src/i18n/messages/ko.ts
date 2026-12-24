@@ -2,6 +2,9 @@ import type { Messages } from "./index";
 
 export const ko: Messages = {
   common: {
+    unreachable:
+      "KOTES에 연결할 수 없어 저장하지 못했습니다. 입력한 내용은 그대로 있으니 연결을 확인하고 다시 시도하세요.",
+    updated: "KOTES가 업데이트되어 이 페이지는 이전 버전입니다. 새로고침한 뒤 다시 시도하세요.",
     save: "저장",
     saving: "저장 중…",
     cancel: "취소",
@@ -125,6 +128,14 @@ export const ko: Messages = {
     shared: "그룹: {name}",
     note: "메모",
     backView: "‹ 일정으로 돌아가기",
+  },
+  problem: {
+    title: "이 페이지에 문제가 생겼습니다",
+    text: "데이터는 그대로 있습니다. 연결이 불안정하거나 KOTES를 실행하는 컴퓨터가 꺼져 있을 수 있습니다.",
+    retry: "다시 시도",
+    home: "오늘 페이지로",
+    missing: "페이지를 찾을 수 없습니다",
+    missingText: "삭제되었거나 볼 권한이 없어졌을 수 있습니다.",
   },
   dashboard: {
     upcoming: "다가오는 일정",
@@ -469,6 +480,12 @@ export const ko: Messages = {
     intro: "추가하기 전에 한 줄씩 확인하세요. 사진은 읽기에만 쓰고 저장하지 않습니다.",
   },
   family: {
+    inviteLink: "초대 링크",
+    shareLink: "링크 공유",
+    linkCopied: "링크를 복사했습니다. 메시지에 붙여 넣어 보내세요.",
+    leaveConfirm:
+      "{name}에서 나갈까요? 그룹의 일정이 보이지 않으며, 다시 들어오려면 새 초대가 필요합니다.",
+    removeConfirm: "{name}님을 그룹에서 내보낼까요?",
     title: "가족",
     peopleLink: "족보와 가족",
     joined: "{name} 그룹에 들어왔습니다.",
@@ -572,6 +589,8 @@ export const ko: Messages = {
     accept: "그룹 들어가기",
   },
   offline: {
+    savedCopy: "KOTES에 연결할 수 없어 저장된 사본을 보고 있습니다. 지금은 변경할 수 없습니다.",
+    retry: "새로고침",
     title: "네트워크에 연결되어 있지 않습니다",
     text: "이 페이지는 기기에 저장되지 않았습니다. 전에 연 페이지와 날짜 변환 도구는 쓸 수 있습니다.",
     open: "날짜 변환 도구 열기",

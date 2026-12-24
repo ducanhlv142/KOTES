@@ -6,6 +6,8 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
 import { displayName } from "@/lib/guest";
+import { getLocale } from "@/i18n/server";
+import { translateMessage } from "@/i18n/server-messages";
 import { HttpError, requireUserId } from "@/lib/http";
 import type { FamilyRole } from "@/modules/events/access";
 import {
@@ -23,19 +25,24 @@ import { sendEmail } from "@/modules/notifications/channels";
 export interface FamilyActionState {
   error?: string;
   ok?: string;
+  link?: string;
 }
 
-async function run(fn: () => Promise<string | void>): Promise<FamilyActionState> {
+async function run(
+  fn: () => Promise<{ ok: string; link?: string } | void>,
+): Promise<FamilyActionState> {
+  const locale = await getLocale();
+  const say = (m: string) => translateMessage(locale, m);
   try {
-    const ok = await fn();
+    const done = await fn();
     revalidatePath("/", "layout");
-    return ok ? { ok } : {};
+    return done ? { ...done, ok: say(done.ok) } : {};
   } catch (err) {
     if (err instanceof HttpError || err instanceof z.ZodError) {
-      return { error: err instanceof z.ZodError ? err.issues[0].message : err.message };
+      return { error: say(err instanceof z.ZodError ? err.issues[0].message : err.message) };
     }
     console.error(err);
-    return { error: "Có lỗi xảy ra, thử lại sau." };
+    return { error: say("Có lỗi xảy ra, thử lại sau.") };
   }
 }
 
@@ -44,7 +51,7 @@ const name = z.string().trim().min(1, "Cần tên nhóm").max(80);
 export async function createFamilyAction(_: FamilyActionState, fd: FormData) {
   return run(async () => {
     await createFamily(await requireUserId(), name.parse(fd.get("name")));
-    return "Đã tạo nhóm.";
+    return { ok: "Đã tạo nhóm." };
   });
 }
 
@@ -87,9 +94,9 @@ export async function inviteAction(_: FamilyActionState, fd: FormData) {
           tag: "invite",
         },
       );
-      return `Đã gửi lời mời tới ${email}.`;
+      return { ok: `Đã gửi lời mời tới ${email}.` };
     }
-    return `Gửi link này cho người thân (hạn 7 ngày): ${link}`;
+    return { ok: "Gửi link này cho người thân (hạn 7 ngày).", link };
   });
 }
 
