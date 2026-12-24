@@ -427,6 +427,7 @@ export const ja: Messages = {
     filled: "下に入力しました。確認してから「予定を作成」を押してください。",
   },
   assist: {
+    emptyListPlain: "まだ何もありません。例：果物を買う、料理を頼む、親戚に知らせる。",
     error: "エラーが起きました",
     savedList: "リストを保存しました。",
     prepFor: "{year}年の準備",
@@ -436,7 +437,6 @@ export const ja: Messages = {
     addTask: "項目を追加…",
     addTaskLabel: "項目を追加",
     add: "追加",
-    saveList: "リストを保存",
     copied: "コピーしました",
     copy: "コピー",
     greetings: "メッセージを作る",
@@ -466,6 +466,10 @@ export const ja: Messages = {
     everyYearCheck: "毎年この担当にする",
   },
   importer: {
+    fileHint:
+      "Excel や Google スプレッドシートで CSV として保存し、ここで選んでください。KOTES のバックアップも使えます。",
+    sample: "記入用の見本をダウンロード",
+    duplicate: "KOTES に登録済みのため、選択していません。",
     readingImage: "写真を読み取り中…",
     readingFile: "ファイルを読み込み中…",
     notFound: "予定が見つかりませんでした。",
@@ -475,7 +479,6 @@ export const ja: Messages = {
     photo: "撮影または写真を選ぶ",
     photoHint: "命日の記録帳、カレンダー、招待状など。AI が読み取ります",
     file: "CSV または JSON ファイルを選ぶ",
-    columns: "列：title, kind, calendar, day, month, year, isLeapMonth, recurrence, note",
     pick: "{title} を選ぶ",
     line: "{n} 行目",
     solarDate: "新暦 {month}月{day}日",

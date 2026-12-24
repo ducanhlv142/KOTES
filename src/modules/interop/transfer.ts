@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { eventInputSchema, type EventInput } from "@/modules/events/schema";
+import { fold } from "@/lib/fold";
 import { parseCsv, toCsv } from "./csv";
 
 export const CSV_COLUMNS = [
@@ -42,6 +43,8 @@ export interface ImportRow {
   input: EventInput | null;
   title: string;
   errors: string[];
+  /** Đã có sự kiện trùng tên và ngày: bỏ chọn sẵn để nhập lại file không bị nhân đôi. */
+  duplicate?: boolean;
 }
 
 const KIND_ALIASES: Record<string, string> = {
@@ -65,6 +68,24 @@ const REC_ALIASES: Record<string, string> = {
   "một lần": "once",
 };
 
+/** Tên cột người dùng hay viết → tên cột chuẩn (so sau khi bỏ dấu, chữ thường). */
+const COLUMN_ALIASES: Record<string, (typeof CSV_COLUMNS)[number]> = {
+  ten: "title",
+  "ten su kien": "title",
+  "su kien": "title",
+  loai: "kind",
+  lich: "calendar",
+  "am/duong": "calendar",
+  ngay: "day",
+  thang: "month",
+  nam: "year",
+  nhuan: "isLeapMonth",
+  "thang nhuan": "isLeapMonth",
+  lap: "recurrence",
+  "lap lai": "recurrence",
+  "ghi chu": "note",
+};
+
 function validate(line: number, raw: Record<string, unknown>): ImportRow {
   const r = eventInputSchema.safeParse(raw);
   return {
@@ -83,15 +104,25 @@ function validate(line: number, raw: Record<string, unknown>): ImportRow {
 export function parseEventsCsv(text: string): ImportRow[] {
   const rows = parseCsv(text);
   if (rows.length < 2) return [];
-  const header = rows[0].map((h) => h.trim());
+  const header: string[] = rows[0].map((h) => {
+    const name = fold(h);
+    return COLUMN_ALIASES[name] ?? CSV_COLUMNS.find((c) => c.toLowerCase() === name) ?? name;
+  });
   const idx = (k: string) => header.indexOf(k);
-  if (idx("title") < 0 || idx("day") < 0 || idx("month") < 0) {
+  // Cột "Ngày" có thể ghi gọn 16/11 hoặc 16/11/2010, khi đó không cần cột tháng.
+  const dayCell = idx("day") >= 0 ? (rows[1][idx("day")] ?? "") : "";
+  if (idx("title") < 0 || idx("day") < 0 || (idx("month") < 0 && !/\d\D\d/.test(dayCell))) {
     return [{ line: 1, title: "", input: null, errors: ["Thiếu cột bắt buộc: title, day, month"] }];
   }
   return rows.slice(1).map((cells, n) => {
     const get = (k: string) => (idx(k) >= 0 ? (cells[idx(k)] ?? "").trim() : "");
     const lower = (k: string) => get(k).toLowerCase();
-    const num = (k: string) => (get(k) ? Number(get(k)) : undefined);
+    const [d, m, y] = get("day").split(/\s*[/.-]\s*/);
+    const written: Record<string, string> = m ? { day: d, month: m, year: y ?? "" } : {};
+    const num = (k: string) => {
+      const v = written[k] || get(k);
+      return v ? Number(v) : undefined;
+    };
     return validate(n + 2, {
       title: get("title"),
       kind: KIND_ALIASES[lower("kind")] ?? (lower("kind") || "other"),
@@ -131,4 +162,18 @@ export function parseEventsJson(text: string): ImportRow[] {
     ];
   // Bỏ liên kết nhóm/người khi nhập: dữ liệu vào phạm vi cá nhân của người nhập.
   return f.data.events.map((e, i) => validate(i + 1, { ...e, familyId: null, personId: null }));
+}
+
+type Existing = { title: string; calendar: string; day: number; month: number };
+const sameKey = (e: Existing) => [fold(e.title), e.calendar, e.day, e.month].join("|");
+
+export function markDuplicates(rows: ImportRow[], existing: Existing[]): ImportRow[] {
+  const seen = new Set(existing.map(sameKey));
+  return rows.map((r) => {
+    if (!r.input) return r;
+    const key = sameKey(r.input);
+    if (seen.has(key)) return { ...r, duplicate: true };
+    seen.add(key);
+    return r;
+  });
 }

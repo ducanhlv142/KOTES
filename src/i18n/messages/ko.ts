@@ -423,6 +423,7 @@ export const ko: Messages = {
     filled: "아래에 채웠습니다. 확인한 뒤 ‘일정 만들기’를 누르세요.",
   },
   assist: {
+    emptyListPlain: "아직 할 일이 없습니다. 예: 과일 사기, 음식 주문, 친척에게 알리기.",
     error: "오류가 발생했습니다",
     savedList: "목록을 저장했습니다.",
     prepFor: "{year}년 준비",
@@ -432,7 +433,6 @@ export const ko: Messages = {
     addTask: "할 일 추가…",
     addTaskLabel: "할 일 추가",
     add: "추가",
-    saveList: "목록 저장",
     copied: "복사됨",
     copy: "복사",
     greetings: "메시지 쓰기",
@@ -462,6 +462,10 @@ export const ko: Messages = {
     everyYearCheck: "해마다 이 일을 맡기기",
   },
   importer: {
+    fileHint:
+      "Excel이나 Google 스프레드시트에서 CSV로 저장한 뒤 여기서 선택하세요. KOTES 백업 파일도 됩니다.",
+    sample: "작성용 예시 파일 받기",
+    duplicate: "이미 KOTES에 있어 선택하지 않았습니다.",
     readingImage: "사진을 읽는 중…",
     readingFile: "파일을 읽는 중…",
     notFound: "일정을 찾지 못했습니다.",
@@ -471,7 +475,6 @@ export const ko: Messages = {
     photo: "사진 찍기 또는 고르기",
     photoHint: "기일 기록장, 달력, 청첩장… AI가 읽어 드립니다",
     file: "CSV 또는 JSON 파일 고르기",
-    columns: "열: title, kind, calendar, day, month, year, isLeapMonth, recurrence, note",
     pick: "{title} 고르기",
     line: "{n}번째 줄",
     solarDate: "양력 {month}월 {day}일",

@@ -4,8 +4,9 @@ import { useI18n } from "@/i18n/client";
 import { translateMessage } from "@/i18n/server-messages";
 
 import { useState } from "react";
-import { Camera, FileUp } from "lucide-react";
+import { Camera, Download, FileUp } from "lucide-react";
 import type { ImportRow } from "@/modules/interop/transfer";
+import { sampleCsv } from "@/modules/interop/csv";
 import { cn } from "@/lib/utils";
 
 /** Nhập sự kiện từ ảnh (AI) hoặc file CSV/JSON: xem trước, chọn dòng, rồi mới lưu. */
@@ -29,7 +30,7 @@ export function ImportClient({ ai }: { ai: boolean }) {
       if (!res.ok) throw new Error(json.error);
       const list = json.rows as ImportRow[];
       setRows(list);
-      setPicked(new Set(list.flatMap((r, i) => (r.input ? [i] : []))));
+      setPicked(new Set(list.flatMap((r, i) => (r.input && !r.duplicate ? [i] : []))));
       if (json.note) setMessage(json.note);
       if (!list.length) setMessage(t.importer.notFound);
     } catch (err) {
@@ -61,6 +62,17 @@ export function ImportClient({ ai }: { ai: boolean }) {
     }
   }
 
+  function downloadSample() {
+    const url = URL.createObjectURL(
+      new Blob([sampleCsv(locale === "vi")], { type: "text/csv;charset=utf-8" }),
+    );
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "kotes-mau.csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   const pick = (file: File | undefined, kind: "image" | "file") => {
     if (file) void preview(kind === "image" ? "/api/ai/vision" : "/api/import", kind, file);
   };
@@ -79,6 +91,7 @@ export function ImportClient({ ai }: { ai: boolean }) {
               type="file"
               accept="image/jpeg,image/png,image/webp,image/gif"
               className="sr-only"
+              onClick={(e) => (e.currentTarget.value = "")}
               onChange={(e) => pick(e.target.files?.[0], "image")}
             />
           </label>
@@ -86,15 +99,24 @@ export function ImportClient({ ai }: { ai: boolean }) {
         <label className={tile}>
           <FileUp className="size-6 text-kim" aria-hidden />
           <span className="font-semibold">{t.importer.file}</span>
-          <span className="text-muted">{t.importer.columns}</span>
+          <span className="text-muted">{t.importer.fileHint}</span>
           <input
             type="file"
             accept=".csv,.json,text/csv,application/json"
             className="sr-only"
+            onClick={(e) => (e.currentTarget.value = "")}
             onChange={(e) => pick(e.target.files?.[0], "file")}
           />
         </label>
       </div>
+      <button
+        type="button"
+        onClick={downloadSample}
+        className="tap inline-flex items-center gap-1.5 text-sm text-muted underline underline-offset-4 hover:text-ink"
+      >
+        <Download className="size-4" aria-hidden />
+        {t.importer.sample}
+      </button>
 
       {busy ? (
         <p className="text-sm text-muted" role="status">
@@ -145,6 +167,7 @@ export function ImportClient({ ai }: { ai: boolean }) {
                       {r.input.year ? fmt(t.importer.inYear, { year: r.input.year }) : ""}
                     </p>
                   ) : null}
+                  {r.duplicate ? <p className="text-muted">{t.importer.duplicate}</p> : null}
                   {r.errors.map((e) => (
                     <p key={e} className={r.input ? "text-kim" : "text-son"}>
                       {translateMessage(locale, e)}

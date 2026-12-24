@@ -433,6 +433,7 @@ export const en: Messages = {
     filled: "Filled in below. Check it, then tap Create event.",
   },
   assist: {
+    emptyListPlain: "Nothing here yet. For example: buy fruit, order food, tell the relatives.",
     error: "Something went wrong",
     savedList: "List saved.",
     prepFor: "Preparation for {year}",
@@ -442,7 +443,6 @@ export const en: Messages = {
     addTask: "Add a task…",
     addTaskLabel: "Add a task",
     add: "Add",
-    saveList: "Save list",
     copied: "Copied",
     copy: "Copy",
     greetings: "Write a message",
@@ -472,6 +472,10 @@ export const en: Messages = {
     everyYearCheck: "Assign this task every year",
   },
   importer: {
+    fileHint:
+      "From Excel or Google Sheets, save as CSV and choose it here. KOTES backup files work too.",
+    sample: "Download a sample to fill in",
+    duplicate: "Already in KOTES, so it's not selected.",
     readingImage: "Reading the photo…",
     readingFile: "Reading the file…",
     notFound: "No events found.",
@@ -481,7 +485,6 @@ export const en: Messages = {
     photo: "Take or choose a photo",
     photoHint: "A notebook of anniversaries, a calendar page, a card… AI reads it for you",
     file: "Choose a CSV or JSON file",
-    columns: "Columns: title, kind, calendar, day, month, year, isLeapMonth, recurrence, note",
     pick: "Select {title}",
     line: "Line {n}",
     solarDate: "{month}/{day} solar",

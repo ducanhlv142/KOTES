@@ -39,3 +39,30 @@ test("link mời tạo xong có ô chép và nút gửi", async ({ page }) => {
   await expect(page.getByLabel("Link mời")).toHaveValue(/\/join\//);
   await expect(page.getByRole("button", { name: "Gửi link" })).toBeVisible();
 });
+
+test("nhập từ CSV tự làm: xem trước, thêm, nhập lại không bị nhân đôi", async ({ page }) => {
+  const file = {
+    name: "gio.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(
+      `Tên;Loại;Lịch;Ngày\nGiỗ cụ Tổ ${test.info().project.name};giỗ;âm;16/11/2010\n`,
+    ),
+  };
+  await page.goto("/events/import");
+  await page.locator('input[type="file"]').last().setInputFiles(file);
+  await page.getByRole("button", { name: "Thêm 1 sự kiện" }).click();
+  await expect(page.getByText("Đã thêm 1 sự kiện.")).toBeVisible();
+  await page.locator('input[type="file"]').last().setInputFiles(file);
+  await expect(page.getByText("Đã có trong KOTES nên không chọn sẵn.")).toBeVisible();
+});
+
+test("việc chuẩn bị tự lưu", async ({ page }) => {
+  await page.goto("/events/new");
+  await page.getByLabel("Tên sự kiện").fill(`Giỗ tự lưu ${test.info().project.name}`);
+  await page.getByRole("button", { name: "Tạo sự kiện" }).click();
+  await page.getByLabel("Thêm việc").fill("Mua hoa");
+  await page.getByLabel("Thêm việc").press("Enter");
+  await expect(page.getByText("Đã lưu danh sách.")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Mua hoa")).toBeVisible();
+});

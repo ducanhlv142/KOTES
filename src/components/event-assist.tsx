@@ -52,6 +52,8 @@ function Checklist({ eventId, year, ai }: { eventId: string; year: number; ai: b
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [dirty, setDirty] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     fetch(`/api/events/${eventId}/checklist?year=${year}`)
@@ -89,18 +91,22 @@ function Checklist({ eventId, year, ai }: { eventId: string; year: number; ai: b
     }
   }
 
-  async function save() {
-    setBusy(true);
-    try {
-      await post(`/api/events/${eventId}/checklist`, { year, items }, "PUT");
-      setDirty(false);
-      setStatus(t.assist.savedList);
-    } catch (err) {
-      setStatus((err as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  }
+  // Tự lưu ngay sau khi tích hay thêm việc: không ai nhớ bấm Lưu sau mỗi dấu tích.
+  useEffect(() => {
+    if (!dirty) return;
+    const timer = setTimeout(async () => {
+      try {
+        await post(`/api/events/${eventId}/checklist`, { year, items }, "PUT");
+        setDirty(false);
+        setFailed(false);
+        setStatus(t.assist.savedList);
+      } catch {
+        setFailed(true);
+        setStatus(t.common.unreachable);
+      }
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [dirty, items, attempt, eventId, year, t]);
 
   return (
     <section className={box} aria-labelledby="cl-title">
@@ -115,7 +121,9 @@ function Checklist({ eventId, year, ai }: { eventId: string; year: number; ai: b
           </button>
         ) : null}
       </div>
-      {items.length === 0 ? <p className="text-sm text-muted">{t.assist.emptyList}</p> : null}
+      {items.length === 0 ? (
+        <p className="text-sm text-muted">{ai ? t.assist.emptyList : t.assist.emptyListPlain}</p>
+      ) : null}
       <ul className="space-y-1">
         {items.map((it, i) => (
           <li key={i} className="flex items-start gap-2 text-sm">
@@ -132,7 +140,7 @@ function Checklist({ eventId, year, ai }: { eventId: string; year: number; ai: b
             <button
               type="button"
               onClick={() => update(items.filter((_, j) => j !== i))}
-              className="text-muted hover:text-son"
+              className="tap text-muted hover:text-son"
               aria-label={fmt(t.assist.remove, { text: it.text })}
             >
               ×
@@ -160,17 +168,20 @@ function Checklist({ eventId, year, ai }: { eventId: string; year: number; ai: b
           <Plus className="size-4" />
         </button>
       </form>
-      <div className="mt-3 flex items-center gap-3">
-        <button
-          type="button"
-          onClick={save}
-          disabled={busy || !dirty}
-          className="btn-primary rounded-lg px-4 py-1.5 text-sm font-semibold text-white disabled:opacity-40"
-        >
-          {t.assist.saveList}
-        </button>
-        {status ? <span className="text-sm text-muted">{status}</span> : null}
-      </div>
+      {status ? (
+        <p role={failed ? "alert" : "status"} className="mt-3 text-sm text-muted">
+          {status}{" "}
+          {failed ? (
+            <button
+              type="button"
+              onClick={() => setAttempt((n) => n + 1)}
+              className="font-semibold text-accent-ink underline underline-offset-4"
+            >
+              {t.problem.retry}
+            </button>
+          ) : null}
+        </p>
+      ) : null}
     </section>
   );
 }

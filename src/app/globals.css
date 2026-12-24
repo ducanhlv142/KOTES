@@ -599,7 +599,7 @@ body {
 
 /* Thanh dính trên/dưới ở điện thoại: gần như đặc để chữ phía sau không lẫn vào nhãn. */
 .glass-solid {
-  background: rgb(15 19 29 / 0.94);
+  background: rgb(15 19 29 / 0.98);
 }
 
 input:placeholder-shown,
@@ -619,7 +619,8 @@ select {
 
 /* Nới vùng chạm cho nút/link nhỏ trên máy cảm ứng, không đổi bố cục. */
 @media (pointer: coarse) {
-  .tap {
+  /* Nút đã đặt vị trí riêng (absolute) thì giữ nguyên, kẻo rơi khỏi góc. */
+  .tap:not(.absolute, .fixed) {
     position: relative;
   }
   .tap::after,

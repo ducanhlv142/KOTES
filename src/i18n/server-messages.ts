@@ -543,7 +543,7 @@ const ZOD_DEFAULT = /^(Invalid|Too (big|small)|Expected|Required|Unrecognized)\b
 
 export function translateMessage(locale: Locale, message: string): string {
   // Lỗi ngày của người thân có tên trường đứng trước: dịch riêng hai phần.
-  const prefixed = /^(Ngày sinh|Ngày mất): (.+)$/.exec(message);
+  const prefixed = /^(Ngày sinh|Ngày mất|[A-Za-z.]+): (.+)$/.exec(message);
   if (prefixed)
     return `${translateMessage(locale, prefixed[1])}: ${translateMessage(locale, prefixed[2])}`;
   if (ZOD_DEFAULT.test(message)) message = "Dữ liệu không hợp lệ";

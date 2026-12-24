@@ -410,6 +410,7 @@ export const zh: Messages = {
     filled: "已填写在下方。检查后点“创建事件”。",
   },
   assist: {
+    emptyListPlain: "还没有任务。例如：买水果、订餐、通知亲戚。",
     error: "出错了",
     savedList: "清单已保存。",
     prepFor: "{year} 年的准备",
@@ -419,7 +420,6 @@ export const zh: Messages = {
     addTask: "添加任务…",
     addTaskLabel: "添加任务",
     add: "添加",
-    saveList: "保存清单",
     copied: "已复制",
     copy: "复制",
     greetings: "撰写祝福语",
@@ -449,6 +449,9 @@ export const zh: Messages = {
     everyYearCheck: "每年都分配此任务",
   },
   importer: {
+    fileHint: "在 Excel 或 Google 表格中另存为 CSV 后在此选择，也支持 KOTES 备份文件。",
+    sample: "下载示例文件填写",
+    duplicate: "KOTES 中已有，因此未选中。",
     readingImage: "正在识别照片…",
     readingFile: "正在读取文件…",
     notFound: "没有找到事件。",
@@ -458,7 +461,6 @@ export const zh: Messages = {
     photo: "拍照或选择照片",
     photoHint: "忌日记录本、日历、请帖… AI 帮你识别",
     file: "选择 CSV 或 JSON 文件",
-    columns: "列：title, kind, calendar, day, month, year, isLeapMonth, recurrence, note",
     pick: "选择 {title}",
     line: "第 {n} 行",
     solarDate: "公历 {month}月{day}日",

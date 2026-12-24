@@ -1,6 +1,8 @@
 import { db } from "@/lib/db";
 import { todayIn } from "@/lib/dates";
 import { HttpError, handle, requireUserId } from "@/lib/http";
+import { listEvents } from "@/modules/events/service";
+import { markDuplicates } from "@/modules/interop/transfer";
 import { guardAI, recordUsage } from "@/modules/ai/quota";
 import { eventsFromImage, IMAGE_TYPES, MAX_IMAGE_BYTES } from "@/modules/ai/vision";
 
@@ -22,5 +24,8 @@ export const POST = handle(async (req: Request) => {
     todayIn(user?.timezone),
   );
   await recordUsage(userId, "vision", r.usage);
-  return Response.json({ rows: r.rows, note: r.note });
+  return Response.json({
+    rows: markDuplicates(r.rows, await listEvents(userId)),
+    note: r.note,
+  });
 });

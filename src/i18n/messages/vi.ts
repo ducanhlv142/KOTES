@@ -425,6 +425,7 @@ export const vi = {
     filled: "Đã điền bên dưới. Kiểm tra lại rồi bấm Tạo sự kiện.",
   },
   assist: {
+    emptyListPlain: "Chưa có việc nào. Ví dụ: mua hoa quả, đặt mâm cỗ, báo cô chú.",
     error: "Có lỗi xảy ra",
     savedList: "Đã lưu danh sách.",
     prepFor: "Chuẩn bị cho năm {year}",
@@ -434,7 +435,6 @@ export const vi = {
     addTask: "Thêm việc…",
     addTaskLabel: "Thêm việc",
     add: "Thêm",
-    saveList: "Lưu danh sách",
     copied: "Đã chép",
     copy: "Chép",
     greetings: "Soạn lời nhắn",
@@ -464,6 +464,10 @@ export const vi = {
     everyYearCheck: "Năm nào cũng giao việc này",
   },
   importer: {
+    fileHint:
+      "Từ Excel hoặc Google Sheets: lưu thành CSV rồi chọn ở đây. File sao lưu của KOTES cũng nhận.",
+    sample: "Tải file mẫu để điền",
+    duplicate: "Đã có trong KOTES nên không chọn sẵn.",
     readingImage: "Đang đọc ảnh…",
     readingFile: "Đang đọc file…",
     notFound: "Không tìm thấy sự kiện nào.",
@@ -473,7 +477,6 @@ export const vi = {
     photo: "Chụp hoặc chọn ảnh",
     photoHint: "Sổ ghi ngày giỗ, tờ lịch, thiệp… AI đọc giúp",
     file: "Chọn file CSV hoặc JSON",
-    columns: "Cột: title, kind, calendar, day, month, year, isLeapMonth, recurrence, note",
     pick: "Chọn {title}",
     line: "Dòng {n}",
     solarDate: "{day}/{month} dương lịch",

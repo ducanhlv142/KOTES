@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildIcs, foldLine, icsEscape } from "./ics";
-import { parseCsv, toCsv } from "./csv";
-import { eventsToCsv, parseEventsCsv, parseEventsJson } from "./transfer";
+import { parseCsv, sampleCsv, toCsv } from "./csv";
+import { eventsToCsv, markDuplicates, parseEventsCsv, parseEventsJson } from "./transfer";
 import { buildAgenda } from "@/modules/events/agenda";
 import { eventInputSchema } from "@/modules/events/schema";
 
@@ -87,6 +87,30 @@ describe("CSV", () => {
     expect(rows[0].input).toMatchObject({ kind: "memorial", calendar: "lunar" });
     expect(rows[1]).toMatchObject({ line: 3, input: null });
     expect(rows[1].errors[0]).toMatch(/30/);
+  });
+});
+
+describe("CSV người dùng tự làm", () => {
+  it("file mẫu nhập được cả hai kiểu tiêu đề", () => {
+    for (const vi of [true, false]) {
+      const rows = parseEventsCsv(sampleCsv(vi));
+      expect(rows.map((r) => r.errors)).toEqual([[], [], []]);
+      expect(rows[0].input).toMatchObject({ kind: "memorial", calendar: "lunar", year: 2010 });
+    }
+  });
+  it("Excel tiếng Việt xuất dấu chấm phẩy, cột ngày ghi gọn", () => {
+    const rows = parseEventsCsv(
+      "Tên;Loại;Lịch;Ngày\nGiỗ bà;giỗ;âm;16/11/2010\nHọp họ;khác;dương;2-3\n",
+    );
+    expect(rows[0].input).toMatchObject({ day: 16, month: 11, year: 2010, calendar: "lunar" });
+    expect(rows[1].input).toMatchObject({ day: 2, month: 3, year: null, calendar: "solar" });
+  });
+  it("nhập lại file cũ thì đánh dấu trùng", () => {
+    const rows = parseEventsCsv(
+      "title,calendar,day,month\nGiỗ bà,âm,1,2\ngiỗ  bà,âm,1,2\nKhác,âm,1,2\n",
+    );
+    const marked = markDuplicates(rows, [{ title: "Khác", calendar: "lunar", day: 1, month: 2 }]);
+    expect(marked.map((r) => Boolean(r.duplicate))).toEqual([false, true, true]);
   });
 });
 
