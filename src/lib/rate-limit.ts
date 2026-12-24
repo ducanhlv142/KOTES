@@ -67,3 +67,14 @@ export function clientIp(h: Headers): string {
   if (xff) return xff.split(",").at(-1)!.trim();
   return h.get("x-real-ip") ?? "local";
 }
+
+/** Mở dùng không đăng nhập: mỗi địa chỉ IP 10 lần/giờ, 40 lần/ngày (cả nhà chung một mạng vẫn đủ). */
+export const GUEST_IP: Rule[] = [
+  { limit: 10, windowMs: 60 * MIN },
+  { limit: 40, windowMs: DAY },
+];
+/** Nhập mã đăng nhập: mỗi email sai tối đa 6 lần/15 phút, 20 lần/ngày. */
+export const CODE_TRY: Rule[] = [
+  { limit: 6, windowMs: 15 * MIN },
+  { limit: 20, windowMs: DAY },
+];

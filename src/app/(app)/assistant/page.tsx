@@ -14,6 +14,13 @@ export default async function AssistantPage() {
       <p className="mb-6 text-sm text-muted">{t.assistant.intro}</p>
       {user.ai ? (
         <AssistantChat />
+      ) : user.guest ? (
+        <p className="rounded-xl bg-surface p-5 text-sm">
+          {t.guest.aiNeedsLogin}{" "}
+          <Link href="/signin?next=/assistant" className="text-son underline underline-offset-4">
+            {t.common.signIn}
+          </Link>
+        </p>
       ) : (
         <p className="rounded-xl bg-surface p-5 text-sm">
           {t.assistant.off.split("{link}")[0]}

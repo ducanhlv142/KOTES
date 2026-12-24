@@ -25,11 +25,13 @@ export default async function NewEventPage({ searchParams }: PageProps<"/events/
   if (typeof title === "string") initial.title = title.slice(0, 120);
   if (kind === "birthday" || kind === "wedding" || kind === "anniversary" || kind === "other")
     initial.kind = kind;
-  if (cal === "solar") {
+  // Sinh nhật, ngày cưới phần lớn nhớ theo dương lịch; giỗ theo âm.
+  if (cal === "solar" || (cal !== "lunar" && (kind === "birthday" || kind === "wedding"))) {
     initial.calendar = "solar";
     initial.day = day.day;
     initial.month = day.month;
-    initial.reminders = [7, 3, 0].map((daysBefore) => ({ daysBefore, time: "08:00" }));
+    if (cal === "solar")
+      initial.reminders = [7, 3, 0].map((daysBefore) => ({ daysBefore, time: "08:00" }));
   }
 
   return (
@@ -44,6 +46,7 @@ export default async function NewEventPage({ searchParams }: PageProps<"/events/
         today={user.today}
         families={await writableFamilies(user.id)}
         telegram={user.telegramLinked}
+        email={user.canEmail}
         aiEnabled={user.ai}
       />
     </div>

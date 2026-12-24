@@ -10,6 +10,9 @@ import { AssignmentPanel } from "@/components/assignment-panel";
 import { canEdit as canEditEvent } from "@/modules/events/access";
 import { getMemberships } from "@/modules/events/service";
 import { db } from "@/lib/db";
+import { env, pushConfigured } from "@/lib/env";
+import { displayName } from "@/lib/guest";
+import { PushNudge } from "@/components/push-setup";
 import { nextOccurrence } from "@/core/recurrence";
 import { eventToFormValues } from "@/modules/events/form-values";
 import { getEvent, toAgendaEvent } from "@/modules/events/service";
@@ -41,12 +44,14 @@ export default async function EditEventPage({ params, searchParams }: PageProps<
           {t.events.saved}
         </p>
       ) : null}
+      {saved && pushConfigured ? <PushNudge vapidPublicKey={env.VAPID_PUBLIC_KEY!} /> : null}
       <EventForm
         key={event.updatedAt.toISOString()}
         action={saveEventAction}
         initial={eventToFormValues(event)}
         families={await writableFamilies(user.id)}
         telegram={user.telegramLinked}
+        email={user.canEmail}
         id={event.id}
         today={user.today}
       />
@@ -71,7 +76,7 @@ export default async function EditEventPage({ params, searchParams }: PageProps<
                 where: { familyId: event.familyId },
                 include: { user: { select: { id: true, name: true, email: true } } },
               })
-            ).map((m) => ({ id: m.user.id, name: m.user.name ?? m.user.email }))}
+            ).map((m) => ({ id: m.user.id, name: displayName(m.user, t.guest.name) }))}
           />
         </div>
       ) : null}

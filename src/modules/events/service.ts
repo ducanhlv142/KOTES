@@ -125,6 +125,10 @@ export async function listEvents(userId: string): Promise<EventWithRules[]> {
   });
 }
 
+export async function countVisibleEvents(userId: string): Promise<number> {
+  return db.event.count({ where: visibleWhere(userId, await getMemberships(userId)) });
+}
+
 async function loadVisible(userId: string, id: string) {
   const roles = await getMemberships(userId);
   const event = await db.event.findUnique({ where: { id }, include: { rules: true } });

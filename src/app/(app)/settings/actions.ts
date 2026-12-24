@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { cookieOptions, SESSION_COOKIE } from "@/lib/session-cookie";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireUserId } from "@/lib/http";
@@ -101,4 +103,28 @@ export async function setEffectsAction(fd: FormData): Promise<void> {
     sameSite: "lax",
   });
   revalidatePath("/", "layout");
+}
+
+/** Tên hiển thị cho người trong nhóm gia đình; để trống thì hiện email. */
+export async function saveNameAction(fd: FormData): Promise<void> {
+  const id = await requireUserId();
+  const name = String(fd.get("name") ?? "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 60);
+  await db.user.update({ where: { id }, data: { name: name || null } });
+  revalidatePath("/", "layout");
+}
+
+export async function signOutOthersAction(): Promise<void> {
+  const { signOutOthers } = await import("@/modules/account/service");
+  await signOutOthers(await requireUserId(), (await cookies()).get(SESSION_COOKIE)?.value);
+  revalidatePath("/settings");
+}
+
+export async function deleteAccountAction(): Promise<void> {
+  const { deleteAccount } = await import("@/modules/account/service");
+  await deleteAccount(await requireUserId());
+  (await cookies()).set(SESSION_COOKIE, "", cookieOptions(0));
+  redirect("/signin");
 }

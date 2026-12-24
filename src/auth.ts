@@ -11,6 +11,11 @@ import { signinEmail } from "@/modules/notifications/signin-email";
 import { confirmLink } from "@/lib/signin-link";
 import { googleOwnsEmail } from "@/lib/google-signin";
 import { take } from "@/lib/rate-limit";
+import { SECURE_COOKIES, SESSION_SECONDS } from "@/lib/session-cookie";
+import { isValidTimeZone } from "@/core/time/zone";
+import { issueSigninCode } from "@/modules/account/code";
+import { forgetGuest, rememberedGuest } from "@/modules/guest/cookies";
+import { mergeGuest } from "@/modules/guest/service";
 
 /**
  * Ngôn ngữ của email đăng nhập: ngôn ngữ đang chọn trên máy, rồi ngôn ngữ đã lưu của tài khoản,
@@ -50,6 +55,16 @@ async function signupLocale(): Promise<Locale | null> {
   return null;
 }
 
+/** Múi giờ của máy (trang đăng nhập ghi vào cookie), để người ở nước ngoài không bị lệch ngày. */
+export async function deviceTimezone(): Promise<string | null> {
+  try {
+    const tz = decodeURIComponent((await cookies()).get("kotes-tz")?.value ?? "");
+    return tz && isValidTimeZone(tz) ? tz : null;
+  } catch {
+    return null;
+  }
+}
+
 const providers = [];
 if (env.AUTH_GOOGLE_ID && env.AUTH_GOOGLE_SECRET) {
   providers.push(
@@ -79,14 +94,18 @@ providers.push(
         ]).ok
       )
         throw new Error("Too many sign-in emails for this address");
+      const code = await issueSigninCode(identifier);
       if (!env.EMAIL_SERVER) {
-        console.log(`\n[KOTES dev] Magic link cho ${identifier}:\n${link}\n`);
+        console.log(
+          `\n[KOTES] Đăng nhập ${identifier}\n  Mã: ${code}   (gõ vào ô mã trên trang đăng nhập)\n  Hoặc mở link: ${link}\n`,
+        );
         return;
       }
       const { subject, text, html } = signinEmail(
         await emailLocale(identifier),
         link,
         new URL(url).host,
+        code,
       );
       const result = await createTransport(provider.server).sendMail({
         to: identifier,
@@ -104,7 +123,8 @@ providers.push(
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(db),
   providers,
-  session: { strategy: "database" },
+  session: { strategy: "database", maxAge: SESSION_SECONDS },
+  useSecureCookies: SECURE_COOKIES,
   // Auth.js nối thêm "?provider=…&type=email" vào verifyRequest, nên trang đăng nhập nhận biết
   // "đã gửi link" qua type=email thay vì tự đặt query.
   pages: { signIn: "/signin", verifyRequest: "/signin", error: "/signin" },
@@ -112,8 +132,27 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     // Để lời nhắc gửi đúng ngôn ngữ người dùng thấy lúc đăng ký (worker đọc User.locale).
     async createUser({ user }) {
       const locale = await signupLocale();
-      if (user.id && locale && locale !== "vi")
-        await db.user.update({ where: { id: user.id }, data: { locale } });
+      const timezone = await deviceTimezone();
+      if (user.id && (locale || timezone))
+        await db.user.update({
+          where: { id: user.id },
+          data: { ...(locale ? { locale } : {}), ...(timezone ? { timezone } : {}) },
+        });
+    },
+    // Trước đó trình duyệt này dùng không đăng nhập: chuyển dữ liệu đã nhập vào tài khoản.
+    async signIn({ user }) {
+      try {
+        const guest = user.id ? await rememberedGuest() : null;
+        if (!guest || !user.id || guest.id === user.id) return;
+        const moved = await mergeGuest(guest.id, user.id);
+        await forgetGuest();
+        // Trang Hôm nay báo một lần là dữ liệu đã sang tài khoản này.
+        if (moved)
+          (await cookies()).set("kotes-merged", "1", { path: "/", maxAge: 30, sameSite: "lax" });
+      } catch (err) {
+        // Không chặn đăng nhập; dữ liệu khách vẫn còn và được chuyển ở lần đăng nhập sau.
+        console.error("Chưa chuyển được dữ liệu dùng không đăng nhập:", err);
+      }
     },
   },
   callbacks: {
@@ -132,8 +171,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return "/signin?error=OAuthAccountNotLinked";
     },
     session({ session, user }) {
-      session.user.id = user.id;
-      return session;
+      // Chỉ trả những gì cần. Mặc định có cả sessionToken: lộ ra cho script của trang qua
+      // /api/auth/session, mất tác dụng của cookie httpOnly.
+      return { expires: session.expires, user: { id: user.id, name: user.name } };
     },
   },
 });

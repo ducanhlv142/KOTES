@@ -4,6 +4,7 @@ import { navGroups } from "@/components/nav-items";
 import { currentUser } from "@/lib/session";
 import { divinationEnabled } from "@/modules/divination/page-data";
 import { SignOutButton } from "@/components/sign-out-button";
+import { displayName } from "@/lib/guest";
 import { getI18n } from "@/i18n/server";
 import { titleOf } from "@/i18n/server";
 
@@ -21,7 +22,7 @@ export default async function MorePage() {
   return (
     <div className="mx-auto max-w-lg">
       <h1 className="text-2xl font-bold">{t.more.title}</h1>
-      <p className="mt-1 text-sm text-muted">{user.name ?? user.email}</p>
+      <p className="mt-1 text-sm text-muted">{displayName(user, t.guest.name)}</p>
       {groups.map((g, i) => (
         <ul key={i} className="mt-5 divide-y divide-line overflow-hidden rounded-xl bg-surface">
           {g.map(({ href, key, icon: Icon }) => (
@@ -36,7 +37,19 @@ export default async function MorePage() {
         </ul>
       ))}
       <div className="mt-6 text-sm text-muted">
-        <SignOutButton />
+        {user.guest ? (
+          <div className="rounded-xl bg-surface p-4">
+            <p>{t.guest.statusHint}</p>
+            <Link
+              href="/signin"
+              className="tap mt-3 inline-block font-semibold text-accent-ink underline underline-offset-4"
+            >
+              {t.guest.bannerCta}
+            </Link>
+          </div>
+        ) : (
+          <SignOutButton />
+        )}
       </div>
     </div>
   );

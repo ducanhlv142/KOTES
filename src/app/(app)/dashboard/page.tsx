@@ -4,7 +4,12 @@ import { getDayInfo, solarToJd } from "@/core/lunar";
 import { addDays, toIso } from "@/core/recurrence";
 import { currentUser } from "@/lib/session";
 import { parseDayParam } from "@/lib/params";
-import { getAgenda } from "@/modules/events/service";
+import { countVisibleEvents, getAgenda } from "@/modules/events/service";
+import { cookies } from "next/headers";
+import { env, pushConfigured } from "@/lib/env";
+import { PushNudge } from "@/components/push-setup";
+import { Dismissible } from "@/components/dismissible";
+import { StartCard } from "@/components/start-card";
 import { TearSheet } from "@/components/tear-sheet";
 import { AgendaList } from "@/components/agenda-list";
 import { dailyCard } from "@/modules/divination/service";
@@ -25,9 +30,11 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   const isToday = solarToJd(day) === solarToJd(user.today);
   const info = getDayInfo(day);
 
-  const [dayItems, upcoming] = await Promise.all([
+  const merged = (await cookies()).has("kotes-merged");
+  const [dayItems, upcoming, eventCount] = await Promise.all([
     getAgenda(user.id, day, day),
     getAgenda(user.id, user.today, addDays(user.today, 59)),
+    countVisibleEvents(user.id),
   ]);
   // Mùng 1/Rằm không cần chiếm chỗ trong danh sách sắp tới.
   const showDivination = await divinationEnabled(user.id);
@@ -96,6 +103,29 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             <SeasonBanner season={look.season} t={t} locale={locale} />
           </div>
         ) : null}
+        {merged ? (
+          <p role="status" className="mb-6 rounded-lg bg-kim-soft p-3 text-sm">
+            {t.guest.merged}
+          </p>
+        ) : null}
+        {eventCount === 0 ? (
+          <StartCard t={t} />
+        ) : (
+          <>
+            {pushConfigured ? <PushNudge vapidPublicKey={env.VAPID_PUBLIC_KEY!} /> : null}
+            {user.guest ? (
+              <Dismissible id="guest" days={30} label={t.nudge.hide} className="mb-6">
+                <p>{t.guest.banner}</p>
+                <Link
+                  href="/signin"
+                  className="tap mt-2 inline-block font-semibold text-accent-ink underline underline-offset-4"
+                >
+                  {t.guest.bannerCta}
+                </Link>
+              </Dismissible>
+            ) : null}
+          </>
+        )}
         <div className="mb-4 flex items-baseline justify-between">
           <h2 id="soon-title" className="text-2xl font-bold">
             {t.dashboard.upcoming}

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Shell } from "@/components/shell";
 import { SignOutButton } from "@/components/sign-out-button";
+import { SessionKeepAlive } from "@/components/session-keep-alive";
+import { displayName } from "@/lib/guest";
 import { getDayInfo } from "@/core/lunar";
 import { todayIn } from "@/lib/dates";
 import { getI18n } from "@/i18n/server";
@@ -13,7 +15,13 @@ export async function AppShell({
   divination = true,
 }: {
   children: React.ReactNode;
-  user: { name: string | null; email: string | null; today: SolarDate; ai: boolean } | null;
+  user: {
+    name: string | null;
+    email: string | null;
+    guest: boolean;
+    today: SolarDate;
+    ai: boolean;
+  } | null;
   divination?: boolean;
 }) {
   const { t, cal } = await getI18n();
@@ -30,8 +38,19 @@ export async function AppShell({
         <div className="mt-2 border-t border-line px-1 pt-2 text-sm text-muted">
           {user ? (
             <>
-              <p className="truncate px-1.5 pb-1 font-medium text-ink">{user.name ?? user.email}</p>
-              <SignOutButton />
+              <p className="truncate px-1.5 pb-1 font-medium text-ink">
+                {displayName(user, t.guest.name)}
+              </p>
+              {user.guest ? (
+                <Link
+                  href="/signin"
+                  className="block px-1.5 py-1 font-medium text-accent-ink hover:underline"
+                >
+                  {t.guest.bannerCta}
+                </Link>
+              ) : (
+                <SignOutButton />
+              )}
             </>
           ) : (
             <Link href="/signin" className="py-1 font-medium text-son hover:underline">
@@ -42,6 +61,7 @@ export async function AppShell({
       }
     >
       {children}
+      {user ? <SessionKeepAlive /> : null}
     </Shell>
   );
 }

@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
-import { aiConfigured, env, pushConfigured, telegramConfigured } from "@/lib/env";
+import { aiConfigured, env, guestAi, pushConfigured, telegramConfigured } from "@/lib/env";
 import { makeLinkCode } from "@/modules/notifications/telegram-link";
 import { currentUser } from "@/lib/session";
 import { HOLIDAYS, type Holiday } from "@/core/holidays";
 import { getHolidayPrefs } from "@/modules/events/service";
 import { PushSetup } from "@/components/push-setup";
+import { ConfirmButton } from "@/components/confirm-button";
+import { displayName } from "@/lib/guest";
+import { exitGuestAction } from "@/modules/guest/actions";
 import { NotifySettings } from "@/components/notify-settings";
 import { getNotifyPrefs } from "@/modules/reminders/prefs";
 import { SignOutButton } from "@/components/sign-out-button";
@@ -16,7 +19,10 @@ import {
   revokeIcsTokenAction,
   saveDigestAction,
   saveTimezoneAction,
+  deleteAccountAction,
+  saveNameAction,
   setEffectsAction,
+  signOutOthersAction,
   setSeasonModeAction,
   toggleAiAction,
   toggleHolidayAction,
@@ -123,7 +129,7 @@ export default async function SettingsPage() {
   ];
   const seasonLabel = (id: SeasonId) => t.seasons[SEASON_MSG_KEY[id]].label;
   const enabledCount = HOLIDAYS.filter((h) => holidayPrefs[h.key] ?? h.defaultEnabled).length;
-  const initial = (user.name ?? user.email ?? "K").trim().charAt(0).toUpperCase();
+  const initial = displayName(user, "K").trim().charAt(0).toUpperCase();
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -237,7 +243,7 @@ export default async function SettingsPage() {
               <PushSetup vapidPublicKey={pushConfigured ? env.VAPID_PUBLIC_KEY! : null} />
             </SettingRow>
             <SettingRow label={t.notify.title} stack>
-              <NotifySettings initial={notifyPrefs} telegram={!!telegram} />
+              <NotifySettings initial={notifyPrefs} telegram={!!telegram} email={user.canEmail} />
             </SettingRow>
             <SettingRow label={s.digestTitle} hint={s.digestDesc} stack>
               <form action={saveDigestAction} className="space-y-1">
@@ -257,13 +263,15 @@ export default async function SettingsPage() {
                   >
                     {s.viaPush}
                   </SwitchInput>
-                  <SwitchInput
-                    name="channels"
-                    value="email"
-                    defaultChecked={digestChannels.includes("email")}
-                  >
-                    {s.viaEmail}
-                  </SwitchInput>
+                  {user.canEmail || digestChannels.includes("email") ? (
+                    <SwitchInput
+                      name="channels"
+                      value="email"
+                      defaultChecked={digestChannels.includes("email")}
+                    >
+                      {s.viaEmail}
+                    </SwitchInput>
+                  ) : null}
                 </fieldset>
                 <div className="pt-2">
                   <button className={ghostBtn}>{s.saveDigest}</button>
@@ -459,7 +467,9 @@ export default async function SettingsPage() {
             title={s.aiTitle}
             description={s.aiDesc}
           >
-            {aiConfigured ? (
+            {aiConfigured && user.guest && !guestAi ? (
+              <p className="text-sm text-muted">{t.guest.aiNeedsLogin}</p>
+            ) : aiConfigured ? (
               <SettingRow label={user.aiEnabled ? s.aiOn : s.aiOff}>
                 <SwitchForm action={toggleAiAction} on={user.aiEnabled} label={s.aiTitle} />
               </SettingRow>
@@ -500,10 +510,59 @@ export default async function SettingsPage() {
                 >
                   {initial}
                 </span>
-                {user.email}
+                {user.guest ? t.guest.status : user.email}
               </span>
-              <SignOutButton />
+              {user.guest ? null : <SignOutButton />}
             </div>
+            {user.guest ? (
+              <div className="space-y-3 text-sm">
+                <p className="text-muted">{t.guest.statusHint}</p>
+                <Link
+                  href="/signin?next=/settings"
+                  className="btn-primary inline-block rounded-lg px-4 py-2 font-semibold text-white"
+                >
+                  {t.guest.bannerCta}
+                </Link>
+              </div>
+            ) : null}
+            <SettingRow label={t.account.name} hint={t.account.nameHint} stack>
+              <form action={saveNameAction} className="flex flex-wrap gap-2 text-sm">
+                <input
+                  name="name"
+                  defaultValue={user.name ?? ""}
+                  maxLength={60}
+                  autoComplete="name"
+                  aria-label={t.account.name}
+                  placeholder={t.account.namePlaceholder}
+                  className="min-w-0 grow basis-56 rounded-lg border border-line bg-surface-2 px-3 py-2"
+                />
+                <button className={ghostBtn}>{t.account.save}</button>
+              </form>
+            </SettingRow>
+            {user.guest ? (
+              <ConfirmButton
+                action={exitGuestAction}
+                message={t.guest.exitConfirm}
+                label={t.guest.exit}
+              />
+            ) : (
+              <>
+                <SettingRow label={t.account.others} hint={t.account.othersHint}>
+                  <ConfirmButton
+                    action={signOutOthersAction}
+                    message={t.account.othersConfirm}
+                    label={t.account.othersButton}
+                  />
+                </SettingRow>
+                <SettingRow label={t.account.remove} hint={t.account.removeHint}>
+                  <ConfirmButton
+                    action={deleteAccountAction}
+                    message={t.account.removeConfirm}
+                    label={t.account.removeButton}
+                  />
+                </SettingRow>
+              </>
+            )}
           </SettingsSection>
         </div>
       </div>

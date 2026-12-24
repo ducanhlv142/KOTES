@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
+import { displayName } from "@/lib/guest";
 import { HttpError, requireUserId } from "@/lib/http";
 import type { FamilyRole } from "@/modules/events/access";
 import {
@@ -80,7 +81,7 @@ export async function inviteAction(_: FamilyActionState, fd: FormData) {
       await sendEmail(
         { userId, email },
         {
-          title: `${me?.name ?? me?.email} mời bạn vào nhóm "${inv.family.name}" trên KOTES`,
+          title: `${me ? displayName(me, "Người thân") : "Người thân"} mời bạn vào nhóm "${inv.family.name}" trên KOTES`,
           body: `Nhóm dùng KOTES để cùng nhớ ngày giỗ, sinh nhật và việc cần chuẩn bị. Link có hạn 7 ngày.`,
           url: `/join/${inv.token}`,
           tag: "invite",

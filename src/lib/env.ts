@@ -31,6 +31,10 @@ const schema = z.object({
   DIVINATION_PACKS_DIR: z.string().default("divination-packs"),
   /** Tùy chọn: access token Expo nếu bật "Enhanced push security" */
   EXPO_ACCESS_TOKEN: z.string().optional(),
+  /** "0" = bắt buộc đăng nhập, tắt "Dùng luôn, không cần đăng nhập". */
+  GUEST_MODE: z.string().optional(),
+  /** "1" = người dùng không đăng nhập cũng gọi được AI (tốn tiền API của chủ máy chủ). */
+  GUEST_AI: z.string().optional(),
   VAPID_PUBLIC_KEY: z.string().optional(),
   VAPID_PRIVATE_KEY: z.string().optional(),
   VAPID_SUBJECT: z.string().default("mailto:admin@example.com"),
@@ -47,4 +51,7 @@ export const aiConfigured =
 export const telegramConfigured = Boolean(
   env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_BOT_USERNAME && env.TELEGRAM_WEBHOOK_SECRET,
 );
+/** Có máy chủ gửi mail thật; không có thì email chỉ in ra cửa sổ máy chủ. */
+export const emailConfigured = Boolean(env.EMAIL_SERVER);
+export const guestAi = env.GUEST_AI === "1";
 export const pushConfigured = Boolean(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY);

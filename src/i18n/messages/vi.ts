@@ -59,6 +59,60 @@ export const vi = {
     more: "Khác",
     addEvent: "Thêm sự kiện",
   },
+  guest: {
+    start: "Dùng luôn, không cần đăng nhập",
+    startHint:
+      "Đủ mọi tính năng. Dữ liệu gắn với trình duyệt này; đăng nhập sau thì mọi thứ được giữ nguyên.",
+    resume: "Dùng tiếp, không đăng nhập",
+    orSignIn: "hoặc đăng nhập để dùng trên nhiều máy",
+    keepTitle: "Đăng nhập để giữ dữ liệu",
+    keepText: "Mọi thứ bạn đã nhập trên trình duyệt này sẽ được chuyển vào tài khoản.",
+    name: "Khách",
+    banner:
+      "Bạn đang dùng không đăng nhập. Xóa dữ liệu trình duyệt hoặc đổi máy là mất những gì đã nhập.",
+    bannerCta: "Đăng nhập để giữ",
+    later: "Để sau",
+    status: "Đang dùng không đăng nhập",
+    statusHint:
+      "Dữ liệu chỉ mở được trên trình duyệt này. Đăng nhập bằng email hoặc Google để dùng trên nhiều máy, không mất gì đã nhập.",
+    exit: "Thoát và xóa dữ liệu",
+    exitConfirm:
+      "Xóa hết sự kiện, người thân và cài đặt đã nhập trên trình duyệt này? Không khôi phục được.",
+    tooMany:
+      "Có quá nhiều lượt mở mới từ mạng này. Thử lại sau ít phút, hoặc đăng nhập bằng email.",
+    aiNeedsLogin: "Trợ lý AI cần đăng nhập.",
+    merged: "Đã chuyển dữ liệu của bạn vào tài khoản này.",
+  },
+  account: {
+    name: "Tên hiển thị",
+    nameHint: "Người trong nhóm gia đình thấy tên này.",
+    namePlaceholder: "Ví dụ: Anh Đức",
+    save: "Lưu tên",
+    others: "Thiết bị khác",
+    othersHint: "Đăng xuất mọi trình duyệt khác và ngắt mọi app đang nối với tài khoản này.",
+    othersButton: "Đăng xuất thiết bị khác",
+    othersConfirm: "Đăng xuất KOTES trên mọi thiết bị khác?",
+    remove: "Xóa tài khoản",
+    removeHint:
+      "Xóa hẳn tài khoản, sự kiện riêng, người thân và cài đặt. Dữ liệu chung của nhóm gia đình vẫn ở lại với nhóm.",
+    removeButton: "Xóa tài khoản và dữ liệu",
+    removeConfirm:
+      "Xóa hẳn tài khoản này cùng mọi dữ liệu riêng? Không khôi phục được. Nên tải bản sao lưu ở mục Dữ liệu trước.",
+  },
+  start: {
+    title: "Bắt đầu với một ngày cần nhớ",
+    text: "Chọn loại ngày, KOTES tự tính lại mỗi năm (kể cả lịch âm) và nhắc bạn trước.",
+    memorial: "Ngày giỗ",
+    birthday: "Sinh nhật",
+    wedding: "Ngày cưới",
+    other: "Ngày khác",
+    importLink: "Có sẵn danh sách? Nhập từ ảnh hoặc file",
+  },
+  nudge: {
+    title: "Máy này chưa bật thông báo",
+    text: "KOTES chưa nhắc được bạn trên máy này. Bật lên để không lỡ ngày nào.",
+    hide: "Ẩn",
+  },
   dashboard: {
     upcoming: "Sắp tới",
     allEvents: "Tất cả sự kiện",
@@ -487,6 +541,10 @@ export const vi = {
     allow: "Cho phép",
   },
   join: {
+    guestName: "Tên của bạn",
+    guestNamePlaceholder: "Để cả nhà biết là ai, ví dụ: Cô Hoa",
+    guestJoin: "Vào nhóm, không cần đăng nhập",
+    signIn: "Hoặc đăng nhập bằng tài khoản",
     invalid: "Link mời không còn hiệu lực.",
     title: "Bạn được mời vào nhóm “{name}”",
     text: "Quyền: {role}. Bạn sẽ thấy ngày giỗ, sinh nhật chung của nhóm và nhận lời nhắc.",
@@ -595,6 +653,17 @@ export const vi = {
     title: "Khác",
   },
   signin: {
+    codeSent: "Đã gửi mã đăng nhập tới {email}",
+    codeText:
+      "Gõ mã 6 số trong email vào đây. Mã có hạn {minutes} phút. Không thấy thì xem mục Spam.",
+    codeConsole:
+      "Máy chủ này chưa cài gửi email: mã hiện trong cửa sổ đang chạy KOTES trên máy tính.",
+    codeLabel: "Mã 6 số",
+    codeSubmit: "Đăng nhập",
+    errCode: "Mã không đúng hoặc đã hết hạn. Kiểm tra lại, hoặc xin mã mới.",
+    errCodeLimit: "Nhập sai nhiều lần quá. Đợi ít phút rồi xin mã mới.",
+    otherEmail: "Dùng email khác, hoặc gửi lại mã",
+    haveLink: "Có link đăng nhập? Dán vào đây",
     verifyTitle: "Đăng nhập vào KOTES",
     verifyButton: "Đăng nhập",
     verifyHint:

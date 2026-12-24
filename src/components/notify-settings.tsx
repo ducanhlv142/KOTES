@@ -2,6 +2,7 @@
 
 // Cài đặt: âm thanh mặc định và nhắc mùng 1 / Rằm (gọi /api/me/notify).
 
+import { CHANNELS } from "@/core/events/schema";
 import { Plus, Send } from "lucide-react";
 import { useState } from "react";
 import type { SoundId } from "@/core/sounds";
@@ -19,7 +20,15 @@ const chip = (on: boolean) =>
     on ? "border-accent/60 bg-accent/15 font-semibold text-accent-ink" : "border-line text-muted",
   );
 
-export function NotifySettings({ initial, telegram }: { initial: NotifyPrefs; telegram: boolean }) {
+export function NotifySettings({
+  initial,
+  telegram,
+  email,
+}: {
+  initial: NotifyPrefs;
+  telegram: boolean;
+  email: boolean;
+}) {
   const { t } = useI18n();
   const n = t.notify;
   const [sound, setSound] = useState<SoundId>(initial.sound);
@@ -173,9 +182,9 @@ export function NotifySettings({ initial, telegram }: { initial: NotifyPrefs; te
                 className="w-32"
               />
             </div>
-            {(telegram
-              ? (["push", "email", "telegram"] as const)
-              : (["push", "email"] as const)
+            {CHANNELS.filter(
+              (ch) =>
+                ch === "push" || (ch === "email" ? email : telegram) || lunar.channels.includes(ch),
             ).map((ch) => (
               <label key={ch} className="flex items-center gap-2">
                 <input

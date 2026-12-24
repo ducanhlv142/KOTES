@@ -15,10 +15,19 @@ interface Props {
   aiEnabled: boolean;
   families?: { id: string; name: string }[];
   telegram?: boolean;
+  email?: boolean;
 }
 
 /** Trang thêm sự kiện: ô "nhập nhanh bằng câu" (AI) điền sẵn form, người dùng xem lại rồi mới lưu. */
-export function NewEventClient({ action, initial, today, aiEnabled, families, telegram }: Props) {
+export function NewEventClient({
+  action,
+  initial,
+  today,
+  aiEnabled,
+  families,
+  telegram,
+  email,
+}: Props) {
   const { t } = useI18n();
   const [values, setValues] = useState(initial);
   const [version, setVersion] = useState(0);
@@ -120,6 +129,7 @@ export function NewEventClient({ action, initial, today, aiEnabled, families, te
         today={today}
         families={families}
         telegram={telegram}
+        email={email}
       />
     </>
   );

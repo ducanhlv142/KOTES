@@ -9,7 +9,7 @@ import {
   type SolarDate,
 } from "@/core/lunar";
 import { nextOccurrence } from "@/core/recurrence";
-import { eventInputSchema, type EventKind } from "@/modules/events/schema";
+import { CHANNELS, eventInputSchema, type EventKind } from "@/modules/events/schema";
 import { KIND_LABELS, RECURRENCE_LABELS } from "@/lib/vi";
 import { anniversaryText, kindLabel, recurrenceLabel } from "@/core/i18n";
 import { useI18n } from "@/i18n/client";
@@ -34,9 +34,19 @@ interface Props {
   families?: { id: string; name: string }[];
   /** Người dùng đã kết nối Telegram thì cho chọn kênh này. */
   telegram?: boolean;
+  /** Nhận được email nhắc (đã đăng nhập và máy chủ gửi được mail). */
+  email?: boolean;
 }
 
-export function EventForm({ action, initial, id, today, families = [], telegram = false }: Props) {
+export function EventForm({
+  action,
+  initial,
+  id,
+  today,
+  families = [],
+  telegram = false,
+  email = false,
+}: Props) {
   const { t, cal, locale } = useI18n();
   const [v, setV] = useState(initial);
   const [state, formAction, pending] = useActionState(action, {});
@@ -294,23 +304,23 @@ export function EventForm({ action, initial, id, today, families = [], telegram 
           t={t}
         />
         <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
-          {(telegram ? (["push", "email", "telegram"] as const) : (["push", "email"] as const)).map(
-            (ch) => (
-              <label key={ch} className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={v.channels.includes(ch)}
-                  onChange={(e) =>
-                    set(
-                      "channels",
-                      e.target.checked ? [...v.channels, ch] : v.channels.filter((c) => c !== ch),
-                    )
-                  }
-                />
-                {t.form[ch]}
-              </label>
-            ),
-          )}
+          {CHANNELS.filter(
+            (ch) => ch === "push" || (ch === "email" ? email : telegram) || v.channels.includes(ch),
+          ).map((ch) => (
+            <label key={ch} className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={v.channels.includes(ch)}
+                onChange={(e) =>
+                  set(
+                    "channels",
+                    e.target.checked ? [...v.channels, ch] : v.channels.filter((c) => c !== ch),
+                  )
+                }
+              />
+              {t.form[ch]}
+            </label>
+          ))}
         </div>
         <FieldError
           msg={

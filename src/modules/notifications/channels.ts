@@ -1,5 +1,6 @@
 // Gửi thông báo qua từng kênh. Lỗi vĩnh viễn (không có thiết bị, chưa cấu hình) thì không thử lại.
 
+import { isGuestEmail } from "@/lib/guest";
 import * as webpush from "web-push";
 import nodemailer, { type Transporter } from "nodemailer";
 import { db } from "@/lib/db";
@@ -97,7 +98,8 @@ export async function sendPush(ctx: SendContext, msg: NotificationMessage): Prom
 let transport: Transporter | null = null;
 
 export async function sendEmail(ctx: SendContext, msg: NotificationMessage): Promise<void> {
-  if (!ctx.email) throw new PermanentSendError("Tài khoản không có email");
+  if (!ctx.email || isGuestEmail(ctx.email))
+    throw new PermanentSendError("Tài khoản không có email");
   const link = new URL(msg.url, env.AUTH_URL).toString();
   if (!env.EMAIL_SERVER) {
     if (process.env.NODE_ENV === "production")

@@ -14,6 +14,7 @@ import {
   renameFamilyAction,
   revokeInviteAction,
 } from "./actions";
+import { displayName } from "@/lib/guest";
 import { getI18n, titleOf } from "@/i18n/server";
 import { fmt } from "@/i18n/format";
 
@@ -65,7 +66,7 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
               {f.members.map((m) => (
                 <li key={m.userId} className="flex flex-wrap items-center gap-2 py-2 text-sm">
                   <span className="min-w-0 flex-1 basis-full truncate sm:basis-auto">
-                    {m.user.name ?? m.user.email}
+                    {displayName(m.user, t.guest.name)}
                     {m.userId === user.id ? <span className="text-muted">{f_.you}</span> : null}
                   </span>
                   {owner ? (
@@ -75,7 +76,7 @@ export default async function FamilyPage({ searchParams }: PageProps<"/family">)
                       <select
                         name="role"
                         defaultValue={m.role}
-                        aria-label={fmt(f_.roleOf, { email: m.user.email ?? "" })}
+                        aria-label={fmt(f_.roleOf, { email: displayName(m.user, t.guest.name) })}
                         className={input}
                       >
                         {ROLES.map((r) => (

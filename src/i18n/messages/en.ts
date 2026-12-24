@@ -62,6 +62,60 @@ export const en: Messages = {
     more: "More",
     addEvent: "Add event",
   },
+  guest: {
+    start: "Use it now, no sign-in needed",
+    startHint:
+      "Every feature works. Your data belongs to this browser; if you sign in later, everything is kept.",
+    resume: "Continue without signing in",
+    orSignIn: "or sign in to use several devices",
+    keepTitle: "Sign in to keep your data",
+    keepText: "Everything you've entered in this browser will be moved into your account.",
+    name: "Guest",
+    banner:
+      "You're using KOTES without signing in. Clearing browser data or changing devices loses what you've entered.",
+    bannerCta: "Sign in to keep it",
+    later: "Later",
+    status: "Not signed in",
+    statusHint:
+      "Your data only opens in this browser. Sign in with email or Google to use several devices; nothing you entered is lost.",
+    exit: "Leave and delete data",
+    exitConfirm:
+      "Delete all events, people and settings entered in this browser? This can't be undone.",
+    tooMany:
+      "Too many new starts from this network. Try again in a few minutes, or sign in with email.",
+    aiNeedsLogin: "Sign in to use the AI assistant.",
+    merged: "Your data has been moved into this account.",
+  },
+  account: {
+    name: "Display name",
+    nameHint: "People in your family groups see this name.",
+    namePlaceholder: "e.g. Duc",
+    save: "Save name",
+    others: "Other devices",
+    othersHint: "Signs out every other browser and disconnects every app using this account.",
+    othersButton: "Sign out other devices",
+    othersConfirm: "Sign out of KOTES on every other device?",
+    remove: "Delete account",
+    removeHint:
+      "Permanently deletes the account, your own events, people and settings. Shared family group data stays with the group.",
+    removeButton: "Delete account and data",
+    removeConfirm:
+      "Permanently delete this account and all your own data? This can't be undone. Consider downloading a backup in the Data section first.",
+  },
+  start: {
+    title: "Start with a day to remember",
+    text: "Pick a type. KOTES works out the date every year (lunar calendar included) and reminds you ahead of time.",
+    memorial: "Death anniversary",
+    birthday: "Birthday",
+    wedding: "Wedding day",
+    other: "Another day",
+    importLink: "Already have a list? Import from a photo or file",
+  },
+  nudge: {
+    title: "Notifications are off on this device",
+    text: "KOTES can't remind you here yet. Turn them on so you don't miss a day.",
+    hide: "Hide",
+  },
   dashboard: {
     upcoming: "Coming up",
     allEvents: "All events",
@@ -498,6 +552,10 @@ export const en: Messages = {
     allow: "Allow",
   },
   join: {
+    guestName: "Your name",
+    guestNamePlaceholder: "So the family knows who you are, e.g. Aunt Hoa",
+    guestJoin: "Join without signing in",
+    signIn: "Or sign in to an account",
     invalid: "This invitation link is no longer valid.",
     title: "You're invited to “{name}”",
     text: "Permission: {role}. You'll see the group's shared anniversaries and birthdays and get reminders.",
@@ -606,6 +664,17 @@ export const en: Messages = {
     title: "More",
   },
   signin: {
+    codeSent: "We sent a sign-in code to {email}",
+    codeText:
+      "Type the 6-digit code from the email here. It expires in {minutes} minutes. Check Spam if you don't see it.",
+    codeConsole:
+      "This server isn't set up to send email: the code is shown in the window running KOTES on the computer.",
+    codeLabel: "6-digit code",
+    codeSubmit: "Sign in",
+    errCode: "That code is wrong or has expired. Check it, or ask for a new one.",
+    errCodeLimit: "Too many wrong attempts. Wait a few minutes, then ask for a new code.",
+    otherEmail: "Use another email, or resend the code",
+    haveLink: "Have a sign-in link? Paste it here",
     verifyTitle: "Sign in to KOTES",
     verifyButton: "Sign in",
     verifyHint:

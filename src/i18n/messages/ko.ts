@@ -59,6 +59,59 @@ export const ko: Messages = {
     more: "더보기",
     addEvent: "일정 추가",
   },
+  guest: {
+    start: "로그인 없이 바로 사용",
+    startHint:
+      "모든 기능을 쓸 수 있습니다. 데이터는 이 브라우저에 연결되며, 나중에 로그인해도 그대로 유지됩니다.",
+    resume: "로그인 없이 계속 사용",
+    orSignIn: "또는 로그인해서 여러 기기에서 사용",
+    keepTitle: "로그인해서 데이터 보관",
+    keepText: "이 브라우저에 입력한 모든 내용이 계정으로 옮겨집니다.",
+    name: "게스트",
+    banner:
+      "로그인 없이 사용 중입니다. 브라우저 데이터를 지우거나 기기를 바꾸면 입력한 내용이 사라집니다.",
+    bannerCta: "로그인해서 보관",
+    later: "나중에",
+    status: "로그인 없이 사용 중",
+    statusHint:
+      "데이터는 이 브라우저에서만 열립니다. 이메일이나 Google로 로그인하면 여러 기기에서 쓸 수 있고, 입력한 내용은 그대로 유지됩니다.",
+    exit: "나가고 데이터 삭제",
+    exitConfirm: "이 브라우저에 입력한 일정, 가족, 설정을 모두 삭제할까요? 되돌릴 수 없습니다.",
+    tooMany:
+      "이 네트워크에서 새로 시작한 횟수가 너무 많습니다. 몇 분 뒤 다시 시도하거나 이메일로 로그인하세요.",
+    aiNeedsLogin: "AI 도우미는 로그인 후 사용할 수 있습니다.",
+    merged: "데이터를 이 계정으로 옮겼습니다.",
+  },
+  account: {
+    name: "표시 이름",
+    nameHint: "가족 그룹 구성원에게 보이는 이름입니다.",
+    namePlaceholder: "예: 득",
+    save: "이름 저장",
+    others: "다른 기기",
+    othersHint: "다른 모든 브라우저에서 로그아웃하고 이 계정을 쓰는 모든 앱의 연결을 끊습니다.",
+    othersButton: "다른 기기 로그아웃",
+    othersConfirm: "다른 모든 기기에서 KOTES를 로그아웃할까요?",
+    remove: "계정 삭제",
+    removeHint:
+      "계정, 내 일정, 가족, 설정을 영구 삭제합니다. 가족 그룹의 공유 데이터는 그룹에 남습니다.",
+    removeButton: "계정과 데이터 삭제",
+    removeConfirm:
+      "이 계정과 내 데이터를 모두 영구 삭제할까요? 되돌릴 수 없습니다. 먼저 ‘데이터’에서 백업을 내려받는 것이 좋습니다.",
+  },
+  start: {
+    title: "기억할 날 하나로 시작하세요",
+    text: "종류를 고르면 KOTES가 해마다 날짜를 계산하고(음력 포함) 미리 알려 줍니다.",
+    memorial: "기일",
+    birthday: "생일",
+    wedding: "결혼기념일",
+    other: "다른 날",
+    importLink: "목록이 있나요? 사진이나 파일에서 가져오기",
+  },
+  nudge: {
+    title: "이 기기의 알림이 꺼져 있습니다",
+    text: "KOTES가 아직 이 기기에서 알려 드릴 수 없습니다. 켜 두면 중요한 날을 놓치지 않습니다.",
+    hide: "숨기기",
+  },
   dashboard: {
     upcoming: "다가오는 일정",
     allEvents: "모든 일정",
@@ -486,6 +539,10 @@ export const ko: Messages = {
     allow: "허용",
   },
   join: {
+    guestName: "이름",
+    guestNamePlaceholder: "가족이 알아볼 수 있게, 예: 호아 고모",
+    guestJoin: "로그인 없이 참여",
+    signIn: "또는 계정으로 로그인",
     invalid: "초대 링크가 더 이상 유효하지 않습니다.",
     title: "‘{name}’ 그룹에 초대받았습니다",
     text: "권한: {role}. 그룹의 기일과 생일을 함께 보고 알림을 받게 됩니다.",
@@ -593,6 +650,17 @@ export const ko: Messages = {
     title: "더보기",
   },
   signin: {
+    codeSent: "{email}(으)로 로그인 코드를 보냈습니다",
+    codeText:
+      "이메일에 있는 6자리 숫자를 입력하세요. {minutes}분 동안 유효합니다. 안 보이면 스팸함을 확인하세요.",
+    codeConsole:
+      "이 서버에는 이메일 발송이 설정되어 있지 않습니다. 코드는 컴퓨터에서 KOTES를 실행 중인 창에 표시됩니다.",
+    codeLabel: "6자리 코드",
+    codeSubmit: "로그인",
+    errCode: "코드가 틀렸거나 만료되었습니다. 다시 확인하거나 새 코드를 받으세요.",
+    errCodeLimit: "잘못 입력한 횟수가 너무 많습니다. 몇 분 뒤 새 코드를 받으세요.",
+    otherEmail: "다른 이메일 사용 또는 코드 재전송",
+    haveLink: "로그인 링크가 있나요? 여기에 붙여 넣으세요",
     verifyTitle: "KOTES 로그인",
     verifyButton: "로그인",
     verifyHint:

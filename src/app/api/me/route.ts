@@ -1,7 +1,8 @@
 import { db } from "@/lib/db";
 import { todayIn } from "@/lib/dates";
 import { handle, requireUserId } from "@/lib/http";
-import { aiConfigured } from "@/lib/env";
+import { aiConfigured, guestAi } from "@/lib/env";
+import { isGuestEmail } from "@/lib/guest";
 import { z } from "zod";
 import { LOCALES } from "@/core/i18n";
 
@@ -12,8 +13,14 @@ export const GET = handle(async () => {
     where: { id },
     select: { id: true, email: true, name: true, timezone: true, aiEnabled: true, locale: true },
   });
+  const guest = isGuestEmail(u.email);
   return Response.json({
-    user: { ...u, ai: aiConfigured && u.aiEnabled },
+    user: {
+      ...u,
+      email: guest ? null : u.email,
+      guest,
+      ai: aiConfigured && u.aiEnabled && (!guest || guestAi),
+    },
     today: todayIn(u.timezone),
   });
 });

@@ -93,7 +93,11 @@ export function AssignmentPanel({
             />
             <span className={cn("flex-1", a.done && "text-muted line-through")}>
               <span className="font-medium">
-                {a.assignee.id === me ? t.assign.you : (a.assignee.name ?? a.assignee.email)}
+                {a.assignee.id === me
+                  ? t.assign.you
+                  : (members.find((m) => m.id === a.assignee.id)?.name ??
+                    a.assignee.name ??
+                    t.guest.name)}
               </span>
               : {a.task}
               {a.year === null ? <span className="text-muted">{t.assign.everyYear}</span> : null}

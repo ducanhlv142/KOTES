@@ -4,6 +4,7 @@ import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { Bell, BellOff, Share } from "lucide-react";
+import { Dismissible } from "@/components/dismissible";
 
 type Status = "checking" | "unsupported" | "ios-install" | "denied" | "no-sw" | "off" | "on";
 
@@ -32,6 +33,24 @@ function urlBase64ToUint8Array(base64: string): Uint8Array<ArrayBuffer> {
   return out;
 }
 
+/** Gửi đăng ký của trình duyệt cho máy chủ (gọi lại nhiều lần không sao). */
+const saveSubscription = (sub: PushSubscription) =>
+  fetch("/api/push/subscribe", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(sub.toJSON()),
+  });
+
+/** Thẻ nhắc bật thông báo, chỉ hiện khi máy này chưa nhận được lời nhắc nào từ KOTES. */
+export function PushNudge({ vapidPublicKey }: { vapidPublicKey: string }) {
+  const isClient = useSyncExternalStore(
+    noop,
+    () => true,
+    () => false,
+  );
+  return isClient ? <PushSetupInner vapidPublicKey={vapidPublicKey} nudge /> : null;
+}
+
 export function PushSetup({ vapidPublicKey }: { vapidPublicKey: string | null }) {
   const { t } = useI18n();
   const isClient = useSyncExternalStore(
@@ -46,7 +65,7 @@ export function PushSetup({ vapidPublicKey }: { vapidPublicKey: string | null })
   return <PushSetupInner vapidPublicKey={vapidPublicKey} />;
 }
 
-function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
+function PushSetupInner({ vapidPublicKey, nudge }: { vapidPublicKey: string; nudge?: boolean }) {
   const { t } = useI18n();
   const [env] = useState(detectEnv);
   const [status, setStatus] = useState<Status>(() => {
@@ -65,6 +84,8 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
       .then(async (reg) => {
         if (!reg) return setStatus("no-sw");
         const sub = await reg.pushManager.getSubscription();
+        // Trình duyệt còn đăng ký nhưng máy chủ có thể đã mất (đổi tài khoản, cài lại): gửi lại.
+        if (sub) await saveSubscription(sub).catch(() => {});
         setStatus(sub ? "on" : "off");
       })
       .catch(() => setStatus("off"));
@@ -86,11 +107,7 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
           userVisibleOnly: true,
           applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
         }));
-      const res = await fetch("/api/push/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(sub.toJSON()),
-      });
+      const res = await saveSubscription(sub);
       if (!res.ok) throw new Error((await res.json()).error ?? t.push.saveFailed);
       setStatus("on");
       setMessage(t.push.enabled);
@@ -130,6 +147,19 @@ function PushSetupInner({ vapidPublicKey }: { vapidPublicKey: string }) {
     setBusy(false);
   }, [t]);
 
+  if (nudge) {
+    if (status !== "off" && status !== "ios-install") return null;
+    return (
+      <Dismissible id="push" days={14} label={t.nudge.hide} className="mb-6">
+        <p className="flex items-center gap-2 font-semibold">
+          <Bell className="size-4 shrink-0 text-kim" aria-hidden />
+          {t.nudge.title}
+        </p>
+        <p className="mt-1 mb-3 text-muted">{t.nudge.text}</p>
+        <PushSetupInner vapidPublicKey={vapidPublicKey} />
+      </Dismissible>
+    );
+  }
   if (status === "ios-install") {
     return (
       <div className="space-y-3 text-sm">
