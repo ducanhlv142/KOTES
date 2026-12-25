@@ -75,7 +75,7 @@ export async function offerReminders(): Promise<void> {
   const ASKED = "kotes.askedReminders";
   if (await SecureStore.getItemAsync(ASKED)) return syncLocalReminders();
   await SecureStore.setItemAsync(ASKED, "1");
-  await registerForPush().catch(() => {});
+  await registerForPush().catch((e: Error) => console.warn(`Chưa bật được lời nhắc: ${e.message}`));
 }
 
 /** Xử lý khi người dùng bấm thông báo hoặc nút trên thông báo. Trả về hàm hủy. */

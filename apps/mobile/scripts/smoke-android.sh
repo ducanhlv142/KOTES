@@ -28,11 +28,14 @@ PY
 
 fail() {
   shot loi
+  dump || true
   adb logcat -d -b crash > "$OUT/crash.txt" || true
   adb logcat -d -s ReactNativeJS:V AndroidRuntime:E > "$OUT/log.txt" || true
   seen=$(python3 -c 'import sys,xml.etree.ElementTree as E; print(" | ".join(t for n in E.parse(sys.argv[1]).iter("node") for t in [n.get("text") or n.get("content-desc")] if t)[:600])' "$OUT/ui.xml" 2>/dev/null || true)
   echo "::error title=Thử APK::$1. Trên màn hình: $seen"
   tail -c 1500 "$OUT/crash.txt" "$OUT/log.txt" || true
+  echo "--- quyền"; adb shell dumpsys package $PKG | grep -E "POST_NOTIFICATIONS|EXACT_ALARM" || true
+  echo "--- báo thức có nhắc tới KOTES"; adb shell dumpsys alarm | grep -F "$PKG" | head -20 || true
   exit 1
 }
 
@@ -73,7 +76,7 @@ sleep 1
 shot them
 tap "^Create event$" 60 scroll
 # Lần đầu thêm sự kiện: app xin quyền thông báo.
-if dump && XY=$(find_xy "^Allow$"); then adb shell input tap $XY; else sleep 3; if dump && XY=$(find_xy "^Allow$"); then adb shell input tap $XY; fi; fi
+tap "^Allow$" 40
 # Nút này chỉ có ở trang xem sự kiện, tức là đã lưu xong.
 wait_for "^Edit event$" 30 scroll
 sleep 5
