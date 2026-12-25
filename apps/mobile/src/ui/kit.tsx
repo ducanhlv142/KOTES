@@ -1,7 +1,9 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 import {
   ActivityIndicator,
+  Keyboard,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -28,16 +30,43 @@ function Sky() {
   );
 }
 
+/**
+ * Android vẽ tràn viền nên bàn phím nằm đè lên màn hình: đo phần bị che để vùng cuộn thu lại, kẻo nút cuối
+ * form và ô đang gõ nằm dưới bàn phím. iOS thì ScrollView tự lo (automaticallyAdjustKeyboardInsets).
+ */
+function useKeyboardCover(ref: RefObject<View | null>): number {
+  const [covered, setCovered] = useState(0);
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+    const show = Keyboard.addListener("keyboardDidShow", (e) =>
+      ref.current?.measureInWindow((_x, y, _w, h) => setCovered(Math.max(0, y + h - e.endCoordinates.screenY))),
+    );
+    const hide = Keyboard.addListener("keyboardDidHide", () => setCovered(0));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, [ref]);
+  return covered;
+}
+
 export function Screen({ children, scroll = true }: { children: ReactNode; scroll?: boolean }) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const style: ViewStyle = { flex: 1, backgroundColor: t.paper };
+  const root = useRef<View>(null);
+  const covered = useKeyboardCover(root);
   const inner: ViewStyle = { padding: 16, paddingTop: insets.top + 12, paddingBottom: 32, gap: 16 };
   return (
-    <View style={style}>
+    <View ref={root} style={style}>
       <Sky />
       {scroll ? (
-        <ScrollView contentContainerStyle={inner} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          style={{ marginBottom: covered }}
+          contentContainerStyle={inner}
+          keyboardShouldPersistTaps="handled"
+          automaticallyAdjustKeyboardInsets
+        >
           {children}
         </ScrollView>
       ) : (

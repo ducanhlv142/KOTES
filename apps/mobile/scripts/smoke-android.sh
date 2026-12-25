@@ -74,7 +74,8 @@ shot them
 tap "^Create event$" 60 scroll
 # Lần đầu thêm sự kiện: app xin quyền thông báo.
 if dump && XY=$(find_xy "^Allow$"); then adb shell input tap $XY; else sleep 3; if dump && XY=$(find_xy "^Allow$"); then adb shell input tap $XY; fi; fi
-wait_for "Smoke test"
+# Nút này chỉ có ở trang xem sự kiện, tức là đã lưu xong.
+wait_for "^Edit event$" 30 scroll
 sleep 5
 shot chi-tiet
 
