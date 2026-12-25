@@ -35,7 +35,7 @@ export function ReminderEditor({
   const dateOf = (n: number) => {
     if (!occurrence) return null;
     const d = jdToSolar(solarToJd(occurrence) - n);
-    return `${cal.weekdayShort[(solarToJd(d) + 6) % 7]}, ${cal.solar(d, false)}`;
+    return `${cal.weekdayShort[solarToJd(d) % 7]}, ${cal.solar(d, false)}`;
   };
   return (
     <View style={{ gap: 8 }}>

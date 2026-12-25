@@ -46,7 +46,7 @@ Press Ctrl+C to stop.
 | `--no-pull` · `--rebuild` · `--reinstall` | Don't pull · rebuild · reinstall dependencies                                        |
 | `--no-worker` · `--no-open`               | Don't run the reminder worker · don't open the browser                               |
 
-Without email configured, sign-in links are printed in the running window. The script keeps its state in `.kotes-local/` (not committed).
+No account needed: the sign-in page has **Use it now, no sign-in needed**; data belongs to that browser and can be moved into an account later. If you do sign in without email configured, the 6-digit code and link are printed in the running window. The script keeps its state in `.kotes-local/` (not committed).
 
 ## Install on iPhone
 
@@ -54,7 +54,7 @@ No Mac needed.
 
 1. On your laptop, run `kotes.bat --tunnel` and copy the `https://….trycloudflare.com` address it prints.
 2. Open that address in **Safari** on the iPhone → Share → **Add to Home Screen**.
-3. Open KOTES from the Home Screen and request a sign-in link by email. In the email, **press and hold the link → Copy**, then paste it into the "Paste the sign-in link" box in the app.
+3. Open KOTES from the Home Screen and tap **Use it now, no sign-in needed**, or enter your email and type the 6-digit code you receive.
 4. Settings → **Turn on notifications**.
 
 For a permanent address, deploy to a VPS ([DEPLOY.md](DEPLOY.md)). For a real iOS app (with custom notification sounds), build with EAS; this needs an Apple Developer account. Full guide and troubleshooting (in Vietnamese): [docs/INSTALL_IPHONE.md](docs/INSTALL_IPHONE.md).
@@ -231,6 +231,7 @@ Permissions: personal events are visible only to their owner; group events follo
 
 The repo is a pnpm workspace: the web app at the root, shared `packages/core`, and `apps/mobile` and `apps/desktop` with their own READMEs. The phone app follows the device language (changeable in Settings); the desktop app wraps the web app, and its tray menu follows the system language.
 
+- The phone app also works without a server: `packages/core/src/local/book.ts` answers the same API paths the app calls, with data kept in a file on the phone. When the server is off, the app shows its saved copy.
 - Apps sign in through the server's `/connect` page; the server issues a `kt_…` token (only its hash is stored), revocable in Settings → Connected apps.
 - App notifications go through Expo push. iOS plays the sound named in the push; Android uses one channel per sound.
 - GitHub Actions: **CI** (lint, typecheck, test, build, E2E, Docker, knowledge base rebuild), **Mobile (Expo)** (typecheck, bundle; EAS build on manual run), **Desktop (Tauri)** (Windows and macOS builds on manual run or a `v*` tag).

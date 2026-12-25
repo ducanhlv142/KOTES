@@ -43,7 +43,7 @@ Gọi kèm tham số (vd `kotes.bat --tunnel`) thì chạy thẳng, không hiệ
 
 Lần đầu mất vài phút, các lần sau vài giây. Mỗi lần chạy, script tự:
 
-1. Kéo bản mới từ git (bỏ qua nếu m đang sửa code dở).
+1. Kéo bản mới từ git (bỏ qua nếu bạn đang sửa code dở).
 2. Cài thư viện, **chỉ khi `pnpm-lock.yaml` đổi**.
 3. Tạo `.env` nếu chưa có, tự sinh `AUTH_SECRET` và khóa thông báo đẩy.
 4. Cập nhật cơ sở dữ liệu.
@@ -60,7 +60,7 @@ Ctrl+C để tắt.
 | `--no-pull` · `--rebuild` · `--reinstall` | Không kéo git · build lại · cài lại thư viện                                |
 | `--no-worker` · `--no-open`               | Không chạy tiến trình nhắc · không mở trình duyệt                           |
 
-Chưa cấu hình email thì link đăng nhập in ra ngay trong cửa sổ đang chạy. Trạng thái của script lưu ở `.kotes-local/` (không commit).
+Không cần tài khoản: trang đăng nhập có nút **Dùng luôn, không cần đăng nhập**, dữ liệu gắn với trình duyệt đó và chuyển được vào tài khoản sau này. Muốn đăng nhập mà chưa cấu hình email thì mã 6 số và link in ra ngay trong cửa sổ đang chạy. Trạng thái của script lưu ở `.kotes-local/` (không commit).
 
 ## Cài lên iPhone
 
@@ -68,7 +68,7 @@ Không cần máy Mac.
 
 1. Trên laptop chạy `kotes.bat --tunnel`, chép địa chỉ `https://….trycloudflare.com` nó in ra.
 2. Mở địa chỉ đó bằng **Safari** trên iPhone → Chia sẻ → **Thêm vào Màn hình chính**.
-3. Mở KOTES từ Màn hình chính, gửi link đăng nhập về email, **giữ vào link → Sao chép** rồi dán vào ô "Dán link đăng nhập" trong app.
+3. Mở KOTES từ Màn hình chính, bấm **Dùng luôn, không cần đăng nhập**, hoặc nhập email rồi gõ mã 6 số nhận được.
 4. Cài đặt → **Bật thông báo**.
 
 Muốn địa chỉ cố định thì triển khai lên VPS ([DEPLOY.md](DEPLOY.md)). Muốn app iOS thật (có âm thanh thông báo riêng) thì build bằng EAS, cần tài khoản Apple Developer. Hướng dẫn đầy đủ và cách xử lý lỗi: [docs/INSTALL_IPHONE.md](docs/INSTALL_IPHONE.md).
@@ -245,6 +245,7 @@ Phân quyền: sự kiện cá nhân chỉ chủ sở hữu thấy; sự kiện 
 
 Repo là pnpm workspace: web ở gốc, `packages/core` dùng chung, `apps/mobile` và `apps/desktop` có README riêng.
 
+- App chạy được không cần máy chủ: `packages/core/src/local/book.ts` trả lời đúng các đường dẫn API mà app gọi, dữ liệu lưu trong file trên điện thoại (`apps/mobile/src/lib/book.ts`). Máy chủ tắt thì app xem bằng bản lưu (`snapshot.ts`).
 - App đăng nhập qua trang `/connect` của máy chủ; máy chủ cấp token `kt_…` (chỉ lưu bản băm), thu hồi được ở Cài đặt → Ứng dụng đã kết nối.
 - Thông báo cho app đi qua Expo push. iOS phát âm thanh theo tên file trong push, Android dùng kênh riêng cho từng âm thanh.
 - GitHub Actions: **CI** (lint, typecheck, test, build, E2E, Docker, dựng lại kho tri thức), **Mobile (Expo)** (typecheck, đóng gói; build EAS khi chạy tay), **Desktop (Tauri)** (build Windows và macOS khi chạy tay hoặc đẩy tag `v*`).
@@ -252,7 +253,8 @@ Repo là pnpm workspace: web ở gốc, `packages/core` dùng chung, `apps/mobil
 ### Bảo mật
 
 - **Header:** CSP có nonce cho từng lượt tải trang (`src/proxy.ts`), chặn nhúng khung (clickjacking), `nosniff`, HSTS, giới hạn quyền camera/micro/vị trí (`next.config.ts`).
-- **Đăng nhập:** link email dùng một lần; mỗi email xin tối đa 3 link/10 phút, 10 link/ngày, mỗi IP 10 lần/10 phút (`src/lib/rate-limit.ts`). Token app chỉ lưu bản băm.
+- **Khách (không đăng nhập):** mỗi trình duyệt một tài khoản ẩn riêng, giới hạn lượt tạo theo IP, tự dọn khi bỏ trống lâu. Tắt bằng `GUEST_MODE=0`; AI mặc định chỉ dành cho người đăng nhập (`GUEST_AI=1` để mở).
+- **Đăng nhập:** mã 6 số hoặc link email dùng một lần; mỗi email xin tối đa 3 link/10 phút, 10 link/ngày, mỗi IP 10 lần/10 phút (`src/lib/rate-limit.ts`). Token app chỉ lưu bản băm.
 - **Dữ liệu:** phân quyền theo chủ sở hữu và vai trò nhóm, kiểm tra dữ liệu gửi lên bằng Zod, ảnh gửi AI không lưu.
 - **Thư viện:** `pnpm audit --prod` sạch; bản vá cho thư viện phụ nằm ở mục `overrides` trong `pnpm-workspace.yaml`.
 

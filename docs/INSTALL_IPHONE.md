@@ -2,11 +2,11 @@
 
 Có ba cách. Cách nào cũng cần **một máy chủ KOTES chạy HTTPS** mà iPhone truy cập được, vì dữ liệu và lời nhắc nằm ở máy chủ.
 
-| Cách | Chi phí | Cần Mac | Thông báo đẩy | Hợp với |
-|---|---|---|---|---|
-| A. Web app trên Màn hình chính (PWA) | Miễn phí | Không | Có (iOS 16.4+) | Dùng hằng ngày, nên làm trước |
-| B. App iOS build bằng EAS | Apple Developer 99 USD/năm | Không | Có | Muốn app thật, chia cho vài máy hoặc lên TestFlight |
-| C. Expo Go | Miễn phí | Không | Không | Xem thử app native vài phút |
+| Cách                                 | Chi phí                    | Cần Mac | Thông báo đẩy  | Hợp với                                             |
+| ------------------------------------ | -------------------------- | ------- | -------------- | --------------------------------------------------- |
+| A. Web app trên Màn hình chính (PWA) | Miễn phí                   | Không   | Có (iOS 16.4+) | Dùng hằng ngày, nên làm trước                       |
+| B. App iOS build bằng EAS            | Apple Developer 99 USD/năm | Không   | Có             | Muốn app thật, chia cho vài máy hoặc lên TestFlight |
+| C. Expo Go                           | Miễn phí                   | Không   | Không          | Xem thử app native vài phút                         |
 
 ## Bước 0. Có máy chủ HTTPS
 
@@ -57,9 +57,9 @@ Chạy `kotes.bat`, bấm **G**. Cửa sổ in sẵn các dòng "Authorized redi
 1. Trên iPhone mở **Safari** (bắt buộc Safari), vào địa chỉ máy chủ.
 2. Bấm nút **Chia sẻ** (ô vuông có mũi tên) → **Thêm vào Màn hình chính** → **Thêm**.
 3. Mở KOTES từ biểu tượng mới trên Màn hình chính (không mở trong Safari nữa).
-4. Đăng nhập ngay trong app: nhập email → **Gửi link đăng nhập**. Mở email, **giữ ngón tay** vào nút/link đăng nhập → **Sao chép liên kết**. Quay lại app KOTES, dán vào ô **Dán link đăng nhập** → **Đăng nhập bằng link này**.
+4. Bấm **Dùng luôn, không cần đăng nhập**. Muốn dùng trên nhiều máy hay lập nhóm gia đình thì nhập email → **Gửi mã đăng nhập**, rồi gõ mã 6 số trong email (bàn phím iPhone thường tự gợi ý mã).
 
-   Đừng bấm thẳng link trong email: iPhone sẽ mở Safari, mà Safari và app trên Màn hình chính không dùng chung đăng nhập.
+   Đừng bấm link trong email: iPhone sẽ mở Safari, mà Safari và app trên Màn hình chính không dùng chung đăng nhập. Đang dùng không đăng nhập mà đăng nhập sau thì mọi thứ đã nhập được giữ lại.
 
 5. Vào **Cài đặt → Bật thông báo** → **Cho phép**. Bấm **Gửi thông báo thử** để kiểm tra.
 
@@ -118,21 +118,21 @@ Expo Go không nhận thông báo đẩy.
 
 ## Gặp lỗi
 
-| Hiện tượng | Cách xử lý |
-|---|---|
-| Không có "Thêm vào Màn hình chính" | Phải mở bằng Safari, không phải Chrome hay trình duyệt trong Zalo/Facebook |
-| Đăng nhập xong nhưng app trên Màn hình chính vẫn đòi đăng nhập | Bấm thẳng link trong email nên đã đăng nhập ở Safari; làm lại bước A4 bằng cách dán link |
-| "Link không đúng" khi dán | Link phải cùng địa chỉ máy chủ đang mở; tunnel đổi địa chỉ thì gửi lại link mới |
-| Không có nút Bật thông báo | Phải mở từ Màn hình chính, iOS 16.4 trở lên, máy chủ có `VAPID_*` và chạy `pnpm start` (không phải `pnpm dev`) |
-| Không nhận lời nhắc | Kiểm tra `pnpm worker` (hoặc service `worker` trong Docker) đang chạy; thử **Gửi thông báo thử** ở Cài đặt |
-| App EAS không mở được | Chưa bật Chế độ nhà phát triển, hoặc iPhone chưa đăng ký trước khi build |
+| Hiện tượng                                                     | Cách xử lý                                                                                                     |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Không có "Thêm vào Màn hình chính"                             | Phải mở bằng Safari, không phải Chrome hay trình duyệt trong Zalo/Facebook                                     |
+| Đăng nhập xong nhưng app trên Màn hình chính vẫn đòi đăng nhập | Bấm thẳng link trong email nên đã đăng nhập ở Safari; làm lại bước A4 bằng cách dán link                       |
+| "Link không đúng" khi dán                                      | Link phải cùng địa chỉ máy chủ đang mở; tunnel đổi địa chỉ thì gửi lại link mới                                |
+| Không có nút Bật thông báo                                     | Phải mở từ Màn hình chính, iOS 16.4 trở lên, máy chủ có `VAPID_*` và chạy `pnpm start` (không phải `pnpm dev`) |
+| Không nhận lời nhắc                                            | Kiểm tra `pnpm worker` (hoặc service `worker` trong Docker) đang chạy; thử **Gửi thông báo thử** ở Cài đặt     |
+| App EAS không mở được                                          | Chưa bật Chế độ nhà phát triển, hoặc iPhone chưa đăng ký trước khi build                                       |
 
 ## Cài thử app bằng file IPA (Sideloadly)
 
-Bản app riêng, cài qua cáp bằng Apple ID miễn phí. Hết hạn sau 7 ngày, cài lại thì dùng tiếp, dữ liệu nằm trên máy chủ nên không mất.
+Bản app riêng, cài qua cáp bằng Apple ID miễn phí. Hết hạn sau 7 ngày; cài **đè** lên (đừng xóa app) thì dùng tiếp, dữ liệu còn nguyên.
 
 1. GitHub → **Actions → Mobile (Expo) → Run workflow**, bỏ tick APK, tick **IPA**. Khoảng 20 phút, dùng máy Mac nên tốn hạn mức GitHub gấp khoảng 10 lần bản Android. Tải `kotes-iphone` ở phần Artifacts, giải nén ra `KOTES.ipa`.
 2. Cài [Sideloadly](https://sideloadly.io) trên Windows, cắm iPhone bằng cáp, bấm **Tin cậy** trên iPhone.
 3. Kéo `KOTES.ipa` vào Sideloadly, nhập Apple ID (nên dùng một Apple ID phụ), bấm **Start**.
 4. iPhone: **Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị** → tin cậy Apple ID vừa dùng. Rồi **Quyền riêng tư & Bảo mật → Chế độ nhà phát triển** → bật, máy khởi động lại.
-5. Mở KOTES, dán địa chỉ `https://….ts.net`, đăng nhập, vào Cài đặt bật thông báo (điện thoại tự hẹn giờ nhắc).
+5. Mở KOTES, bấm **Dùng luôn, không cần đăng nhập** (không cần máy chủ), hoặc dán địa chỉ `https://….ts.net` rồi đăng nhập. Thêm sự kiện đầu tiên thì bấm **Cho phép** thông báo; điện thoại tự hẹn giờ nhắc.
