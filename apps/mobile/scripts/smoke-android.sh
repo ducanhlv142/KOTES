@@ -76,7 +76,7 @@ sleep 1
 shot them
 tap "^Create event$" 60 scroll
 # Lần đầu thêm sự kiện: app xin quyền thông báo.
-tap "^Allow$" 40
+tap "^(Allow|ALLOW)$" 40
 # Nút này chỉ có ở trang xem sự kiện, tức là đã lưu xong.
 wait_for "^Edit event$" 30 scroll
 sleep 5
