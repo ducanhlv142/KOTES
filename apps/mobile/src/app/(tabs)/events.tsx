@@ -16,7 +16,7 @@ export default function Events() {
   const { me } = useAuth();
   const { locale, t: m, cal } = useI18n();
   const today = me?.today ?? { year: 2026, month: 1, day: 1 };
-  const { data, error } = useApi<{ events: ApiEvent[] }>("/api/events");
+  const { data, error, stale } = useApi<{ events: ApiEvent[] }>("/api/events");
   const rows = (data?.events ?? [])
     .map((e) => ({ e, next: nextOccurrence(e, today) }))
     .sort((a, b) => (a.next?.jd ?? Infinity) - (b.next?.jd ?? Infinity));
@@ -31,6 +31,7 @@ export default function Events() {
         </View>
       </View>
       {error ? <T color={t.son}>{error}</T> : null}
+      {stale ? <T muted size={13}>{m.system.savedCopy}</T> : null}
       {data && rows.length === 0 ? <T muted>{m.events.empty}</T> : null}
       {rows.map(({ e, next }) => {
         const origin =

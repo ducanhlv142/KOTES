@@ -96,7 +96,7 @@ export default function Today() {
   );
   const day = addDays(today, offset);
   const info = getDayInfo(day);
-  const { data, error } = useApi<{ items: AgendaItem[] }>(`/api/agenda?days=60&from=${toIso(today)}`);
+  const { data, error, stale } = useApi<{ items: AgendaItem[] }>(`/api/agenda?days=60&from=${toIso(today)}`);
   const items = data?.items ?? [];
   const dayItems = items.filter((i) => i.iso === toIso(day));
   const red = info.weekday === 0 || dayItems.some((i) => i.category === "public");
@@ -114,6 +114,7 @@ export default function Today() {
 
   return (
     <Screen>
+      {stale ? <T muted size={13}>{m.system.savedCopy}</T> : null}
       {/* Tờ lịch bloc */}
       <Animated.View style={[{ paddingBottom: 10 }, motion.style]} {...motion.pan.panHandlers}>
         <View

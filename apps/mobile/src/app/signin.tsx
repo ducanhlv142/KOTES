@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { useState } from "react";
 import { Image, View } from "react-native";
 import { useAuth } from "@/lib/auth";
@@ -16,11 +17,12 @@ function todayLocal() {
 }
 
 export default function SignIn() {
-  const { signIn, error } = useAuth();
+  const { me, signIn, startLocal, error } = useAuth();
   const t = useTheme();
   const { t: m } = useI18n();
   const [server, setServer] = useState(getServer());
   const [busy, setBusy] = useState(false);
+  const [starting, setStarting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   return (
     <Screen>
@@ -43,12 +45,34 @@ export default function SignIn() {
         </T>
         <T muted>{m.signin.tagline}</T>
       </View>
+      <Button
+        title={me ? m.signin.resume : m.signin.start}
+        loading={starting}
+        onPress={async () => {
+          setStarting(true);
+          try {
+            if (!me) await startLocal();
+            router.replace("/");
+          } catch (e) {
+            setServerError((e as Error).message);
+          } finally {
+            setStarting(false);
+          }
+        }}
+      />
+      <T muted size={13}>
+        {me ? m.signin.keepHint : m.signin.startHint}
+      </T>
+      <T bold style={{ marginTop: 12 }}>
+        {m.signin.haveServer}
+      </T>
       <Field label={m.signin.server} value={server} onChangeText={setServer} autoCapitalize="none" autoCorrect={false} keyboardType="url" placeholder="https://ten-may.xxx.ts.net" />
       <T muted size={13}>
         {m.signin.serverHint}
       </T>
       <Button
         title={m.signin.signIn}
+        variant="ghost"
         loading={busy}
         onPress={async () => {
           const url = normalizeServer(server);
@@ -59,7 +83,7 @@ export default function SignIn() {
             if (!(await serverAlive(url))) return setServerError(m.signin.serverDown);
             setServer(url);
             await saveServer(url);
-            await signIn();
+            if (await signIn()) router.replace("/");
           } finally {
             setBusy(false);
           }

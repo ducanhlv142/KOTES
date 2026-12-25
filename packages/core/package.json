@@ -17,7 +17,13 @@
     "./i18n": "./src/i18n.ts",
     "./moon": "./src/moon.ts",
     "./sounds": "./src/sounds.ts",
-    "./seasons": "./src/seasons.ts"
+    "./seasons": "./src/seasons.ts",
+    "./reminders/message": "./src/reminders/message.ts",
+    "./reminders/lunar": "./src/reminders/lunar.ts",
+    "./reminders/upcoming": "./src/reminders/upcoming.ts",
+    "./reminders/schedule": "./src/reminders/schedule.ts",
+    "./messages": "./src/messages.ts",
+    "./local": "./src/local/book.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

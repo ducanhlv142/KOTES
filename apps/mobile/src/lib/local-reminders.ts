@@ -6,15 +6,15 @@ import * as Notifications from "expo-notifications";
 import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
 import { androidChannel, isSoundId, soundFile } from "@kotes/core/sounds";
-import { api, getToken } from "./api";
+import { api, getToken, isLocal } from "./api";
 
 const KEY = "kotes.localReminders";
 /** iOS chỉ giữ 64 thông báo hẹn giờ mỗi app; Android giới hạn 500 báo thức. */
 const LIMIT = Platform.OS === "ios" ? 60 : 200;
 
 export const easProjectId = (Constants.expoConfig?.extra?.eas?.projectId as string | undefined) || null;
-/** Bản app này tự hẹn giờ trên máy thay vì nhận thông báo đẩy từ máy chủ. */
-export const LOCAL_MODE = !easProjectId;
+/** Điện thoại tự hẹn giờ thay vì nhận thông báo đẩy: bản app không có dịch vụ đẩy, hoặc dùng không cần máy chủ. */
+export const schedulesHere = () => !easProjectId || isLocal();
 
 interface Upcoming {
   at: string;
@@ -77,7 +77,7 @@ export async function enableLocalReminders(): Promise<number> {
 
 /** Cập nhật lịch nhắc nếu đã bật (mở app, thêm/sửa/xóa sự kiện, đổi cài đặt). Lỗi mạng thì bỏ qua. */
 export async function syncLocalReminders(): Promise<void> {
-  if (!LOCAL_MODE || !getToken()) return;
+  if (!schedulesHere() || !(getToken() || isLocal())) return;
   if ((await SecureStore.getItemAsync(KEY)) !== "1") return;
   await reschedule().catch(() => {});
 }

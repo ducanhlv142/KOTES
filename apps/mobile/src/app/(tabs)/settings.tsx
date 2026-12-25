@@ -1,9 +1,10 @@
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { Pressable, Switch, TextInput, View } from "react-native";
+import { Alert, Pressable, Switch, TextInput, View } from "react-native";
 import type { SoundId } from "@kotes/core/sounds";
 import { api, getServer } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { LOCAL_MODE, syncLocalReminders } from "@/lib/local-reminders";
+import { schedulesHere, syncLocalReminders } from "@/lib/local-reminders";
 import { previewSound, registerForPush } from "@/lib/notifications";
 import { useApi } from "@/lib/use-api";
 import { useI18n } from "@/lib/i18n";
@@ -72,6 +73,8 @@ export default function Settings() {
   const { me, signOut } = useAuth();
   const { t: m } = useI18n();
   const s = m.settings;
+  const local = me?.user.local === true;
+  const here = schedulesHere();
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const { data } = useApi<NotifyPrefs>("/api/me/notify");
@@ -114,15 +117,16 @@ export default function Settings() {
       </Card>
       <Card>
         <T bold>{s.account}</T>
-        <T>{me?.user.email}</T>
+        <T>{local ? s.localAccount : (me?.user.email ?? me?.user.name ?? s.guest)}</T>
         <T muted size={13}>
-          {s.server(getServer())}
+          {local ? s.localAccountHint : s.server(getServer())}
         </T>
+        {local ? <Button title={s.signInKeep} variant="ghost" onPress={() => router.push("/signin")} /> : null}
       </Card>
       <Card>
         <T bold>{s.notifications}</T>
         <T muted size={13}>
-          {LOCAL_MODE ? s.localHint : s.notifyHint}
+          {local ? s.deviceHint : here ? s.localHint : s.notifyHint}
         </T>
         <Button
           title={s.enable}
@@ -135,11 +139,11 @@ export default function Settings() {
           }}
         />
         <Button
-          title={LOCAL_MODE ? s.localTest : s.sendTest}
+          title={here ? s.localTest : s.sendTest}
           variant="ghost"
           onPress={async () => {
             try {
-              if (LOCAL_MODE) return await previewSound(prefs?.sound ?? "default");
+              if (here) return await previewSound(prefs?.sound ?? "default");
               await api("/api/push/test", { method: "POST", json: { sound: prefs?.sound } });
               setMsg(s.sent);
             } catch (e) {
@@ -228,14 +232,16 @@ export default function Settings() {
                     style={{ width: 90, borderWidth: 1, borderColor: t.line, borderRadius: 10, padding: 10, color: t.ink }}
                   />
                 </View>
-                <Toggles
-                  value={lunar.channels}
-                  options={[
-                    { value: "push" as Channel, label: s.push },
-                    { value: "email" as Channel, label: s.email },
-                  ]}
-                  onChange={(channels) => setLunar({ channels })}
-                />
+                {local ? null : (
+                  <Toggles
+                    value={lunar.channels}
+                    options={[
+                      { value: "push" as Channel, label: s.push },
+                      { value: "email" as Channel, label: s.email },
+                    ]}
+                    onChange={(channels) => setLunar({ channels })}
+                  />
+                )}
                 <T size={13} bold muted>
                   {m.common.sound}
                 </T>
@@ -247,7 +253,18 @@ export default function Settings() {
         </>
       ) : null}
       {msg ? <T color={t.muted}>{msg}</T> : null}
-      <Button title={s.signOut} variant="ghost" onPress={signOut} />
+      <Button
+        title={local ? s.exitLocal : s.signOut}
+        variant="ghost"
+        onPress={() =>
+          local
+            ? Alert.alert(s.exitLocal, s.exitBody, [
+                { text: m.common.cancel, style: "cancel" },
+                { text: m.common.delete, style: "destructive", onPress: () => void signOut() },
+              ])
+            : void signOut()
+        }
+      />
     </Screen>
   );
 }

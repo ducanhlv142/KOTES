@@ -10,20 +10,23 @@ import { listenForResponses, renameAndroidChannels } from "@/lib/notifications";
 import { useTheme } from "@/ui/theme";
 
 function Gate() {
-  const { ready, me } = useAuth();
+  const { ready, me, refresh } = useAuth();
   const t = useTheme();
   const path = usePathname();
   const { locale, t: m } = useI18n();
   useEffect(() => (me ? listenForResponses() : undefined), [me]);
   // Mỗi lần mở app: cập nhật lịch nhắc trên máy (sự kiện có thể vừa đổi trên web).
+  const signedIn = me !== null;
   useEffect(() => {
-    if (!me) return;
+    if (!signedIn) return;
     void syncLocalReminders();
     const sub = AppState.addEventListener("change", (s) => {
-      if (s === "active") void syncLocalReminders();
+      if (s !== "active") return;
+      void syncLocalReminders();
+      refresh().catch(() => {}); // sang ngày mới thì "hôm nay" phải đổi theo
     });
     return () => sub.remove();
-  }, [me]);
+  }, [signedIn, refresh]);
   // Ngôn ngữ của app là chuẩn: máy chủ lưu khác thì cập nhật để lời nhắc gửi đúng ngôn ngữ.
   useEffect(() => {
     if (me && me.user.locale !== locale) api("/api/me", { method: "PATCH", json: { locale } }).catch(() => {});
@@ -36,12 +39,15 @@ function Gate() {
     );
   }
   if (!me && path !== "/signin" && path !== "/convert") return <Redirect href="/signin" />;
+  // Đăng nhập xong thì vào trang chính. Người dùng sổ trên máy vẫn mở được /signin để đăng nhập.
+  if (me && !me.user.local && path === "/signin") return <Redirect href="/" />;
   return (
     <Stack screenOptions={{ headerTintColor: t.accentInk, headerStyle: { backgroundColor: t.paper }, headerTitleStyle: { color: t.ink }, contentStyle: { backgroundColor: t.paper } }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="signin" options={{ headerShown: false }} />
       <Stack.Screen name="events/[id]" options={{ title: m.screens.event }} />
       <Stack.Screen name="events/new" options={{ title: m.screens.newEvent, presentation: "modal" }} />
+      <Stack.Screen name="auth" options={{ headerShown: false }} />
     </Stack>
   );
 }

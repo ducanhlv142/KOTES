@@ -165,7 +165,8 @@ export function parseEventsJson(text: string): ImportRow[] {
 }
 
 type Existing = { title: string; calendar: string; day: number; month: number };
-const sameKey = (e: Existing) => [fold(e.title), e.calendar, e.day, e.month].join("|");
+/** Hai sự kiện coi là một: cùng tên (không kể hoa thường, dấu), cùng loại lịch, ngày, tháng. */
+export const sameKey = (e: Existing) => [fold(e.title), e.calendar, e.day, e.month].join("|");
 
 export function markDuplicates(rows: ImportRow[], existing: Existing[]): ImportRow[] {
   const seen = new Set(existing.map(sameKey));

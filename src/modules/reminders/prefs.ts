@@ -1,19 +1,12 @@
 // Cài đặt thông báo của người dùng: âm thanh mặc định và nhắc mùng 1/Rằm.
 
-import { z } from "zod";
+import type { z } from "zod";
 import { db } from "@/lib/db";
-import { isSoundId, SOUND_IDS, type SoundId } from "@/core/sounds";
+import { isSoundId } from "@/core/sounds";
 import type { Channel } from "@/modules/events/schema";
-import { DEFAULT_LUNAR_PREF, lunarPrefSchema, type LunarPrefInput } from "./lunar";
+import { DEFAULT_LUNAR_PREF, notifyPrefsPatchSchema, type NotifyPrefs } from "./lunar";
 
-export interface NotifyPrefs {
-  sound: SoundId;
-  lunar: LunarPrefInput;
-}
-
-export const notifyPrefsPatchSchema = z
-  .object({ sound: z.enum(SOUND_IDS), lunar: lunarPrefSchema })
-  .partial();
+export { notifyPrefsPatchSchema, type NotifyPrefs };
 
 export async function getNotifyPrefs(userId: string): Promise<NotifyPrefs> {
   const [user, pref] = await Promise.all([

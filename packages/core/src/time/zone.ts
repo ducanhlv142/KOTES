@@ -27,8 +27,19 @@ export interface LocalDateTime extends SolarDate {
   minute: number;
 }
 
-/** Ngày giờ địa phương tại múi `timeZone` của thời điểm `instant`. */
-export function localDateTime(instant: Date, timeZone: string): LocalDateTime {
+/**
+ * Ngày giờ địa phương tại múi `timeZone` của thời điểm `instant`.
+ * `timeZone` null: theo đồng hồ của máy đang chạy (app điện thoại dùng không cần máy chủ).
+ */
+export function localDateTime(instant: Date, timeZone: string | null): LocalDateTime {
+  if (timeZone === null)
+    return {
+      year: instant.getFullYear(),
+      month: instant.getMonth() + 1,
+      day: instant.getDate(),
+      hour: instant.getHours(),
+      minute: instant.getMinutes(),
+    };
   const parts = Object.fromEntries(
     formatter(timeZone)
       .formatToParts(instant)
@@ -52,8 +63,9 @@ export function zoneOffsetMs(instant: Date, timeZone: string): number {
 }
 
 /** Giờ "HH:MM" của ngày `date` tại múi `timeZone` → thời điểm UTC. */
-export function zonedToUtc(date: SolarDate, time: string, timeZone: string): Date {
+export function zonedToUtc(date: SolarDate, time: string, timeZone: string | null): Date {
   const [hh, mm] = time.split(":").map(Number);
+  if (timeZone === null) return new Date(date.year, date.month - 1, date.day, hh, mm);
   const guess = Date.UTC(date.year, date.month - 1, date.day, hh, mm);
   // Hai lần để đúng cả quanh thời điểm đổi giờ mùa hè.
   let result = guess - zoneOffsetMs(new Date(guess), timeZone);

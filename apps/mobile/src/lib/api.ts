@@ -1,7 +1,10 @@
 // Gọi API KOTES bằng token app (Authorization: Bearer). Địa chỉ máy chủ lưu trên máy, đổi được trong Cài đặt.
+// Chưa đăng nhập mà đã chọn "Dùng luôn" thì cùng lời gọi đó được trả lời bằng sổ trên máy (book.ts).
 import Constants from "expo-constants";
 import * as SecureStore from "expo-secure-store";
+import { askBook, getBook, loadBook } from "./book";
 import { currentLocale, currentMessages } from "./i18n";
+import { fromSnapshot, remember } from "./snapshot";
 
 const TOKEN_KEY = "kotes.token";
 const SERVER_KEY = "kotes.server";
@@ -15,7 +18,8 @@ let server: string = DEFAULT_SERVER;
 export async function loadSession() {
   token = await SecureStore.getItemAsync(TOKEN_KEY);
   server = (await SecureStore.getItemAsync(SERVER_KEY)) ?? DEFAULT_SERVER;
-  return { token, server };
+  const book = loadBook();
+  return { token, server, book };
 }
 
 export async function saveToken(t: string | null) {
@@ -54,6 +58,8 @@ export async function serverAlive(url: string): Promise<boolean> {
 
 export const getServer = () => server;
 export const getToken = () => token;
+/** Đang dùng sổ trên máy, không có máy chủ. */
+export const isLocal = () => !token && getBook() !== null;
 
 export class ApiError extends Error {
   constructor(
@@ -66,10 +72,19 @@ export class ApiError extends Error {
 
 export async function api<T>(path: string, init: RequestInit & { json?: unknown } = {}): Promise<T> {
   const { json, ...rest } = init;
+  if (isLocal()) {
+    const { status, body } = askBook(rest.method ?? "GET", path, json);
+    return finish<T>(status, body as ErrorBody);
+  }
+  const reading = !rest.method || rest.method === "GET";
+  // Máy chủ là máy tính ở nhà, hay tắt: khi xem dữ liệu thì chỉ chờ một lúc rồi dùng bản lưu.
+  const ctl = new AbortController();
+  const timer = reading ? setTimeout(() => ctl.abort(), 12_000) : undefined;
   let res: Response;
   try {
     res = await fetch(`${server}${path}`, {
       ...rest,
+      signal: ctl.signal,
       headers: {
         Accept: "application/json",
         "Accept-Language": currentLocale(),
@@ -79,11 +94,33 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
       },
       body: json !== undefined ? JSON.stringify(json) : rest.body,
     });
+    // Đường hầm còn sống nhưng máy chủ tắt thì trả 502-530.
+    if (res.status >= 502) throw new Error("server down");
   } catch {
+    const saved = reading ? fromSnapshot(path) : null;
+    if (saved) {
+      offline = true;
+      return saved as T;
+    }
     throw new ApiError(currentMessages().system.network, 0);
+  } finally {
+    clearTimeout(timer);
   }
+  offline = false;
   if (res.status === 204) return undefined as T;
-  const body = (await res.json().catch(() => ({}))) as { error?: string; details?: { message: string }[] };
-  if (!res.ok) throw new ApiError(body.details?.[0]?.message ?? body.error ?? currentMessages().system.error(res.status), res.status);
+  const body = finish<T>(res.status, (await res.json().catch(() => ({}))) as ErrorBody);
+  if (reading) remember(path, body);
+  return body;
+}
+
+let offline = false;
+/** Câu trả lời gần nhất lấy từ bản lưu vì không tới được máy chủ. */
+export const isOffline = () => offline;
+
+type ErrorBody = { error?: string; details?: { message: string }[] } | undefined;
+
+function finish<T>(status: number, body: ErrorBody): T {
+  if (status >= 400)
+    throw new ApiError(body?.details?.[0]?.message ?? body?.error ?? currentMessages().system.error(status), status);
   return body as T;
 }
