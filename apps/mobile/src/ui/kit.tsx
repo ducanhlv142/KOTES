@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 import {
   ActivityIndicator,
@@ -34,7 +34,7 @@ function Sky() {
  * Android vẽ tràn viền nên bàn phím nằm đè lên màn hình: đo phần bị che để vùng cuộn thu lại, kẻo nút cuối
  * form và ô đang gõ nằm dưới bàn phím. iOS thì ScrollView tự lo (automaticallyAdjustKeyboardInsets).
  */
-function useKeyboardCover(ref: RefObject<View | null>): number {
+function useKeyboardCover(ref: RefObject<ComponentRef<typeof View> | null>): number {
   const [covered, setCovered] = useState(0);
   useEffect(() => {
     if (Platform.OS !== "android") return;
@@ -54,7 +54,7 @@ export function Screen({ children, scroll = true }: { children: ReactNode; scrol
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const style: ViewStyle = { flex: 1, backgroundColor: t.paper };
-  const root = useRef<View>(null);
+  const root = useRef<ComponentRef<typeof View>>(null);
   const covered = useKeyboardCover(root);
   const inner: ViewStyle = { padding: 16, paddingTop: insets.top + 12, paddingBottom: 32, gap: 16 };
   return (
