@@ -49,9 +49,16 @@ wait_for() {
 }
 tap() { wait_for "$@"; adb shell input tap $XY; sleep 1; }
 
+# Mở app và chờ tiến trình lên; từ lúc đó mà mất tiến trình mới coi là văng.
+launch() {
+  adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
+  for _ in $(seq 1 30); do adb shell pidof $PKG >/dev/null && return 0; sleep 1; done
+  fail "App không khởi động"
+}
+
 adb install -r "$APK"
 adb logcat -c
-adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
+launch
 
 wait_for "Use it now, no sign-in needed" 90
 shot mo-app
@@ -76,8 +83,7 @@ ALARMS=$(adb shell dumpsys alarm | grep -cE "^ +(RTC|ELAPSED)[A-Z_]* #.*$PKG" ||
 [ "$ALARMS" -gt 0 ] || fail "Đã thêm sự kiện mà hệ điều hành không có báo thức nào của KOTES"
 
 adb shell am force-stop $PKG
-adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
-sleep 3
+launch
 tap "^Events$" 60
 wait_for "Smoke test"
 shot mo-lai
