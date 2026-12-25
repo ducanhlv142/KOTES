@@ -27,7 +27,7 @@ export function ActionForm({
   confirm?: string;
 }) {
   const { t } = useI18n();
-  const { state, onSubmit, pending } = useFormAction<State>(action, {});
+  const { state, form: send, pending } = useFormAction<State>(action, {});
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
     // Xong thì xóa trắng để nhập tiếp; lỗi thì giữ nguyên chữ đã gõ.
@@ -36,9 +36,10 @@ export function ActionForm({
   return (
     <form
       ref={form}
+      action={send.action}
       onSubmit={(e) => {
         if (confirm && !window.confirm(confirm)) e.preventDefault();
-        else onSubmit(e);
+        else send.onSubmit(e);
       }}
       className={className}
       aria-busy={pending}

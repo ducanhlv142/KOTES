@@ -117,7 +117,7 @@ export function PersonForm({
   families: { id: string; name: string }[];
 }) {
   const { t } = useI18n();
-  const { state, onSubmit, pending } = useFormAction(action, {});
+  const { state, form, pending } = useFormAction(action, {});
   const [familyId, setFamilyId] = useState(initial.familyId);
   const [dead, setDead] = useState(initial.dead);
   // Chỉ chọn người thân cùng phạm vi gia phả.
@@ -142,7 +142,7 @@ export function PersonForm({
   );
 
   return (
-    <form onSubmit={onSubmit} className="space-y-6">
+    <form {...form} className="space-y-6">
       {id ? <input type="hidden" name="id" value={id} /> : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

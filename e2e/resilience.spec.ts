@@ -1,6 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-test("bấm Lưu lúc mất kết nối: báo dưới form, giữ nguyên chữ, thử lại được", async ({ page }) => {
+test("bấm Lưu lúc mất kết nối: báo dưới form, giữ nguyên chữ, thử lại được", async ({
+  browser,
+}) => {
+  // Service worker nhận trang rồi thì page.route không chặn được yêu cầu nữa.
+  const context = await browser.newContext({
+    serviceWorkers: "block",
+    storageState: "e2e/.data/auth.json",
+  });
+  const page = await context.newPage();
   await page.goto("/events/new");
   await page.getByLabel("Tên sự kiện").fill("Giỗ bà cố");
   await page.route("**/events/new", (r) =>
@@ -12,6 +20,27 @@ test("bấm Lưu lúc mất kết nối: báo dưới form, giữ nguyên chữ,
   await page.unroute("**/events/new");
   await page.getByRole("button", { name: "Tạo sự kiện" }).click();
   await expect(page.getByText("Đã lưu sự kiện.")).toBeVisible();
+  await context.close();
+});
+
+test("bấm Lưu trước khi trang tải xong mã: không mất chữ, vẫn lưu", async ({ browser }) => {
+  const context = await browser.newContext({
+    serviceWorkers: "block",
+    storageState: "e2e/.data/auth.json",
+  });
+  const page = await context.newPage();
+  // Mã JavaScript về chậm 3 giây, như mạng yếu.
+  await page.route("**/_next/static/**/*.js", async (r) => {
+    await new Promise((done) => setTimeout(done, 3000));
+    await r.continue();
+  });
+  await page.goto("/people/new", { waitUntil: "commit" });
+  const name = `Lê Văn Sớm ${test.info().project.name}`;
+  await page.getByLabel("Họ tên").fill(name);
+  await page.locator("form button:not([type=button])").last().click();
+  await expect(page).toHaveURL(/\/people$/, { timeout: 20_000 });
+  await expect(page.getByText(name).first()).toBeVisible();
+  await context.close();
 });
 
 test("form người thân báo lỗi thì không xóa chữ đã gõ", async ({ page }) => {

@@ -51,7 +51,7 @@ export function EventForm({
 }: Props) {
   const { t, cal, locale } = useI18n();
   const [v, setV] = useState(initial);
-  const { state, onSubmit, pending } = useFormAction(action, {});
+  const { state, form, pending } = useFormAction(action, {});
   // Mở sẵn phần tùy chọn khi sự kiện đang dùng tới nó, để không giấu mất cài đặt đã chọn.
   const [moreOpen, setMoreOpen] = useState(
     initial.recurrence !== "yearly" ||
@@ -160,7 +160,7 @@ export function EventForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-6 sm:rounded-xl sm:bg-surface sm:p-7">
+    <form {...form} className="space-y-6 sm:rounded-xl sm:bg-surface sm:p-7">
       {id ? <input type="hidden" name="id" value={id} /> : null}
       <input type="hidden" name="payload" value={JSON.stringify(payload)} />
 
