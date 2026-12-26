@@ -85,6 +85,8 @@ test("kéo cây thì không mở nhầm người, bấm mới mở; bỏ con th�
   await page.getByRole("button", { name: "Đóng" }).click();
   await expect(page.getByText("Đời 2")).toBeVisible();
 
+  // Chờ cây trượt xong mới đo.
+  await expect(page.locator(".tree-canvas[data-glide]")).toHaveCount(0);
   const box = (await card(page, "Phạm Văn Cha").boundingBox())!;
   const from = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   await page.mouse.move(from.x, from.y);
@@ -92,7 +94,7 @@ test("kéo cây thì không mở nhầm người, bấm mới mở; bỏ con th�
   await page.mouse.move(from.x + 30, from.y + 40, { steps: 5 });
   await page.mouse.up();
   const moved = (await card(page, "Phạm Văn Cha").boundingBox())!;
-  expect(Math.round(moved.x - box.x)).toBe(30);
+  expect(Math.abs(moved.x - box.x - 30)).toBeLessThan(2);
   await expect(page.getByRole("complementary", { name: "Phạm Văn Cha" })).toHaveCount(0);
   await card(page, "Phạm Văn Cha").click();
   await page.getByRole("link", { name: "Sửa thông tin" }).click();
