@@ -164,6 +164,27 @@ export const SERVER_MESSAGES: Row[] = [
   ],
   // Người thân
   [
+    "Năm mất đang trước năm sinh",
+    "The year of death is before the year of birth",
+    "去世年份早于出生年份",
+    "没年が生年より前になっています",
+    "사망 연도가 출생 연도보다 빠릅니다",
+  ],
+  [
+    "Người này không thể vừa là tổ tiên vừa là con cháu của nhau",
+    "Someone can't be both an ancestor and a descendant of the same person",
+    "同一个人不能既是祖先又是后代",
+    "同じ人を先祖と子孫の両方にはできません",
+    "한 사람이 조상이면서 동시에 후손일 수는 없습니다",
+  ],
+  [
+    "{name} đã có cha mẹ khác trong gia phả",
+    "{name} already has another parent in this tree",
+    "{name} 在家谱中已有其他父母",
+    "{name} にはすでに別の親が登録されています",
+    "{name}님은 이미 다른 부모가 등록되어 있습니다",
+  ],
+  [
     "Không có quyền thêm vào gia phả nhóm này",
     "You can't add to this group's family tree",
     "你没有权限添加到此群组的家谱",

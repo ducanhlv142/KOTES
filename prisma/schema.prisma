@@ -124,6 +124,7 @@ model Person {
   birthMonth    Int?
   birthYear     Int?
   birthIsLeap   Boolean @default(false)
+  deceased      Boolean @default(false) // đã mất, có thể chưa rõ ngày
   deathCalendar String?
   deathDay      Int?
   deathMonth    Int?

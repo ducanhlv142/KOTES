@@ -57,10 +57,8 @@ test("gia phả: người đã mất tự sinh ngày giỗ", async ({ page }) =>
   await death.getByLabel("Ngày", { exact: true }).selectOption("5");
   await death.getByLabel("Tháng", { exact: true }).selectOption("7");
   await page.getByRole("button", { name: "Thêm người" }).click();
-  await expect(page).toHaveURL(/\/people$/);
-  await expect(
-    page.getByRole("link", { name: new RegExp(`bà nội E2E ${tag()}`) }).first(),
-  ).toBeVisible();
+  await expect(page).toHaveURL(/\/people\?p=/);
+  await expect(page.getByLabel("Lê Thị Bà").getByText(`bà nội E2E ${tag()}`)).toBeVisible();
   await page.goto("/events");
   await expect(
     page.getByRole("link", { name: new RegExp(`Giỗ bà nội E2E ${tag()}`) }),

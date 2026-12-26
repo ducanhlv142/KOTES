@@ -29,6 +29,7 @@ function fromForm(fd: FormData) {
     birthMonth: num(fd.get("birthMonth")),
     birthYear: num(fd.get("birthYear")),
     birthIsLeap: fd.get("birthIsLeap") === "on",
+    deceased: dead,
     deathCalendar: dead ? str(fd.get("deathCalendar")) : null,
     deathDay: dead ? num(fd.get("deathDay")) : null,
     deathMonth: dead ? num(fd.get("deathMonth")) : null,
@@ -37,16 +38,18 @@ function fromForm(fd: FormData) {
     fatherId: str(fd.get("fatherId")),
     motherId: str(fd.get("motherId")),
     spouseId: str(fd.get("spouseId")),
+    // Bỏ chọn hết con thì trình duyệt không gửi gì: có dấu này mới biết là cố ý.
+    childIds: fd.has("childrenShown") ? fd.getAll("childIds").map(String) : undefined,
   };
 }
 
 export async function savePersonAction(_: PersonFormState, fd: FormData): Promise<PersonFormState> {
+  let saved: string;
   try {
     const userId = await requireUserId();
     const input = personInputSchema.parse(fromForm(fd));
     const id = str(fd.get("id"));
-    if (id) await updatePerson(userId, id, input);
-    else await createPerson(userId, input);
+    saved = (id ? await updatePerson(userId, id, input) : await createPerson(userId, input)).id;
   } catch (err) {
     const locale = await getLocale();
     const say = (m: string) => translateMessage(locale, m);
@@ -60,7 +63,7 @@ export async function savePersonAction(_: PersonFormState, fd: FormData): Promis
     return { error: say("Không lưu được. Thử lại sau.") };
   }
   revalidatePath("/", "layout");
-  redirect("/people");
+  redirect(`/people?p=${saved}`);
 }
 
 export async function deletePersonAction(id: string) {

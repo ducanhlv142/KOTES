@@ -1,121 +1,198 @@
 import Link from "next/link";
-import { Plus } from "lucide-react";
-import { currentUser } from "@/lib/session";
-import { listPeople } from "@/modules/people/service";
-import { buildTree, displayName, type TreeNode } from "@/modules/people/derive";
-import type { CalendarText } from "@/core/i18n";
-import type { Messages } from "@/i18n/messages";
+import { ListTree, Network, Plus } from "lucide-react";
+import { FamilyTree } from "@/components/family-tree";
 import { fmt } from "@/i18n/format";
-import { listFamilies } from "@/modules/family/service";
 import { getI18n, titleOf } from "@/i18n/server";
+import { currentUser } from "@/lib/session";
+import { cn } from "@/lib/utils";
+import { listEvents } from "@/modules/events/service";
+import { writableFamilies } from "@/modules/family/queries";
+import { listFamilies } from "@/modules/family/service";
+import { buildTree, type TreeNode } from "@/modules/people/derive";
+import { spousesOf } from "@/modules/people/kinship";
+import { listPeople } from "@/modules/people/service";
+import { treeCards, type TreeCard } from "@/modules/people/tree-view";
 
 export const generateMetadata = titleOf("people");
 
-type Person = Awaited<ReturnType<typeof listPeople>>[number];
+type Row = Awaited<ReturnType<typeof listPeople>>[number];
 
-function dates(p: Person, t: Messages, cal: CalendarText) {
-  const parts: string[] = [];
-  if (p.birthYear) parts.push(fmt(t.people.born, { year: p.birthYear }));
-  if (p.deathDay && p.deathMonth) {
-    const d =
-      p.deathCalendar === "solar"
-        ? `${p.deathDay}/${p.deathMonth}`
-        : `${cal.lunar({ day: p.deathDay, month: p.deathMonth, year: p.deathYear ?? 0, isLeap: p.deathIsLeap })} ${cal.lunarTag}`;
-    parts.push(
-      fmt(t.people.died, { date: d }) +
-        (p.deathYear ? fmt(t.people.diedYear, { year: p.deathYear }) : ""),
+export default async function PeoplePage({ searchParams }: PageProps<"/people">) {
+  const user = await currentUser();
+  const { t, cal } = await getI18n();
+  const { p, tree, view } = await searchParams;
+  const [people, families, writable, events] = await Promise.all([
+    listPeople(user.id),
+    listFamilies(user.id),
+    writableFamilies(user.id),
+    listEvents(user.id),
+  ]);
+  const focus = people.find((x) => x.id === p) ?? null;
+  const scopes = [
+    { id: "", name: t.people.mine },
+    ...families.map((f) => ({ id: f.id, name: fmt(t.people.group, { name: f.name }) })),
+  ]
+    .map((s) => ({ ...s, people: people.filter((x) => (x.familyId ?? "") === s.id) }))
+    .filter((s) => s.people.length);
+  // Mở đúng cây của người đang xem, không thì cây được chọn, không thì cây đông người nhất.
+  const scope =
+    scopes.find((s) => s.id === (focus ? (focus.familyId ?? "") : tree)) ??
+    [...scopes].sort((a, b) => b.people.length - a.people.length)[0];
+  const list = view === "list";
+  const canEdit = !scope?.id || writable.some((f) => f.id === scope.id);
+  const href = (o: { tree?: string; list?: boolean }) => {
+    const q = new URLSearchParams({ tree: o.tree ?? scope?.id ?? "" });
+    if (o.list ?? list) q.set("view", "list");
+    return `/people?${q}`;
+  };
+  const add = (
+    <Link
+      href={scope?.id && canEdit ? `/people/new?family=${scope.id}` : "/people/new"}
+      className="btn-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white"
+    >
+      <Plus className="size-4" aria-hidden />
+      {t.people.add}
+    </Link>
+  );
+
+  if (!scope)
+    return (
+      <div className="mx-auto max-w-3xl">
+        <h1 className="mb-5 text-2xl font-bold">{t.people.title}</h1>
+        <EmptyTree title={t.tree.emptyTitle} text={t.tree.emptyText} action={add} />
+      </div>
     );
-  }
-  return parts.join(", ");
+
+  const cards = treeCards(scope.people, events, user.today, t, cal);
+  return (
+    <div className={list ? "mx-auto max-w-3xl" : "tree-wide"}>
+      <div className="mb-4 flex flex-wrap items-center gap-x-2.5 gap-y-3 sm:gap-x-4">
+        <h1 className="mr-auto text-2xl font-bold">{t.people.title}</h1>
+        <div className="flex rounded-lg border border-line bg-surface p-0.5 text-sm">
+          {(
+            [
+              [false, t.tree.viewTree, Network],
+              [true, t.tree.viewList, ListTree],
+            ] as const
+          ).map(([isList, label, Icon]) => (
+            <Link
+              key={label}
+              href={href({ list: isList })}
+              aria-current={list === isList ? "page" : undefined}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 font-medium sm:px-3 sm:py-1.5",
+                list === isList ? "bg-surface-2 text-ink" : "text-muted hover:text-ink",
+              )}
+            >
+              <Icon className="size-4" aria-hidden />
+              <span className="max-sm:sr-only">{label}</span>
+            </Link>
+          ))}
+        </div>
+        {canEdit ? add : null}
+        {scopes.length > 1 ? (
+          <nav className="flex w-full gap-2 overflow-x-auto pb-1" aria-label={t.person.treeOf}>
+            {scopes.map((s) => (
+              <Link
+                key={s.id}
+                href={href({ tree: s.id })}
+                aria-current={s.id === scope.id ? "page" : undefined}
+                className={cn(
+                  "shrink-0 rounded-full border px-3 py-1.5 text-sm",
+                  s.id === scope.id
+                    ? "border-accent/60 bg-accent/15 font-semibold text-accent-ink"
+                    : "border-line text-muted hover:text-ink",
+                )}
+              >
+                {s.name}
+              </Link>
+            ))}
+          </nav>
+        ) : null}
+      </div>
+      {list ? (
+        <div className="rounded-xl bg-surface p-5">
+          <Branch nodes={roots(scope.people)} cards={cards} />
+        </div>
+      ) : (
+        // key: đổi cây hay thêm bớt người thì xếp lại từ đầu.
+        <FamilyTree
+          key={`${scope.id}:${focus?.id ?? ""}:${cards.length}`}
+          people={cards}
+          canEdit={canEdit}
+          initialId={focus?.id ?? null}
+        />
+      )}
+    </div>
+  );
 }
 
-function Branch({
-  nodes,
-  spouses,
-  t,
-  cal,
-}: {
-  nodes: TreeNode<Person>[];
-  spouses: Map<string, Person>;
-  t: Messages;
-  cal: CalendarText;
-}) {
+/** Vợ/chồng đã hiện cạnh người kia (người có cha mẹ hoặc con trong cây) thì không lặp thành gốc riêng. */
+function roots(list: Row[]): TreeNode<Row>[] {
+  const full = buildTree(list);
+  const hasKids = new Set(full.filter((n) => n.children.length).map((n) => n.person.id));
+  const byId = new Map(list.map((x) => [x.id, x]));
+  return full.filter((n) => {
+    if (n.children.length) return true;
+    return !spousesOf(n.person.id, list).some((id) => {
+      const s = byId.get(id)!;
+      return s.fatherId || s.motherId || hasKids.has(s.id) || s.id < n.person.id;
+    });
+  });
+}
+
+function Branch({ nodes, cards }: { nodes: TreeNode<Row>[]; cards: TreeCard[] }) {
+  const byId = new Map(cards.map((c) => [c.id, c]));
+  const person = (c: TreeCard) => (
+    <Link
+      href={`/people?p=${c.id}`}
+      key={c.id}
+      className="rounded-md px-1.5 py-1 hover:bg-surface-2"
+    >
+      <span className="font-semibold">{c.fullName}</span>
+      <span className={cn("ml-2 text-sm", c.deceased ? "text-kim" : "text-muted")}>{c.line}</span>
+    </Link>
+  );
   return (
-    <ul className="space-y-1 border-l border-line pl-4 first:border-l-0 first:pl-0">
-      {nodes.map((n) => {
-        const spouse = n.person.spouseId ? spouses.get(n.person.spouseId) : undefined;
-        return (
-          <li key={n.person.id}>
-            <Link
-              href={`/people/${n.person.id}`}
-              className="inline-block rounded-md px-2 py-1 hover:bg-surface"
-            >
-              <span className={n.person.deathDay ? "font-semibold text-muted" : "font-semibold"}>
-                {displayName(n.person)}
-              </span>
-              {spouse ? (
-                <span className="text-muted">
-                  {fmt(t.people.and, { name: displayName(spouse) })}
-                </span>
-              ) : null}
-              <span className="ml-2 text-sm text-muted">{dates(n.person, t, cal)}</span>
-            </Link>
-            {n.children.length ? (
-              <Branch nodes={n.children} spouses={spouses} t={t} cal={cal} />
-            ) : null}
-          </li>
-        );
-      })}
+    <ul className="space-y-1.5 border-l border-line pl-4 first:border-l-0 first:pl-0">
+      {nodes.map((n) => (
+        <li key={n.person.id}>
+          <div className="flex flex-col items-start sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3">
+            {person(byId.get(n.person.id)!)}
+            {spousesOf(n.person.id, cards).map((id) => person(byId.get(id)!))}
+          </div>
+          {n.children.length ? <Branch nodes={n.children} cards={cards} /> : null}
+        </li>
+      ))}
     </ul>
   );
 }
 
-export default async function PeoplePage() {
-  const user = await currentUser();
-  const { t, cal } = await getI18n();
-  const [people, families] = await Promise.all([listPeople(user.id), listFamilies(user.id)]);
-  const spouses = new Map(people.map((p) => [p.id, p]));
-  const scopes = [
-    { id: null as string | null, name: t.people.mine },
-    ...families.map((f) => ({ id: f.id, name: fmt(t.people.group, { name: f.name }) })),
-  ];
-
+function EmptyTree({
+  title,
+  text,
+  action,
+}: {
+  title: string;
+  text: string;
+  action: React.ReactNode;
+}) {
+  // Ba thẻ trống: một đôi và một người con, đúng dáng cây sẽ có.
+  const ghost = "h-24 w-18 rounded-t-full rounded-b-lg border border-dashed border-kim/45";
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">{t.people.title}</h1>
-        <Link
-          href="/people/new"
-          className="btn-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white"
-        >
-          <Plus className="size-4" aria-hidden />
-          {t.people.add}
-        </Link>
+    <div className="flex flex-col items-center rounded-2xl bg-surface px-6 py-12 text-center">
+      <div className="mb-8 flex flex-col items-center" aria-hidden>
+        <div className="flex items-center">
+          <div className={ghost} />
+          <div className="h-px w-8 bg-kim/45" />
+          <div className={ghost} />
+        </div>
+        <div className="-mt-12 h-20 w-px bg-kim/45" />
+        <div className={ghost} />
       </div>
-      <p className="text-sm text-muted">{t.people.intro}</p>
-      {scopes.map((s) => {
-        const list = people.filter((p) => p.familyId === s.id);
-        if (!list.length) return null;
-        // Vợ/chồng đã hiện cạnh người kia (người có cha mẹ hoặc con trong cây) thì không lặp thành gốc riêng.
-        const full = buildTree(list);
-        const hasKids = new Set(full.filter((n) => n.children.length).map((n) => n.person.id));
-        const tree = full.filter(
-          (n) =>
-            n.children.length > 0 ||
-            !list.some(
-              (p) => p.spouseId === n.person.id && (p.fatherId || p.motherId || hasKids.has(p.id)),
-            ),
-        );
-        return (
-          <section key={s.id ?? "me"} className="rounded-xl bg-surface p-5">
-            <h2 className="mb-3 font-bold">{s.name}</h2>
-            <Branch nodes={tree} spouses={spouses} t={t} cal={cal} />
-          </section>
-        );
-      })}
-      {people.length === 0 ? (
-        <p className="rounded-xl bg-surface p-8 text-center text-sm text-muted">{t.people.empty}</p>
-      ) : null}
+      <h2 className="text-lg font-bold">{title}</h2>
+      <p className="mt-2 mb-6 max-w-md text-sm text-muted">{text}</p>
+      {action}
     </div>
   );
 }

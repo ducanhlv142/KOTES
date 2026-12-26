@@ -5,8 +5,7 @@ import { currentUser } from "@/lib/session";
 import { PersonForm } from "@/components/person-form";
 import { ConfirmButton } from "@/components/confirm-button";
 import { getPerson, listPeople } from "@/modules/people/service";
-import { displayName } from "@/modules/people/derive";
-import { personToValues } from "@/modules/people/form-values";
+import { personOptions, personToValues } from "@/modules/people/form-values";
 import { writableFamilies } from "@/modules/family/queries";
 import { db } from "@/lib/db";
 import { deletePersonAction, savePersonAction } from "../actions";
@@ -30,10 +29,10 @@ export default async function PersonPage({ params }: PageProps<"/people/[id]">) 
   ]);
   return (
     <div className="mx-auto max-w-xl">
-      <Link href="/people" className="text-sm text-muted hover:text-ink">
+      <Link href={`/people?p=${person.id}`} className="text-sm text-muted hover:text-ink">
         {t.people.back}
       </Link>
-      <h1 className="mt-2 mb-2 text-2xl font-bold">{displayName(person)}</h1>
+      <h1 className="mt-2 mb-2 text-2xl font-bold">{person.fullName}</h1>
       {events.length ? (
         <p className="mb-6 text-sm text-muted">
           {t.people.events}{" "}
@@ -51,15 +50,15 @@ export default async function PersonPage({ params }: PageProps<"/people/[id]">) 
       )}
       <PersonForm
         action={savePersonAction}
-        initial={personToValues(person)}
+        initial={personToValues(person, "", people)}
         id={person.id}
-        people={people.map((p) => ({ id: p.id, name: displayName(p), familyId: p.familyId }))}
+        people={personOptions(people)}
         families={families}
       />
       <div className="mt-10 border-t border-line pt-6">
         <ConfirmButton
           action={deletePersonAction.bind(null, person.id)}
-          message={fmt(t.people.deleteConfirm, { name: displayName(person) })}
+          message={fmt(t.people.deleteConfirm, { name: person.fullName })}
           label={t.people.delete}
         />
       </div>

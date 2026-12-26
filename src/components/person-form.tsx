@@ -5,11 +5,15 @@ import { useFormAction } from "@/components/use-form-action";
 import type { PersonFormState } from "@/app/(app)/people/actions";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
+import { parentSlot } from "@/modules/people/kinship";
 
 export interface PersonOption {
   id: string;
   name: string;
   familyId: string | null;
+  gender: string | null;
+  fatherId: string | null;
+  motherId: string | null;
 }
 
 export interface PersonValues {
@@ -31,6 +35,7 @@ export interface PersonValues {
   fatherId: string;
   motherId: string;
   spouseId: string;
+  childIds: string[];
 }
 
 const field = "w-full rounded-md border border-line bg-surface px-3 py-2 text-base";
@@ -120,8 +125,19 @@ export function PersonForm({
   const { state, form, pending } = useFormAction(action, {});
   const [familyId, setFamilyId] = useState(initial.familyId);
   const [dead, setDead] = useState(initial.dead);
+  const [gender, setGender] = useState(initial.gender);
+  const [childIds, setChildIds] = useState(initial.childIds);
   // Chỉ chọn người thân cùng phạm vi gia phả.
   const relatives = people.filter((p) => p.id !== id && (p.familyId ?? "") === familyId);
+  // Chỉ gợi ý làm con những người chưa có cha (hoặc mẹ) ở đúng chỗ người này sẽ đứng.
+  const slot = parentSlot(gender);
+  const kids = relatives.filter(
+    (p) => !p[slot] || p[slot] === id || initial.childIds.includes(p.id),
+  );
+  // Người đang được chọn sẵn lên đầu để thấy ngay.
+  kids.sort(
+    (a, b) => Number(initial.childIds.includes(b.id)) - Number(initial.childIds.includes(a.id)),
+  );
   const err = (k: string) =>
     state.fieldErrors?.[k] ? <p className="mt-1 text-sm text-son">{state.fieldErrors[k]}</p> : null;
   const relSelect = (name: "fatherId" | "motherId" | "spouseId", text: string) => (
@@ -131,11 +147,20 @@ export function PersonForm({
       </label>
       <select id={name} name={name} defaultValue={initial[name]} className={field}>
         <option value="">{t.person.none}</option>
-        {relatives.map((p) => (
-          <option key={p.id} value={p.id}>
-            {p.name}
-          </option>
-        ))}
+        {relatives
+          .filter(
+            (p) =>
+              p.id === initial[name] ||
+              !(
+                (name === "fatherId" && p.gender === "female") ||
+                (name === "motherId" && p.gender === "male")
+              ),
+          )
+          .map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.name}
+            </option>
+          ))}
       </select>
       {err(name)}
     </div>
@@ -174,7 +199,13 @@ export function PersonForm({
           <label htmlFor="gender" className={label}>
             {t.person.gender}
           </label>
-          <select id="gender" name="gender" defaultValue={initial.gender} className={field}>
+          <select
+            id="gender"
+            name="gender"
+            value={gender}
+            onChange={(e) => setGender(e.target.value)}
+            className={field}
+          >
             <option value="">{t.person.genderNone}</option>
             <option value="male">{t.person.male}</option>
             <option value="female">{t.person.female}</option>
@@ -223,7 +254,9 @@ export function PersonForm({
         {dead ? (
           <>
             <DateParts prefix="death" v={initial} />
-            <p className="mt-1 text-xs text-muted">{t.person.deathHint}</p>
+            <p className="mt-1 text-xs text-muted">
+              {t.tree.dateHint} {t.person.deathHint}
+            </p>
             {err("deathDay")}
           </>
         ) : (
@@ -236,6 +269,33 @@ export function PersonForm({
         {relSelect("motherId", t.person.mother)}
         {relSelect("spouseId", t.person.spouse)}
       </div>
+
+      {kids.length ? (
+        <details open={initial.childIds.length > 0} className="rounded-xl border border-line p-4">
+          <summary className="cursor-pointer text-sm font-medium">{t.tree.childrenOf}</summary>
+          <input type="hidden" name="childrenShown" value="1" />
+          <p className="mt-2 mb-3 text-xs text-muted">{t.tree.childrenHint}</p>
+          <div className="grid max-h-64 gap-x-4 overflow-y-auto sm:grid-cols-2">
+            {kids.map((p) => (
+              <label key={p.id} className="flex min-h-10 items-center gap-2.5 text-sm">
+                <input
+                  type="checkbox"
+                  name="childIds"
+                  value={p.id}
+                  checked={childIds.includes(p.id)}
+                  onChange={(e) =>
+                    setChildIds((l) =>
+                      e.target.checked ? [...l, p.id] : l.filter((x) => x !== p.id),
+                    )
+                  }
+                  className="size-4 shrink-0"
+                />
+                {p.name}
+              </label>
+            ))}
+          </div>
+        </details>
+      ) : null}
 
       {state.error ? (
         <p role="alert" className="rounded-lg bg-son-soft p-3 text-sm text-son">

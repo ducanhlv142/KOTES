@@ -1,5 +1,6 @@
 // Người thân → sự kiện tự sinh (sinh nhật, giỗ) và cây gia phả. Hàm thuần.
 
+import { MIN_YEAR } from "@/core/lunar";
 import { eventInputSchema, type EventInput } from "@/modules/events/schema";
 
 export interface PersonLike {
@@ -11,6 +12,7 @@ export interface PersonLike {
   birthMonth: number | null;
   birthYear: number | null;
   birthIsLeap: boolean;
+  deceased: boolean;
   deathCalendar: string | null;
   deathDay: number | null;
   deathMonth: number | null;
@@ -22,6 +24,11 @@ export interface PersonLike {
 
 export function displayName(p: Pick<PersonLike, "fullName" | "nickname">): string {
   return p.nickname?.trim() || p.fullName;
+}
+
+/** Lịch âm chỉ tính được từ 1900: năm xa hơn thì vẫn nhắc hằng năm, chỉ bỏ phần đếm "lần thứ N". */
+function originYear(year: number | null, isLeapMonth: boolean) {
+  return year && year >= MIN_YEAR ? { year, isLeapMonth } : { year: null, isLeapMonth: false };
 }
 
 /**
@@ -39,21 +46,20 @@ export function personEvents(
       calendar: p.deathCalendar ?? "lunar",
       day: p.deathDay,
       month: p.deathMonth,
-      year: p.deathYear,
-      isLeapMonth: p.deathIsLeap,
+      ...originYear(p.deathYear, p.deathIsLeap),
       priority: 2,
     });
     return [{ kind: "memorial", input }];
   }
-  if (p.birthDay && p.birthMonth) {
+  // Đã mất mà chưa rõ ngày: không có giỗ để nhắc, và cũng không nhắc sinh nhật nữa.
+  if (!p.deceased && p.birthDay && p.birthMonth) {
     const input = eventInputSchema.parse({
       title: `Sinh nhật ${name}`,
       kind: "birthday",
       calendar: p.birthCalendar ?? "solar",
       day: p.birthDay,
       month: p.birthMonth,
-      year: p.birthYear,
-      isLeapMonth: p.birthIsLeap,
+      ...originYear(p.birthYear, p.birthIsLeap),
       priority: 1,
     });
     return [{ kind: "birthday", input }];

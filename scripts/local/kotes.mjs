@@ -459,6 +459,8 @@ async function main() {
   if (process.env.KOTES_SKIP_MIGRATE) c.skip("Bỏ qua (KOTES_SKIP_MIGRATE)");
   else {
     pnpm(["exec", "prisma", "migrate", "deploy"], { quiet: true });
+    // Đổi cấu trúc bảng mà thư viện không đổi thì bước cài thư viện không chạy: phải tự tạo lại lớp truy cập.
+    pnpm(["exec", "prisma", "generate"], { quiet: true });
     c.ok("Đã cập nhật");
   }
 

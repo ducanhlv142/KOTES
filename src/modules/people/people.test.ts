@@ -11,6 +11,7 @@ const person = (o: Partial<PersonLike> & { id: string }): PersonLike => ({
   birthMonth: null,
   birthYear: null,
   birthIsLeap: false,
+  deceased: false,
   deathCalendar: null,
   deathDay: null,
   deathMonth: null,

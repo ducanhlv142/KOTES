@@ -1,6 +1,7 @@
-import type { PersonValues } from "@/components/person-form";
+import type { PersonOption, PersonValues } from "@/components/person-form";
+import type { Kin } from "./kinship";
 
-type PersonRow = {
+type PersonRow = Kin & {
   fullName: string;
   nickname: string | null;
   gender: string | null;
@@ -10,6 +11,7 @@ type PersonRow = {
   birthMonth: number | null;
   birthYear: number | null;
   birthIsLeap: boolean;
+  deceased: boolean;
   deathCalendar: string | null;
   deathDay: number | null;
   deathMonth: number | null;
@@ -22,7 +24,23 @@ type PersonRow = {
 
 const s = (v: string | number | null) => (v == null ? "" : String(v));
 
-export function personToValues(p: PersonRow | null, familyId = ""): PersonValues {
+/** Người để chọn làm cha, mẹ, vợ chồng, con: kèm cách gọi trong nhà cho khỏi nhầm người trùng tên. */
+export function personOptions(people: PersonRow[]): PersonOption[] {
+  return people.map((p) => ({
+    id: p.id,
+    name: p.nickname ? `${p.fullName} (${p.nickname})` : p.fullName,
+    familyId: p.familyId,
+    gender: p.gender,
+    fatherId: p.fatherId,
+    motherId: p.motherId,
+  }));
+}
+
+export function personToValues(
+  p: PersonRow | null,
+  familyId = "",
+  people: Kin[] = [],
+): PersonValues {
   return {
     fullName: p?.fullName ?? "",
     nickname: s(p?.nickname ?? null),
@@ -33,7 +51,7 @@ export function personToValues(p: PersonRow | null, familyId = ""): PersonValues
     birthMonth: s(p?.birthMonth ?? null),
     birthYear: s(p?.birthYear ?? null),
     birthIsLeap: p?.birthIsLeap ?? false,
-    dead: Boolean(p?.deathDay),
+    dead: p?.deceased ?? false,
     deathCalendar: s(p?.deathCalendar ?? null),
     deathDay: s(p?.deathDay ?? null),
     deathMonth: s(p?.deathMonth ?? null),
@@ -41,6 +59,10 @@ export function personToValues(p: PersonRow | null, familyId = ""): PersonValues
     deathIsLeap: p?.deathIsLeap ?? false,
     fatherId: s(p?.fatherId ?? null),
     motherId: s(p?.motherId ?? null),
-    spouseId: s(p?.spouseId ?? null),
+    // Vợ/chồng có thể chỉ được ghi ở phía người kia.
+    spouseId: s(p ? (p.spouseId ?? people.find((x) => x.spouseId === p.id)?.id ?? null) : null),
+    childIds: p
+      ? people.filter((x) => x.fatherId === p.id || x.motherId === p.id).map((x) => x.id)
+      : [],
   };
 }

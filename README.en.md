@@ -88,7 +88,7 @@ For a permanent address, deploy to a VPS ([DEPLOY.md](DEPLOY.md)). For a real iO
 
 - **Family groups:** invite by link or email, with owner / can edit / view only roles. Everyone in the group sees its events and gets reminded.
 - **Assign** preparation tasks to people, for one year or every year.
-- **Family tree:** organized by generation. KOTES creates birthdays for the living and death anniversaries for those who have passed.
+- **Family tree:** a tree you can drag and zoom, covering both sides of the family. Age at death shows under each name; select a person for dates, the next memorial and relatives. Unknown dates show as `?`. Start with any generation and add older ones later. KOTES creates birthdays for the living and death anniversaries for those who have passed.
 - **Calendar sync (ICS)** to Google Calendar or the iPhone Calendar, with lunar anniversaries converted to solar dates.
 
 ### Divination

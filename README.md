@@ -102,7 +102,7 @@ Muốn địa chỉ cố định thì triển khai lên VPS ([DEPLOY.md](DEPLOY.
 
 - **Nhóm gia đình:** mời bằng link hoặc email, vai trò chủ nhóm / được sửa / chỉ xem. Sự kiện của nhóm thì cả nhà cùng thấy, cùng được nhắc.
 - **Phân công** việc chuẩn bị cho từng người, theo từng năm hoặc mọi năm.
-- **Gia phả:** cây theo thế hệ; KOTES tự tạo sinh nhật cho người còn sống và ngày giỗ cho người đã mất.
+- **Gia phả:** cây kéo, phóng to được, có cả bên nội và bên ngoại; dưới tên là tuổi hưởng thọ hoặc hưởng dương, bấm vào xem ngày mất, giỗ tới và họ hàng. Chưa rõ ngày thì hiện `?`. Bắt đầu từ đời nào cũng được, thêm đời trên sau vẫn nối đúng chỗ. KOTES tự tạo sinh nhật cho người còn sống và ngày giỗ cho người đã mất.
 - **Đồng bộ lịch (ICS)** sang Google Calendar hoặc lịch iPhone, giỗ âm lịch được quy ra ngày dương.
 
 ### Huyền học

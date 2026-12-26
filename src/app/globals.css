@@ -630,3 +630,130 @@ select {
     inset: -0.7rem -0.4rem;
   }
 }
+
+/* ───── Cây gia phả ─────
+   Thẻ mang dáng bài vị: đỉnh vòm. Người đã mất viền vàng kim như khảm trai, người còn sống viền tím. */
+.tree-canvas {
+  --tx: 0;
+  --ty: 0;
+  --s: 1;
+  touch-action: none;
+  cursor: grab;
+  background:
+    radial-gradient(40rem 22rem at 50% -10%, rgb(233 190 106 / 0.09), transparent 70%),
+    color-mix(in srgb, var(--surface) 72%, transparent);
+}
+.tree-canvas[data-grabbing] {
+  cursor: grabbing;
+}
+.tree-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  transform: translate(calc(var(--tx) * 1px), calc(var(--ty) * 1px)) scale(var(--s));
+}
+/* Dải từng đời: chạy ngang hết khung, chỉ trôi theo chiều dọc. */
+.tree-row {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--ty) * 1px + var(--row-y) * var(--s) * 1px);
+  height: calc(var(--row-h) * var(--s) * 1px);
+  background: linear-gradient(90deg, rgb(233 190 106 / 0.055), transparent 75%);
+}
+.tree-canvas[data-glide] .tree-world,
+.tree-canvas[data-glide] .tree-row {
+  transition:
+    transform 420ms var(--ease-out),
+    top 420ms var(--ease-out),
+    height 420ms var(--ease-out);
+}
+.tree-card {
+  --ring: 180 166 255;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 6px 8px;
+  text-align: center;
+  border-radius: 68px 68px 14px 14px;
+  background: linear-gradient(180deg, rgb(var(--ring) / 0.13), transparent 58%), #121724;
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--ring) / 0.3),
+    0 14px 26px -18px #000;
+  transition:
+    opacity 0.25s,
+    box-shadow 0.2s,
+    translate 0.2s var(--ease-out);
+}
+.tree-card[data-deceased] {
+  --ring: 233 190 106;
+}
+.tree-card:hover {
+  translate: 0 -2px;
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--ring) / 0.65),
+    0 18px 30px -18px #000;
+}
+.tree-card[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 2px rgb(var(--ring) / 0.95),
+    0 0 34px -6px rgb(var(--ring) / 0.55);
+}
+.tree-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--face, var(--ink));
+  background: color-mix(in srgb, var(--face, var(--muted)) 17%, #0b0f18);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--face, var(--muted)) 55%, transparent);
+}
+.tree-avatar[data-gender="male"] {
+  --face: #8fb4ff;
+}
+.tree-avatar[data-gender="female"] {
+  --face: #ff9fc0;
+}
+.tree-line {
+  fill: none;
+  stroke: #57516b;
+  stroke-width: 1.75;
+  transition:
+    stroke 0.25s,
+    opacity 0.25s;
+}
+.tree-line[data-lit] {
+  stroke: var(--kim);
+  stroke-width: 2.5;
+}
+.tree-dim {
+  opacity: 0.32;
+}
+@keyframes tree-panel {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+.tree-panel {
+  animation: tree-panel 260ms var(--ease-out);
+}
+@media (min-width: 48rem) {
+  @keyframes tree-panel {
+    from {
+      transform: translateX(24px);
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tree-canvas[data-glide] .tree-world,
+  .tree-canvas[data-glide] .tree-row,
+  .tree-card,
+  .tree-panel {
+    transition: none;
+    animation: none;
+  }
+}

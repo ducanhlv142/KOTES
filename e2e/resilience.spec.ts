@@ -38,7 +38,7 @@ test("bấm Lưu trước khi trang tải xong mã: không mất chữ, vẫn l�
   const name = `Lê Văn Sớm ${test.info().project.name}`;
   await page.getByLabel("Họ tên").fill(name);
   await page.locator("form button:not([type=button])").last().click();
-  await expect(page).toHaveURL(/\/people$/, { timeout: 20_000 });
+  await expect(page).toHaveURL(/\/people\?p=/, { timeout: 20_000 });
   await expect(page.getByText(name).first()).toBeVisible();
   await context.close();
 });

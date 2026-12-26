@@ -1,10 +1,13 @@
 import { db } from "@/lib/db";
-import { forbidden, notFound } from "@/lib/http";
+import { forbidden, HttpError, notFound } from "@/lib/http";
 import { canWriteToFamily, type Memberships } from "@/modules/events/access";
 import { getMemberships } from "@/modules/events/service";
 import { DEFAULT_REMINDERS } from "@/modules/events/schema";
-import { personEvents } from "./derive";
+import { displayName, personEvents } from "./derive";
+import { hasCycle, parentSlot } from "./kinship";
 import type { PersonInput } from "./schema";
+
+type Tx = Parameters<Parameters<typeof db.$transaction>[0]>[0];
 
 function visible(userId: string, roles: Memberships) {
   return { OR: [{ ownerId: userId, familyId: null }, { familyId: { in: [...roles.keys()] } }] };
@@ -35,23 +38,80 @@ export async function getPerson(userId: string, id: string) {
   return p;
 }
 
-/** Cha/mẹ/vợ chồng phải là người cùng phạm vi (cùng nhóm hoặc cùng là của riêng mình). */
-async function assertRelatives(userId: string, input: PersonInput, selfId?: string) {
-  const ids = [input.fatherId, input.motherId, input.spouseId].filter((x): x is string =>
-    Boolean(x),
-  );
-  if (ids.includes(selfId ?? ""))
+/**
+ * Cha/mẹ/vợ chồng/con phải là người cùng phạm vi (cùng nhóm hoặc cùng là của riêng mình), con chưa có
+ * cha/mẹ khác ở đúng chỗ đó, và không ai thành tổ tiên của chính mình.
+ */
+async function assertRelatives(userId: string, input: PersonInput, selfId: string | null) {
+  const ids = [
+    ...new Set(
+      [input.fatherId, input.motherId, input.spouseId, ...(input.childIds ?? [])].filter(
+        (x): x is string => Boolean(x),
+      ),
+    ),
+  ];
+  if (selfId && ids.includes(selfId))
     throw forbidden("Không thể tự làm cha/mẹ/vợ chồng của chính mình");
   if (ids.length === 0) return;
-  const found = await db.person.findMany({
-    where: { id: { in: ids } },
-    select: { id: true, ownerId: true, familyId: true },
+  const familyId = input.familyId ?? null;
+  const scope = await db.person.findMany({
+    where: familyId ? { familyId } : { familyId: null, ownerId: userId },
+    select: { id: true, fullName: true, nickname: true, fatherId: true, motherId: true },
   });
-  const sameScope = (r: { ownerId: string; familyId: string | null }) =>
-    (input.familyId ?? null) === r.familyId && (r.familyId ? true : r.ownerId === userId);
-  if (found.length !== new Set(ids).size || !found.every(sameScope)) {
+  const byId = new Map(scope.map((p) => [p.id, p]));
+  if (!ids.every((id) => byId.has(id)))
     throw forbidden("Người thân được chọn phải thuộc cùng gia phả");
+
+  const self = selfId ?? "new";
+  const slot = parentSlot(input.gender);
+  for (const id of input.childIds ?? []) {
+    const child = byId.get(id)!;
+    if (child[slot] && child[slot] !== selfId)
+      throw new HttpError(409, `${displayName(child)} đã có cha mẹ khác trong gia phả`);
   }
+  const kids = new Set(input.childIds);
+  const after = scope
+    .filter((p) => p.id !== selfId)
+    .map((p) => (kids.has(p.id) ? { ...p, [slot]: self } : p));
+  after.push({
+    id: self,
+    fullName: "",
+    nickname: null,
+    fatherId: input.fatherId ?? null,
+    motherId: input.motherId ?? null,
+  });
+  if (hasCycle(after))
+    throw new HttpError(409, "Người này không thể vừa là tổ tiên vừa là con cháu của nhau");
+}
+
+/** Ghi lại danh sách con: thêm người mới chọn, bỏ người không còn chọn. */
+async function saveChildren(tx: Tx, id: string, input: PersonInput) {
+  const slot = parentSlot(input.gender);
+  const other = slot === "fatherId" ? "motherId" : "fatherId";
+  if (input.childIds) {
+    const keep = input.childIds;
+    await tx.person.updateMany({
+      where: { fatherId: id, id: { notIn: keep } },
+      data: { fatherId: null },
+    });
+    await tx.person.updateMany({
+      where: { motherId: id, id: { notIn: keep } },
+      data: { motherId: null },
+    });
+    // Lọc ở đây chứ không dùng NOT trong SQL: ô cha/mẹ trống là NULL, NOT sẽ bỏ sót đúng những người đó.
+    const kids = await tx.person.findMany({
+      where: { id: { in: keep } },
+      select: { id: true, fatherId: true, motherId: true },
+    });
+    const fresh = kids.filter((k) => k.fatherId !== id && k.motherId !== id).map((k) => k.id);
+    await tx.person.updateMany({ where: { id: { in: fresh } }, data: { [slot]: id } });
+  }
+  if (input.gender !== "male" && input.gender !== "female") return;
+  // Sửa lại giới tính thì chuyển từ ô cha sang ô mẹ (hoặc ngược lại) nếu ô kia còn trống.
+  await tx.person.updateMany({
+    where: { [other]: id, [slot]: null },
+    data: { [slot]: id, [other]: null },
+  });
 }
 
 /** Tạo/cập nhật/xóa sự kiện tự sinh (sinh nhật, giỗ) cho đúng với thông tin người này. */
@@ -103,6 +163,7 @@ function personData(input: PersonInput) {
     birthMonth: input.birthMonth ?? null,
     birthYear: input.birthYear ?? null,
     birthIsLeap: input.birthIsLeap,
+    deceased: input.deceased,
     deathCalendar: input.deathCalendar ?? null,
     deathDay: input.deathDay ?? null,
     deathMonth: input.deathMonth ?? null,
@@ -118,8 +179,12 @@ export async function createPerson(userId: string, input: PersonInput) {
   const roles = await getMemberships(userId);
   if (!canWriteToFamily(input.familyId, roles))
     throw forbidden("Không có quyền thêm vào gia phả nhóm này");
-  await assertRelatives(userId, input);
-  const p = await db.person.create({ data: { ...personData(input), ownerId: userId } });
+  await assertRelatives(userId, input, null);
+  const p = await db.$transaction(async (tx) => {
+    const created = await tx.person.create({ data: { ...personData(input), ownerId: userId } });
+    await saveChildren(tx, created.id, input);
+    return created;
+  });
   await syncPersonEvents(p.id);
   return p;
 }
@@ -129,7 +194,15 @@ export async function updatePerson(userId: string, id: string, input: PersonInpu
   if ((input.familyId ?? null) !== p.familyId && !canWriteToFamily(input.familyId, roles))
     throw forbidden();
   await assertRelatives(userId, input, id);
-  const updated = await db.person.update({ where: { id }, data: personData(input) });
+  const updated = await db.$transaction(async (tx) => {
+    // Bỏ hoặc đổi vợ/chồng thì gỡ luôn phía người kia, kẻo hai người vẫn dính nhau trên cây.
+    const shown = p.spouseId ?? (await tx.person.findFirst({ where: { spouseId: id } }))?.id;
+    if (shown && shown !== (input.spouseId ?? null))
+      await tx.person.updateMany({ where: { id: shown, spouseId: id }, data: { spouseId: null } });
+    const row = await tx.person.update({ where: { id }, data: personData(input) });
+    await saveChildren(tx, id, input);
+    return row;
+  });
   await syncPersonEvents(id);
   return updated;
 }
@@ -137,5 +210,8 @@ export async function updatePerson(userId: string, id: string, input: PersonInpu
 export async function deletePerson(userId: string, id: string) {
   await loadEditable(userId, id);
   await db.event.deleteMany({ where: { personId: id, autoGenerated: true } });
-  await db.person.delete({ where: { id } });
+  await db.$transaction([
+    db.person.updateMany({ where: { spouseId: id }, data: { spouseId: null } }),
+    db.person.delete({ where: { id } }),
+  ]);
 }
