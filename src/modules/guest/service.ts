@@ -80,6 +80,14 @@ export async function mergeGuest(guestId: string, userId: string): Promise<numbe
       data: { ownerId: userId },
     });
     await tx.person.updateMany({ where: { ownerId: guestId }, data: { ownerId: userId } });
+    if (guest.treeLook || guest.treeTitle)
+      await tx.user.update({
+        where: { id: userId },
+        data: {
+          treeLook: user.treeLook ?? guest.treeLook,
+          treeTitle: user.treeTitle ?? guest.treeTitle,
+        },
+      });
     await tx.assignment.updateMany({
       where: { assigneeId: guestId },
       data: { assigneeId: userId },

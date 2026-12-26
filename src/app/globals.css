@@ -633,15 +633,83 @@ select {
 
 /* ───── Cây gia phả ─────
    Thẻ mang dáng bài vị: đỉnh vòm. Người đã mất viền vàng kim như khảm trai, người còn sống viền tím. */
+/* Màu theo từng kiểu. .tree-skin đặt ở khung cây và ở hình xem trước. */
+.tree-skin {
+  --font-tree-title: "Charm", "Be Vietnam Pro", "Noto Serif CJK SC", "Songti SC", serif;
+  --wall: #0c1019;
+  --tline: #57516b;
+  --tlit: var(--kim);
+  --knot: var(--paper);
+  --card-flat: #161c2b;
+  --card-edge: #b99a5c;
+  --tnote: var(--muted);
+}
+.tree-skin[data-look="lacquer"] {
+  --wall: #2a0707;
+  --tline: #d9a43a;
+  --tlit: #fff0b8;
+  --knot: #6d0c0d;
+  --card-flat: #6d0f10;
+  --card-edge: #e6b440;
+  --tnote: #f0cd74;
+}
+.tree-skin[data-look="paper"] {
+  --wall: #2a1c10;
+  --tline: #b5653a;
+  --tlit: #b3210f;
+  --knot: #fffaf0;
+  --card-flat: #fffaf0;
+  --card-edge: #b3210f;
+  --tnote: #7a4a22;
+}
+.tree-skin[data-look="lotus"] {
+  --wall: #0e2a22;
+  --tline: #5c9c82;
+  --tlit: #d4557f;
+  --knot: #fff;
+  --card-flat: #2f7a5c;
+  --card-edge: #1f5e45;
+  --tnote: #2f6f57;
+}
+.tree-skin[data-look="banyan"] {
+  --wall: #1d2414;
+  --tline: #85603a;
+  --tlit: #b4541a;
+  --knot: #f7f0d2;
+  --card-flat: #8a5f3a;
+  --card-edge: #5d3c22;
+  --tnote: #5d4a22;
+}
 .tree-canvas {
   --tx: 0;
   --ty: 0;
   --s: 1;
   touch-action: none;
   cursor: grab;
+  background: var(--wall);
+}
+.tree-canvas[data-look="moon"] {
   background:
     radial-gradient(40rem 22rem at 50% -10%, rgb(233 190 106 / 0.09), transparent 70%),
     color-mix(in srgb, var(--surface) 72%, transparent);
+}
+.tree-canvas:not([data-look="moon"]) .tree-row {
+  display: none;
+}
+.tree-title {
+  transform: translateX(var(--shift, 0));
+}
+@media (min-width: 768px) {
+  .tree-title:not([data-far]) {
+    transform: none;
+  }
+}
+.tree-canvas:not([data-look="moon"]) .tree-poster {
+  filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.45));
+}
+/* Đang kéo thì dịch cả lớp đã vẽ sẵn, không vẽ lại hoạ tiết từng khung hình. */
+.tree-canvas[data-grabbing] .tree-world {
+  will-change: transform;
 }
 .tree-canvas[data-grabbing] {
   cursor: grabbing;
@@ -718,16 +786,157 @@ select {
 }
 .tree-line {
   fill: none;
-  stroke: #57516b;
-  stroke-width: 1.75;
+  stroke: var(--tline);
+  stroke-width: var(--lw, 1.75);
+  stroke-linecap: round;
   transition:
     stroke 0.25s,
     opacity 0.25s;
 }
 .tree-line[data-lit] {
-  stroke: var(--kim);
-  stroke-width: 2.5;
+  stroke: var(--tlit);
+  stroke-width: calc(var(--lw, 1.75) + 1);
 }
+.tree-leaf {
+  fill: #7f9f4b;
+  stroke: #5c7a34;
+  stroke-width: 1;
+}
+.tree-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.tree-card:not([data-deceased]) .tree-sub {
+  color: var(--muted);
+}
+.tree-card[data-deceased] .tree-sub {
+  color: var(--kim);
+}
+.tree-canvas:not([data-look="moon"]) .tree-name {
+  font-family: "Alegreya", "Be Vietnam Pro", "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: 1.05rem;
+}
+.tree-canvas:not([data-look="moon"]) .tree-avatar {
+  font-family: "Alegreya", "Be Vietnam Pro", serif;
+}
+.tree-canvas:not([data-look="moon"]) .tree-card .tree-sub {
+  color: var(--sub);
+  font-weight: 500;
+}
+.tree-canvas:not([data-look="moon"]) .tree-card {
+  color: var(--ink-card);
+  background: var(--bg);
+  box-shadow:
+    var(--edge),
+    0 8px 16px -10px rgb(0 0 0 / 0.55);
+}
+.tree-canvas:not([data-look="moon"]) .tree-card[aria-pressed="true"] {
+  box-shadow:
+    var(--edge),
+    0 0 0 4px var(--tlit),
+    0 0 34px 2px color-mix(in srgb, var(--tlit) 65%, transparent);
+}
+
+/* Sơn son: người đã mất là bài vị thếp vàng, người còn sống là thẻ son sáng hơn. */
+[data-look="lacquer"] .tree-card {
+  --bg: linear-gradient(180deg, #b4342a, #8e1b17);
+  --edge: inset 0 0 0 1.5px #e0a94a, inset 0 0 0 4px #9a211b;
+  --ink-card: #fff3d2;
+  --sub: #ffd9a0;
+  border-radius: 12px;
+}
+[data-look="lacquer"] .tree-card[data-deceased] {
+  --bg: linear-gradient(180deg, #5d0b0c, #3c0506);
+  --edge: inset 0 0 0 2px #e9bb4e, inset 0 0 0 5px #4a0708, inset 0 0 0 6px #a9762c;
+  --ink-card: #fbe7a1;
+  --sub: #f0c55c;
+  border-radius: 34px 34px 8px 8px;
+}
+[data-look="lacquer"] .tree-card .tree-avatar {
+  --face: #f6d27a;
+  background: #430607;
+}
+[data-look="lacquer"] .tree-card .tree-avatar[data-gender="female"] {
+  --face: #ffc0a8;
+}
+
+/* Giấy dó: chữ cái đầu là con dấu, nam dấu vuông, nữ dấu tròn. */
+[data-look="paper"] .tree-card {
+  --bg: #fffbf0;
+  --edge: inset 0 0 0 1.5px #8a9a5b, inset 0 0 0 4px #fffbf0, inset 0 0 0 5px #c9d0a4;
+  --ink-card: #43260f;
+  --sub: #6f7a42;
+  border-radius: 5px;
+}
+[data-look="paper"] .tree-card[data-deceased] {
+  --edge: inset 0 0 0 2px #b3210f, inset 0 0 0 5px #fffbf0, inset 0 0 0 6px #dba07c;
+  --sub: #b3210f;
+}
+[data-look="paper"] .tree-card .tree-avatar {
+  color: #fff6dc;
+  background: #75854a;
+  border-radius: 9px;
+  box-shadow:
+    inset 0 0 0 2px #75854a,
+    inset 0 0 0 3.5px #fff6dc;
+}
+[data-look="paper"] .tree-card[data-deceased] .tree-avatar {
+  background: #b3210f;
+  box-shadow:
+    inset 0 0 0 2px #b3210f,
+    inset 0 0 0 3.5px #fff6dc;
+}
+[data-look="paper"] .tree-card .tree-avatar[data-gender="female"] {
+  border-radius: 999px;
+}
+
+/* Đầm sen: thẻ dáng cánh sen. */
+[data-look="lotus"] .tree-card {
+  --bg: linear-gradient(180deg, #ffffff, #eef8f1);
+  --edge: inset 0 0 0 1.5px #6fb097;
+  --ink-card: #17493a;
+  --sub: #4c8570;
+  border-radius: 50px 50px 18px 18px;
+}
+[data-look="lotus"] .tree-card[data-deceased] {
+  --bg: linear-gradient(180deg, #3c8f6e, #22634a);
+  --edge: inset 0 0 0 1.5px #1d5a42, inset 0 0 0 4px #37876799;
+  --ink-card: #fffdf2;
+  --sub: #ffe2a6;
+}
+[data-look="lotus"] .tree-card .tree-avatar {
+  --face: #2f7a5c;
+  background: #d5eee0;
+}
+[data-look="lotus"] .tree-card .tree-avatar[data-gender="female"] {
+  --face: #b83f6a;
+  background: #fde0e9;
+}
+
+/* Cội đa: người đã khuất là tấm gỗ gần gốc, người còn sống là chiếc lá. */
+[data-look="banyan"] .tree-card {
+  --bg: linear-gradient(150deg, #f9fbe4, #dfeab5);
+  --edge: inset 0 0 0 2px #8aa851;
+  --ink-card: #2c3a14;
+  --sub: #5c7331;
+  border-radius: 62px 16px 62px 16px;
+}
+[data-look="banyan"] .tree-card[data-deceased] {
+  --bg: linear-gradient(180deg, #96683f, #6f4a2a);
+  --edge: inset 0 0 0 2px #5d3c22, inset 0 0 0 5px #8a5f3a, inset 0 0 0 6px #b98a58;
+  --ink-card: #fff4d8;
+  --sub: #ffdc98;
+  border-radius: 14px;
+}
+[data-look="banyan"] .tree-card .tree-avatar {
+  --face: #3f6b2a;
+  background: #cfe0a0;
+}
+[data-look="banyan"] .tree-card .tree-avatar[data-gender="female"] {
+  --face: #a8452f;
+  background: #f7dcc0;
+}
+
 .tree-dim {
   opacity: 0.32;
 }

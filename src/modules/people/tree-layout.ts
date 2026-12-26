@@ -32,7 +32,7 @@ export interface TreeLayout {
   height: number;
 }
 
-export const CARD = { w: 136, h: 138 };
+export const CARD = { w: 136, h: 148 };
 const COUPLE_GAP = 26;
 const SIBLING_GAP = 24;
 const FAMILY_GAP = 52;

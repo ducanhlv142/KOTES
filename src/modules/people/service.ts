@@ -5,6 +5,7 @@ import { getMemberships } from "@/modules/events/service";
 import { DEFAULT_REMINDERS } from "@/modules/events/schema";
 import { displayName, personEvents } from "./derive";
 import { hasCycle, parentSlot } from "./kinship";
+import { asLook, type TreeLook } from "./looks";
 import type { PersonInput } from "./schema";
 
 type Tx = Parameters<Parameters<typeof db.$transaction>[0]>[0];
@@ -214,4 +215,33 @@ export async function deletePerson(userId: string, id: string) {
     db.person.updateMany({ where: { spouseId: id }, data: { spouseId: null } }),
     db.person.delete({ where: { id } }),
   ]);
+}
+
+export async function treeSettings(userId: string) {
+  const [user, families] = await Promise.all([
+    db.user.findUnique({ where: { id: userId }, select: { treeLook: true, treeTitle: true } }),
+    db.family.findMany({
+      where: { members: { some: { userId } } },
+      select: { id: true, treeTitle: true },
+    }),
+  ]);
+  return {
+    look: asLook(user?.treeLook),
+    titleOf: (familyId: string | null) =>
+      (familyId ? families.find((f) => f.id === familyId)?.treeTitle : user?.treeTitle) ?? null,
+  };
+}
+
+/** Kiểu cây là sở thích của từng người, không đổi cây của người khác trong nhóm. */
+export async function saveTreeLook(userId: string, look: TreeLook) {
+  await db.user.update({ where: { id: userId }, data: { treeLook: look } });
+}
+
+/** Tên trên cây là của chung cả nhóm. Để trống thì quay về lấy theo họ. */
+export async function saveTreeTitle(userId: string, familyId: string | null, title: string) {
+  const treeTitle = title.trim().slice(0, 60) || null;
+  if (!familyId) return void (await db.user.update({ where: { id: userId }, data: { treeTitle } }));
+  const roles = await getMemberships(userId);
+  if (!canWriteToFamily(familyId, roles)) throw forbidden();
+  await db.family.update({ where: { id: familyId }, data: { treeTitle } });
 }

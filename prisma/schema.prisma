@@ -23,6 +23,10 @@ model User {
   aiEnabled    Boolean  @default(true)
   /** Âm thanh thông báo mặc định trên app điện thoại (xem @kotes/core/sounds). */
   notifySound  String   @default("default")
+  /// Kiểu trình bày cây gia phả người này chọn; null = mặc định (xem src/modules/people/looks.ts).
+  treeLook     String?
+  /// Tên ghi trên cây riêng, ví dụ "Họ Lê Văn"; null = lấy theo họ người đời đầu.
+  treeTitle    String?
   createdAt    DateTime @default(now())
 
   accounts     Account[]
@@ -84,6 +88,7 @@ model VerificationToken {
 model Family {
   id        String         @id @default(cuid())
   name      String
+  treeTitle String?
   createdAt DateTime       @default(now())
   members   FamilyMember[]
   invites   FamilyInvite[]

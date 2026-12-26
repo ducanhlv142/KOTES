@@ -10,7 +10,9 @@ import { writableFamilies } from "@/modules/family/queries";
 import { listFamilies } from "@/modules/family/service";
 import { buildTree, type TreeNode } from "@/modules/people/derive";
 import { spousesOf } from "@/modules/people/kinship";
-import { listPeople } from "@/modules/people/service";
+import { listPeople, treeSettings } from "@/modules/people/service";
+import { clanName } from "@/modules/people/looks";
+import { layoutTree } from "@/modules/people/tree-layout";
 import { treeCards, type TreeCard } from "@/modules/people/tree-view";
 
 export const generateMetadata = titleOf("people");
@@ -21,11 +23,12 @@ export default async function PeoplePage({ searchParams }: PageProps<"/people">)
   const user = await currentUser();
   const { t, cal } = await getI18n();
   const { p, tree, view } = await searchParams;
-  const [people, families, writable, events] = await Promise.all([
+  const [people, families, writable, events, settings] = await Promise.all([
     listPeople(user.id),
     listFamilies(user.id),
     writableFamilies(user.id),
     listEvents(user.id),
+    treeSettings(user.id),
   ]);
   const focus = people.find((x) => x.id === p) ?? null;
   const scopes = [
@@ -64,6 +67,16 @@ export default async function PeoplePage({ searchParams }: PageProps<"/people">)
     );
 
   const cards = treeCards(scope.people, events, user.today, t, cal);
+  const customTitle = settings.titleOf(scope.id || null);
+  // Chưa đặt tên thì lấy họ của người đứng đầu đời 1.
+  const placed = layoutTree(cards).cards;
+  const elders = cards.filter((c) => (placed.get(c.id)?.generation ?? 0) <= 1);
+  const clan = clanName(
+    elders.some((c) => placed.get(c.id)?.generation === 1)
+      ? elders.filter((c) => placed.get(c.id)?.generation === 1)
+      : elders,
+    cards,
+  );
   return (
     <div className={list ? "mx-auto max-w-3xl" : "tree-wide"}>
       <div className="mb-4 flex flex-wrap items-center gap-x-2.5 gap-y-3 sm:gap-x-4">
@@ -121,6 +134,14 @@ export default async function PeoplePage({ searchParams }: PageProps<"/people">)
           people={cards}
           canEdit={canEdit}
           initialId={focus?.id ?? null}
+          initialLook={settings.look}
+          text={{
+            caption: t.people.title,
+            title: customTitle ?? (clan ? fmt(t.tree.clan, { name: clan }) : t.tree.ourFamily),
+            verses: [t.tree.verse1, t.tree.verse2],
+          }}
+          customTitle={customTitle}
+          familyId={scope.id || null}
         />
       )}
     </div>

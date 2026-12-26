@@ -1,29 +1,55 @@
 "use client";
 
+import "@fontsource/charm/latin-700.css";
+import "@fontsource/charm/vietnamese-700.css";
+import "@fontsource/alegreya/latin-700.css";
+import "@fontsource/alegreya/vietnamese-700.css";
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Maximize, Minus, Plus, Search, type LucideIcon } from "lucide-react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Maximize, Minus, Palette, Plus, Search, type LucideIcon } from "lucide-react";
+import { saveTreeLookAction } from "@/app/(app)/people/actions";
 import { PersonPanel } from "@/components/person-panel";
+import { LEAF } from "@/components/tree-art";
+import { TreeLookPanel } from "@/components/tree-look-panel";
+import { TreePoster, type PosterText } from "@/components/tree-poster";
 import { usePanZoom } from "@/components/use-pan-zoom";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
 import { fold } from "@/lib/fold";
 import { cn } from "@/lib/utils";
 import { couplesOf } from "@/modules/people/kinship";
+import { growUp, growsUp, posterBox, type TreeLook } from "@/modules/people/looks";
 import { CARD, layoutTree, type TreeLayout } from "@/modules/people/tree-layout";
 import type { TreeCard } from "@/modules/people/tree-view";
 
-const PAD = 28;
-/** Hai bên chừa chỗ cho nhãn đời (trái) và nút phóng to (phải); điện thoại hẹp thì chừa ít hơn. */
-const sideRoom = () => (window.innerWidth < DESKTOP ? 24 : 60);
+/** Khoảng hở giữa bức tranh và mép khung. */
+const EDGE = 12;
 const DESKTOP = 768;
 const PANEL_W = 352;
 /** Phần chiều cao màn hình mà bảng chi tiết được chiếm trên điện thoại (khớp max-h của PersonPanel). */
 const SHEET = 0.52;
 
 const FINDER_FROM = 10;
-/** Khoảng trống phía trên đời 1: nút "Đời trên", và ô tìm người nếu nó nằm ngang cả khung (điện thoại). */
-const topRoom = (count: number) => (count >= FINDER_FROM && window.innerWidth < DESKTOP ? 104 : 50);
+/** Điện thoại: ô tìm người nằm ngang cả khung nên tranh phải bắt đầu bên dưới nó. */
+const topRoom = (count: number) =>
+  count >= FINDER_FROM && window.innerWidth < DESKTOP ? 70 : EDGE;
+
+/** Giữa đôi (hoặc người) đời 1 của cây lớn nhất: chỗ mở mắt nhìn đầu tiên, và chỗ thân đa mọc lên. */
+function rootOf(layout: TreeLayout): { x: number; y: number } | null {
+  const first = [...layout.cards].filter(([, c]) => c.generation === 1);
+  if (!first.length) return null;
+  const [id, c] = first.reduce((a, b) => (b[1].x < a[1].x ? b : a));
+  const pair = layout.couples.find((k) => k.a === id || k.b === id);
+  return { x: pair ? pair.knot.x : c.x + CARD.w / 2, y: c.y + CARD.h };
+}
+
+/** Cành cây: cong mềm từ chỗ cha mẹ lên con. */
+function branch({ from, to, busY }: TreeLayout["links"][number]): string {
+  const dir = Math.sign(to.y - from.y) || 1;
+  const e = busY - dir * 30;
+  const rise = to.y - e;
+  return `M${from.x} ${from.y}V${e}C${from.x} ${e + rise * 0.62} ${to.x} ${e + rise * 0.38} ${to.x} ${to.y}`;
+}
 
 /** Đường vuông góc bo tròn từ cha mẹ xuống con. */
 function elbow({ from, to, busY }: TreeLayout["links"][number]): string {
@@ -71,13 +97,30 @@ export function FamilyTree({
   people,
   canEdit,
   initialId,
+  initialLook,
+  text,
+  customTitle,
+  familyId,
 }: {
   people: TreeCard[];
   canEdit: boolean;
   initialId: string | null;
+  initialLook: TreeLook;
+  text: PosterText;
+  customTitle: string | null;
+  familyId: string | null;
 }) {
   const { t } = useI18n();
-  const layout = useMemo(() => layoutTree(people), [people]);
+  const [look, setLook] = useState(initialLook);
+  const [choosing, setChoosing] = useState(false);
+  const posterId = useId();
+  const up = growsUp(look);
+  const layout = useMemo(() => {
+    const l = layoutTree(people);
+    return up ? growUp(l, CARD.h) : l;
+  }, [people, up]);
+  const box = useMemo(() => posterBox(layout, look), [layout, look]);
+  const root = useMemo(() => rootOf(layout), [layout]);
   const byId = useMemo(() => new Map(people.map((p) => [p.id, p])), [people]);
   const [selectedId, setSelected] = useState(initialId);
   const selected = selectedId ? (byId.get(selectedId) ?? null) : null;
@@ -85,39 +128,50 @@ export function FamilyTree({
     () => (selected && layout.links.length ? lineageOf(selected.id, people) : null),
     [selected, layout, people],
   );
-  const { frameRef, viewRef, apply, zoomBy } = usePanZoom(layout);
+  const { frameRef, viewRef, apply, zoomBy } = usePanZoom(box);
 
-  /** Đưa một người vào giữa phần khung không bị bảng chi tiết che. */
-  const centerOn = useCallback(
-    (id: string, smooth = true, zoom?: number) => {
-      const el = frameRef.current;
-      const c = layout.cards.get(id);
-      if (!el || !c) return;
-      const wide = window.innerWidth >= DESKTOP;
-      const s = zoom ?? Math.max(viewRef.current.s, 0.75);
-      const w = el.clientWidth - (wide ? PANEL_W : 0);
-      // Điện thoại: bảng chi tiết trượt lên che nửa dưới màn hình.
+  /** Phần khung còn nhìn thấy khi bảng bên cạnh (hoặc bảng trượt từ đáy) đang mở. */
+  const room = useCallback(
+    (panel: boolean) => {
+      const el = frameRef.current!;
+      const { clientWidth: w, clientHeight: h } = el;
+      if (!panel) return { w, h };
+      if (window.innerWidth >= DESKTOP) return { w: w - PANEL_W, h };
       const sheet = window.innerHeight * (1 - SHEET) - el.getBoundingClientRect().top;
-      const h = wide ? el.clientHeight : Math.min(el.clientHeight, Math.max(sheet, 140));
-      apply({ s, x: w / 2 - (c.x + CARD.w / 2) * s, y: h / 2 - (c.y + CARD.h / 2) * s }, smooth);
+      return { w, h: Math.min(h, Math.max(sheet, 140)) };
     },
-    [apply, layout, frameRef, viewRef],
+    [frameRef],
   );
 
-  const fit = useCallback(
-    (smooth = true, height = layout.height) => {
-      const el = frameRef.current;
-      if (!el) return;
-      const { clientWidth: w, clientHeight: h } = el;
-      const top = topRoom(people.length);
-      const s = Math.min(
-        1,
-        (w - sideRoom() * 2) / Math.max(layout.width, 1),
-        (h - top - PAD) / Math.max(height, 1),
-      );
-      apply({ s, x: (w - layout.width * s) / 2, y: Math.max(top, (h - height * s) / 2) }, smooth);
+  /** Đưa một người vào giữa phần khung nhìn thấy được. */
+  const centerOn = useCallback(
+    (id: string, smooth = true, zoom?: number) => {
+      const c = layout.cards.get(id);
+      if (!frameRef.current || !c) return;
+      const s = zoom ?? Math.max(viewRef.current.s, 0.75);
+      const { w, h } = room(true);
+      apply({ s, x: w / 2 - (c.x + CARD.w / 2) * s, y: h / 2 - (c.y + CARD.h / 2) * s }, smooth);
     },
-    [apply, layout, people.length, frameRef],
+    [apply, layout, room, frameRef, viewRef],
+  );
+
+  /** Thu cho vừa cả bức tranh. */
+  const fit = useCallback(
+    (smooth = true, panel = false) => {
+      if (!frameRef.current) return;
+      const { w, h } = room(panel);
+      const top = panel ? EDGE : topRoom(people.length);
+      const s = Math.min(1, (w - EDGE * 2) / box.width, (h - top - EDGE) / box.height);
+      apply(
+        {
+          s,
+          x: (w - box.width * s) / 2 - box.x * s,
+          y: Math.max(top, (h + top - EDGE - box.height * s) / 2) - box.y * s,
+        },
+        smooth,
+      );
+    },
+    [apply, box, people.length, room, frameRef],
   );
 
   const placed = useRef(false);
@@ -125,17 +179,44 @@ export function FamilyTree({
     if (placed.current) return;
     placed.current = true;
     if (initialId && layout.cards.has(initialId)) return centerOn(initialId, false, 0.9);
-    // Lần đầu chỉ canh theo cây; người chưa nối nằm bên dưới, kéo xuống là thấy.
-    fit(false, layout.loose && layout.rows.length ? layout.loose.y - 60 : layout.height);
-    // Họ lớn mà thu cho vừa thì không đọc được chữ: bắt đầu từ cụ tổ, phóng vừa mắt.
-    const readable = window.innerWidth >= DESKTOP ? 0.55 : 0.5;
-    if (viewRef.current.s >= readable) return;
-    const root = [...layout.cards].find(([, c]) => c.generation === 1);
-    const el = frameRef.current;
-    if (!root || !el) return;
-    const s = 0.72;
-    apply({ s, x: el.clientWidth / 2 - (root[1].x + CARD.w / 2) * s, y: topRoom(people.length) });
-  }, [apply, centerOn, fit, initialId, layout, people.length, frameRef, viewRef]);
+    fit(false);
+    // Thu cho vừa mà không đọc được chữ thì bắt đầu từ cụ tổ, phóng vừa mắt, vẫn thấy tên dòng họ.
+    const wide = window.innerWidth >= DESKTOP;
+    if (viewRef.current.s >= (wide ? 0.55 : 0.5) || !root) return;
+    const { w, h } = room(false);
+    const s = wide ? 0.72 : 0.56;
+    apply({
+      s,
+      x: w / 2 - root.x * s,
+      y: up ? h - EDGE - (box.y + box.height) * s : topRoom(people.length) - box.y * s,
+    });
+  }, [
+    apply,
+    box,
+    centerOn,
+    fit,
+    initialId,
+    layout,
+    people.length,
+    room,
+    root,
+    up,
+    frameRef,
+    viewRef,
+  ]);
+
+  // Vừa đổi kiểu: thu lại cho thấy cả bức tranh mới.
+  const shownLook = useRef(initialLook);
+  useEffect(() => {
+    if (shownLook.current === look) return;
+    shownLook.current = look;
+    fit(false, true);
+  }, [look, fit]);
+  const pickLook = useCallback((next: TreeLook) => {
+    setLook(next);
+    // Lưu không được thì lần này vẫn xem được, chỉ là lần sau về kiểu cũ.
+    void saveTreeLookAction(next).catch(() => {});
+  }, []);
 
   // Xoay máy, đổi cỡ cửa sổ: giữ nguyên chỗ đang xem, chỉ kéo về nếu đã lọt ra ngoài.
   useEffect(() => {
@@ -149,6 +230,7 @@ export function FamilyTree({
   const select = useCallback(
     (id: string | null) => {
       setSelected(id);
+      setChoosing(false);
       // Ghi vào địa chỉ để sửa xong quay lại vẫn đứng ở người này.
       const url = new URL(window.location.href);
       if (id) url.searchParams.set("p", id);
@@ -165,7 +247,8 @@ export function FamilyTree({
         ref={frameRef}
         role="group"
         aria-label={t.tree.canvas}
-        className="tree-canvas relative h-[calc(100dvh-10.5rem)] min-h-[22rem] overflow-hidden rounded-2xl border border-line select-none md:h-[calc(100dvh-8.75rem)]"
+        data-look={look}
+        className="tree-canvas tree-skin relative h-[calc(100dvh-10.5rem)] min-h-[22rem] overflow-hidden rounded-2xl border border-line select-none md:h-[calc(100dvh-8.75rem)]"
         onClick={(e) => {
           if (selected && !(e.target as Element).closest("button, a")) select(null);
         }}
@@ -178,6 +261,22 @@ export function FamilyTree({
           />
         ))}
         <div className="tree-world" style={{ width: layout.width, height: layout.height }}>
+          <svg
+            className="tree-poster pointer-events-none absolute overflow-visible"
+            style={{ left: box.x, top: box.y }}
+            width={box.width}
+            height={box.height}
+            viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`}
+            aria-hidden
+          >
+            <TreePoster
+              look={look}
+              box={box}
+              text={text}
+              root={root ?? { x: layout.width / 2, y: layout.height }}
+              id={posterId}
+            />
+          </svg>
           <svg
             className="tree-lines absolute inset-0 overflow-visible"
             width={layout.width}
@@ -192,12 +291,27 @@ export function FamilyTree({
               }))
               .sort((a, b) => Number(a.on) - Number(b.on))
               .map(({ l, on }) => (
-                <path
-                  key={l.child}
-                  d={elbow(l)}
-                  data-lit={on || undefined}
-                  className={cn("tree-line", lit && !on && "tree-dim")}
-                />
+                <g key={l.child} className={cn(lit && !on && "tree-dim")}>
+                  <path
+                    d={up ? branch(l) : elbow(l)}
+                    data-lit={on || undefined}
+                    className="tree-line"
+                    style={
+                      up
+                        ? ({
+                            "--lw": Math.max(3.5, 13 - 2.4 * layout.cards.get(l.child)!.generation),
+                          } as React.CSSProperties)
+                        : undefined
+                    }
+                  />
+                  {up ? (
+                    <path
+                      d={`${LEAF}`}
+                      className="tree-leaf"
+                      transform={`translate(${l.to.x} ${l.to.y + 20}) rotate(${l.to.x < l.from.x ? -58 : 58})`}
+                    />
+                  ) : null}
+                </g>
               ))}
             {layout.couples.map((c) => {
               const on = Boolean(lit && lit.all.has(c.a) && lit.all.has(c.b));
@@ -212,8 +326,8 @@ export function FamilyTree({
                     cx={c.knot.x}
                     cy={c.knot.y}
                     r={5}
-                    fill="var(--paper)"
-                    stroke="var(--kim)"
+                    fill="var(--knot)"
+                    stroke="var(--tlit)"
                     strokeWidth={2}
                   />
                 </g>
@@ -222,7 +336,7 @@ export function FamilyTree({
           </svg>
           {layout.loose ? (
             <p
-              className="absolute left-0 text-sm text-muted"
+              className="absolute left-0 text-sm font-medium text-(--tnote)"
               style={{ top: layout.loose.y - 46, width: Math.max(layout.width, 320) }}
             >
               {t.tree.loose}
@@ -243,10 +357,14 @@ export function FamilyTree({
                     aria-label={fmt(t.tree.olderOf, { name: p.fullName })}
                     draggable={false}
                     className={cn(
-                      "absolute inline-flex h-7 items-center justify-center gap-1 rounded-full border border-dashed border-kim/50 bg-paper/70 text-xs font-medium whitespace-nowrap text-kim hover:border-kim hover:bg-kim-soft",
+                      "absolute inline-flex h-7 items-center justify-center gap-1 rounded-full border border-dashed border-kim/60 bg-paper/85 text-xs font-medium whitespace-nowrap text-kim hover:border-kim hover:bg-kim-soft",
                       lit && !lit.all.has(p.id) && "tree-dim",
                     )}
-                    style={{ left: c.x + CARD.w / 2 - 48, top: c.y - 37, width: 96 }}
+                    style={{
+                      left: c.x + CARD.w / 2 - 48,
+                      top: up ? c.y + CARD.h + 9 : c.y - 37,
+                      width: 96,
+                    }}
                   >
                     <Plus className="size-3.5" aria-hidden />
                     {t.tree.older}
@@ -281,15 +399,10 @@ export function FamilyTree({
                   >
                     {p.initial}
                   </span>
-                  <span className="mt-2 line-clamp-2 text-[0.9rem] leading-tight font-semibold">
+                  <span className="tree-name mt-1.5 line-clamp-2 pb-0.5 leading-[1.22]">
                     {p.fullName}
                   </span>
-                  <span
-                    className={cn(
-                      "mt-1 text-xs leading-snug whitespace-nowrap",
-                      p.deceased ? "text-kim" : "text-muted",
-                    )}
-                  >
+                  <span className="tree-sub mt-1 text-xs leading-snug whitespace-nowrap">
                     {p.line}
                   </span>
                 </button>
@@ -314,7 +427,7 @@ export function FamilyTree({
       <div
         className={cn(
           "absolute bottom-3 flex flex-col overflow-hidden rounded-xl border border-line bg-surface-2/95 shadow-lg shadow-black/40",
-          selected ? "right-3 max-md:hidden md:right-[22.75rem]" : "right-3",
+          selected || choosing ? "right-3 max-md:hidden md:right-[22.75rem]" : "right-3",
         )}
       >
         <ZoomButton
@@ -331,7 +444,37 @@ export function FamilyTree({
       </div>
 
       {people.length >= FINDER_FROM ? (
-        <Finder people={people} onPick={select} className={selected ? "max-md:hidden" : ""} />
+        <Finder
+          people={people}
+          onPick={select}
+          className={selected || choosing ? "max-md:hidden" : ""}
+        />
+      ) : null}
+
+      {selected || choosing ? null : (
+        <button
+          type="button"
+          data-look-button
+          onClick={() => {
+            setChoosing(true);
+            fit(true, true);
+          }}
+          className="absolute bottom-3 left-3 inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-surface-2/95 px-3.5 text-sm font-semibold shadow-lg shadow-black/40 hover:border-kim hover:text-kim md:top-3 md:right-3 md:bottom-auto md:left-auto md:h-10"
+        >
+          <Palette className="size-4 text-kim" aria-hidden />
+          {t.tree.look}
+        </button>
+      )}
+      {choosing ? (
+        <TreeLookPanel
+          look={look}
+          text={text}
+          customTitle={customTitle}
+          familyId={familyId}
+          canRename={canEdit}
+          onPick={pickLook}
+          onClose={() => setChoosing(false)}
+        />
       ) : null}
 
       {selected ? (
@@ -393,7 +536,7 @@ function Finder({
   return (
     <form
       className={cn(
-        "absolute top-3 right-3 left-3 md:top-auto md:right-auto md:bottom-3 md:flex md:w-72 md:flex-col-reverse",
+        "absolute top-3 right-3 left-3 md:top-auto md:right-auto md:bottom-3 md:flex md:w-44 md:flex-col-reverse md:focus-within:w-72",
         className,
       )}
       onSubmit={(e) => {

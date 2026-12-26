@@ -7,7 +7,14 @@ import { getLocale } from "@/i18n/server";
 import { translateMessage } from "@/i18n/server-messages";
 import { HttpError, requireUserId } from "@/lib/http";
 import { personInputSchema } from "@/modules/people/schema";
-import { createPerson, deletePerson, updatePerson } from "@/modules/people/service";
+import { asLook } from "@/modules/people/looks";
+import {
+  createPerson,
+  deletePerson,
+  saveTreeLook,
+  saveTreeTitle,
+  updatePerson,
+} from "@/modules/people/service";
 
 export interface PersonFormState {
   error?: string;
@@ -70,4 +77,23 @@ export async function deletePersonAction(id: string) {
   await deletePerson(await requireUserId(), id);
   revalidatePath("/", "layout");
   redirect("/people");
+}
+
+export async function saveTreeLookAction(look: string) {
+  await saveTreeLook(await requireUserId(), asLook(look));
+}
+
+export async function saveTreeTitleAction(
+  familyId: string | null,
+  title: string,
+): Promise<{ error?: string }> {
+  try {
+    await saveTreeTitle(await requireUserId(), familyId, String(title));
+  } catch (err) {
+    const known = err instanceof HttpError ? err.message : "Không lưu được. Thử lại sau.";
+    if (!(err instanceof HttpError)) console.error(err);
+    return { error: translateMessage(await getLocale(), known) };
+  }
+  revalidatePath("/people");
+  return {};
 }

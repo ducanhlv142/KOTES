@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
-import { Pencil, Plus, X } from "lucide-react";
+import { Pencil, Plus } from "lucide-react";
+import { SidePanel } from "@/components/side-panel";
 import { useI18n } from "@/i18n/client";
 import { spousesOf, type Relation } from "@/modules/people/kinship";
 import type { DateText, TreeCard } from "@/modules/people/tree-view";
@@ -23,24 +22,6 @@ export function PersonPanel({
   onClose: () => void;
 }) {
   const { t } = useI18n();
-  const phone = usePhone();
-  const panel = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
-  }, [onClose]);
-  // Đóng bảng thì trả con trỏ bàn phím về thẻ vừa xem.
-  useEffect(() => {
-    const el = panel.current;
-    return () => {
-      if (el?.contains(document.activeElement))
-        document.querySelector<HTMLElement>(`[data-person="${CSS.escape(p.id)}"]`)?.focus();
-    };
-  }, [p.id]);
-
   const byId = new Map(people.map((x) => [x.id, x]));
   const pick = (ids: (string | null)[]) =>
     ids.flatMap((id) => (id && byId.has(id) ? [byId.get(id)!] : []));
@@ -67,13 +48,9 @@ export function PersonPanel({
     ...(older.length ? ([["sibling", t.tree.sibling]] as [Relation, string][]) : []),
   ];
 
-  const body = (
-    <aside
-      ref={panel}
-      aria-label={p.fullName}
-      className="tree-panel fixed inset-x-0 bottom-0 z-40 max-h-[52dvh] overflow-y-auto overscroll-contain rounded-t-3xl border border-line bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl shadow-black md:absolute md:inset-x-auto md:inset-y-2 md:right-2 md:z-10 md:max-h-none md:w-[21rem] md:rounded-2xl"
-    >
-      <div className="flex items-start gap-3.5">
+  return (
+    <SidePanel label={p.fullName} onClose={onClose} returnTo={`[data-person="${p.id}"]`}>
+      <div className="flex items-start gap-3.5 pr-9">
         <span
           className="tree-avatar size-14 text-2xl"
           data-gender={p.gender ?? undefined}
@@ -88,14 +65,6 @@ export function PersonPanel({
             {p.line}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={t.tree.close}
-          className="-mt-1.5 -mr-2 grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-ink"
-        >
-          <X className="size-5" aria-hidden />
-        </button>
       </div>
 
       <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-sm">
@@ -170,24 +139,9 @@ export function PersonPanel({
           </Link>
         </>
       ) : null}
-    </aside>
+    </SidePanel>
   );
-  // Điện thoại: gắn thẳng vào <body>, vì khung trang có hiệu ứng nên "fixed" bên trong bị nhốt trong khung.
-  return phone ? createPortal(body, document.body) : body;
 }
-
-const PHONE = "(max-width: 47.99rem)";
-const watchPhone = (change: () => void) => {
-  const m = window.matchMedia(PHONE);
-  m.addEventListener("change", change);
-  return () => m.removeEventListener("change", change);
-};
-const usePhone = () =>
-  useSyncExternalStore(
-    watchPhone,
-    () => window.matchMedia(PHONE).matches,
-    () => false,
-  );
 
 function DateRow({ label, value }: { label: string; value: DateText }) {
   return (

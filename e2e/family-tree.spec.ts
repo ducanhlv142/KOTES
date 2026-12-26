@@ -122,3 +122,36 @@ test("không cho con làm cha của tổ tiên mình", async ({ browser }) => {
   await expect(page.getByText("vừa là tổ tiên vừa là con cháu")).toBeVisible();
   await page.context().close();
 });
+
+test("chọn kiểu cây và đặt tên dòng họ: thấy ngay, mở lại vẫn giữ", async ({ browser }) => {
+  const page = await freshGuest(browser);
+  await page.goto("/people/new");
+  await page.getByLabel("Họ tên").fill("Đặng Văn Tổ");
+  await page.getByLabel("Giới tính").selectOption("male");
+  await save(page);
+  await page.waitForURL(/\?p=/);
+  await page.goto("/people");
+  const canvas = page.locator(".tree-canvas");
+  await expect(canvas).toHaveAttribute("data-look", "lacquer");
+  await expect(canvas.getByText("Họ Đặng")).toBeVisible();
+
+  await page.getByRole("button", { name: "Kiểu cây" }).click();
+  const saved = page.waitForResponse((r) => r.request().method() === "POST" && r.ok());
+  await page.getByRole("button", { name: "Cội đa" }).click();
+  await expect(canvas).toHaveAttribute("data-look", "banyan");
+  await saved;
+  await page.getByLabel("Tên ghi trên cây").fill("Họ Đặng, chi 2");
+  await page.getByRole("button", { name: "Lưu", exact: true }).click();
+  await expect(page.getByText("Đã lưu tên.")).toBeVisible();
+  await expect(canvas.getByText("Họ Đặng, chi 2")).toBeVisible();
+
+  await page.reload();
+  await expect(canvas).toHaveAttribute("data-look", "banyan");
+  await expect(canvas.getByText("Họ Đặng, chi 2")).toBeVisible();
+  // Để trống thì quay về lấy theo họ.
+  await page.getByRole("button", { name: "Kiểu cây" }).click();
+  await page.getByLabel("Tên ghi trên cây").fill("");
+  await page.getByRole("button", { name: "Lưu", exact: true }).click();
+  await expect(canvas.getByText("Họ Đặng", { exact: true })).toBeVisible();
+  await page.context().close();
+});

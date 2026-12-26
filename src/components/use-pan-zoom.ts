@@ -15,10 +15,10 @@ const clamp = (s: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, s));
 /**
  * Kéo, cuộn và chụm hai ngón để xem một mặt phẳng lớn. Vị trí ghi thẳng vào biến CSS của khung nên kéo
  * không phải vẽ lại React.
- * `size` là cỡ vùng có nội dung, để không kéo lạc ra chỗ trống.
+ * `box` là vùng có nội dung, để không kéo lạc ra chỗ trống.
  */
-export function usePanZoom(size: { width: number; height: number }) {
-  const { width, height } = size;
+export function usePanZoom(box: { x: number; y: number; width: number; height: number }) {
+  const { x: left, y: top, width, height } = box;
   const frameRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<View>({ x: 0, y: 0, s: 1 });
   const glide = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -32,8 +32,8 @@ export function usePanZoom(size: { width: number; height: number }) {
       const s = clamp(next.s);
       // Luôn giữ ít nhất một góc cây trong khung.
       const keep = Math.min(120, w / 3, h / 3);
-      const x = Math.min(w - keep, Math.max(keep - width * s, next.x));
-      const y = Math.min(h - keep, Math.max(keep - height * s, next.y));
+      const x = Math.min(w - keep - left * s, Math.max(keep - (left + width) * s, next.x));
+      const y = Math.min(h - keep - top * s, Math.max(keep - (top + height) * s, next.y));
       viewRef.current = { x, y, s };
       clearTimeout(glide.current);
       if (smooth) {
@@ -44,7 +44,7 @@ export function usePanZoom(size: { width: number; height: number }) {
       el.style.setProperty("--ty", String(y));
       el.style.setProperty("--s", String(s));
     },
-    [width, height],
+    [left, top, width, height],
   );
 
   /** Phóng quanh một điểm trong khung (mặc định: giữa khung). */

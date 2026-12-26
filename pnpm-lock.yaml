@@ -18,9 +18,15 @@ importers:
       '@auth/prisma-adapter':
         specifier: ^2.11.3
         version: 2.11.3(@prisma/client@7.10.1(prisma@7.10.1(@types/node@20.19.43)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(better-sqlite3@13.2.0)(magicast@0.5.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(typescript@5.9.3))(nodemailer@10.6.3)
+      '@fontsource/alegreya':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/be-vietnam-pro':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/charm':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@kotes/core':
         specifier: workspace:*
         version: link:packages/core
@@ -1089,8 +1095,14 @@ packages:
     resolution: {integrity: sha512-EbxYllZ7/ozONVZd425cm4XnolfW+AmSFT5aP7Jdno6oc3WrYQcHz2CO20z/2rwWwYgztmV2PXvYH+BQ8YFjqg==}
     hasBin: true
 
+  '@fontsource/alegreya@6.0.0':
+    resolution: {integrity: sha512-3S0yKCeJ2TL7MR7yF3m0ChsmLbf11yNUfyMagty5gSmGYbCZFVyLv9NGBhOpw84DQy2PoGfWmKOWT+E8bXKxig==}
+
   '@fontsource/be-vietnam-pro@5.3.1':
     resolution: {integrity: sha512-IRgg84p2LEwImHh9JfPUdBPouFkanusHC5ADv9wabs3jhjwkOmCQuihK1SIksvgTcuP31fttcKV6ghbICE5uvw==}
+
+  '@fontsource/charm@6.0.0':
+    resolution: {integrity: sha512-Y98lj1ErFcpfSMV4GLmEvhq7WON5ohuedjVl6BrGVa5j8xaQWeu0BT9CY9EJpe+RfRwkZSF8f+RSvnsxQoLLrA==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -6910,7 +6922,11 @@ snapshots:
       chalk: 4.1.2
       js-yaml: 4.3.3
 
+  '@fontsource/alegreya@6.0.0': {}
+
   '@fontsource/be-vietnam-pro@5.3.1': {}
+
+  '@fontsource/charm@6.0.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

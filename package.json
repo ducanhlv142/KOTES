@@ -24,7 +24,9 @@
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
+    "@fontsource/alegreya": "^6.0.0",
     "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@fontsource/charm": "^6.0.0",
     "@kotes/core": "workspace:*",
     "@libsql/client": "^0.18.0",
     "@photostructure/tz-lookup": "11.8.0",
