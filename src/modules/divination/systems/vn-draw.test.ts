@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boiKieu, castKeo, KIEU_TEXT, XAM, xinXam } from "./vn-draw";
+import { boiKieu, castKeo, KIEU_TEXT, XAM, XAM_QUAN_AM, xinXam } from "./vn-draw";
 import { seeded } from "../rng";
 
 const ctx = (seed: number) => ({
@@ -29,6 +29,21 @@ describe("xin xăm và bói Kiều", () => {
     const keo = a.sections.find((s) => s.heading === "Xin keo")!;
     expect(keo.items.length).toBeGreaterThanOrEqual(2);
     expect(keo.items.length).toBeLessThanOrEqual(4);
+  });
+
+  it("xăm Quan Âm đủ 100 thẻ, bốn câu thơ bảy chữ, không dính số đề hay bệnh tật", () => {
+    expect(XAM_QUAN_AM.map((x) => x.n)).toEqual(Array.from({ length: 100 }, (_, i) => i + 1));
+    for (const x of XAM_QUAN_AM) {
+      expect(x.tho).toHaveLength(4);
+      for (const v of [x.y, x.khuyen])
+        expect(v).not.toMatch(/lô đề|xổ số|cá cược|ung thư|sẽ chết/i);
+    }
+    expect(XAM_QUAN_AM.filter((x) => x.tho.every((c) => c.length === 7)).length).toBeGreaterThan(
+      95,
+    );
+    const r = xinXam.compute({}, ctx(3));
+    expect(r.title).toMatch(/^Thẻ số \d+: /);
+    expect(xinXam.compute({ set: "kotes" }, ctx(3)).sections.at(-1)!.heading).toBe("Lời bàn");
   });
 
   it("bói Kiều trả một cặp lục bát và ghi lại câu hỏi", () => {

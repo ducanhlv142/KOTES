@@ -1,7 +1,12 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
 
 async function guest(browser: Browser): Promise<Page> {
-  const ctx = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+  // Mỗi khách một địa chỉ mạng, để cả bộ test không chạm giới hạn 10 khách mỗi giờ một địa chỉ.
+  const ip = `10.7.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
+  const ctx = await browser.newContext({
+    storageState: { cookies: [], origins: [] },
+    extraHTTPHeaders: { "x-forwarded-for": ip },
+  });
   const page = await ctx.newPage();
   await page.goto("/signin");
   await page.getByRole("button", { name: "Dùng luôn, không cần đăng nhập" }).click();

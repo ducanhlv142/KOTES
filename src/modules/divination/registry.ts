@@ -1,10 +1,12 @@
 import type { DivinationSystem } from "./types";
-import { hopTuoi, ngayTotXau, tuoiHan } from "./systems/vn-calendar";
+import { hopTuoi, tuoiHan } from "./systems/vn-calendar";
+import { ngayTotXau } from "./systems/good-day";
 import { chaldean, thanSoHoc } from "./systems/numerology";
 import { lenormand, omikuji, rune, tarot } from "./systems/cards";
 import { kinhDich } from "./systems/iching";
 import { batTu, chiemTinh, cuuTinh, jyotish, maya } from "./systems/astrology";
-import { baCaPhe, chiTay, giaiMong, tuongMat } from "./systems/ai-only";
+import { baCaPhe, chiTay, tuongMat } from "./systems/ai-only";
+import { giaiMong } from "./systems/dream";
 import { tuVi } from "./systems/tu-vi";
 import { batTrach } from "./systems/bat-trach";
 import { boiKieu, xinXam } from "./systems/vn-draw";

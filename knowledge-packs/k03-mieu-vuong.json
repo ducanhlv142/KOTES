@@ -1,0 +1,747 @@
+{
+ "format": "kotes-knowledge-pack",
+ "schemaVersion": 1,
+ "id": "k03-mieu-vuong",
+ "version": "1.0.0",
+ "domain": "K03",
+ "title": "Tử Vi: miếu vượng đắc hãm",
+ "description": "Độ sáng của 14 chính tinh và 6 phụ tinh ở 12 cung.",
+ "language": "vi",
+ "license": "MIT (iztro)",
+ "sources": [
+  {
+   "id": "iztro",
+   "title": "iztro 2.7.1: bảng độ sáng sao Tử Vi",
+   "author": "SylarLong và cộng sự",
+   "year": 2026,
+   "url": "https://github.com/SylarLong/iztro",
+   "license": "MIT",
+   "licenseNote": "MIT (Copyright 2023 All Contributors); LICENSE ở knowledge/raw/iztro/.",
+   "kind": "dataset",
+   "distributable": true,
+   "authority": "secondary",
+   "status": "verified",
+   "retrievedAt": "2026-12-26",
+   "lastVerifiedAt": "2026-12-26",
+   "verificationNote": "Trích từ gói npm 2.7.1; vị trí 14 chính tinh của KOTES khớp iztro trên bộ lá số mẫu trong test.",
+   "note": "Bảng theo lối Trung Hoa bảy bậc; sách Việt có chỗ xếp khác."
+  }
+ ],
+ "entries": [
+  {
+   "id": "k03-mieu-vuong.do-sang",
+   "title": "Miếu, vượng, đắc, hãm là gì",
+   "summary": "Cùng một sao nhưng đóng ở cung khác nhau thì sức mạnh khác nhau: miếu là sáng nhất, rồi vượng, đắc, lợi, bình, bất, và hãm là mờ nhất.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "đắc hãm",
+    "độ sáng"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa; sách Việt thường gom còn bốn, năm bậc và có chỗ xếp khác",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "aliases": [
+    "miếu vượng đắc hãm",
+    "sao sáng sao tối"
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "data": {
+    "table": "do-sang"
+   },
+   "checksum": "sha256:b8acfa78eaba86725340eaa92ef827b80d7cbb224b1adaf60f5c7a81b5eea52f"
+  },
+  {
+   "id": "k03-mieu-vuong.tu-vi",
+   "title": "Tử Vi: sáng ở đâu, mờ ở đâu",
+   "summary": "Tử Vi miếu ở Sửu, Ngọ, Mùi; vượng ở Dần, Mão, Tỵ, Thân, Dậu, Hợi; hãm ở không có.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "tử vi"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:4f474ef141b1275993e9f0ee2cacd4a42b90da7ac4748529b64a05e4f1db5fa1"
+  },
+  {
+   "id": "k03-mieu-vuong.thien-co",
+   "title": "Thiên Cơ: sáng ở đâu, mờ ở đâu",
+   "summary": "Thiên Cơ miếu ở Tý, Ngọ; vượng ở Mão, Dậu; hãm ở Sửu, Mùi.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "thiên cơ"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:346a4d40230aaf57b13cc637ddafc642a5fc328fc46e1a1960bb1801d052803a"
+  },
+  {
+   "id": "k03-mieu-vuong.thai-duong",
+   "title": "Thái Dương: sáng ở đâu, mờ ở đâu",
+   "summary": "Thái Dương miếu ở Mão; vượng ở Dần, Thìn, Tỵ, Ngọ; hãm ở Tý, Hợi.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "thái dương"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:17f90944dc49337544752f28f4e748eeae2d1ecd7de4446f9539c583f04dce1d"
+  },
+  {
+   "id": "k03-mieu-vuong.vu-khuc",
+   "title": "Vũ Khúc: sáng ở đâu, mờ ở đâu",
+   "summary": "Vũ Khúc miếu ở Sửu, Thìn, Mùi, Tuất; vượng ở Tý, Ngọ; hãm ở không có.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "vũ khúc"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:22fa71668b0766436f7978bd264a30523c4e51fbc34420a04c3c046ea26d6904"
+  },
+  {
+   "id": "k03-mieu-vuong.thien-dong",
+   "title": "Thiên Đồng: sáng ở đâu, mờ ở đâu",
+   "summary": "Thiên Đồng miếu ở Tỵ, Hợi; vượng ở Tý, Thân; hãm ở Ngọ.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "thiên đồng"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:f07901ed7fb7f2f6589d5771c01a0116c1e93e44d5bc896fa552e4fc56ae507e"
+  },
+  {
+   "id": "k03-mieu-vuong.liem-trinh",
+   "title": "Liêm Trinh: sáng ở đâu, mờ ở đâu",
+   "summary": "Liêm Trinh miếu ở Dần, Thân; vượng ở không có; hãm ở Tỵ, Hợi.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "liêm trinh"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:9b950bfb298d4a9e87f2d2c6f3a729b88bb2a4fcb5465c742e9aac3950eeabcc"
+  },
+  {
+   "id": "k03-mieu-vuong.thien-phu",
+   "title": "Thiên Phủ: sáng ở đâu, mờ ở đâu",
+   "summary": "Thiên Phủ miếu ở Tý, Sửu, Dần, Thìn, Mùi, Tuất; vượng ở Ngọ, Dậu; hãm ở không có.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "thiên phủ"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:a4daebbac0ccbc0917ae2679aa38bfd8d2cc79b37b5c5ec75a8fb2ffe4bd55d5"
+  },
+  {
+   "id": "k03-mieu-vuong.thai-am",
+   "title": "Thái Âm: sáng ở đâu, mờ ở đâu",
+   "summary": "Thái Âm miếu ở Tý, Sửu, Hợi; vượng ở Dần, Dậu, Tuất; hãm ở Mão, Thìn, Tỵ.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "thái âm"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:eb89d298ee6ca7d4885c9fe13b0826317be86d1328e14be3c0cf595f3188e51f"
+  },
+  {
+   "id": "k03-mieu-vuong.tham-lang",
+   "title": "Tham Lang: sáng ở đâu, mờ ở đâu",
+   "summary": "Tham Lang miếu ở Sửu, Thìn, Mùi, Tuất; vượng ở Tý, Ngọ; hãm ở Tỵ, Hợi.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "tham lang"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:e66f4d05ef895067087f0a69750fc1ed0291d5e4376be221f997a0bf30dbb7c0"
+  },
+  {
+   "id": "k03-mieu-vuong.cu-mon",
+   "title": "Cự Môn: sáng ở đâu, mờ ở đâu",
+   "summary": "Cự Môn miếu ở Dần, Mão, Thân, Dậu; vượng ở Tý, Tỵ, Ngọ, Hợi; hãm ở Thìn, Tuất.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "cự môn"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:93c7270add97ce158cee3caaf084b0d4456a430cc3f363e8de8745485091039d"
+  },
+  {
+   "id": "k03-mieu-vuong.thien-tuong",
+   "title": "Thiên Tướng: sáng ở đâu, mờ ở đâu",
+   "summary": "Thiên Tướng miếu ở Tý, Sửu, Dần, Ngọ, Thân; vượng ở không có; hãm ở Mão, Dậu.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "thiên tướng"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:8536a54bc401dc160ecfb50941705d0f29c1e1ca2b324b8df6b80766bd12cd83"
+  },
+  {
+   "id": "k03-mieu-vuong.thien-luong",
+   "title": "Thiên Lương: sáng ở đâu, mờ ở đâu",
+   "summary": "Thiên Lương miếu ở Tý, Dần, Mão, Thìn, Ngọ, Tuất; vượng ở Sửu, Mùi; hãm ở Tỵ, Thân, Hợi.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "thiên lương"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:cd68ddbbe06f7c690d15f3bb95e17dd9b55524641010a3517fb8400eac3cb70b"
+  },
+  {
+   "id": "k03-mieu-vuong.that-sat",
+   "title": "Thất Sát: sáng ở đâu, mờ ở đâu",
+   "summary": "Thất Sát miếu ở Sửu, Dần, Thìn, Mùi, Thân, Tuất; vượng ở Tý, Mão, Ngọ, Dậu; hãm ở không có.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "thất sát"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:29f7823009d6639324e36c25381d89a237539c3e1713f49771d3af0581e166c6"
+  },
+  {
+   "id": "k03-mieu-vuong.pha-quan",
+   "title": "Phá Quân: sáng ở đâu, mờ ở đâu",
+   "summary": "Phá Quân miếu ở Tý, Ngọ; vượng ở Sửu, Thìn, Mùi, Tuất; hãm ở Mão, Dậu.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "phá quân"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:abe550bce9a74b4dd17e6344a4f3f07caee70116748b9af30ba62b8a6c3f15cf"
+  },
+  {
+   "id": "k03-mieu-vuong.van-xuong",
+   "title": "Văn Xương: sáng ở đâu, mờ ở đâu",
+   "summary": "Văn Xương miếu ở Sửu, Tỵ, Dậu; vượng ở không có; hãm ở Dần, Ngọ, Tuất.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "văn xương"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:809419a3a09c587a266b09625b972bb09e1bd8d40192eb274ca617d1bebbc5c8"
+  },
+  {
+   "id": "k03-mieu-vuong.van-khuc",
+   "title": "Văn Khúc: sáng ở đâu, mờ ở đâu",
+   "summary": "Văn Khúc miếu ở Sửu, Tỵ, Dậu; vượng ở Mão, Mùi, Hợi; hãm ở Ngọ, Tuất.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "văn khúc"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:b4e4e64a842ff5727862808ca318018f2cd18a22e59aa0852683b7f7d5f11227"
+  },
+  {
+   "id": "k03-mieu-vuong.hoa-tinh",
+   "title": "Hỏa Tinh: sáng ở đâu, mờ ở đâu",
+   "summary": "Hỏa Tinh miếu ở Dần, Ngọ, Tuất; vượng ở không có; hãm ở Tý, Thìn, Thân.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "hỏa tinh"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:b973e58374d852f1f7c848a6659afef1b07d95723f75e85a0954708e1f1008b7"
+  },
+  {
+   "id": "k03-mieu-vuong.linh-tinh",
+   "title": "Linh Tinh: sáng ở đâu, mờ ở đâu",
+   "summary": "Linh Tinh miếu ở Dần, Ngọ, Tuất; vượng ở không có; hãm ở Tý, Thìn, Thân.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "linh tinh"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:00673814e5ac293b9643e14491af1b7ca9551e3969d6b29f75a8077da597bd8e"
+  },
+  {
+   "id": "k03-mieu-vuong.kinh-duong",
+   "title": "Kình Dương: sáng ở đâu, mờ ở đâu",
+   "summary": "Kình Dương miếu ở Sửu, Thìn, Mùi, Tuất; vượng ở không có; hãm ở Tý, Mão, Ngọ, Dậu.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "kình dương"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:bce3b30f42b9f13d63f4eca71eb1aeb441a285d4bb3fb7810ad8aa8fbe6663fb"
+  },
+  {
+   "id": "k03-mieu-vuong.da-la",
+   "title": "Đà La: sáng ở đâu, mờ ở đâu",
+   "summary": "Đà La miếu ở Sửu, Thìn, Mùi, Tuất; vượng ở không có; hãm ở Dần, Tỵ, Thân, Hợi.",
+   "nature": "belief",
+   "tags": [
+    "miếu vượng",
+    "đà la"
+   ],
+   "school": "Bảng bảy bậc theo lối Trung Hoa",
+   "authored": "source",
+   "sources": [
+    {
+     "ref": "iztro"
+    }
+   ],
+   "confidence": "disputed",
+   "review": "unreviewed",
+   "checksum": "sha256:e5f55071e9ad89b8ec75cdd5ef96c3faf0301efd4c9a5c5819c94e7bfec50e27"
+  }
+ ],
+ "tables": {
+  "do-sang": {
+   "Tử Vi": [
+    "Bình",
+    "Miếu",
+    "Vượng",
+    "Vượng",
+    "Đắc",
+    "Vượng",
+    "Miếu",
+    "Miếu",
+    "Vượng",
+    "Vượng",
+    "Đắc",
+    "Vượng"
+   ],
+   "Thiên Cơ": [
+    "Miếu",
+    "Hãm",
+    "Đắc",
+    "Vượng",
+    "Lợi",
+    "Bình",
+    "Miếu",
+    "Hãm",
+    "Đắc",
+    "Vượng",
+    "Lợi",
+    "Bình"
+   ],
+   "Thái Dương": [
+    "Hãm",
+    "Bất",
+    "Vượng",
+    "Miếu",
+    "Vượng",
+    "Vượng",
+    "Vượng",
+    "Đắc",
+    "Đắc",
+    "Bình",
+    "Bất",
+    "Hãm"
+   ],
+   "Vũ Khúc": [
+    "Vượng",
+    "Miếu",
+    "Đắc",
+    "Lợi",
+    "Miếu",
+    "Bình",
+    "Vượng",
+    "Miếu",
+    "Đắc",
+    "Lợi",
+    "Miếu",
+    "Bình"
+   ],
+   "Thiên Đồng": [
+    "Vượng",
+    "Bất",
+    "Lợi",
+    "Bình",
+    "Bình",
+    "Miếu",
+    "Hãm",
+    "Bất",
+    "Vượng",
+    "Bình",
+    "Bình",
+    "Miếu"
+   ],
+   "Liêm Trinh": [
+    "Bình",
+    "Lợi",
+    "Miếu",
+    "Bình",
+    "Lợi",
+    "Hãm",
+    "Bình",
+    "Lợi",
+    "Miếu",
+    "Bình",
+    "Lợi",
+    "Hãm"
+   ],
+   "Thiên Phủ": [
+    "Miếu",
+    "Miếu",
+    "Miếu",
+    "Đắc",
+    "Miếu",
+    "Đắc",
+    "Vượng",
+    "Miếu",
+    "Đắc",
+    "Vượng",
+    "Miếu",
+    "Đắc"
+   ],
+   "Thái Âm": [
+    "Miếu",
+    "Miếu",
+    "Vượng",
+    "Hãm",
+    "Hãm",
+    "Hãm",
+    "Bất",
+    "Bất",
+    "Lợi",
+    "Vượng",
+    "Vượng",
+    "Miếu"
+   ],
+   "Tham Lang": [
+    "Vượng",
+    "Miếu",
+    "Bình",
+    "Lợi",
+    "Miếu",
+    "Hãm",
+    "Vượng",
+    "Miếu",
+    "Bình",
+    "Lợi",
+    "Miếu",
+    "Hãm"
+   ],
+   "Cự Môn": [
+    "Vượng",
+    "Bất",
+    "Miếu",
+    "Miếu",
+    "Hãm",
+    "Vượng",
+    "Vượng",
+    "Bất",
+    "Miếu",
+    "Miếu",
+    "Hãm",
+    "Vượng"
+   ],
+   "Thiên Tướng": [
+    "Miếu",
+    "Miếu",
+    "Miếu",
+    "Hãm",
+    "Đắc",
+    "Đắc",
+    "Miếu",
+    "Đắc",
+    "Miếu",
+    "Hãm",
+    "Đắc",
+    "Đắc"
+   ],
+   "Thiên Lương": [
+    "Miếu",
+    "Vượng",
+    "Miếu",
+    "Miếu",
+    "Miếu",
+    "Hãm",
+    "Miếu",
+    "Vượng",
+    "Hãm",
+    "Đắc",
+    "Miếu",
+    "Hãm"
+   ],
+   "Thất Sát": [
+    "Vượng",
+    "Miếu",
+    "Miếu",
+    "Vượng",
+    "Miếu",
+    "Bình",
+    "Vượng",
+    "Miếu",
+    "Miếu",
+    "Vượng",
+    "Miếu",
+    "Bình"
+   ],
+   "Phá Quân": [
+    "Miếu",
+    "Vượng",
+    "Đắc",
+    "Hãm",
+    "Vượng",
+    "Bình",
+    "Miếu",
+    "Vượng",
+    "Đắc",
+    "Hãm",
+    "Vượng",
+    "Bình"
+   ],
+   "Văn Xương": [
+    "Đắc",
+    "Miếu",
+    "Hãm",
+    "Lợi",
+    "Đắc",
+    "Miếu",
+    "Hãm",
+    "Lợi",
+    "Đắc",
+    "Miếu",
+    "Hãm",
+    "Lợi"
+   ],
+   "Văn Khúc": [
+    "Đắc",
+    "Miếu",
+    "Bình",
+    "Vượng",
+    "Đắc",
+    "Miếu",
+    "Hãm",
+    "Vượng",
+    "Đắc",
+    "Miếu",
+    "Hãm",
+    "Vượng"
+   ],
+   "Hỏa Tinh": [
+    "Hãm",
+    "Đắc",
+    "Miếu",
+    "Lợi",
+    "Hãm",
+    "Đắc",
+    "Miếu",
+    "Lợi",
+    "Hãm",
+    "Đắc",
+    "Miếu",
+    "Lợi"
+   ],
+   "Linh Tinh": [
+    "Hãm",
+    "Đắc",
+    "Miếu",
+    "Lợi",
+    "Hãm",
+    "Đắc",
+    "Miếu",
+    "Lợi",
+    "Hãm",
+    "Đắc",
+    "Miếu",
+    "Lợi"
+   ],
+   "Kình Dương": [
+    "Hãm",
+    "Miếu",
+    "",
+    "Hãm",
+    "Miếu",
+    "",
+    "Hãm",
+    "Miếu",
+    "",
+    "Hãm",
+    "Miếu",
+    ""
+   ],
+   "Đà La": [
+    "",
+    "Miếu",
+    "Hãm",
+    "",
+    "Miếu",
+    "Hãm",
+    "",
+    "Miếu",
+    "Hãm",
+    "",
+    "Miếu",
+    "Hãm"
+   ]
+  }
+ },
+ "texts": [],
+ "updatedAt": "2026-12-26",
+ "checksum": "sha256:e5075bcff9824a887c5a22d242a956539a63e7b72d95eb8d0134310753389baf"
+}

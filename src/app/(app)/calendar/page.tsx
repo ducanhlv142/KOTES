@@ -11,6 +11,9 @@ import { getAgenda } from "@/modules/events/service";
 import type { AgendaItem } from "@/modules/events/agenda";
 import { MonthGrid } from "@/components/month-grid";
 import { MonthSlide } from "@/components/month-slide";
+import { AlmanacPanel } from "@/components/almanac-panel";
+import { almanacOf, markOf } from "@/modules/almanac/day";
+import { divinationEnabled } from "@/modules/divination/page-data";
 import { getI18n, titleOf } from "@/i18n/server";
 
 export const generateMetadata = titleOf("calendar");
@@ -36,6 +39,13 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
   const next = shiftMonth(year, month, 1);
   const selectedIso = toIso(selected);
   const info = getDayInfo(selected);
+  // Ngày tốt xấu đi theo công tắc Huyền học trong Cài đặt.
+  const almanac = await divinationEnabled(user.id);
+  const marks = new Map(
+    almanac
+      ? weeks.flat().map((c) => [c.iso, markOf(almanacOf(getDayInfo(c.solar)))] as const)
+      : [],
+  );
   const dayItems = itemsByIso.get(selectedIso) ?? [];
   // Tháng âm bao phủ tháng dương này (đầu tháng → cuối tháng).
   const inMonth = weeks.flat().filter((c) => c.inMonth);
@@ -72,9 +82,25 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
             itemsByIso={itemsByIso}
             selectedIso={selectedIso}
             todayIso={toIso(user.today)}
+            marks={marks}
             hrefFor={(c) => `/calendar?m=${mKey(year, month)}&d=${c.iso}`}
           />
         </MonthSlide>
+        {almanac ? (
+          <p className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-muted">
+            <span className="flex items-center gap-1.5">
+              <span className="h-1 w-3.5 rounded-full bg-kim" aria-hidden />
+              {t.goodDays.markGood}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="h-1 w-3.5 rounded-full bg-ink/30" aria-hidden />
+              {t.goodDays.markBad}
+            </span>
+            <Link href="/good-days" className="underline underline-offset-4 hover:text-ink">
+              {t.goodDays.submit}
+            </Link>
+          </p>
+        ) : null}
         {solarToJd(selected) !== solarToJd(user.today) ? (
           <p className="mt-3 text-center">
             <Link
@@ -130,6 +156,11 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
           <Plus className="size-4" aria-hidden />
           {t.calendar.addEvent}
         </Link>
+        {almanac ? (
+          <div className="mt-5 border-t border-line pt-4">
+            <AlmanacPanel day={almanacOf(info)} limit={8} />
+          </div>
+        ) : null}
       </aside>
     </div>
   );

@@ -4,10 +4,10 @@
 
 ```bash
 pnpm knowledge:build                  # chỉ chạy bước có đầu vào đổi
-pnpm knowledge:build -- --force       # chạy lại tất cả
-pnpm knowledge:build -- --resume      # tiếp từ bước lỗi lần trước
-pnpm knowledge:build -- --only build  # một bước: acquire|clean|export|build|stamp|validate|eval|report
-pnpm knowledge:build -- --verify-urls # kiểm URL nguồn còn truy cập được (ghi knowledge/.state/verify.json)
+python3 scripts/knowledge/pipeline.py --force       # chạy lại tất cả
+python3 scripts/knowledge/pipeline.py --resume      # tiếp từ bước lỗi lần trước
+python3 scripts/knowledge/pipeline.py --only build  # một bước: acquire|clean|export|build|stamp|validate|eval|report
+python3 scripts/knowledge/pipeline.py --verify-urls # kiểm URL nguồn còn truy cập được (ghi knowledge/.state/verify.json)
 ```
 
 Trạng thái và nhật ký lỗi ở `knowledge/.state/` (không commit). Cần Python 3.10+ và Node 22; không cần gói Python ngoài thư viện chuẩn. CI chạy lại toàn bộ pipeline và báo lỗi nếu kết quả khác bản đã commit.

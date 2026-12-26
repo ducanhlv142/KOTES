@@ -121,7 +121,7 @@ def stage_export():
 
 
 def stage_build():
-    for f in sorted((K / "build").glob("k[0-9][0-9].py")):
+    for f in sorted((K / "build").glob("k[0-9][0-9]*.py")):
         run([sys.executable, str(f)])
 
 
@@ -129,7 +129,7 @@ STEPS = {
     "acquire": (stage_acquire, lambda: files("knowledge/manifests/sources.json", "knowledge/raw/**/*")),
     "clean": (stage_clean, lambda: files("knowledge/raw/**/*", "knowledge/build/clean_kieu.py")),
     "export": (stage_export, lambda: files("packages/core/src/proverbs.ts")),
-    "build": (stage_build, lambda: files("knowledge/build/*.py", "knowledge/manifests/sources.json",
+    "build": (stage_build, lambda: files("knowledge/build/*.py", "knowledge/manifests/sources.json", "knowledge/raw/**/*",
                                          "knowledge/curated/*", "knowledge/processed/*")),
     "stamp": (lambda: run(["pnpm", "-s", "knowledge", "stamp"]), None),
     "validate": (lambda: run(["pnpm", "-s", "knowledge", "check"]), None),

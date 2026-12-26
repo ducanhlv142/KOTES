@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { ChevronDown, Plus } from "lucide-react";
 import { getDayInfo, solarToJd } from "@/core/lunar";
 import { addDays, toIso } from "@/core/recurrence";
 import { currentUser } from "@/lib/session";
@@ -14,7 +15,8 @@ import { TearSheet } from "@/components/tear-sheet";
 import { AgendaList } from "@/components/agenda-list";
 import { dailyCard } from "@/modules/divination/service";
 import { divinationEnabled } from "@/modules/divination/page-data";
-import { almanacOf } from "@/modules/divination/almanac";
+import { AlmanacPanel } from "@/components/almanac-panel";
+import { almanacOf } from "@/modules/almanac/day";
 import { getI18n, titleOf } from "@/i18n/server";
 import { getAppearance } from "@/lib/appearance";
 import { SeasonBanner } from "@/components/season-banner";
@@ -84,6 +86,26 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
           nextHref={`/dashboard?d=${toIso(addDays(day, 1))}`}
           todayHref="/dashboard"
         />
+        {showDivination ? (
+          <details className="group mt-4 rounded-xl bg-surface px-4 py-3">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-medium">
+              {t.goodDays.dayTitle}
+              <ChevronDown
+                className="size-4 text-muted transition-transform group-open:rotate-180"
+                aria-hidden
+              />
+            </summary>
+            <div className="mt-3">
+              <AlmanacPanel day={almanacOf(info)} />
+              <Link
+                href="/good-days"
+                className="mt-3 inline-block text-sm text-accent-ink underline underline-offset-4"
+              >
+                {t.goodDays.submit}
+              </Link>
+            </div>
+          </details>
+        ) : null}
         <Link
           href={`/events/new?date=${toIso(day)}`}
           className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-dashed border-line py-3 text-[15px] font-medium text-muted hover:border-accent hover:text-accent-ink"
@@ -96,12 +118,14 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             href="/divination"
             className="mt-3 flex items-center gap-4 rounded-xl bg-surface p-4 hover:ring-1 hover:ring-line"
           >
-            <span
-              className={`mystic flex h-14 w-10 shrink-0 items-center justify-center rounded-md border border-kim/50 text-lg text-kim ${todayCard.reversed ? "rotate-180" : ""}`}
-              aria-hidden
-            >
-              ✦
-            </span>
+            <Image
+              src={`/tarot/${todayCard.id}.webp`}
+              alt=""
+              width={300}
+              height={527}
+              unoptimized
+              className={`h-auto w-12 shrink-0 rounded shadow ${todayCard.reversed ? "rotate-180" : ""}`}
+            />
             <span className="min-w-0">
               <span className="block text-sm text-muted">{t.dashboard.dailyCard}</span>
               <span className="block font-semibold">

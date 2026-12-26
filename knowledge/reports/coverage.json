@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-17",
+  "generatedAt": "2026-12-26",
   "totals": {
-    "packs": 11,
-    "entries": 168,
-    "tables": 62,
+    "packs": 16,
+    "entries": 476,
+    "tables": 72,
     "textLines": 3254,
-    "bytes": 338623
+    "bytes": 1039647
   },
   "packs": [
     {
@@ -36,6 +36,28 @@
       }
     },
     {
+      "id": "k01-lich-van-nien",
+      "domain": "K01",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-26",
+      "bytes": 144283,
+      "entries": 7,
+      "tables": 6,
+      "textLines": 0,
+      "sourced": 2,
+      "compiled": 5,
+      "confidence": {
+        "sourced": 2,
+        "unverified": 5
+      },
+      "review": {
+        "unreviewed": 7
+      },
+      "nature": {
+        "belief": 7
+      }
+    },
+    {
       "id": "k02-phong-tuc",
       "domain": "K02",
       "version": "1.0.0",
@@ -54,6 +76,27 @@
       },
       "nature": {
         "custom": 18
+      }
+    },
+    {
+      "id": "k03-mieu-vuong",
+      "domain": "K03",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-26",
+      "bytes": 17563,
+      "entries": 21,
+      "tables": 1,
+      "textLines": 0,
+      "sourced": 21,
+      "compiled": 0,
+      "confidence": {
+        "disputed": 21
+      },
+      "review": {
+        "unreviewed": 21
+      },
+      "nature": {
+        "belief": 21
       }
     },
     {
@@ -103,11 +146,34 @@
       }
     },
     {
-      "id": "k05-kinh-dich",
+      "id": "k05-chu-dich",
       "domain": "K05",
       "version": "1.0.0",
-      "updatedAt": "2026-12-17",
-      "bytes": 13995,
+      "updatedAt": "2026-12-26",
+      "bytes": 312577,
+      "entries": 65,
+      "tables": 1,
+      "textLines": 0,
+      "sourced": 64,
+      "compiled": 1,
+      "confidence": {
+        "unverified": 1,
+        "sourced": 64
+      },
+      "review": {
+        "unreviewed": 65
+      },
+      "nature": {
+        "terminology": 1,
+        "literature": 64
+      }
+    },
+    {
+      "id": "k05-kinh-dich",
+      "domain": "K05",
+      "version": "1.1.0",
+      "updatedAt": "2026-12-26",
+      "bytes": 13901,
       "entries": 7,
       "tables": 2,
       "textLines": 0,
@@ -218,6 +284,27 @@
       }
     },
     {
+      "id": "k09-giai-mong",
+      "domain": "K09",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-26",
+      "bytes": 97150,
+      "entries": 114,
+      "tables": 1,
+      "textLines": 0,
+      "sourced": 0,
+      "compiled": 114,
+      "confidence": {
+        "unverified": 114
+      },
+      "review": {
+        "unreviewed": 114
+      },
+      "nature": {
+        "belief": 114
+      }
+    },
+    {
       "id": "k09-truyen-kieu",
       "domain": "K09",
       "version": "1.0.0",
@@ -237,6 +324,28 @@
       "nature": {
         "literature": 1,
         "method": 1
+      }
+    },
+    {
+      "id": "k09-xam-quan-am",
+      "domain": "K09",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-26",
+      "bytes": 129545,
+      "entries": 101,
+      "tables": 1,
+      "textLines": 0,
+      "sourced": 101,
+      "compiled": 0,
+      "confidence": {
+        "sourced": 101
+      },
+      "review": {
+        "unreviewed": 101
+      },
+      "nature": {
+        "custom": 1,
+        "belief": 100
       }
     },
     {
@@ -272,15 +381,19 @@
       "distributable": true,
       "usedBy": [
         "k01-lich-phap",
+        "k01-lich-van-nien",
         "k02-phong-tuc",
         "k03-tu-vi",
         "k04-bat-tu",
+        "k05-chu-dich",
         "k05-kinh-dich",
         "k06-tarot",
         "k07-phong-thuy",
         "k08-than-so",
         "k09-dan-gian",
+        "k09-giai-mong",
         "k09-truyen-kieu",
+        "k09-xam-quan-am",
         "k10-tuong-hinh"
       ]
     },
@@ -318,6 +431,28 @@
       ]
     },
     {
+      "id": "lunar-javascript",
+      "title": "lunar-javascript 1.7.9: bảng việc nên làm, việc nên tránh theo can chi ngày và chi tháng, cát hung 28 tú",
+      "license": "MIT",
+      "status": "verified",
+      "lastVerifiedAt": "2026-12-26",
+      "distributable": true,
+      "usedBy": [
+        "k01-lich-van-nien"
+      ]
+    },
+    {
+      "id": "iztro",
+      "title": "iztro 2.7.1: bảng độ sáng sao Tử Vi",
+      "license": "MIT",
+      "status": "verified",
+      "lastVerifiedAt": "2026-12-26",
+      "distributable": true,
+      "usedBy": [
+        "k03-mieu-vuong"
+      ]
+    },
+    {
       "id": "tu-vi-quy-tac-pho-bien",
       "title": "Quy tắc an sao Tử Vi phổ biến trong sách Tử Vi tiếng Việt",
       "license": "reference",
@@ -326,6 +461,39 @@
       "distributable": true,
       "usedBy": [
         "k03-tu-vi"
+      ]
+    },
+    {
+      "id": "ngo-tat-to-kinh-dich",
+      "title": "Kinh Dịch (Chu Dịch), Ngô Tất Tố dịch và chú giải",
+      "license": "public-domain",
+      "status": "verified",
+      "lastVerifiedAt": "2026-12-26",
+      "distributable": true,
+      "usedBy": [
+        "k05-chu-dich"
+      ]
+    },
+    {
+      "id": "chu-dich-vo-anh-dien",
+      "title": "Ngự toản Chu Dịch chiết trung (御纂周易折中), bản Vũ Anh điện 1715: hào từ",
+      "license": "public-domain",
+      "status": "verified",
+      "lastVerifiedAt": "2026-12-26",
+      "distributable": true,
+      "usedBy": [
+        "k05-chu-dich"
+      ]
+    },
+    {
+      "id": "i-ching-hexagrams",
+      "title": "i-ching-hexagrams: quái từ và Đại Tượng 64 quẻ",
+      "license": "CC-BY-4.0",
+      "status": "verified",
+      "lastVerifiedAt": "2026-12-26",
+      "distributable": true,
+      "usedBy": [
+        "k05-chu-dich"
       ]
     },
     {
@@ -382,6 +550,17 @@
       "usedBy": [
         "k09-truyen-kieu"
       ]
+    },
+    {
+      "id": "xam-quan-am",
+      "title": "Quan Âm linh thiêm (觀音靈籤), 100 thẻ",
+      "license": "public-domain",
+      "status": "needs-verification",
+      "lastVerifiedAt": null,
+      "distributable": true,
+      "usedBy": [
+        "k09-xam-quan-am"
+      ]
     }
   ],
   "freshness": [
@@ -396,9 +575,99 @@
       "source": "tu-vi-quy-tac-pho-bien",
       "level": "info",
       "message": "Chưa đối chiếu với nguồn cụ thể"
+    },
+    {
+      "pack": "k09-xam-quan-am",
+      "source": "xam-quan-am",
+      "level": "info",
+      "message": "Chưa đối chiếu với nguồn cụ thể"
     }
   ],
   "disputed": [
+    {
+      "id": "k03-mieu-vuong.do-sang",
+      "school": "Bảng bảy bậc theo lối Trung Hoa; sách Việt thường gom còn bốn, năm bậc và có chỗ xếp khác"
+    },
+    {
+      "id": "k03-mieu-vuong.tu-vi",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.thien-co",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.thai-duong",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.vu-khuc",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.thien-dong",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.liem-trinh",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.thien-phu",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.thai-am",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.tham-lang",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.cu-mon",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.thien-tuong",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.thien-luong",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.that-sat",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.pha-quan",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.van-xuong",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.van-khuc",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.hoa-tinh",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.linh-tinh",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.kinh-duong",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
+    {
+      "id": "k03-mieu-vuong.da-la",
+      "school": "Bảng bảy bậc theo lối Trung Hoa"
+    },
     {
       "id": "k03-tu-vi.tu-hoa",
       "school": "Một số can có dị bản giữa các sách"
@@ -424,13 +693,6 @@
       "blocker": "rà soát"
     },
     {
-      "id": "k03-mieu-vuong",
-      "domain": "K03",
-      "title": "Bảng miếu, vượng, đắc, bình, hãm của các sao",
-      "reason": "Các sách khác nhau; cần chọn một nguồn cụ thể có quyền dùng",
-      "blocker": "nguồn"
-    },
-    {
       "id": "k03-sao-phu",
       "domain": "K03",
       "title": "Nhóm sao nhỏ (Thiên Khốc, Thiên Hư, Long Trì, Phượng Các, Tam Thai, Bát Tọa…)",
@@ -445,39 +707,11 @@
       "blocker": "công việc"
     },
     {
-      "id": "k03-la-so-mau",
-      "domain": "K03",
-      "title": "Bộ lá số mẫu từ nguồn độc lập cho test hồi quy",
-      "reason": "Chưa có bộ lá số công khai ghi rõ ngày giờ sinh và cách an sao",
-      "blocker": "nguồn"
-    },
-    {
-      "id": "k05-hao-tu",
-      "domain": "K05",
-      "title": "Quái từ, hào từ 64 quẻ bằng tiếng Việt",
-      "reason": "Chưa có bản dịch tiếng Việt đã hết bảo hộ hoặc có giấy phép mở để đối chiếu từng câu",
-      "blocker": "giấy phép"
-    },
-    {
-      "id": "k06-hinh-bai",
-      "domain": "K06",
-      "title": "Hình 78 lá Tarot",
-      "reason": "Chưa có bản scan tranh gốc 1909 với giấy phép phân phối rõ ràng",
-      "blocker": "giấy phép"
-    },
-    {
       "id": "k07-huyen-khong",
       "domain": "K07",
       "title": "Huyền Không phi tinh, Loan đầu",
       "reason": "Chưa cài đặt; chỉ có Bát Trạch",
       "blocker": "công việc"
-    },
-    {
-      "id": "k09-xam-quan-am",
-      "domain": "K09",
-      "title": "Lời giải 100 thẻ xăm Quan Âm",
-      "reason": "Chưa có bản đã hết bảo hộ; xin xăm dùng 36 thẻ KOTES tự soạn",
-      "blocker": "giấy phép"
     },
     {
       "id": "k09-kieu-khao-dinh",
@@ -499,13 +733,27 @@
       "title": "Chuyên gia rà soát",
       "reason": "Chưa mục nào được người có chuyên môn rà soát",
       "blocker": "rà soát"
+    },
+    {
+      "id": "k05-soat-ban-in",
+      "domain": "K05",
+      "title": "Soát bản dịch Ngô Tất Tố với bản in",
+      "reason": "Bản số hóa nhận dạng chữ tự động; đã sửa các lỗi rõ ràng, lời bình của Chu Hy còn vài chỗ sai chữ, 16 hào chưa có lời bình",
+      "blocker": "rà soát"
+    },
+    {
+      "id": "k01-nghi-ky-viet",
+      "domain": "K01",
+      "title": "Bảng nên/kiêng theo một cuốn lịch Việt cụ thể",
+      "reason": "Bảng hiện dùng theo hoàng lịch Trung Hoa; lịch bloc Việt Nam có chỗ khác",
+      "blocker": "nguồn"
     }
   ],
   "eval": {
-    "questions": 34,
-    "recallAt1": 0.9705882352941176,
+    "questions": 37,
+    "recallAt1": 0.9459459459459459,
     "recallAt5": 1,
-    "mrr": 0.9852941176470589,
+    "mrr": 0.972972972972973,
     "answerAccuracy": 1,
     "thresholds": {
       "recallAt5": 0.9,

@@ -1,35 +1,6 @@
-// Hệ cần AI mới có nội dung: giải mộng, xem qua ảnh. Code chỉ chuẩn bị khung; AI diễn giải theo quy tắc an toàn.
+// Hệ cần AI mới có nội dung: xem qua ảnh. Code chỉ chuẩn bị khung; AI diễn giải theo quy tắc an toàn.
 
-import { getText } from "../fields";
 import type { DivinationSystem } from "../types";
-
-export const giaiMong: DivinationSystem = {
-  id: "giai-mong",
-  name: "Giải mộng",
-  nameEn: "Dream interpretation",
-  category: "dream",
-  purposes: ["self"],
-  origin: "Nhiều nền văn hóa",
-  summary:
-    "Kể lại giấc mơ, AI gợi ý các biểu tượng và điều nó có thể phản ánh trong đời sống của bạn.",
-  mode: "ai",
-  fields: [
-    {
-      name: "dream",
-      type: "text",
-      label: "Giấc mơ của bạn",
-      required: true,
-      maxLength: 2000,
-      placeholder: "Tôi mơ thấy…",
-    },
-  ],
-  aiFocus:
-    "Giải theo biểu tượng dân gian Việt và góc nhìn tâm lý (giấc mơ phản ánh cảm xúc, lo lắng, mong muốn). Tuyệt đối không quy giấc mơ ra con số lô đề, xổ số hay cá cược, kể cả khi được hỏi.",
-  dataSource: "Diễn giải bằng AI; không dùng sổ mơ ra số.",
-  compute(input) {
-    return { title: "Giấc mơ", summary: getText(input, "dream"), sections: [] };
-  },
-};
 
 const imageNote = "Ảnh chỉ dùng để AI xem ngay lúc đó, không được lưu.";
 

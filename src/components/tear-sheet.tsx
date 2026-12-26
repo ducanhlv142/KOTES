@@ -4,7 +4,7 @@ import type { DayInfo } from "@/core/lunar";
 import { anniversaryText, holidayName } from "@/core/i18n";
 import { proverbOf } from "@/core/proverbs";
 import type { AgendaItem } from "@/modules/events/agenda";
-import type { Almanac } from "@/modules/divination/almanac";
+import type { AlmanacDay as Almanac } from "@/modules/almanac/day";
 import { getI18n } from "@/i18n/server";
 import { fmt } from "@/i18n/format";
 import { cn } from "@/lib/utils";

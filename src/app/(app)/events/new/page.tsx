@@ -14,7 +14,7 @@ export const generateMetadata = titleOf("newEvent");
 export default async function NewEventPage({ searchParams }: PageProps<"/events/new">) {
   const user = await currentUser();
   const { t } = await getI18n();
-  const { date, title, kind, cal } = await searchParams;
+  const { date, title, kind, cal, once } = await searchParams;
   const initial = emptyFormValues();
   // Mở từ một ngày trên lịch: điền sẵn ngày âm tương ứng (giỗ thường tính theo âm).
   const day = parseDayParam(date, user.today);
@@ -32,6 +32,12 @@ export default async function NewEventPage({ searchParams }: PageProps<"/events/
     initial.month = day.month;
     if (cal === "solar")
       initial.reminders = [7, 3, 0].map((daysBefore) => ({ daysBefore, time: "08:00" }));
+  }
+
+  // Mở từ trang Ngày tốt: việc làm một lần trong đúng ngày đã chọn.
+  if (once === "1") {
+    initial.recurrence = "once";
+    initial.year = day.year;
   }
 
   return (

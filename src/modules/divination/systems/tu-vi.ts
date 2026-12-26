@@ -1,6 +1,7 @@
 // Tử Vi Đẩu Số — an lá số 12 cung theo phép an sao phổ biến ở Việt Nam.
 // Phần này chỉ an sao (tính toán, có test); luận giải để AI gợi ý bằng lời mềm.
 
+import mieuVuong from "../../../../knowledge-packs/k03-mieu-vuong.json";
 import {
   CAN,
   CHI,
@@ -81,6 +82,14 @@ export const TU_HOA: [string, string, string, string][] = [
   ["Thiên Lương", "Tử Vi", "Tả Phù", "Vũ Khúc"],
   ["Phá Quân", "Cự Môn", "Thái Âm", "Tham Lang"],
 ];
+/** Độ sáng của sao ở từng cung (chi 0 = Tý); bảng bảy bậc theo lối Trung Hoa. */
+export const DO_SANG: Record<string, string[]> = mieuVuong.tables["do-sang"];
+export const doSang = (star: string, chi: number) => DO_SANG[star]?.[chi] || null;
+const withLight = (chi: number) => (star: string) => {
+  const d = doSang(star, chi);
+  return d ? `${star} (${d.toLowerCase()})` : star;
+};
+
 const HOA_NAMES = ["Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Hóa Kỵ"];
 /** Triệt theo can năm (hai cung liền nhau). */
 export const TRIET: [number, number][] = [
@@ -355,7 +364,7 @@ export const tuVi: DivinationSystem = {
   aiFocus:
     "Nói về cung Mệnh, Thân và các chính tinh thủ Mệnh, Quan Lộc, Tài Bạch, Phu Thê bằng lời gợi mở về tính cách và xu hướng; không phán chắc chắn chuyện sống chết, bệnh tật hay tiền bạc.",
   dataSource:
-    "Giờ Việt Nam; 23h tính sang ngày hôm sau. An Mệnh/Thân theo tháng và giờ, cục theo nạp âm cung Mệnh, Tử Vi theo cục và ngày (lẻ lùi chẵn tiến), Thiên Phủ đối xứng trục Dần–Thân. Khôi Việt, Tứ Hóa theo cách phổ biến ở sách Việt (Nhâm hóa Khoa Tả Phù, có sách dùng Thiên Phủ). Có vòng Tràng Sinh, Bác Sĩ, Thái Tuế, Hỏa Linh (cách sách Việt), Thiên Mã, Đào Hoa, Hồng Loan, Thiên Hỷ, tiểu vận. Chưa có độ sáng miếu vượng và các sao nhỏ khác; xem báo cáo bao phủ trong docs/knowledge. Tháng nhuận an như tháng thường.",
+    "Giờ Việt Nam; 23h tính sang ngày hôm sau. An Mệnh/Thân theo tháng và giờ, cục theo nạp âm cung Mệnh, Tử Vi theo cục và ngày (lẻ lùi chẵn tiến), Thiên Phủ đối xứng trục Dần–Thân. Khôi Việt, Tứ Hóa theo cách phổ biến ở sách Việt (Nhâm hóa Khoa Tả Phù, có sách dùng Thiên Phủ). Có vòng Tràng Sinh, Bác Sĩ, Thái Tuế, Hỏa Linh (cách sách Việt), Thiên Mã, Đào Hoa, Hồng Loan, Thiên Hỷ, tiểu vận. Độ sáng miếu, vượng, đắc, lợi, bình, bất, hãm theo bảng của iztro (lối Trung Hoa, sách Việt có chỗ khác). Chưa có các sao nhỏ khác; xem báo cáo bao phủ trong docs/knowledge. Tháng nhuận an như tháng thường.",
   compute(input, { today }) {
     const birth = getDate(input, "birthDate")!;
     const time = getTime(input, "birthTime") ?? { hour: 12, minute: 0 };
@@ -375,9 +384,9 @@ export const tuVi: DivinationSystem = {
       const extra = marks(chi);
       return {
         label: `${p.name} (${label(chi)})`,
-        value: p.main.length ? p.main.join(", ") : "Vô chính diệu",
+        value: p.main.length ? p.main.map(withLight(chi)).join(", ") : "Vô chính diệu",
         note: [
-          p.minor.join(", "),
+          p.minor.map(withLight(chi)).join(", "),
           `${p.truongSinh}; ${p.bacSi}; ${p.thaiTue}`,
           extra.join(", "),
           `đại vận từ ${decadeStart(c, chi)} tuổi`,

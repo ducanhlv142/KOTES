@@ -1,0 +1,3644 @@
+{
+ "format": "kotes-knowledge-pack",
+ "schemaVersion": 1,
+ "id": "k09-giai-mong",
+ "version": "1.0.0",
+ "domain": "K09",
+ "title": "Biểu tượng giấc mơ",
+ "description": "114 biểu tượng hay gặp trong giấc mơ: cách hiểu dân gian và góc nhìn tâm lý. Không gắn với con số.",
+ "language": "vi",
+ "license": "KOTES biên soạn",
+ "sources": [
+  {
+   "id": "kotes-bien-soan",
+   "title": "Nội dung KOTES biên soạn",
+   "author": "KOTES",
+   "year": 2026,
+   "license": "compiled-kotes",
+   "kind": "compiled",
+   "distributable": true,
+   "authority": "compiled",
+   "status": "not-applicable",
+   "note": "Viết bằng lời của KOTES, tổng hợp từ hiểu biết phổ thông; không chép văn bản có bản quyền. Cần người có chuyên môn rà soát trước khi dùng làm tài liệu tham khảo chính thức."
+  }
+ ],
+ "entries": [
+  {
+   "id": "k09-giai-mong.ran",
+   "title": "Mơ thấy rắn",
+   "summary": "Dân gian: Vừa là điều phải dè chừng, vừa là tin về sinh nở, của cải. Tâm lý: Một nỗi sợ hoặc một người khiến bạn cảnh giác; cũng có thể là sự thay da, đổi mới.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy rắn",
+    "mơ thấy con rắn",
+    "mơ thấy trăn"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:c74018b1331968eadf06d8d243a48a19ddfa576427f22045505c326d2cf4c032"
+  },
+  {
+   "id": "k09-giai-mong.nuoc",
+   "title": "Mơ thấy nước trong",
+   "summary": "Dân gian: Nước trong, chảy êm là việc thông. Tâm lý: Tâm trạng đang sáng rõ, cảm xúc được khơi dòng.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy nước",
+    "mơ thấy nước trong",
+    "mơ thấy uống nước"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:fae18cc121b9706e8135f162132f2965dd6e1a126a05e3ddefacad92a35a9a88"
+  },
+  {
+   "id": "k09-giai-mong.nuoc-duc",
+   "title": "Mơ thấy nước đục, lũ lụt",
+   "summary": "Dân gian: Việc nhà cần thu xếp cẩn thận. Tâm lý: Cảm xúc hay công việc đang tràn quá sức chứa.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy nước đục",
+    "mơ thấy lũ",
+    "mơ thấy lụt",
+    "mơ thấy ngập"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:90a3515494b73d074af49da14a4992acc2ff62798a33cd42ab28c3b8c1048490"
+  },
+  {
+   "id": "k09-giai-mong.bien",
+   "title": "Mơ thấy biển",
+   "summary": "Dân gian: Biển lặng thì yên, biển động thì nhiều chuyện. Tâm lý: Phần cảm xúc sâu và rộng; mong được đi xa.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy biển",
+    "mơ thấy đại dương",
+    "mơ thấy sóng",
+    "mơ thấy sóng biển"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:d411b37eee11f6b664719d24ccec9e225de9e78aac6f86ee61e15f90e7bca169"
+  },
+  {
+   "id": "k09-giai-mong.song",
+   "title": "Mơ thấy sông, suối",
+   "summary": "Dân gian: Sông xuôi là việc xuôi. Tâm lý: Một chặng đời đang trôi; bạn đang thuận dòng hay ngược dòng.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy sông",
+    "mơ thấy suối",
+    "mơ thấy dòng sông",
+    "mơ thấy con suối"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:e044f94909e8ef0c5212287c3a7149150374647931e9e30a2584e0daa42ab100"
+  },
+  {
+   "id": "k09-giai-mong.chet-duoi",
+   "title": "Mơ thấy hụt nước, chới với",
+   "summary": "Dân gian: Đang gánh nặng, cần người đỡ. Tâm lý: Cảm giác quá tải. Thử bớt việc và nói ra với người tin được.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy chết đuối",
+    "mơ thấy đuối nước",
+    "mơ thấy hụt chân",
+    "mơ thấy chìm xuống nước"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:d5dc5f0c3c1648578f497dfb7f170572755b6a29dba89fac7577cafd3ec690b9"
+  },
+  {
+   "id": "k09-giai-mong.lua",
+   "title": "Mơ thấy lửa",
+   "summary": "Dân gian: Lửa cháy sáng hay được coi là vượng. Tâm lý: Nhiệt huyết hoặc cơn giận đang bốc lên.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy lửa",
+    "mơ thấy ngọn lửa",
+    "mơ thấy đám lửa"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:82025798cdcd226f4a38046e2a021c6838267df4df52b3483655c52a696e04dd"
+  },
+  {
+   "id": "k09-giai-mong.chay-nha",
+   "title": "Mơ thấy cháy nhà",
+   "summary": "Dân gian: Dân gian hay nói là có đổi thay lớn trong nhà. Tâm lý: Lo mất chỗ dựa; hoặc một nếp cũ đang nhường chỗ cho nếp mới.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy cháy nhà",
+    "mơ thấy nhà cháy",
+    "mơ thấy hỏa hoạn"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:93694bea2a42cded07f4d3b358e68dbed5294b2548d1c47e7a4a02de2f7e02a7"
+  },
+  {
+   "id": "k09-giai-mong.nha",
+   "title": "Mơ thấy ngôi nhà",
+   "summary": "Dân gian: Nhà sáng sủa là gia đạo yên. Tâm lý: Ngôi nhà thường là chính mình: phòng nào hiện ra, phần nào trong bạn đang được nhắc.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy nhà",
+    "mơ thấy ngôi nhà",
+    "mơ thấy căn nhà"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:2ae9586755e28b31c5d2202181f1bb31e655922f06ae29f166b103b8b0845289"
+  },
+  {
+   "id": "k09-giai-mong.nha-cu",
+   "title": "Mơ thấy nhà cũ, nhà tuổi thơ",
+   "summary": "Dân gian: Nhớ gốc, có khi nên về thăm. Tâm lý: Nỗi nhớ và những điều chưa kịp nói với người thân.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy nhà cũ",
+    "mơ thấy nhà xưa",
+    "mơ thấy nhà ngoại",
+    "mơ thấy nhà nội"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:3fcdd3cd8d435ec30016e347a0c63c45a90964691a076992c4976bdf87a39114"
+  },
+  {
+   "id": "k09-giai-mong.nha-moi",
+   "title": "Mơ thấy nhà mới, xây nhà",
+   "summary": "Dân gian: Có dự định mới. Tâm lý: Bạn đang dựng lại cuộc sống theo ý mình.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy nhà mới",
+    "mơ thấy xây nhà",
+    "mơ thấy dọn nhà"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:c1a2c923d3ee84d0e19bdf8b5b1f9e64413127b80d60ef308ebffb0dd08657c5"
+  },
+  {
+   "id": "k09-giai-mong.cua",
+   "title": "Mơ thấy cửa, cổng",
+   "summary": "Dân gian: Cửa mở là có lối, cửa đóng thì chờ. Tâm lý: Một cơ hội hoặc ranh giới bạn đang đứng trước.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy cửa",
+    "mơ thấy cánh cửa",
+    "mơ thấy cổng",
+    "mơ thấy cửa khóa"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:66c24393515316f4ae40367c713b2ed1010ed28cf2aec2619642609b416992d7"
+  },
+  {
+   "id": "k09-giai-mong.cau-thang",
+   "title": "Mơ thấy cầu thang",
+   "summary": "Dân gian: Đi lên là tiến, đi xuống là lui về giữ sức. Tâm lý: Tiến từng bước; để ý bạn mệt hay hào hứng.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy cầu thang",
+    "mơ thấy leo thang",
+    "mơ thấy bậc thang"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:861f71599e6e45e87fb0b67e6d17f522d7137ac61d4d36edac72a04de111d1cf"
+  },
+  {
+   "id": "k09-giai-mong.cau",
+   "title": "Mơ thấy cây cầu",
+   "summary": "Dân gian: Sang được bờ kia là qua chặng khó. Tâm lý: Giai đoạn chuyển tiếp giữa cũ và mới.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy cầu",
+    "mơ thấy cây cầu",
+    "mơ thấy qua cầu"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:9a9362b6d82d0b5a0158a40c8fa0660bcc1e6e958e54c6568fc0dbf7b44b69e3"
+  },
+  {
+   "id": "k09-giai-mong.duong",
+   "title": "Mơ thấy con đường, lạc đường",
+   "summary": "Dân gian: Lạc đường thì nên hỏi người đi trước. Tâm lý: Đang phân vân hướng đi.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy đường",
+    "mơ thấy con đường",
+    "mơ thấy lạc đường",
+    "mơ thấy đi lạc"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:13a77b05eaa2ccec65556c730f7e86ee20db9ed30656716971abbd47c0eec7c5"
+  },
+  {
+   "id": "k09-giai-mong.bay",
+   "title": "Mơ thấy bay",
+   "summary": "Dân gian: Chí hướng cao, việc hanh thông. Tâm lý: Mong tự do, muốn nhìn mọi thứ từ xa.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy bay",
+    "mơ thấy bay lên",
+    "mơ thấy biết bay"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:6ccfd1b3f5eadc647ca52d0f6f4841acdf543023f57b491faebf74a8bbf3d042"
+  },
+  {
+   "id": "k09-giai-mong.roi",
+   "title": "Mơ thấy rơi, ngã",
+   "summary": "Dân gian: Bước chậm lại cho chắc. Tâm lý: Lo mất kiểm soát; hay gặp khi mệt hoặc mới chợp mắt.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy rơi",
+    "mơ thấy ngã",
+    "mơ thấy rớt",
+    "mơ thấy rơi xuống"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:a6e1755829818fbb41aed23bcfd1998c0fb4f431fd89ce312438230adeace98a"
+  },
+  {
+   "id": "k09-giai-mong.bi-duoi",
+   "title": "Mơ thấy bị đuổi",
+   "summary": "Dân gian: Có chuyện đang né tránh. Tâm lý: Điều bạn chưa muốn đối mặt. Thử gọi tên nó khi tỉnh.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy bị đuổi",
+    "mơ thấy đuổi theo",
+    "mơ thấy rượt",
+    "mơ thấy chạy trốn"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:b14fc99636d7bc722139fc3c3aad4e8cd219230120720740ae25390aa018ee4c"
+  },
+  {
+   "id": "k09-giai-mong.rang",
+   "title": "Mơ thấy rụng răng",
+   "summary": "Dân gian: Dân gian hay lo lắng về người thân, nhưng đó chỉ là lời truyền. Tâm lý: Lo về ngoại hình, lời nói hoặc sự thay đổi; mơ này rất nhiều người gặp, không phải điềm.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy răng",
+    "mơ thấy rụng răng",
+    "mơ thấy gãy răng",
+    "mơ thấy mất răng"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:14494cce1505c296b2ae495e053cc80032f470ba87c8744d4e8981e999739fa3"
+  },
+  {
+   "id": "k09-giai-mong.toc",
+   "title": "Mơ thấy tóc",
+   "summary": "Dân gian: Tóc dài đẹp là sung túc. Tâm lý: Hình ảnh bản thân; cắt tóc là muốn làm mới.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy tóc",
+    "mơ thấy cắt tóc",
+    "mơ thấy rụng tóc"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:5e8c37fcd3367f1fd47ff5cb487226f64540969fe6952a921a98f0cd1a35c1aa"
+  },
+  {
+   "id": "k09-giai-mong.mau",
+   "title": "Mơ thấy máu",
+   "summary": "Dân gian: Nhiều nơi coi là của vào. Tâm lý: Sức sống, hoặc điều gì đó đang làm bạn hao sức.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy máu",
+    "mơ thấy chảy máu"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:396515bd5936170fa5f70b0a159366bf2261ee7f3951ab14982ee7c01b979e8d"
+  },
+  {
+   "id": "k09-giai-mong.nguoi-mat",
+   "title": "Mơ thấy người đã mất",
+   "summary": "Dân gian: Ông bà về thăm; nhiều nhà thắp nén hương. Tâm lý: Nhớ thương vẫn còn đó. Giấc mơ là một cách gặp lại.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy người chết",
+    "mơ thấy người đã mất",
+    "mơ thấy ông nội",
+    "mơ thấy bà nội"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:df574de7cbe7b13292f11c94e3958da981c1388613f1f959c72f9606b30e7884"
+  },
+  {
+   "id": "k09-giai-mong.dam-ma",
+   "title": "Mơ thấy đám tang",
+   "summary": "Dân gian: Dân gian hay hiểu ngược: việc cũ khép lại, việc mới mở ra. Tâm lý: Bạn đang chia tay một giai đoạn hoặc một thói quen.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy đám ma",
+    "mơ thấy đám tang",
+    "mơ thấy tang lễ",
+    "mơ thấy quan tài"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:3ac9fbe025d6c9c65860256665f5e9b0cc96ca715295a299bc5c60e70f55c248"
+  },
+  {
+   "id": "k09-giai-mong.dam-cuoi",
+   "title": "Mơ thấy đám cưới",
+   "summary": "Dân gian: Có tin về cam kết, hợp tác. Tâm lý: Hai phần trong bạn, hoặc hai người, đang tìm cách hòa hợp.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy đám cưới",
+    "mơ thấy cưới",
+    "mơ thấy cô dâu",
+    "mơ thấy chú rể"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:c2f604d427b6d0795c085c0cb0e09bdce8c97cea333dc78b320dc313ffceebdd"
+  },
+  {
+   "id": "k09-giai-mong.em-be",
+   "title": "Mơ thấy em bé",
+   "summary": "Dân gian: Niềm vui mới trong nhà. Tâm lý: Một ý tưởng, một khởi đầu cần được chăm.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy em bé",
+    "mơ thấy trẻ con",
+    "mơ thấy đứa bé",
+    "mơ thấy trẻ sơ sinh"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:23e05521eb79da4eb72999a44f423ee0b7bd1dfd9ea25869d3612ba02d5789c9"
+  },
+  {
+   "id": "k09-giai-mong.mang-thai",
+   "title": "Mơ thấy mang bầu",
+   "summary": "Dân gian: Hay được coi là có điều sắp thành. Tâm lý: Điều gì đó đang lớn dần trong bạn: dự án, mong ước.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy có bầu",
+    "mơ thấy mang thai",
+    "mơ thấy có thai",
+    "mơ thấy bầu bí"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:b9ae47c3f95be1f5c1176ffde593ae87c655bfdcdea17e72fc2944e36da1a8fe"
+  },
+  {
+   "id": "k09-giai-mong.me",
+   "title": "Mơ thấy mẹ",
+   "summary": "Dân gian: Được che chở. Tâm lý: Nhu cầu được chăm sóc hoặc muốn chăm sóc ai đó.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy mẹ",
+    "mơ thấy má"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:83fa5fa3f938e71332815d1824901646246bcfd3a2c0cca1ccfaf6ea4f4a94a8"
+  },
+  {
+   "id": "k09-giai-mong.cha",
+   "title": "Mơ thấy cha",
+   "summary": "Dân gian: Lời khuyên của người lớn đáng nghe. Tâm lý: Trách nhiệm, khuôn phép và sự công nhận.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy cha",
+    "mơ thấy bố",
+    "mơ thấy ba tôi"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:b7af9c8e4c373579dca375e6e2a0cf8e75bbde7ed6c8410463cf595c4fe2ee04"
+  },
+  {
+   "id": "k09-giai-mong.nguoi-yeu-cu",
+   "title": "Mơ thấy người yêu cũ",
+   "summary": "Dân gian: Duyên cũ gợi lại, chưa hẳn là quay về. Tâm lý: Bạn nhớ một cảm giác của ngày ấy nhiều hơn là nhớ người ấy.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy người yêu cũ",
+    "mơ thấy bạn trai cũ",
+    "mơ thấy bạn gái cũ",
+    "mơ thấy tình cũ"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:66d2e92a5a3793f5882d2dce56ec158ee8b02d08e2e8971994b7e6e38f28445e"
+  },
+  {
+   "id": "k09-giai-mong.nguoi-la",
+   "title": "Mơ thấy người lạ",
+   "summary": "Dân gian: Sắp gặp gỡ người mới. Tâm lý: Một nét của chính bạn mà bạn chưa quen.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy người lạ",
+    "mơ thấy người không quen",
+    "mơ thấy kẻ lạ"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:6b7b72693d19c161045e713c510a7365da73c4692c1310f947125467fbee2cf6"
+  },
+  {
+   "id": "k09-giai-mong.ban-cu",
+   "title": "Mơ thấy bạn cũ",
+   "summary": "Dân gian: Có tin bạn bè. Tâm lý: Nhớ một thời của mình. Nhắn hỏi thăm cũng hay.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy bạn cũ",
+    "mơ thấy bạn học",
+    "mơ thấy bạn thân"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:25f283e070dcd7c00a1ccb4b43f15458438499ea5fd2f1e7d8350fb20ba11ea1"
+  },
+  {
+   "id": "k09-giai-mong.thi-cu",
+   "title": "Mơ thấy đi thi, trễ giờ thi",
+   "summary": "Dân gian: Việc cần chuẩn bị kỹ. Tâm lý: Áp lực bị đánh giá, dù bạn đã ra trường từ lâu.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy đi thi",
+    "mơ thấy thi cử",
+    "mơ thấy thi trượt",
+    "mơ thấy trễ thi"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:bec53a468bc105aec6fa77982cbfe9d38116bd848b08c137eb81ac3482ea0327"
+  },
+  {
+   "id": "k09-giai-mong.tre-gio",
+   "title": "Mơ thấy trễ giờ, lỡ chuyến",
+   "summary": "Dân gian: Sắp xếp lại giờ giấc. Tâm lý: Sợ bỏ lỡ; có thể bạn đang ôm quá nhiều việc.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy trễ",
+    "mơ thấy muộn giờ",
+    "mơ thấy lỡ xe",
+    "mơ thấy lỡ tàu"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:55355c34defede37444ddec073624a6d2f88dafb9af26e26960837f2866a13fc"
+  },
+  {
+   "id": "k09-giai-mong.khong-mac-do",
+   "title": "Mơ thấy không mặc đồ nơi đông người",
+   "summary": "Dân gian: Giữ ý khi nói chuyện riêng. Tâm lý: Sợ lộ điểm yếu trước người khác.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy không mặc quần áo",
+    "mơ thấy khỏa thân",
+    "mơ thấy trần truồng"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:58868335c045b16f2746776f3162efd9d2bf1d99d45952f3a1aa6605c9bd9881"
+  },
+  {
+   "id": "k09-giai-mong.quan-ao",
+   "title": "Mơ thấy quần áo",
+   "summary": "Dân gian: Áo mới là việc mới. Tâm lý: Vai trò bạn đang khoác; áo chật hay vừa.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy quần áo",
+    "mơ thấy áo mới",
+    "mơ thấy áo dài",
+    "mơ thấy váy"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:ba9e5528a21ecf575500dc17a932ffbedec7586234cb2d4f46503aa1fd5e12be"
+  },
+  {
+   "id": "k09-giai-mong.giay-dep",
+   "title": "Mơ thấy giày dép",
+   "summary": "Dân gian: Mất dép thì xem lại chuyến đi. Tâm lý: Chỗ đứng và bước đi của bạn.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy giày",
+    "mơ thấy dép",
+    "mơ thấy mất giày",
+    "mơ thấy mất dép"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:95cd5bbc8e2c3583834dfe3fec33e40480091abb4dede2a61fcca9bac68b30ef"
+  },
+  {
+   "id": "k09-giai-mong.tien",
+   "title": "Mơ thấy tiền",
+   "summary": "Dân gian: Có chuyện tính toán, vay trả cần rõ ràng. Tâm lý: Giá trị bản thân, sự an toàn. Không phải dấu hiệu nên liều với tiền bạc.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy tiền",
+    "mơ thấy nhặt được tiền",
+    "mơ thấy tờ tiền"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:1b064d558cd32b58bc4850d4aec43fa4ea707952200a81c79b3edad7dfe18f11"
+  },
+  {
+   "id": "k09-giai-mong.mat-do",
+   "title": "Mơ thấy mất đồ, mất ví",
+   "summary": "Dân gian: Kiểm lại giấy tờ, đồ đạc. Tâm lý: Sợ mất một điều quan trọng với mình.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy mất ví",
+    "mơ thấy mất đồ",
+    "mơ thấy mất điện thoại",
+    "mơ thấy mất cắp"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:2ff34cbde6618840bfc5f78d4f5f421e7e778bd86e06b99b59f8dbb734975323"
+  },
+  {
+   "id": "k09-giai-mong.vang",
+   "title": "Mơ thấy vàng, trang sức",
+   "summary": "Dân gian: Của quý trong nhà, chuyện hôn nhân. Tâm lý: Điều bạn thật sự coi trọng.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy vàng",
+    "mơ thấy nhẫn",
+    "mơ thấy dây chuyền",
+    "mơ thấy trang sức"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:3464de081779464435c1856ea7ece051dff6af45095c823717359d577374416a"
+  },
+  {
+   "id": "k09-giai-mong.trom",
+   "title": "Mơ thấy kẻ trộm",
+   "summary": "Dân gian: Cẩn thận cửa nẻo, lời nói. Tâm lý: Thấy ai đó đang lấy mất thời gian, công sức của mình.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy trộm",
+    "mơ thấy ăn trộm",
+    "mơ thấy cướp",
+    "mơ thấy kẻ trộm"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:eb767b0a5c0d3192ede8f1f18a1020fa7065f9f47c707e0559df8394f403b875"
+  },
+  {
+   "id": "k09-giai-mong.cong-an",
+   "title": "Mơ thấy công an, bị bắt",
+   "summary": "Dân gian: Làm việc cho đúng phép. Tâm lý: Áy náy về một chuyện, hoặc thấy bị gò bó.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy công an",
+    "mơ thấy cảnh sát",
+    "mơ thấy bị bắt",
+    "mơ thấy nhà tù"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:5afbc99c2477b7fa2665c311a840a8c3f0b19739fb458af0a482644640cfddbf"
+  },
+  {
+   "id": "k09-giai-mong.may-bay",
+   "title": "Mơ thấy máy bay",
+   "summary": "Dân gian: Có chuyến đi hoặc kế hoạch lớn. Tâm lý: Muốn đi nhanh, đi xa khỏi chỗ hiện tại.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy máy bay",
+    "mơ thấy sân bay"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:bbe79306f2c99ad414e757cfde49eada74042bffb4890d909b3369f0866657b1"
+  },
+  {
+   "id": "k09-giai-mong.xe",
+   "title": "Mơ thấy lái xe",
+   "summary": "Dân gian: Tay lái vững thì việc vững. Tâm lý: Ai cầm lái trong mơ là người đang dẫn việc của bạn.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy lái xe",
+    "mơ thấy ô tô",
+    "mơ thấy xe máy",
+    "mơ thấy xe hơi"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:cbdfc54f3be0083d27e8ef817951039261ab361de5b527b0ae6021898610f438"
+  },
+  {
+   "id": "k09-giai-mong.tai-nan",
+   "title": "Mơ thấy va chạm xe",
+   "summary": "Dân gian: Đi lại cẩn thận như mọi ngày. Tâm lý: Đang căng thẳng, lo mất kiểm soát. Không phải lời báo trước.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy tai nạn",
+    "mơ thấy đâm xe",
+    "mơ thấy va xe"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:1d5b0c3e616f8a74a58a52e8536c655cd0b5727f995123b128cd7ca2f007615d"
+  },
+  {
+   "id": "k09-giai-mong.tau",
+   "title": "Mơ thấy tàu, xe lửa",
+   "summary": "Dân gian: Việc theo đúng lịch. Tâm lý: Con đường đã vạch sẵn; bạn muốn lên hay xuống tàu.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy tàu",
+    "mơ thấy tàu hỏa",
+    "mơ thấy xe lửa",
+    "mơ thấy nhà ga"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:a8ddf09f5e16235f6285e38f06201879cbb3c279bb1d190737f513f34cd434e6"
+  },
+  {
+   "id": "k09-giai-mong.thuyen",
+   "title": "Mơ thấy thuyền",
+   "summary": "Dân gian: Thuyền xuôi gió là thuận. Tâm lý: Cách bạn đi qua cảm xúc của mình.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy thuyền",
+    "mơ thấy ghe",
+    "mơ thấy chèo thuyền",
+    "mơ thấy tàu thủy"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:b881e40d30a83dafdb3698ee6f867f5507d62d2d75b2c61391fb710da6c08937"
+  },
+  {
+   "id": "k09-giai-mong.nui",
+   "title": "Mơ thấy núi",
+   "summary": "Dân gian: Lên tới đỉnh là thành. Tâm lý: Mục tiêu lớn đang ở trước mặt.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy núi",
+    "mơ thấy leo núi",
+    "mơ thấy đỉnh núi"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:ce535ba254c73bee049cb7bd05a9a2072b9b0db7fb108f40d50d4c6836ec13e0"
+  },
+  {
+   "id": "k09-giai-mong.rung",
+   "title": "Mơ thấy rừng",
+   "summary": "Dân gian: Chưa rõ lối, đi chậm. Tâm lý: Phần chưa khám phá trong bạn.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy rừng",
+    "mơ thấy khu rừng",
+    "mơ thấy rừng rậm"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:50ae6150596ba599b68fe162c7d11cb1253d81bebe6d141f52a68eff93173827"
+  },
+  {
+   "id": "k09-giai-mong.cay",
+   "title": "Mơ thấy cây",
+   "summary": "Dân gian: Cây xanh là nhà yên, con cháu khỏe mạnh vui vẻ. Tâm lý: Gốc rễ và sự lớn lên.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy cây",
+    "mơ thấy cây xanh",
+    "mơ thấy cây to",
+    "mơ thấy trồng cây"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:7e164c4cf0d2d864383bfb67e77ecfc4b844f7ad146d262586f875ca436c84f0"
+  },
+  {
+   "id": "k09-giai-mong.hoa",
+   "title": "Mơ thấy hoa",
+   "summary": "Dân gian: Hoa nở là tin vui. Tâm lý: Điều đẹp đang mở ra trong bạn.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy hoa",
+    "mơ thấy bông hoa",
+    "mơ thấy vườn hoa",
+    "mơ thấy hoa hồng"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:0e7e50aa57aff456fab85fc30a890dfb3f9970b444320af1e176b69fcf9cc23b"
+  },
+  {
+   "id": "k09-giai-mong.trai-cay",
+   "title": "Mơ thấy trái cây",
+   "summary": "Dân gian: Công sức tới ngày thu. Tâm lý: Kết quả bạn đang mong.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy trái cây",
+    "mơ thấy quả",
+    "mơ thấy hái quả",
+    "mơ thấy xoài"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:fcefc2507184fb6aa515bdfd6d05dea02ab79b1a5fb93c93d10eb00270f4caf5"
+  },
+  {
+   "id": "k09-giai-mong.lua-gao",
+   "title": "Mơ thấy lúa, gạo",
+   "summary": "Dân gian: No đủ, chăm thì có ăn. Tâm lý: Sự ổn định, nuôi dưỡng.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy lúa",
+    "mơ thấy gạo",
+    "mơ thấy cánh đồng",
+    "mơ thấy ruộng lúa"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:0c3d08cd81ec50792b91c6b9863f537fba788377cd76647434368717cb2f836b"
+  },
+  {
+   "id": "k09-giai-mong.an-uong",
+   "title": "Mơ thấy ăn uống, cỗ bàn",
+   "summary": "Dân gian: Sum họp. Tâm lý: Thiếu hay đủ về tình cảm; có khi chỉ là đói thật.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy ăn",
+    "mơ thấy ăn cỗ",
+    "mơ thấy mâm cơm",
+    "mơ thấy tiệc"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:80c20ee119f3e11f08ed15db0c6e5bbc3e3e7f5698cf3e722c695c636db9df29"
+  },
+  {
+   "id": "k09-giai-mong.mua",
+   "title": "Mơ thấy mưa",
+   "summary": "Dân gian: Mưa rào là gột sạch, mưa nhỏ là lộc. Tâm lý: Cảm xúc được giải tỏa.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy mưa",
+    "mơ thấy trời mưa"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:66192aa037c925999ff0caaa498b9d352793d0b7c89c8d563e89fc137b32a508"
+  },
+  {
+   "id": "k09-giai-mong.bao",
+   "title": "Mơ thấy bão, giông",
+   "summary": "Dân gian: Chờ yên rồi hãy làm việc lớn. Tâm lý: Xung đột hoặc biến động bạn đang trải qua.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy bão",
+    "mơ thấy giông",
+    "mơ thấy lốc xoáy",
+    "mơ thấy gió lớn"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:2fdb805e9627dce65b7b583151225531f5fd4436fb2abd4e76107fac75e7444b"
+  },
+  {
+   "id": "k09-giai-mong.sam-set",
+   "title": "Mơ thấy sấm sét",
+   "summary": "Dân gian: Có tin bất ngờ. Tâm lý: Một nhận ra đột ngột.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy sấm",
+    "mơ thấy sét",
+    "mơ thấy sấm sét"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:b946056e76ad26bcc3fb6839c98ffbf7c9d870c3330cf73142d81eb62794e6cf"
+  },
+  {
+   "id": "k09-giai-mong.cau-vong",
+   "title": "Mơ thấy cầu vồng",
+   "summary": "Dân gian: Sau mưa trời sáng. Tâm lý: Hy vọng trở lại.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy cầu vồng"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:47eea5e64edf052547041781194fe38182f75a3761044f19e74948a509476b4b"
+  },
+  {
+   "id": "k09-giai-mong.mat-troi",
+   "title": "Mơ thấy mặt trời",
+   "summary": "Dân gian: Mặt trời mọc là việc khởi sắc. Tâm lý: Năng lượng, sự rõ ràng.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy mặt trời",
+    "mơ thấy bình minh",
+    "mơ thấy hoàng hôn"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:66387db867c183bb2e6e35dcfe959bac738de151c66de404e872af7e2674463a"
+  },
+  {
+   "id": "k09-giai-mong.mat-trang",
+   "title": "Mơ thấy mặt trăng",
+   "summary": "Dân gian: Trăng tròn là đoàn viên. Tâm lý: Phần dịu dàng, trực giác.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy mặt trăng",
+    "mơ thấy trăng",
+    "mơ thấy trăng tròn"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:750f8004e2e9e4b46ef8d63ee3f26b9747ea498f39b6c102383d0180d5ccdcbe"
+  },
+  {
+   "id": "k09-giai-mong.sao",
+   "title": "Mơ thấy ngôi sao",
+   "summary": "Dân gian: Có người phù trợ. Tâm lý: Ước mơ còn xa nhưng vẫn sáng.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy ngôi sao",
+    "mơ thấy sao băng",
+    "mơ thấy bầu trời sao"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:64804631c763f6cff33d88a6c3cac3b2fe30e5101d2c1042126dffe52fdf9931"
+  },
+  {
+   "id": "k09-giai-mong.tuyet",
+   "title": "Mơ thấy tuyết, băng",
+   "summary": "Dân gian: Việc tạm ngưng. Tâm lý: Cảm xúc đang bị kìm lại.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy tuyết",
+    "mơ thấy băng",
+    "mơ thấy đóng băng"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:dd3156783d31b1d8ffd1205847b41cc25dbbd2ebc3be9f23d84d97240f431679"
+  },
+  {
+   "id": "k09-giai-mong.bong-toi",
+   "title": "Mơ thấy bóng tối",
+   "summary": "Dân gian: Đợi sáng rồi tính. Tâm lý: Điều chưa biết khiến bạn bất an.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy bóng tối",
+    "mơ thấy tối om",
+    "mơ thấy mất điện"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:da0a3b290b76d5d6e4963bcb639a15299713c5e478fba66198c879bfcc2e115a"
+  },
+  {
+   "id": "k09-giai-mong.ma",
+   "title": "Mơ thấy ma, bóng lạ",
+   "summary": "Dân gian: Người lớn hay khuyên giữ lòng yên. Tâm lý: Chuyện cũ chưa khép hẳn. Xem phim đáng sợ trước khi ngủ cũng gây mơ này.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy ma",
+    "mơ thấy con ma",
+    "mơ thấy bóng ma",
+    "mơ thấy quỷ"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:4b39a6aa986ac60a57aa0ec9de24d659807def15f462fc164f628e4688cb7bdb"
+  },
+  {
+   "id": "k09-giai-mong.bong-de",
+   "title": "Mơ thấy bóng đè",
+   "summary": "Dân gian: Dân gian có nhiều chuyện kể. Tâm lý: Người ngủ tỉnh dậy khi cơ thể chưa kịp cử động; hay gặp lúc thiếu ngủ. Lặp lại nhiều thì hỏi bác sĩ.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy bóng đè",
+    "mơ thấy không cử động được"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:1f8fb966371b887436f43e8e7153e6e91f1daa41cdf54e383a6af5c2e455f77e"
+  },
+  {
+   "id": "k09-giai-mong.chua",
+   "title": "Mơ thấy chùa, đền",
+   "summary": "Dân gian: Lòng hướng thiện. Tâm lý: Cần một khoảng yên tĩnh.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy chùa",
+    "mơ thấy đền",
+    "mơ thấy miếu",
+    "mơ thấy đi chùa"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:528abd9fb4940a4cf8a6b7e1030c57ceebd0e9a597cdb152a299d388e5b9ce72"
+  },
+  {
+   "id": "k09-giai-mong.phat",
+   "title": "Mơ thấy phật, thần thánh",
+   "summary": "Dân gian: Được nhắc làm lành. Tâm lý: Chỗ dựa tinh thần và các giá trị bạn tin.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy phật",
+    "mơ thấy quan âm",
+    "mơ thấy thần",
+    "mơ thấy thánh"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:e77ac3022aa4e1e4c38150b92b8fd5bf2b40b95b1aca22f79a478378ab8bff3b"
+  },
+  {
+   "id": "k09-giai-mong.nha-tho",
+   "title": "Mơ thấy nhà thờ",
+   "summary": "Dân gian: Lòng cầu bình an. Tâm lý: Tìm chỗ dựa và sự tha thứ.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy nhà thờ",
+    "mơ thấy chúa",
+    "mơ thấy đức mẹ"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:e8320734b861bace1d48ce7a26f285c60fe5780720c7f030338138ccb484adc3"
+  },
+  {
+   "id": "k09-giai-mong.mo-ma",
+   "title": "Mơ thấy mồ mả",
+   "summary": "Dân gian: Nhớ thăm nom phần mộ. Tâm lý: Nhớ về nguồn cội, hoặc một chuyện đã khép.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy mộ",
+    "mơ thấy mồ",
+    "mơ thấy nghĩa trang",
+    "mơ thấy nghĩa địa"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:bc3f555009dd77de36376d3166143863472f62d9dee2219023bf9fb87c6998fa"
+  },
+  {
+   "id": "k09-giai-mong.cho",
+   "title": "Mơ thấy chó",
+   "summary": "Dân gian: Bạn bè trung thành; chó dữ thì dè chừng. Tâm lý: Tình bạn, lòng tin.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy chó",
+    "mơ thấy con chó",
+    "mơ thấy chó sủa"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:868502f4a61fa7bf82e2e915dfda8a1fb02641da79d7225628e57fce9685fd94"
+  },
+  {
+   "id": "k09-giai-mong.cho-can",
+   "title": "Mơ thấy chó cắn",
+   "summary": "Dân gian: Cẩn thận lời ra tiếng vào. Tâm lý: Bất hòa với người từng gần gũi.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy chó cắn",
+    "mơ thấy bị chó đuổi"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:2d9a1a4229c8ca0a7bff78d9b876d0b9a18dc1458d2280f2eb13531fdb07ce43"
+  },
+  {
+   "id": "k09-giai-mong.meo",
+   "title": "Mơ thấy mèo",
+   "summary": "Dân gian: Có người khéo léo quanh mình. Tâm lý: Sự độc lập, nét khó đoán.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy mèo",
+    "mơ thấy con mèo"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:743a96430f880398b378c32b0a89cd6bb9f47fccc00d349d0ea50188e1cd4ce9"
+  },
+  {
+   "id": "k09-giai-mong.chuot",
+   "title": "Mơ thấy chuột",
+   "summary": "Dân gian: Dọn kho, xem lại chuyện nhỏ. Tâm lý: Những lo vặt gặm nhấm dần.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy chuột",
+    "mơ thấy con chuột"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:057df8b0c3ce1a9051a166fd2817f6f2a39111c7c65db6c0b21026bf2ea68980"
+  },
+  {
+   "id": "k09-giai-mong.trau-bo",
+   "title": "Mơ thấy trâu, bò",
+   "summary": "Dân gian: Siêng năng thì được mùa. Tâm lý: Sức bền; có khi bạn đang cày quá sức.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy trâu",
+    "mơ thấy bò",
+    "mơ thấy con trâu",
+    "mơ thấy con bò"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:2036a5a901f67a66fb636a132c2de122c55ac09d3ef072cb12e15a98c778a011"
+  },
+  {
+   "id": "k09-giai-mong.ngua",
+   "title": "Mơ thấy ngựa",
+   "summary": "Dân gian: Việc đi nhanh, có tin. Tâm lý: Năng lượng và khát vọng.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy ngựa",
+    "mơ thấy cưỡi ngựa"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:8f4e1b1a1b1f5a9dcf5ffe8d3ce3bf5c583c3ecbb195a546191c21ca727f8e75"
+  },
+  {
+   "id": "k09-giai-mong.lon",
+   "title": "Mơ thấy lợn",
+   "summary": "Dân gian: No đủ trong nhà. Tâm lý: Sự thoải mái, hưởng thụ.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy lợn",
+    "mơ thấy heo",
+    "mơ thấy con lợn",
+    "mơ thấy con heo"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:7ac7a364af0f9d41e21f57a06fb68e41c2bd19ca41df02acb588ed0e67039248"
+  },
+  {
+   "id": "k09-giai-mong.ga",
+   "title": "Mơ thấy gà",
+   "summary": "Dân gian: Gà gáy là tới lúc bắt đầu. Tâm lý: Lời nhắc thức dậy, làm việc cần làm.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy gà",
+    "mơ thấy con gà",
+    "mơ thấy gà trống",
+    "mơ thấy gà gáy"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:c842a2d39c5464bf2dda7243da851b339caffc2641ac9c6a1ed65529e5968152"
+  },
+  {
+   "id": "k09-giai-mong.vit",
+   "title": "Mơ thấy vịt, ngỗng",
+   "summary": "Dân gian: Việc trôi êm. Tâm lý: Bình thản bên ngoài, đạp nước bên dưới.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy vịt",
+    "mơ thấy ngỗng",
+    "mơ thấy thiên nga"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:197c3bb4a30a1d7e67e4b286810e58d7ab91efadf493ae0fb2da74336e418658"
+  },
+  {
+   "id": "k09-giai-mong.chim",
+   "title": "Mơ thấy chim",
+   "summary": "Dân gian: Có tin từ xa. Tâm lý: Mong tự do, ý nghĩ nhẹ nhàng.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy chim",
+    "mơ thấy con chim",
+    "mơ thấy chim bay"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:c7562560ff86d6c57df3c3e216dc6ff3230dfb2c3b8bd8d8a3b70088eea9c77c"
+  },
+  {
+   "id": "k09-giai-mong.ca",
+   "title": "Mơ thấy cá",
+   "summary": "Dân gian: Bắt được cá là có lộc trong việc làm. Tâm lý: Điều hay nổi lên từ trong lòng.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy cá",
+    "mơ thấy con cá",
+    "mơ thấy câu cá",
+    "mơ thấy bắt cá"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:51891795e1fae4b38ae45f74360e3662e86be7b3c06a2d50b3a4a5bcbb9c4bd6"
+  },
+  {
+   "id": "k09-giai-mong.rong",
+   "title": "Mơ thấy rồng",
+   "summary": "Dân gian: Điềm quý, có quý nhân. Tâm lý: Sức mạnh lớn mà bạn chưa dùng hết.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy rồng",
+    "mơ thấy con rồng"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:6a4c77e84e350371819a3b839b05f935826d4f48f9babe997033fab4fbdc2019"
+  },
+  {
+   "id": "k09-giai-mong.rua",
+   "title": "Mơ thấy rùa",
+   "summary": "Dân gian: Bền lâu. Tâm lý: Chậm mà chắc.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy rùa",
+    "mơ thấy con rùa"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:367ef6995c0aaf7ef68f3695e85f78379934071e01f6d21fc9c5976f80a62ddc"
+  },
+  {
+   "id": "k09-giai-mong.ho",
+   "title": "Mơ thấy hổ",
+   "summary": "Dân gian: Gặp người có uy. Tâm lý: Một sức ép mạnh hoặc sự dũng cảm trong bạn.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy hổ",
+    "mơ thấy cọp",
+    "mơ thấy con hổ"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:16a399ba3f143b1b5a9a2b4c55221701625cdf72fb83184ac8a35748bd534f35"
+  },
+  {
+   "id": "k09-giai-mong.voi",
+   "title": "Mơ thấy voi",
+   "summary": "Dân gian: Vững vàng, có hậu thuẫn. Tâm lý: Trí nhớ, trách nhiệm lớn.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy voi",
+    "mơ thấy con voi"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:fe82eaba42a46ba22e747b5ecaf7ab794e485d2ad641c3834787c040269def39"
+  },
+  {
+   "id": "k09-giai-mong.khi",
+   "title": "Mơ thấy khỉ",
+   "summary": "Dân gian: Đề phòng người đùa quá trớn. Tâm lý: Phần nghịch ngợm hoặc xao nhãng.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy khỉ",
+    "mơ thấy con khỉ"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:12948ca71541abf5bd89144d330c165be4e058a474bcea3e66520117304d9fa5"
+  },
+  {
+   "id": "k09-giai-mong.kien",
+   "title": "Mơ thấy kiến",
+   "summary": "Dân gian: Chăm chỉ góp nhặt. Tâm lý: Nhiều việc nhỏ dồn lại.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy kiến",
+    "mơ thấy đàn kiến"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:564c98ceb9ec74f59bb9e5c94f76685b5a6f154030e4df81d4a9a496384ea1ec"
+  },
+  {
+   "id": "k09-giai-mong.nhen",
+   "title": "Mơ thấy nhện",
+   "summary": "Dân gian: Nhện sa hay được coi là có khách. Tâm lý: Đang dệt kế hoạch, hoặc thấy vướng.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy nhện",
+    "mơ thấy mạng nhện",
+    "mơ thấy con nhện"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:213f4c89e4a6b4def754bfc8f3f8484fb0eca92010362da67988552340828355"
+  },
+  {
+   "id": "k09-giai-mong.ong-buom",
+   "title": "Mơ thấy ong, bướm",
+   "summary": "Dân gian: Khách tới nhà. Tâm lý: Bướm là biến đổi; ong là cộng sự.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy ong",
+    "mơ thấy bướm",
+    "mơ thấy con bướm",
+    "mơ thấy tổ ong"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:6427241f9769d546675a20b96ad82ed991184b3a0910f3b5b83aa86a3b6cc9d2"
+  },
+  {
+   "id": "k09-giai-mong.sau-bo",
+   "title": "Mơ thấy sâu, gián",
+   "summary": "Dân gian: Dọn dẹp nhà cửa. Tâm lý: Điều khó chịu nhỏ mà dai.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy sâu",
+    "mơ thấy gián",
+    "mơ thấy con gián",
+    "mơ thấy con sâu"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:6dc1508e110c098efb98113571d0a83bfedbcb982821fba78175002c1ad2cf3c"
+  },
+  {
+   "id": "k09-giai-mong.soi",
+   "title": "Mơ thấy sói",
+   "summary": "Dân gian: Dè chừng người chưa rõ. Tâm lý: Bản năng tự vệ.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy sói",
+    "mơ thấy chó sói"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:edd5b84a85d2660cdafccb02cff74f9db5128a2ff15d20b4e5e77e9aac9fb7e1"
+  },
+  {
+   "id": "k09-giai-mong.tho",
+   "title": "Mơ thấy thỏ",
+   "summary": "Dân gian: Tin vui nhẹ nhàng. Tâm lý: Sự rụt rè, dịu dàng.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy thỏ",
+    "mơ thấy con thỏ"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:0125a83a0544919ff1087fbcb24b8300f75544830d51af7b6474e373215289c8"
+  },
+  {
+   "id": "k09-giai-mong.truong-hoc",
+   "title": "Mơ thấy trường học",
+   "summary": "Dân gian: Còn điều phải học. Tâm lý: Bài học cũ đang được ôn lại.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy trường học",
+    "mơ thấy lớp học",
+    "mơ thấy thầy giáo",
+    "mơ thấy cô giáo"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:4c89eab1ed51c59aded629bc4837c6d04c7f5fe26563e7852f79c235ceb5ec02"
+  },
+  {
+   "id": "k09-giai-mong.cong-ty",
+   "title": "Mơ thấy chỗ làm, sếp",
+   "summary": "Dân gian: Việc còn dang dở. Tâm lý: Công việc theo vào giấc ngủ. Cần nghỉ thật sự.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy công ty",
+    "mơ thấy sếp",
+    "mơ thấy văn phòng",
+    "mơ thấy chỗ làm"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:540949e2d724142c08af18ff12d8ad0ca1655db9ab6e9daaaf1d6fc71b5ace70"
+  },
+  {
+   "id": "k09-giai-mong.benh-vien",
+   "title": "Mơ thấy bệnh viện",
+   "summary": "Dân gian: Dân gian hiểu là được chữa lành, có người giúp. Tâm lý: Nhu cầu được chăm sóc. Thấy không khỏe thì đi khám, đừng dựa vào mơ.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy bệnh viện",
+    "mơ thấy bác sĩ",
+    "mơ thấy tiêm"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:61ed40e81ff30a722032729d855e3b0b843f088cee0c5317aedb07db32b6d838"
+  },
+  {
+   "id": "k09-giai-mong.dien-thoai",
+   "title": "Mơ thấy điện thoại, tin nhắn",
+   "summary": "Dân gian: Có người muốn liên lạc. Tâm lý: Lời chưa nói được với ai đó.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy điện thoại",
+    "mơ thấy gọi điện",
+    "mơ thấy tin nhắn"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:7542224c37dfbba506ef43c16577c320ca12acdfcdf534b086f9f85f54934ef6"
+  },
+  {
+   "id": "k09-giai-mong.thu-tu",
+   "title": "Mơ thấy thư từ",
+   "summary": "Dân gian: Tin từ xa. Tâm lý: Một điều bạn đang chờ nghe.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy thư",
+    "mơ thấy lá thư",
+    "mơ thấy bức thư"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:0795c802c6058ac0befe1f1b3489308e18445ffcb710aab4eb25e0b3b1b54ae0"
+  },
+  {
+   "id": "k09-giai-mong.guong",
+   "title": "Mơ thấy gương",
+   "summary": "Dân gian: Xem lại mình. Tâm lý: Bạn đang nhìn mình ra sao.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy gương",
+    "mơ thấy soi gương",
+    "mơ thấy gương vỡ"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:11e061a5988e475c986a125df5025b813bee4398c7c71dca95a3cd740893babc"
+  },
+  {
+   "id": "k09-giai-mong.chia-khoa",
+   "title": "Mơ thấy chìa khóa",
+   "summary": "Dân gian: Có cách mở. Tâm lý: Lời giải ở gần hơn bạn nghĩ.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy chìa khóa",
+    "mơ thấy ổ khóa",
+    "mơ thấy khóa cửa"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:c659edd4430c94a262e030b88e3dc1febda7640f5349ac8f3da6254bccdb87c8"
+  },
+  {
+   "id": "k09-giai-mong.sach",
+   "title": "Mơ thấy sách",
+   "summary": "Dân gian: Học hành tấn tới. Tâm lý: Tìm câu trả lời.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy sách",
+    "mơ thấy đọc sách",
+    "mơ thấy quyển sách"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:fd8b800b1f4acdddca2a38ec9fb1c197ca4032596e43b43ec058cd36607f5cfb"
+  },
+  {
+   "id": "k09-giai-mong.khoc",
+   "title": "Mơ thấy khóc",
+   "summary": "Dân gian: Dân gian hay nói khóc trong mơ thì ngoài đời vui. Tâm lý: Cảm xúc cần được thả ra.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy khóc",
+    "mơ thấy nước mắt"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:87c4d79e2ee34caec2772d2c298955661479c5775869e97b293236353c2d01d9"
+  },
+  {
+   "id": "k09-giai-mong.cuoi",
+   "title": "Mơ thấy cười vui",
+   "summary": "Dân gian: Vui vừa phải thì bền. Tâm lý: Sự nhẹ nhõm, hoặc muốn che đi điều gì.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy cười",
+    "mơ thấy vui vẻ",
+    "mơ thấy cười to"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:1502b234139b787aa80339932bb4c7b0d039723470d8b46abb74c4490142bf71"
+  },
+  {
+   "id": "k09-giai-mong.cai-nhau",
+   "title": "Mơ thấy cãi nhau",
+   "summary": "Dân gian: Nhường một bước. Tâm lý: Bực bội chưa nói ra được.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy cãi nhau",
+    "mơ thấy đánh nhau",
+    "mơ thấy gây gổ",
+    "mơ thấy cãi vã"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:7e46070b2408a322bfad86fbbe54640a05b2afa817ad6e93683dfa0c67fbb3df"
+  },
+  {
+   "id": "k09-giai-mong.ngoai-tinh",
+   "title": "Mơ thấy người yêu phản bội",
+   "summary": "Dân gian: Không phải bằng chứng về ai cả. Tâm lý: Lo mất người mình thương; cần được trấn an.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy ngoại tình",
+    "mơ thấy phản bội",
+    "mơ thấy bị bỏ rơi",
+    "mơ thấy chia tay"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:399f56556f71b68a1e7cd6b394812db1e3f0cb67ce65a9caf09d603ccc080977"
+  },
+  {
+   "id": "k09-giai-mong.hon",
+   "title": "Mơ thấy hôn, ôm",
+   "summary": "Dân gian: Tình cảm nồng ấm. Tâm lý: Mong gần gũi.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy hôn",
+    "mơ thấy ôm",
+    "mơ thấy nụ hôn"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:669554621dd52ac55d17414b6004adb6a0684fbd2b546d43aced00a6d8b84d4d"
+  },
+  {
+   "id": "k09-giai-mong.nhay-mua",
+   "title": "Mơ thấy nhảy múa, ca hát",
+   "summary": "Dân gian: Có hội vui. Tâm lý: Muốn được thể hiện mình.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy nhảy múa",
+    "mơ thấy ca hát",
+    "mơ thấy hát",
+    "mơ thấy múa"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:d25943ed3b1af9e53dc18e5c21929161d4cb6f421fe72a61279a159205153856"
+  },
+  {
+   "id": "k09-giai-mong.le-hoi",
+   "title": "Mơ thấy tết, lễ hội",
+   "summary": "Dân gian: Sum họp, có tin vui. Tâm lý: Nhớ nhà, mong không khí quây quần.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy tết",
+    "mơ thấy lễ hội",
+    "mơ thấy pháo hoa"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:c77351eec175c446020f580e5e98f6f50045719da05a92b89f93c39448e7229d"
+  },
+  {
+   "id": "k09-giai-mong.gieng",
+   "title": "Mơ thấy giếng",
+   "summary": "Dân gian: Giếng đầy là nguồn bền. Tâm lý: Nguồn lực bên trong.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy giếng",
+    "mơ thấy múc nước"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:404f768498d1d66bbd88dcb6d5324feb3804dc45fa23d332854b172df06531fa"
+  },
+  {
+   "id": "k09-giai-mong.hang",
+   "title": "Mơ thấy hang động",
+   "summary": "Dân gian: Đi có đèn, có bạn. Tâm lý: Đi sâu vào suy nghĩ của mình.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy hang",
+    "mơ thấy hang động",
+    "mơ thấy đường hầm"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:9e9c67f88902f6a0470ad67197c3db380cd9e2a9043de8ed76475374780dc47b"
+  },
+  {
+   "id": "k09-giai-mong.dao-keo",
+   "title": "Mơ thấy dao, kéo",
+   "summary": "Dân gian: Giữ lời, tránh sắc cạnh. Tâm lý: Muốn cắt đứt một điều gì.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy dao",
+    "mơ thấy kéo",
+    "mơ thấy con dao"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:00fb4b1b2689fed53d2b5f3ac8151cf015af17cb4fbd690076a0af363be9ded1"
+  },
+  {
+   "id": "k09-giai-mong.sung",
+   "title": "Mơ thấy súng, chiến tranh",
+   "summary": "Dân gian: Mong yên ổn. Tâm lý: Xung đột trong lòng hoặc dư âm tin tức vừa xem.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy súng",
+    "mơ thấy chiến tranh",
+    "mơ thấy bom",
+    "mơ thấy bắn"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:edba173f0b419aea97536d7f60c07f16af8fec8efc66b14134f12711759eb752"
+  },
+  {
+   "id": "k09-giai-mong.thang-may",
+   "title": "Mơ thấy thang máy",
+   "summary": "Dân gian: Lên nhanh thì xuống cũng nhanh. Tâm lý: Thay đổi đột ngột, thấy không tự lái được.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy thang máy"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:7c371b530b069599e1ae1edb20c0d3981bee13cb4c5510623f84209e8295573f"
+  },
+  {
+   "id": "k09-giai-mong.bep",
+   "title": "Mơ thấy bếp",
+   "summary": "Dân gian: Bếp đỏ lửa là nhà ấm. Tâm lý: Chăm người và chăm mình.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy bếp",
+    "mơ thấy nấu ăn",
+    "mơ thấy nồi",
+    "mơ thấy nấu cơm"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:72cb84bec6766782edbcabb2f2ae3c616a0b904662a2265531797d33f6e55060"
+  },
+  {
+   "id": "k09-giai-mong.giuong",
+   "title": "Mơ thấy giường ngủ",
+   "summary": "Dân gian: Cần nghỉ. Tâm lý: Sự riêng tư, yên ổn.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy giường",
+    "mơ thấy ngủ",
+    "mơ thấy phòng ngủ"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:d26204ef5cbc6ad95b88be6867181c720e8b665faffbe7b290ef5c1ef0cee96e"
+  },
+  {
+   "id": "k09-giai-mong.tam",
+   "title": "Mơ thấy tắm gội",
+   "summary": "Dân gian: Rửa điều không vui. Tâm lý: Muốn bắt đầu lại nhẹ nhàng.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy tắm",
+    "mơ thấy gội đầu",
+    "mơ thấy tắm rửa"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:76d643dd7c128a90960860703fe494831d6bd3fb0689a3204c557417ef623fab"
+  },
+  {
+   "id": "k09-giai-mong.rac",
+   "title": "Mơ thấy rác, bùn bẩn",
+   "summary": "Dân gian: Dân gian có nơi coi là của. Tâm lý: Điều cần dọn khỏi đầu óc.",
+   "nature": "belief",
+   "tags": [
+    "giấc mơ",
+    "giải mộng"
+   ],
+   "authored": "compiled",
+   "sources": [],
+   "aliases": [
+    "mơ thấy rác",
+    "mơ thấy bùn",
+    "mơ thấy bẩn",
+    "mơ thấy cứt"
+   ],
+   "confidence": "unverified",
+   "review": "unreviewed",
+   "checksum": "sha256:0cd0dbc05ccc1e9d9a1b85af0c5f31c0e3f0e560681044c91b8657778eff09e5"
+  }
+ ],
+ "tables": {
+  "bieu-tuong": [
+   {
+    "id": "ran",
+    "ten": "Rắn",
+    "tu": [
+     "rắn",
+     "con rắn",
+     "trăn"
+    ],
+    "danGian": "Vừa là điều phải dè chừng, vừa là tin về sinh nở, của cải.",
+    "tamLy": "Một nỗi sợ hoặc một người khiến bạn cảnh giác; cũng có thể là sự thay da, đổi mới."
+   },
+   {
+    "id": "nuoc",
+    "ten": "Nước trong",
+    "tu": [
+     "nước",
+     "nước trong",
+     "uống nước"
+    ],
+    "danGian": "Nước trong, chảy êm là việc thông.",
+    "tamLy": "Tâm trạng đang sáng rõ, cảm xúc được khơi dòng."
+   },
+   {
+    "id": "nuoc-duc",
+    "ten": "Nước đục, lũ lụt",
+    "tu": [
+     "nước đục",
+     "lũ",
+     "lụt",
+     "ngập",
+     "lũ lụt"
+    ],
+    "danGian": "Việc nhà cần thu xếp cẩn thận.",
+    "tamLy": "Cảm xúc hay công việc đang tràn quá sức chứa."
+   },
+   {
+    "id": "bien",
+    "ten": "Biển",
+    "tu": [
+     "biển",
+     "đại dương",
+     "sóng",
+     "sóng biển"
+    ],
+    "danGian": "Biển lặng thì yên, biển động thì nhiều chuyện.",
+    "tamLy": "Phần cảm xúc sâu và rộng; mong được đi xa."
+   },
+   {
+    "id": "song",
+    "ten": "Sông, suối",
+    "tu": [
+     "sông",
+     "suối",
+     "dòng sông",
+     "con suối"
+    ],
+    "danGian": "Sông xuôi là việc xuôi.",
+    "tamLy": "Một chặng đời đang trôi; bạn đang thuận dòng hay ngược dòng."
+   },
+   {
+    "id": "chet-duoi",
+    "ten": "Hụt nước, chới với",
+    "tu": [
+     "chết đuối",
+     "đuối nước",
+     "hụt chân",
+     "chìm xuống nước"
+    ],
+    "danGian": "Đang gánh nặng, cần người đỡ.",
+    "tamLy": "Cảm giác quá tải. Thử bớt việc và nói ra với người tin được."
+   },
+   {
+    "id": "lua",
+    "ten": "Lửa",
+    "tu": [
+     "lửa",
+     "ngọn lửa",
+     "đám lửa"
+    ],
+    "danGian": "Lửa cháy sáng hay được coi là vượng.",
+    "tamLy": "Nhiệt huyết hoặc cơn giận đang bốc lên."
+   },
+   {
+    "id": "chay-nha",
+    "ten": "Cháy nhà",
+    "tu": [
+     "cháy nhà",
+     "nhà cháy",
+     "hỏa hoạn"
+    ],
+    "danGian": "Dân gian hay nói là có đổi thay lớn trong nhà.",
+    "tamLy": "Lo mất chỗ dựa; hoặc một nếp cũ đang nhường chỗ cho nếp mới."
+   },
+   {
+    "id": "nha",
+    "ten": "Ngôi nhà",
+    "tu": [
+     "nhà",
+     "ngôi nhà",
+     "căn nhà"
+    ],
+    "danGian": "Nhà sáng sủa là gia đạo yên.",
+    "tamLy": "Ngôi nhà thường là chính mình: phòng nào hiện ra, phần nào trong bạn đang được nhắc."
+   },
+   {
+    "id": "nha-cu",
+    "ten": "Nhà cũ, nhà tuổi thơ",
+    "tu": [
+     "nhà cũ",
+     "nhà xưa",
+     "nhà ngoại",
+     "nhà nội",
+     "quê"
+    ],
+    "danGian": "Nhớ gốc, có khi nên về thăm.",
+    "tamLy": "Nỗi nhớ và những điều chưa kịp nói với người thân."
+   },
+   {
+    "id": "nha-moi",
+    "ten": "Nhà mới, xây nhà",
+    "tu": [
+     "nhà mới",
+     "xây nhà",
+     "dọn nhà"
+    ],
+    "danGian": "Có dự định mới.",
+    "tamLy": "Bạn đang dựng lại cuộc sống theo ý mình."
+   },
+   {
+    "id": "cua",
+    "ten": "Cửa, cổng",
+    "tu": [
+     "cửa",
+     "cánh cửa",
+     "cổng",
+     "cửa khóa"
+    ],
+    "danGian": "Cửa mở là có lối, cửa đóng thì chờ.",
+    "tamLy": "Một cơ hội hoặc ranh giới bạn đang đứng trước."
+   },
+   {
+    "id": "cau-thang",
+    "ten": "Cầu thang",
+    "tu": [
+     "cầu thang",
+     "leo thang",
+     "bậc thang"
+    ],
+    "danGian": "Đi lên là tiến, đi xuống là lui về giữ sức.",
+    "tamLy": "Tiến từng bước; để ý bạn mệt hay hào hứng."
+   },
+   {
+    "id": "cau",
+    "ten": "Cây cầu",
+    "tu": [
+     "cầu",
+     "cây cầu",
+     "qua cầu"
+    ],
+    "danGian": "Sang được bờ kia là qua chặng khó.",
+    "tamLy": "Giai đoạn chuyển tiếp giữa cũ và mới."
+   },
+   {
+    "id": "duong",
+    "ten": "Con đường, lạc đường",
+    "tu": [
+     "đường",
+     "con đường",
+     "lạc đường",
+     "đi lạc",
+     "lạc"
+    ],
+    "danGian": "Lạc đường thì nên hỏi người đi trước.",
+    "tamLy": "Đang phân vân hướng đi."
+   },
+   {
+    "id": "bay",
+    "ten": "Bay",
+    "tu": [
+     "bay",
+     "bay lên",
+     "biết bay"
+    ],
+    "danGian": "Chí hướng cao, việc hanh thông.",
+    "tamLy": "Mong tự do, muốn nhìn mọi thứ từ xa."
+   },
+   {
+    "id": "roi",
+    "ten": "Rơi, ngã",
+    "tu": [
+     "rơi",
+     "ngã",
+     "rớt",
+     "rơi xuống",
+     "té"
+    ],
+    "danGian": "Bước chậm lại cho chắc.",
+    "tamLy": "Lo mất kiểm soát; hay gặp khi mệt hoặc mới chợp mắt."
+   },
+   {
+    "id": "bi-duoi",
+    "ten": "Bị đuổi",
+    "tu": [
+     "bị đuổi",
+     "đuổi theo",
+     "rượt",
+     "chạy trốn",
+     "bỏ chạy"
+    ],
+    "danGian": "Có chuyện đang né tránh.",
+    "tamLy": "Điều bạn chưa muốn đối mặt. Thử gọi tên nó khi tỉnh."
+   },
+   {
+    "id": "rang",
+    "ten": "Rụng răng",
+    "tu": [
+     "răng",
+     "rụng răng",
+     "gãy răng",
+     "mất răng"
+    ],
+    "danGian": "Dân gian hay lo lắng về người thân, nhưng đó chỉ là lời truyền.",
+    "tamLy": "Lo về ngoại hình, lời nói hoặc sự thay đổi; mơ này rất nhiều người gặp, không phải điềm."
+   },
+   {
+    "id": "toc",
+    "ten": "Tóc",
+    "tu": [
+     "tóc",
+     "cắt tóc",
+     "rụng tóc"
+    ],
+    "danGian": "Tóc dài đẹp là sung túc.",
+    "tamLy": "Hình ảnh bản thân; cắt tóc là muốn làm mới."
+   },
+   {
+    "id": "mau",
+    "ten": "Máu",
+    "tu": [
+     "máu",
+     "chảy máu"
+    ],
+    "danGian": "Nhiều nơi coi là của vào.",
+    "tamLy": "Sức sống, hoặc điều gì đó đang làm bạn hao sức."
+   },
+   {
+    "id": "nguoi-mat",
+    "ten": "Người đã mất",
+    "tu": [
+     "người chết",
+     "người đã mất",
+     "ông nội",
+     "bà nội",
+     "ông ngoại",
+     "bà ngoại",
+     "người mất về"
+    ],
+    "danGian": "Ông bà về thăm; nhiều nhà thắp nén hương.",
+    "tamLy": "Nhớ thương vẫn còn đó. Giấc mơ là một cách gặp lại."
+   },
+   {
+    "id": "dam-ma",
+    "ten": "Đám tang",
+    "tu": [
+     "đám ma",
+     "đám tang",
+     "tang lễ",
+     "quan tài"
+    ],
+    "danGian": "Dân gian hay hiểu ngược: việc cũ khép lại, việc mới mở ra.",
+    "tamLy": "Bạn đang chia tay một giai đoạn hoặc một thói quen."
+   },
+   {
+    "id": "dam-cuoi",
+    "ten": "Đám cưới",
+    "tu": [
+     "đám cưới",
+     "cưới",
+     "cô dâu",
+     "chú rể"
+    ],
+    "danGian": "Có tin về cam kết, hợp tác.",
+    "tamLy": "Hai phần trong bạn, hoặc hai người, đang tìm cách hòa hợp."
+   },
+   {
+    "id": "em-be",
+    "ten": "Em bé",
+    "tu": [
+     "em bé",
+     "trẻ con",
+     "đứa bé",
+     "trẻ sơ sinh"
+    ],
+    "danGian": "Niềm vui mới trong nhà.",
+    "tamLy": "Một ý tưởng, một khởi đầu cần được chăm."
+   },
+   {
+    "id": "mang-thai",
+    "ten": "Mang bầu",
+    "tu": [
+     "có bầu",
+     "mang thai",
+     "có thai",
+     "bầu bí"
+    ],
+    "danGian": "Hay được coi là có điều sắp thành.",
+    "tamLy": "Điều gì đó đang lớn dần trong bạn: dự án, mong ước."
+   },
+   {
+    "id": "me",
+    "ten": "Mẹ",
+    "tu": [
+     "mẹ",
+     "má"
+    ],
+    "danGian": "Được che chở.",
+    "tamLy": "Nhu cầu được chăm sóc hoặc muốn chăm sóc ai đó."
+   },
+   {
+    "id": "cha",
+    "ten": "Cha",
+    "tu": [
+     "cha",
+     "bố",
+     "ba tôi"
+    ],
+    "danGian": "Lời khuyên của người lớn đáng nghe.",
+    "tamLy": "Trách nhiệm, khuôn phép và sự công nhận."
+   },
+   {
+    "id": "nguoi-yeu-cu",
+    "ten": "Người yêu cũ",
+    "tu": [
+     "người yêu cũ",
+     "bạn trai cũ",
+     "bạn gái cũ",
+     "tình cũ"
+    ],
+    "danGian": "Duyên cũ gợi lại, chưa hẳn là quay về.",
+    "tamLy": "Bạn nhớ một cảm giác của ngày ấy nhiều hơn là nhớ người ấy."
+   },
+   {
+    "id": "nguoi-la",
+    "ten": "Người lạ",
+    "tu": [
+     "người lạ",
+     "người không quen",
+     "kẻ lạ"
+    ],
+    "danGian": "Sắp gặp gỡ người mới.",
+    "tamLy": "Một nét của chính bạn mà bạn chưa quen."
+   },
+   {
+    "id": "ban-cu",
+    "ten": "Bạn cũ",
+    "tu": [
+     "bạn cũ",
+     "bạn học",
+     "bạn thân"
+    ],
+    "danGian": "Có tin bạn bè.",
+    "tamLy": "Nhớ một thời của mình. Nhắn hỏi thăm cũng hay."
+   },
+   {
+    "id": "thi-cu",
+    "ten": "Đi thi, trễ giờ thi",
+    "tu": [
+     "đi thi",
+     "thi cử",
+     "thi trượt",
+     "trễ thi",
+     "phòng thi"
+    ],
+    "danGian": "Việc cần chuẩn bị kỹ.",
+    "tamLy": "Áp lực bị đánh giá, dù bạn đã ra trường từ lâu."
+   },
+   {
+    "id": "tre-gio",
+    "ten": "Trễ giờ, lỡ chuyến",
+    "tu": [
+     "trễ",
+     "muộn giờ",
+     "lỡ xe",
+     "lỡ tàu",
+     "trễ chuyến"
+    ],
+    "danGian": "Sắp xếp lại giờ giấc.",
+    "tamLy": "Sợ bỏ lỡ; có thể bạn đang ôm quá nhiều việc."
+   },
+   {
+    "id": "khong-mac-do",
+    "ten": "Không mặc đồ nơi đông người",
+    "tu": [
+     "không mặc quần áo",
+     "khỏa thân",
+     "trần truồng"
+    ],
+    "danGian": "Giữ ý khi nói chuyện riêng.",
+    "tamLy": "Sợ lộ điểm yếu trước người khác."
+   },
+   {
+    "id": "quan-ao",
+    "ten": "Quần áo",
+    "tu": [
+     "quần áo",
+     "áo mới",
+     "áo dài",
+     "váy"
+    ],
+    "danGian": "Áo mới là việc mới.",
+    "tamLy": "Vai trò bạn đang khoác; áo chật hay vừa."
+   },
+   {
+    "id": "giay-dep",
+    "ten": "Giày dép",
+    "tu": [
+     "giày",
+     "dép",
+     "mất giày",
+     "mất dép"
+    ],
+    "danGian": "Mất dép thì xem lại chuyến đi.",
+    "tamLy": "Chỗ đứng và bước đi của bạn."
+   },
+   {
+    "id": "tien",
+    "ten": "Tiền",
+    "tu": [
+     "tiền",
+     "nhặt được tiền",
+     "tờ tiền"
+    ],
+    "danGian": "Có chuyện tính toán, vay trả cần rõ ràng.",
+    "tamLy": "Giá trị bản thân, sự an toàn. Không phải dấu hiệu nên liều với tiền bạc."
+   },
+   {
+    "id": "mat-do",
+    "ten": "Mất đồ, mất ví",
+    "tu": [
+     "mất ví",
+     "mất đồ",
+     "mất điện thoại",
+     "mất cắp"
+    ],
+    "danGian": "Kiểm lại giấy tờ, đồ đạc.",
+    "tamLy": "Sợ mất một điều quan trọng với mình."
+   },
+   {
+    "id": "vang",
+    "ten": "Vàng, trang sức",
+    "tu": [
+     "vàng",
+     "nhẫn",
+     "dây chuyền",
+     "trang sức",
+     "kim cương"
+    ],
+    "danGian": "Của quý trong nhà, chuyện hôn nhân.",
+    "tamLy": "Điều bạn thật sự coi trọng."
+   },
+   {
+    "id": "trom",
+    "ten": "Kẻ trộm",
+    "tu": [
+     "trộm",
+     "ăn trộm",
+     "cướp",
+     "kẻ trộm"
+    ],
+    "danGian": "Cẩn thận cửa nẻo, lời nói.",
+    "tamLy": "Thấy ai đó đang lấy mất thời gian, công sức của mình."
+   },
+   {
+    "id": "cong-an",
+    "ten": "Công an, bị bắt",
+    "tu": [
+     "công an",
+     "cảnh sát",
+     "bị bắt",
+     "nhà tù"
+    ],
+    "danGian": "Làm việc cho đúng phép.",
+    "tamLy": "Áy náy về một chuyện, hoặc thấy bị gò bó."
+   },
+   {
+    "id": "may-bay",
+    "ten": "Máy bay",
+    "tu": [
+     "máy bay",
+     "sân bay"
+    ],
+    "danGian": "Có chuyến đi hoặc kế hoạch lớn.",
+    "tamLy": "Muốn đi nhanh, đi xa khỏi chỗ hiện tại."
+   },
+   {
+    "id": "xe",
+    "ten": "Lái xe",
+    "tu": [
+     "lái xe",
+     "ô tô",
+     "xe máy",
+     "xe hơi",
+     "xe"
+    ],
+    "danGian": "Tay lái vững thì việc vững.",
+    "tamLy": "Ai cầm lái trong mơ là người đang dẫn việc của bạn."
+   },
+   {
+    "id": "tai-nan",
+    "ten": "Va chạm xe",
+    "tu": [
+     "tai nạn",
+     "đâm xe",
+     "va xe"
+    ],
+    "danGian": "Đi lại cẩn thận như mọi ngày.",
+    "tamLy": "Đang căng thẳng, lo mất kiểm soát. Không phải lời báo trước."
+   },
+   {
+    "id": "tau",
+    "ten": "Tàu, xe lửa",
+    "tu": [
+     "tàu",
+     "tàu hỏa",
+     "xe lửa",
+     "nhà ga"
+    ],
+    "danGian": "Việc theo đúng lịch.",
+    "tamLy": "Con đường đã vạch sẵn; bạn muốn lên hay xuống tàu."
+   },
+   {
+    "id": "thuyen",
+    "ten": "Thuyền",
+    "tu": [
+     "thuyền",
+     "ghe",
+     "chèo thuyền",
+     "tàu thủy"
+    ],
+    "danGian": "Thuyền xuôi gió là thuận.",
+    "tamLy": "Cách bạn đi qua cảm xúc của mình."
+   },
+   {
+    "id": "nui",
+    "ten": "Núi",
+    "tu": [
+     "núi",
+     "leo núi",
+     "đỉnh núi"
+    ],
+    "danGian": "Lên tới đỉnh là thành.",
+    "tamLy": "Mục tiêu lớn đang ở trước mặt."
+   },
+   {
+    "id": "rung",
+    "ten": "Rừng",
+    "tu": [
+     "rừng",
+     "khu rừng",
+     "rừng rậm"
+    ],
+    "danGian": "Chưa rõ lối, đi chậm.",
+    "tamLy": "Phần chưa khám phá trong bạn."
+   },
+   {
+    "id": "cay",
+    "ten": "Cây",
+    "tu": [
+     "cây",
+     "cây xanh",
+     "cây to",
+     "trồng cây"
+    ],
+    "danGian": "Cây xanh là nhà yên, con cháu khỏe mạnh vui vẻ.",
+    "tamLy": "Gốc rễ và sự lớn lên."
+   },
+   {
+    "id": "hoa",
+    "ten": "Hoa",
+    "tu": [
+     "hoa",
+     "bông hoa",
+     "vườn hoa",
+     "hoa hồng",
+     "hoa sen"
+    ],
+    "danGian": "Hoa nở là tin vui.",
+    "tamLy": "Điều đẹp đang mở ra trong bạn."
+   },
+   {
+    "id": "trai-cay",
+    "ten": "Trái cây",
+    "tu": [
+     "trái cây",
+     "quả",
+     "hái quả",
+     "xoài",
+     "ổi"
+    ],
+    "danGian": "Công sức tới ngày thu.",
+    "tamLy": "Kết quả bạn đang mong."
+   },
+   {
+    "id": "lua-gao",
+    "ten": "Lúa, gạo",
+    "tu": [
+     "lúa",
+     "gạo",
+     "cánh đồng",
+     "ruộng lúa",
+     "gặt lúa"
+    ],
+    "danGian": "No đủ, chăm thì có ăn.",
+    "tamLy": "Sự ổn định, nuôi dưỡng."
+   },
+   {
+    "id": "an-uong",
+    "ten": "Ăn uống, cỗ bàn",
+    "tu": [
+     "ăn",
+     "ăn cỗ",
+     "mâm cơm",
+     "tiệc"
+    ],
+    "danGian": "Sum họp.",
+    "tamLy": "Thiếu hay đủ về tình cảm; có khi chỉ là đói thật."
+   },
+   {
+    "id": "mua",
+    "ten": "Mưa",
+    "tu": [
+     "mưa",
+     "trời mưa"
+    ],
+    "danGian": "Mưa rào là gột sạch, mưa nhỏ là lộc.",
+    "tamLy": "Cảm xúc được giải tỏa."
+   },
+   {
+    "id": "bao",
+    "ten": "Bão, giông",
+    "tu": [
+     "bão",
+     "giông",
+     "lốc xoáy",
+     "gió lớn"
+    ],
+    "danGian": "Chờ yên rồi hãy làm việc lớn.",
+    "tamLy": "Xung đột hoặc biến động bạn đang trải qua."
+   },
+   {
+    "id": "sam-set",
+    "ten": "Sấm sét",
+    "tu": [
+     "sấm",
+     "sét",
+     "sấm sét"
+    ],
+    "danGian": "Có tin bất ngờ.",
+    "tamLy": "Một nhận ra đột ngột."
+   },
+   {
+    "id": "cau-vong",
+    "ten": "Cầu vồng",
+    "tu": [
+     "cầu vồng"
+    ],
+    "danGian": "Sau mưa trời sáng.",
+    "tamLy": "Hy vọng trở lại."
+   },
+   {
+    "id": "mat-troi",
+    "ten": "Mặt trời",
+    "tu": [
+     "mặt trời",
+     "bình minh",
+     "hoàng hôn"
+    ],
+    "danGian": "Mặt trời mọc là việc khởi sắc.",
+    "tamLy": "Năng lượng, sự rõ ràng."
+   },
+   {
+    "id": "mat-trang",
+    "ten": "Mặt trăng",
+    "tu": [
+     "mặt trăng",
+     "trăng",
+     "trăng tròn"
+    ],
+    "danGian": "Trăng tròn là đoàn viên.",
+    "tamLy": "Phần dịu dàng, trực giác."
+   },
+   {
+    "id": "sao",
+    "ten": "Ngôi sao",
+    "tu": [
+     "ngôi sao",
+     "sao băng",
+     "bầu trời sao"
+    ],
+    "danGian": "Có người phù trợ.",
+    "tamLy": "Ước mơ còn xa nhưng vẫn sáng."
+   },
+   {
+    "id": "tuyet",
+    "ten": "Tuyết, băng",
+    "tu": [
+     "tuyết",
+     "băng",
+     "đóng băng"
+    ],
+    "danGian": "Việc tạm ngưng.",
+    "tamLy": "Cảm xúc đang bị kìm lại."
+   },
+   {
+    "id": "bong-toi",
+    "ten": "Bóng tối",
+    "tu": [
+     "bóng tối",
+     "tối om",
+     "mất điện"
+    ],
+    "danGian": "Đợi sáng rồi tính.",
+    "tamLy": "Điều chưa biết khiến bạn bất an."
+   },
+   {
+    "id": "ma",
+    "ten": "Ma, bóng lạ",
+    "tu": [
+     "ma",
+     "con ma",
+     "bóng ma",
+     "quỷ"
+    ],
+    "danGian": "Người lớn hay khuyên giữ lòng yên.",
+    "tamLy": "Chuyện cũ chưa khép hẳn. Xem phim đáng sợ trước khi ngủ cũng gây mơ này."
+   },
+   {
+    "id": "bong-de",
+    "ten": "Bóng đè",
+    "tu": [
+     "bóng đè",
+     "không cử động được"
+    ],
+    "danGian": "Dân gian có nhiều chuyện kể.",
+    "tamLy": "Người ngủ tỉnh dậy khi cơ thể chưa kịp cử động; hay gặp lúc thiếu ngủ. Lặp lại nhiều thì hỏi bác sĩ."
+   },
+   {
+    "id": "chua",
+    "ten": "Chùa, đền",
+    "tu": [
+     "chùa",
+     "đền",
+     "miếu",
+     "đi chùa"
+    ],
+    "danGian": "Lòng hướng thiện.",
+    "tamLy": "Cần một khoảng yên tĩnh."
+   },
+   {
+    "id": "phat",
+    "ten": "Phật, thần thánh",
+    "tu": [
+     "phật",
+     "quan âm",
+     "thần",
+     "thánh",
+     "bồ tát"
+    ],
+    "danGian": "Được nhắc làm lành.",
+    "tamLy": "Chỗ dựa tinh thần và các giá trị bạn tin."
+   },
+   {
+    "id": "nha-tho",
+    "ten": "Nhà thờ",
+    "tu": [
+     "nhà thờ",
+     "chúa",
+     "đức mẹ"
+    ],
+    "danGian": "Lòng cầu bình an.",
+    "tamLy": "Tìm chỗ dựa và sự tha thứ."
+   },
+   {
+    "id": "mo-ma",
+    "ten": "Mồ mả",
+    "tu": [
+     "mộ",
+     "mồ",
+     "nghĩa trang",
+     "nghĩa địa"
+    ],
+    "danGian": "Nhớ thăm nom phần mộ.",
+    "tamLy": "Nhớ về nguồn cội, hoặc một chuyện đã khép."
+   },
+   {
+    "id": "cho",
+    "ten": "Chó",
+    "tu": [
+     "chó",
+     "con chó",
+     "chó sủa"
+    ],
+    "danGian": "Bạn bè trung thành; chó dữ thì dè chừng.",
+    "tamLy": "Tình bạn, lòng tin."
+   },
+   {
+    "id": "cho-can",
+    "ten": "Chó cắn",
+    "tu": [
+     "chó cắn",
+     "bị chó đuổi"
+    ],
+    "danGian": "Cẩn thận lời ra tiếng vào.",
+    "tamLy": "Bất hòa với người từng gần gũi."
+   },
+   {
+    "id": "meo",
+    "ten": "Mèo",
+    "tu": [
+     "mèo",
+     "con mèo"
+    ],
+    "danGian": "Có người khéo léo quanh mình.",
+    "tamLy": "Sự độc lập, nét khó đoán."
+   },
+   {
+    "id": "chuot",
+    "ten": "Chuột",
+    "tu": [
+     "chuột",
+     "con chuột"
+    ],
+    "danGian": "Dọn kho, xem lại chuyện nhỏ.",
+    "tamLy": "Những lo vặt gặm nhấm dần."
+   },
+   {
+    "id": "trau-bo",
+    "ten": "Trâu, bò",
+    "tu": [
+     "trâu",
+     "bò",
+     "con trâu",
+     "con bò"
+    ],
+    "danGian": "Siêng năng thì được mùa.",
+    "tamLy": "Sức bền; có khi bạn đang cày quá sức."
+   },
+   {
+    "id": "ngua",
+    "ten": "Ngựa",
+    "tu": [
+     "ngựa",
+     "cưỡi ngựa"
+    ],
+    "danGian": "Việc đi nhanh, có tin.",
+    "tamLy": "Năng lượng và khát vọng."
+   },
+   {
+    "id": "lon",
+    "ten": "Lợn",
+    "tu": [
+     "lợn",
+     "heo",
+     "con lợn",
+     "con heo"
+    ],
+    "danGian": "No đủ trong nhà.",
+    "tamLy": "Sự thoải mái, hưởng thụ."
+   },
+   {
+    "id": "ga",
+    "ten": "Gà",
+    "tu": [
+     "gà",
+     "con gà",
+     "gà trống",
+     "gà gáy"
+    ],
+    "danGian": "Gà gáy là tới lúc bắt đầu.",
+    "tamLy": "Lời nhắc thức dậy, làm việc cần làm."
+   },
+   {
+    "id": "vit",
+    "ten": "Vịt, ngỗng",
+    "tu": [
+     "vịt",
+     "ngỗng",
+     "thiên nga"
+    ],
+    "danGian": "Việc trôi êm.",
+    "tamLy": "Bình thản bên ngoài, đạp nước bên dưới."
+   },
+   {
+    "id": "chim",
+    "ten": "Chim",
+    "tu": [
+     "chim",
+     "con chim",
+     "chim bay"
+    ],
+    "danGian": "Có tin từ xa.",
+    "tamLy": "Mong tự do, ý nghĩ nhẹ nhàng."
+   },
+   {
+    "id": "ca",
+    "ten": "Cá",
+    "tu": [
+     "cá",
+     "con cá",
+     "câu cá",
+     "bắt cá"
+    ],
+    "danGian": "Bắt được cá là có lộc trong việc làm.",
+    "tamLy": "Điều hay nổi lên từ trong lòng."
+   },
+   {
+    "id": "rong",
+    "ten": "Rồng",
+    "tu": [
+     "rồng",
+     "con rồng"
+    ],
+    "danGian": "Điềm quý, có quý nhân.",
+    "tamLy": "Sức mạnh lớn mà bạn chưa dùng hết."
+   },
+   {
+    "id": "rua",
+    "ten": "Rùa",
+    "tu": [
+     "rùa",
+     "con rùa"
+    ],
+    "danGian": "Bền lâu.",
+    "tamLy": "Chậm mà chắc."
+   },
+   {
+    "id": "ho",
+    "ten": "Hổ",
+    "tu": [
+     "hổ",
+     "cọp",
+     "con hổ"
+    ],
+    "danGian": "Gặp người có uy.",
+    "tamLy": "Một sức ép mạnh hoặc sự dũng cảm trong bạn."
+   },
+   {
+    "id": "voi",
+    "ten": "Voi",
+    "tu": [
+     "voi",
+     "con voi"
+    ],
+    "danGian": "Vững vàng, có hậu thuẫn.",
+    "tamLy": "Trí nhớ, trách nhiệm lớn."
+   },
+   {
+    "id": "khi",
+    "ten": "Khỉ",
+    "tu": [
+     "khỉ",
+     "con khỉ"
+    ],
+    "danGian": "Đề phòng người đùa quá trớn.",
+    "tamLy": "Phần nghịch ngợm hoặc xao nhãng."
+   },
+   {
+    "id": "kien",
+    "ten": "Kiến",
+    "tu": [
+     "kiến",
+     "đàn kiến"
+    ],
+    "danGian": "Chăm chỉ góp nhặt.",
+    "tamLy": "Nhiều việc nhỏ dồn lại."
+   },
+   {
+    "id": "nhen",
+    "ten": "Nhện",
+    "tu": [
+     "nhện",
+     "mạng nhện",
+     "con nhện"
+    ],
+    "danGian": "Nhện sa hay được coi là có khách.",
+    "tamLy": "Đang dệt kế hoạch, hoặc thấy vướng."
+   },
+   {
+    "id": "ong-buom",
+    "ten": "Ong, bướm",
+    "tu": [
+     "ong",
+     "bướm",
+     "con bướm",
+     "tổ ong"
+    ],
+    "danGian": "Khách tới nhà.",
+    "tamLy": "Bướm là biến đổi; ong là cộng sự."
+   },
+   {
+    "id": "sau-bo",
+    "ten": "Sâu, gián",
+    "tu": [
+     "sâu",
+     "gián",
+     "con gián",
+     "con sâu"
+    ],
+    "danGian": "Dọn dẹp nhà cửa.",
+    "tamLy": "Điều khó chịu nhỏ mà dai."
+   },
+   {
+    "id": "soi",
+    "ten": "Sói",
+    "tu": [
+     "sói",
+     "chó sói"
+    ],
+    "danGian": "Dè chừng người chưa rõ.",
+    "tamLy": "Bản năng tự vệ."
+   },
+   {
+    "id": "tho",
+    "ten": "Thỏ",
+    "tu": [
+     "thỏ",
+     "con thỏ"
+    ],
+    "danGian": "Tin vui nhẹ nhàng.",
+    "tamLy": "Sự rụt rè, dịu dàng."
+   },
+   {
+    "id": "truong-hoc",
+    "ten": "Trường học",
+    "tu": [
+     "trường học",
+     "lớp học",
+     "thầy giáo",
+     "cô giáo"
+    ],
+    "danGian": "Còn điều phải học.",
+    "tamLy": "Bài học cũ đang được ôn lại."
+   },
+   {
+    "id": "cong-ty",
+    "ten": "Chỗ làm, sếp",
+    "tu": [
+     "công ty",
+     "sếp",
+     "văn phòng",
+     "chỗ làm",
+     "đi làm"
+    ],
+    "danGian": "Việc còn dang dở.",
+    "tamLy": "Công việc theo vào giấc ngủ. Cần nghỉ thật sự."
+   },
+   {
+    "id": "benh-vien",
+    "ten": "Bệnh viện",
+    "tu": [
+     "bệnh viện",
+     "bác sĩ",
+     "tiêm"
+    ],
+    "danGian": "Dân gian hiểu là được chữa lành, có người giúp.",
+    "tamLy": "Nhu cầu được chăm sóc. Thấy không khỏe thì đi khám, đừng dựa vào mơ."
+   },
+   {
+    "id": "dien-thoai",
+    "ten": "Điện thoại, tin nhắn",
+    "tu": [
+     "điện thoại",
+     "gọi điện",
+     "tin nhắn"
+    ],
+    "danGian": "Có người muốn liên lạc.",
+    "tamLy": "Lời chưa nói được với ai đó."
+   },
+   {
+    "id": "thu-tu",
+    "ten": "Thư từ",
+    "tu": [
+     "thư",
+     "lá thư",
+     "bức thư"
+    ],
+    "danGian": "Tin từ xa.",
+    "tamLy": "Một điều bạn đang chờ nghe."
+   },
+   {
+    "id": "guong",
+    "ten": "Gương",
+    "tu": [
+     "gương",
+     "soi gương",
+     "gương vỡ"
+    ],
+    "danGian": "Xem lại mình.",
+    "tamLy": "Bạn đang nhìn mình ra sao."
+   },
+   {
+    "id": "chia-khoa",
+    "ten": "Chìa khóa",
+    "tu": [
+     "chìa khóa",
+     "ổ khóa",
+     "khóa cửa"
+    ],
+    "danGian": "Có cách mở.",
+    "tamLy": "Lời giải ở gần hơn bạn nghĩ."
+   },
+   {
+    "id": "sach",
+    "ten": "Sách",
+    "tu": [
+     "sách",
+     "đọc sách",
+     "quyển sách"
+    ],
+    "danGian": "Học hành tấn tới.",
+    "tamLy": "Tìm câu trả lời."
+   },
+   {
+    "id": "khoc",
+    "ten": "Khóc",
+    "tu": [
+     "khóc",
+     "nước mắt"
+    ],
+    "danGian": "Dân gian hay nói khóc trong mơ thì ngoài đời vui.",
+    "tamLy": "Cảm xúc cần được thả ra."
+   },
+   {
+    "id": "cuoi",
+    "ten": "Cười vui",
+    "tu": [
+     "cười",
+     "vui vẻ",
+     "cười to"
+    ],
+    "danGian": "Vui vừa phải thì bền.",
+    "tamLy": "Sự nhẹ nhõm, hoặc muốn che đi điều gì."
+   },
+   {
+    "id": "cai-nhau",
+    "ten": "Cãi nhau",
+    "tu": [
+     "cãi nhau",
+     "đánh nhau",
+     "gây gổ",
+     "cãi vã"
+    ],
+    "danGian": "Nhường một bước.",
+    "tamLy": "Bực bội chưa nói ra được."
+   },
+   {
+    "id": "ngoai-tinh",
+    "ten": "Người yêu phản bội",
+    "tu": [
+     "ngoại tình",
+     "phản bội",
+     "bị bỏ rơi",
+     "chia tay"
+    ],
+    "danGian": "Không phải bằng chứng về ai cả.",
+    "tamLy": "Lo mất người mình thương; cần được trấn an."
+   },
+   {
+    "id": "hon",
+    "ten": "Hôn, ôm",
+    "tu": [
+     "hôn",
+     "ôm",
+     "nụ hôn"
+    ],
+    "danGian": "Tình cảm nồng ấm.",
+    "tamLy": "Mong gần gũi."
+   },
+   {
+    "id": "nhay-mua",
+    "ten": "Nhảy múa, ca hát",
+    "tu": [
+     "nhảy múa",
+     "ca hát",
+     "hát",
+     "múa"
+    ],
+    "danGian": "Có hội vui.",
+    "tamLy": "Muốn được thể hiện mình."
+   },
+   {
+    "id": "le-hoi",
+    "ten": "Tết, lễ hội",
+    "tu": [
+     "tết",
+     "lễ hội",
+     "pháo hoa"
+    ],
+    "danGian": "Sum họp, có tin vui.",
+    "tamLy": "Nhớ nhà, mong không khí quây quần."
+   },
+   {
+    "id": "gieng",
+    "ten": "Giếng",
+    "tu": [
+     "giếng",
+     "múc nước"
+    ],
+    "danGian": "Giếng đầy là nguồn bền.",
+    "tamLy": "Nguồn lực bên trong."
+   },
+   {
+    "id": "hang",
+    "ten": "Hang động",
+    "tu": [
+     "hang",
+     "hang động",
+     "đường hầm"
+    ],
+    "danGian": "Đi có đèn, có bạn.",
+    "tamLy": "Đi sâu vào suy nghĩ của mình."
+   },
+   {
+    "id": "dao-keo",
+    "ten": "Dao, kéo",
+    "tu": [
+     "dao",
+     "kéo",
+     "con dao"
+    ],
+    "danGian": "Giữ lời, tránh sắc cạnh.",
+    "tamLy": "Muốn cắt đứt một điều gì."
+   },
+   {
+    "id": "sung",
+    "ten": "Súng, chiến tranh",
+    "tu": [
+     "súng",
+     "chiến tranh",
+     "bom",
+     "bắn"
+    ],
+    "danGian": "Mong yên ổn.",
+    "tamLy": "Xung đột trong lòng hoặc dư âm tin tức vừa xem."
+   },
+   {
+    "id": "thang-may",
+    "ten": "Thang máy",
+    "tu": [
+     "thang máy"
+    ],
+    "danGian": "Lên nhanh thì xuống cũng nhanh.",
+    "tamLy": "Thay đổi đột ngột, thấy không tự lái được."
+   },
+   {
+    "id": "bep",
+    "ten": "Bếp",
+    "tu": [
+     "bếp",
+     "nấu ăn",
+     "nồi",
+     "nấu cơm"
+    ],
+    "danGian": "Bếp đỏ lửa là nhà ấm.",
+    "tamLy": "Chăm người và chăm mình."
+   },
+   {
+    "id": "giuong",
+    "ten": "Giường ngủ",
+    "tu": [
+     "giường",
+     "ngủ",
+     "phòng ngủ"
+    ],
+    "danGian": "Cần nghỉ.",
+    "tamLy": "Sự riêng tư, yên ổn."
+   },
+   {
+    "id": "tam",
+    "ten": "Tắm gội",
+    "tu": [
+     "tắm",
+     "gội đầu",
+     "tắm rửa"
+    ],
+    "danGian": "Rửa điều không vui.",
+    "tamLy": "Muốn bắt đầu lại nhẹ nhàng."
+   },
+   {
+    "id": "rac",
+    "ten": "Rác, bùn bẩn",
+    "tu": [
+     "rác",
+     "bùn",
+     "bẩn",
+     "cứt",
+     "phân"
+    ],
+    "danGian": "Dân gian có nơi coi là của.",
+    "tamLy": "Điều cần dọn khỏi đầu óc."
+   }
+  ]
+ },
+ "texts": [],
+ "updatedAt": "2026-12-26",
+ "checksum": "sha256:488c70cbd91f7877d0eaa3b2b5a780048d4c21af0c06853a8fe6d1d846841c22"
+}

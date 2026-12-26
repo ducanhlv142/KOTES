@@ -1,18 +1,7 @@
-// Ngày giờ tốt xấu, tuổi & hạn, xem tuổi hợp — theo lịch Việt (UTC+7).
+// Bảng tính ngày giờ tốt xấu, tuổi & hạn, xem tuổi hợp — theo lịch Việt (UTC+7). Hệ xem ngày ở good-day.ts.
 
-import {
-  CAN,
-  CHI,
-  canChiDay,
-  canChiYear,
-  getDayInfo,
-  solarToJd,
-  solarToLunar,
-  zodiac,
-  type CanChi,
-} from "@/core/lunar";
+import { CAN, CHI, canChiDay, canChiYear, solarToLunar, zodiac, type CanChi } from "@/core/lunar";
 import { solarTermIndexAt } from "@/core/lunar/astronomy";
-import { formatLunar, formatSolar, WEEKDAYS } from "@/lib/vi";
 import { getDate, getText } from "../fields";
 import type { DivinationSystem, ReadingItem } from "../types";
 
@@ -66,8 +55,8 @@ export const TRUC = [
   "Khai",
   "Bế",
 ] as const;
-const TRUC_GOOD = new Set(["Trừ", "Định", "Chấp", "Thành", "Khai"]);
-const TRUC_BAD = new Set(["Phá", "Nguy", "Bế"]);
+export const TRUC_GOOD = new Set(["Trừ", "Định", "Chấp", "Thành", "Khai"]);
+export const TRUC_BAD = new Set(["Phá", "Nguy", "Bế"]);
 
 export function trucOf(jd: number): (typeof TRUC)[number] {
   return TRUC[mod(chiIndex(canChiDay(jd).chi) - solarMonthChi(jd), 12)];
@@ -95,75 +84,6 @@ export const LUC_DIEU = [
 export function lucDieu(lunarMonth: number, lunarDay: number, hourChi: number) {
   return LUC_DIEU[mod(lunarMonth - 1 + lunarDay - 1 + hourChi, 6)];
 }
-
-export const ngayTotXau: DivinationSystem = {
-  id: "ngay-tot-xau",
-  name: "Xem ngày giờ tốt xấu",
-  nameEn: "Auspicious days & hours",
-  category: "calendar",
-  purposes: ["day", "general"],
-  origin: "Việt Nam / Trung Hoa",
-  summary:
-    "Ngày hoàng đạo hay hắc đạo, trực, giờ hoàng đạo và giờ xuất hành Lý Thuần Phong của một ngày.",
-  mode: "compute",
-  fields: [{ name: "date", type: "date", label: "Ngày cần xem", required: true }],
-  dataSource:
-    "Thập nhị thần (Thanh Long…Câu Trận) khởi theo chi tháng/ngày; tháng tính theo tiết khí (Lập Xuân mở tháng Dần); 12 trực theo chi ngày so với chi tháng tiết; Lục Diệu theo tháng + ngày âm + giờ.",
-  compute(input) {
-    const d = getDate(input, "date")!;
-    const jd = solarToJd(d);
-    const info = getDayInfo(d);
-    const dayChi = chiIndex(info.dayCanChi.chi);
-    const dayGod = godOf(solarMonthChi(jd), dayChi);
-    const truc = trucOf(jd);
-    const hours = goodHours(dayChi);
-    return {
-      title: `${WEEKDAYS[info.weekday]}, ${formatSolar(d)}`,
-      summary: `${formatLunar(info.lunar)} âm lịch, ngày ${info.dayCanChi.name}. Ngày ${dayGod.good ? "hoàng đạo" : "hắc đạo"} (${dayGod.name}), trực ${truc}.`,
-      sections: [
-        {
-          heading: "Ngày",
-          items: [
-            {
-              label: "Thần trực nhật",
-              value: `${dayGod.name}: ngày ${dayGod.good ? "hoàng đạo" : "hắc đạo"}`,
-              tone: dayGod.good ? "good" : "bad",
-            },
-            {
-              label: "Trực",
-              value: truc,
-              tone: TRUC_GOOD.has(truc) ? "good" : TRUC_BAD.has(truc) ? "bad" : "neutral",
-              note: TRUC_GOOD.has(truc)
-                ? "Trực tốt cho khởi sự"
-                : TRUC_BAD.has(truc)
-                  ? "Trực xấu, tránh việc lớn"
-                  : "Trực trung bình",
-            },
-            { label: "Tiết khí", value: info.solarTerm },
-          ],
-        },
-        {
-          heading: "Giờ hoàng đạo",
-          items: hours
-            .filter((h) => h.god.good)
-            .map((h) => ({
-              label: `Giờ ${h.chi}`,
-              value: h.range,
-              note: h.god.name,
-              tone: "good" as const,
-            })),
-        },
-        {
-          heading: "Giờ xuất hành (Lý Thuần Phong)",
-          items: HOURS.map((h, i) => {
-            const l = lucDieu(info.lunar.month, info.lunar.day, i);
-            return { label: `${h.chi} ${h.range}`, value: l.name, note: l.text, tone: l.tone };
-          }),
-        },
-      ],
-    };
-  },
-};
 
 // ───── Tuổi, mệnh, hạn ─────
 const NAP_AM = [

@@ -13,10 +13,19 @@ interface Props {
   itemsByIso: Map<string, AgendaItem[]>;
   selectedIso: string;
   todayIso: string;
+  /** Ngày đẹp / nên tránh theo lịch vạn niên; trống khi tắt Huyền học. */
+  marks?: Map<string, "good" | "bad" | null>;
   hrefFor: (cell: MonthCell) => string;
 }
 
-export async function MonthGrid({ weeks, itemsByIso, selectedIso, todayIso, hrefFor }: Props) {
+export async function MonthGrid({
+  weeks,
+  itemsByIso,
+  selectedIso,
+  todayIso,
+  marks,
+  hrefFor,
+}: Props) {
   const { t, cal, locale } = await getI18n();
   return (
     <table className="w-full table-fixed border-collapse">
@@ -43,15 +52,16 @@ export async function MonthGrid({ weeks, itemsByIso, selectedIso, todayIso, href
               const red = cell.weekday === 0 || items.some((i) => i.category === "public");
               const special = cell.lunar.day === 1 || cell.lunar.day === 15;
               const selected = cell.iso === selectedIso;
+              const mark = marks?.get(cell.iso);
               return (
                 <td key={cell.iso} className="p-0.5 align-top">
                   <Link
                     href={hrefFor(cell)}
                     scroll={false}
                     aria-current={selected ? "date" : undefined}
-                    aria-label={`${fmt(t.calendar.cellLabel, { solar: `${cell.solar.day}/${cell.solar.month}`, lunar: `${cell.lunar.day}/${cell.lunar.month}` })}${items.length ? `, ${fmt(t.calendar.items, { n: items.length })}` : ""}`}
+                    aria-label={`${fmt(t.calendar.cellLabel, { solar: `${cell.solar.day}/${cell.solar.month}`, lunar: `${cell.lunar.day}/${cell.lunar.month}` })}${items.length ? `, ${fmt(t.calendar.items, { n: items.length })}` : ""}${mark ? `, ${mark === "good" ? t.goodDays.markGood : t.goodDays.markBad}` : ""}`}
                     className={cn(
-                      "flex h-16 flex-col rounded-md px-1 py-1 sm:px-1.5 md:h-24",
+                      "relative flex h-16 flex-col rounded-md px-1 py-1 sm:px-1.5 md:h-24",
                       cell.inMonth ? "bg-surface" : "opacity-40",
                       selected && "shadow-[0_0_24px_-4px_rgb(115_87_255/0.7)] ring-2 ring-accent",
                       cell.iso === todayIso && !selected && "ring-1 ring-ink/40",
@@ -92,6 +102,16 @@ export async function MonthGrid({ weeks, itemsByIso, selectedIso, todayIso, href
                       ))}
                       {named.length > 0 ? <span className="size-1.5 rounded-full bg-kim" /> : null}
                     </span>
+                    {mark ? (
+                      <span
+                        aria-hidden
+                        data-mark={mark}
+                        className={cn(
+                          "absolute inset-x-1.5 bottom-0 h-[3px] rounded-t-full",
+                          mark === "good" ? "bg-kim" : "bg-ink/25",
+                        )}
+                      />
+                    ) : null}
                   </Link>
                 </td>
               );

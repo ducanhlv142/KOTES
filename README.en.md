@@ -64,7 +64,8 @@ For a permanent address, deploy to a VPS ([DEPLOY.md](DEPLOY.md)). For a real iO
 ### Calendar
 
 - **Today:** a calendar sheet with the solar and lunar dates, the Can Chi (sexagenary) name, the solar term and auspicious hours, with the moon drawn in its real phase. Moving to the next day tears the sheet off; going back puts it back. Swipe left/right on phones or use ←/→ on desktop. Below it is a list of the next 60 days.
-- **Month view:** solar and lunar dates side by side. The 1st and 15th lunar days are highlighted in gold (with a moon on the 15th); Sundays and public holidays are in red.
+- **Month view:** solar and lunar dates side by side. The 1st and 15th lunar days are highlighted in gold (with a moon on the 15th); Sundays and public holidays are in red. A gold bar marks a good day, a grey bar a day to avoid major matters; select a day to see what it suits, what to avoid and which birth years it clashes with.
+- **Good days:** choose what you are planning (wedding, building, moving, opening a business, signing, buying, travelling, worship, grave work) and the people involved; KOTES suggests the most suitable days with reasons, and one tap turns a day into an event with reminders.
 - **Lunar ↔ solar converter:** runs entirely on the device, no network or sign-in needed.
 - **Accurate Vietnamese lunar calendar:** Hồ Ngọc Đức's astronomical algorithm in UTC+7 (unlike the Chinese calendar in UTC+8, so Tết falls on a different day in 1985, 2007, 2030…). Covers 1900–2100, with leap months, Can Chi and the 24 solar terms.
 - **Vietnamese holidays:** statutory holidays, traditional festivals and the 1st/15th of each lunar month, each of which can be turned on or off. From 2027 it includes the new 27/7 and 24/11 days off under the amended law passed on 21 November 2026.
@@ -95,12 +96,12 @@ For a permanent address, deploy to a VPS ([DEPLOY.md](DEPLOY.md)). For a real iO
 
 Calculations are done by tested code; the AI (or pre-written text when AI is off) only interprets. Results are always labeled as entertainment/reference, never predict illness or accidents, never give investment advice and **never produce lottery or betting numbers**. Divination texts are in Vietnamese.
 
-| Group         | Systems                                                                                                                                                                                                |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Vietnamese    | Auspicious days and hours, age and yearly fortune (Tam Tai, Kim Lâu, Hoang Ốc, Cửu Diệu), compatibility, Tử Vi Đẩu Số, Bát Trạch, temple lots, Bói Kiều (full text, 3,254 lines), dream interpretation |
-| International | Tarot, I Ching (coins, Plum Blossom), numerology, Western astrology, Bazi/Saju, Nine Star Ki, Jyotish, Maya Tzolk'in, Chaldean, Lenormand, runes, Omikuji                                              |
-| From a photo  | Palm reading, tea leaves/coffee grounds, face reading (requires separate consent; photos are not stored)                                                                                               |
-| JSON packs    | Drop a file into `divination-packs/` and the app loads it without a rebuild                                                                                                                            |
+| Group         | Systems                                                                                                                                                                                                                                                                                  |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vietnamese    | Auspicious days and hours (what to do and avoid, 28 mansions, taboo days), age and yearly fortune (Tam Tai, Kim Lâu, Hoang Ốc, Cửu Diệu), compatibility, Tử Vi Đẩu Số, Bát Trạch, temple lots (100 Guan Yin lots), Bói Kiều (full text, 3,254 lines), dream interpretation (114 symbols) |
+| International | Tarot (original 1909 art), I Ching (coins, Plum Blossom; all 384 line texts in Ngô Tất Tố's translation), numerology, Western astrology, Bazi/Saju, Nine Star Ki, Jyotish, Maya Tzolk'in, Chaldean, Lenormand, runes, Omikuji                                                            |
+| From a photo  | Palm reading, tea leaves/coffee grounds, face reading (requires separate consent; photos are not stored)                                                                                                                                                                                 |
+| JSON packs    | Drop a file into `divination-packs/` and the app loads it without a rebuild                                                                                                                                                                                                              |
 
 Birthplaces come from 54,000 GeoNames places (every place over 5,000 people plus every town in Vietnam), searchable with or without accents, by older names (Saigon) or in Chinese characters; if nothing matches, the server also asks OpenStreetMap. Dates and times are picked on a calendar that shows lunar days and a 12 double-hour chart, or typed.
 
@@ -108,7 +109,7 @@ Readings can be saved as an image to share (without the question or personal dat
 
 ### Offline knowledge base
 
-11 knowledge packs on calendar science, customs, Tử Vi, Bazi, I Ching, Tarot, feng shui, numerology, folk literature, the full text of The Tale of Kiều and photo-reading terms. Built to the KOLF Knowledge Engineering Standard V1.0:
+16 knowledge packs with 476 entries on calendar science, the traditional almanac, customs, Tử Vi, Bazi, I Ching, Tarot, feng shui, numerology, folk literature, the full text of The Tale of Kiều and photo-reading terms. Built to the KOLF Knowledge Engineering Standard V1.0:
 
 - Every entry has a source or is marked as written by KOTES, with a confidence label. Lookup tables are tested against the code.
 - Search it on the **Knowledge** page. The chat assistant searches it, cites sources, and says when data is missing instead of making things up.

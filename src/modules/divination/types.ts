@@ -71,7 +71,8 @@ export interface Reading {
   title: string;
   summary?: string;
   cards?: ReadingCard[];
-  sections: { heading: string; items: ReadingItem[] }[];
+  /** collapsed: phần tra thêm, gấp lại cho đỡ dài. */
+  sections: { heading: string; items: ReadingItem[]; collapsed?: boolean }[];
 }
 
 export interface ComputeContext {

@@ -2,10 +2,10 @@
  "format": "kotes-knowledge-pack",
  "schemaVersion": 1,
  "id": "k05-kinh-dich",
- "version": "1.0.0",
+ "version": "1.1.0",
  "domain": "K05",
  "title": "Kinh Dịch",
- "description": "Tám quẻ đơn, 64 quẻ kép theo thứ tự Văn Vương, hào, cách gieo quẻ, Mai Hoa Dịch Số, quan hệ giữa các quẻ. Chưa có hào từ.",
+ "description": "Tám quẻ đơn, 64 quẻ kép theo thứ tự Văn Vương, hào, cách gieo quẻ, Mai Hoa Dịch Số, quan hệ giữa các quẻ. Hào từ ở gói k05-chu-dich.",
  "language": "vi",
  "license": "Nội dung KOTES biên soạn; kinh văn gốc thuộc phạm vi công cộng",
  "sources": [
@@ -139,9 +139,9 @@
   },
   {
    "id": "k05-kinh-dich.ban-dich",
-   "title": "Bản dịch được phép sử dụng",
-   "summary": "Lời quẻ và hào từ gốc thuộc phạm vi công cộng; bản dịch tiếng Việt hiện đại có thể còn bản quyền. KOTES chỉ dùng tên quẻ, cấu trúc và lời tóm tắt tự viết.",
-   "body": "Muốn thêm hào từ cần một bản dịch đã hết hạn bảo hộ hoặc có giấy phép, đối chiếu từng câu; có thể nạp bằng gói tri thức mới (texts).",
+   "title": "Bản dịch KOTES đang dùng",
+   "summary": "KOTES dùng bản dịch Kinh Dịch của Ngô Tất Tố (mất năm 1954), đã hết thời hạn bảo hộ ở Việt Nam. Bản dịch của người khác có thể còn bản quyền.",
+   "body": "Quái từ, Đại Tượng và 384 hào từ nằm ở gói k05-chu-dich, kèm nguyên văn chữ Hán.",
    "nature": "method",
    "tags": [
     "bản quyền",
@@ -151,7 +151,7 @@
    "sources": [],
    "confidence": "unverified",
    "review": "unreviewed",
-   "checksum": "sha256:d09fbc26b2133aa132fdb14e70337292dcdd8b3aea23c5add4d2d2afe281cd5b"
+   "checksum": "sha256:7d545da2638dcf56f1863fcef32d831e1b23739e1ba0a2eeb14522ca4383baa0"
   }
  ],
  "tables": {
@@ -665,6 +665,6 @@
   ]
  },
  "texts": [],
- "updatedAt": "2026-12-17",
- "checksum": "sha256:d7b1bd5a47c9b60160e0b28434908d86202ac5de7a5e0ad95cab326089c5a75e"
+ "updatedAt": "2026-12-26",
+ "checksum": "sha256:cd260e248a323a395e2bce9860b699356b8ce530de7ee0eb28cbdc5abaff4727"
 }

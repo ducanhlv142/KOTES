@@ -2,6 +2,7 @@
 
 import type { DivinationSystem, ReadingItem, Tone } from "../types";
 import { getText } from "../fields";
+import xamPack from "../../../../knowledge-packs/k09-xam-quan-am.json";
 import kieuPack from "../../../../knowledge-packs/k09-truyen-kieu.json";
 
 // ───── Xin xăm ─────
@@ -84,6 +85,10 @@ export const XAM: { level: Level; verse: string }[] = [
   { level: "Hạ", verse: "Đồng tiền rơi xuống ao bèo, cẩn thận tiền bạc, chớ cho vay mượn." },
 ];
 
+/** 100 thẻ xăm Quan Âm: thơ chữ Hán truyền thống, lời Việt do KOTES diễn. */
+export const XAM_QUAN_AM = xamPack.tables.the;
+const HANG_TONE: Record<string, Tone> = { Thượng: "good", Trung: "neutral", Hạ: "bad" };
+
 const XAM_TOPICS = ["Gia đạo", "Công việc", "Tình duyên", "Xuất hành", "Cầu tài"];
 const XAM_HINTS: Record<Tone, string[]> = {
   good: [
@@ -126,6 +131,16 @@ export const xinXam: DivinationSystem = {
   mode: "draw",
   fields: [
     {
+      name: "set",
+      type: "select",
+      label: "Bộ thẻ",
+      options: [
+        { value: "quan-am", label: "Xăm Quan Âm, 100 thẻ" },
+        { value: "kotes", label: "Xăm KOTES soạn, 36 thẻ" },
+      ],
+      default: "quan-am",
+    },
+    {
       name: "question",
       type: "text",
       label: "Việc muốn hỏi (không bắt buộc)",
@@ -134,13 +149,12 @@ export const xinXam: DivinationSystem = {
     },
   ],
   aiFocus:
-    "Giải hai câu ý của thẻ xăm theo việc người hỏi; nói rõ đây là thẻ KOTES tự soạn, không phải thẻ của chùa nào.",
+    "Giải ý thơ của thẻ xăm theo việc người hỏi, dựa vào tích xưa nếu có. Thẻ hạ thì nói theo hướng nên cẩn thận điều gì, không dọa.",
   dataSource:
-    "36 thẻ KOTES tự soạn theo lối xăm chùa (không chép thẻ Quan Âm hay đền nào). Keo âm dương gieo tối đa ba lần như thói quen ở chùa.",
+    "100 thẻ Quan Âm: thơ chữ Hán truyền thống ở chùa, lời Việt và lời khuyên do KOTES viết; mỗi chùa có thể in khác đôi chữ. Bộ 36 thẻ do KOTES tự soạn. Keo âm dương gieo tối đa ba lần như thói quen ở chùa.",
   compute(input, { rng }) {
-    const n = rng.int(XAM.length);
-    const lot = XAM[n];
-    const tone = LEVEL_TONE[lot.level];
+    const temple = getText(input, "set") !== "kotes";
+    const n = rng.int(temple ? XAM_QUAN_AM.length : XAM.length);
     const keo: ReadingItem[] = [];
     for (let i = 1; i <= 3; i++) {
       const k = castKeo(() => rng.next());
@@ -149,23 +163,54 @@ export const xinXam: DivinationSystem = {
     }
     const accepted = keo.at(-1)?.tone === "good";
     const question = getText(input, "question").trim();
+    const asked = question ? [{ heading: "Việc hỏi", items: [{ value: question }] }] : [];
+    const keoSection = {
+      heading: "Xin keo",
+      items: [
+        ...keo,
+        {
+          label: "Kết quả",
+          value: accepted ? "Thẻ đã được ứng" : "Ba lần chưa được keo, nên xin lại hôm khác",
+          tone: (accepted ? "good" : "bad") as Tone,
+        },
+      ],
+    };
+    if (temple) {
+      const q = XAM_QUAN_AM[n];
+      return {
+        title: `Thẻ số ${q.n}: ${q.tich}`,
+        summary: q.y,
+        cards: [
+          { id: `quan-am-${q.n}`, name: `Thẻ ${q.n}`, keywords: `Hạng ${q.hang.toLowerCase()}` },
+        ],
+        sections: [
+          ...asked,
+          keoSection,
+          {
+            heading: "Thẻ xăm",
+            items: [
+              { label: "Hạng", value: q.hang, tone: HANG_TONE[q.hang] },
+              { label: "Lời khuyên", value: q.khuyen },
+              { label: "Tích xưa", value: q.tich, note: q.tichHan },
+              {
+                label: "Thơ chữ Hán",
+                value: `${q.tho[0]}，${q.tho[1]}。`,
+                note: `${q.tho[2]}，${q.tho[3]}。`,
+              },
+            ],
+          },
+        ],
+      };
+    }
+    const lot = XAM[n];
+    const tone = LEVEL_TONE[lot.level];
     return {
       title: `Thẻ số ${n + 1}: ${lot.level}`,
       summary: lot.verse,
       cards: [{ id: `xam-${n + 1}`, name: `Thẻ ${n + 1}`, keywords: lot.level }],
       sections: [
-        ...(question ? [{ heading: "Việc hỏi", items: [{ value: question }] }] : []),
-        {
-          heading: "Xin keo",
-          items: [
-            ...keo,
-            {
-              label: "Kết quả",
-              value: accepted ? "Thẻ đã được ứng" : "Ba lần chưa được keo, nên xin lại hôm khác",
-              tone: accepted ? "good" : "bad",
-            },
-          ],
-        },
+        ...asked,
+        keoSection,
         {
           heading: "Lời bàn",
           items: XAM_TOPICS.map((t) => ({

@@ -12,7 +12,8 @@ export function readingAsText(r: Reading): string {
     lines.push(
       `- ${c.position ? `${c.position}: ` : ""}${c.name}${c.reversed ? " (ngược)" : ""}: ${c.keywords}`,
     );
-  for (const s of r.sections) {
+  // Phần gấp lại là bảng tra thêm, không phải kết quả: gửi AI chỉ tốn chữ và gây lạc đề.
+  for (const s of r.sections.filter((x) => !x.collapsed)) {
     lines.push(`[${s.heading}]`);
     for (const i of s.items)
       lines.push(`- ${i.label ? `${i.label}: ` : ""}${i.value}${i.note ? ` (${i.note})` : ""}`);

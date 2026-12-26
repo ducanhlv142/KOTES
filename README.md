@@ -78,7 +78,8 @@ Muốn địa chỉ cố định thì triển khai lên VPS ([DEPLOY.md](DEPLOY.
 ### Lịch
 
 - **Hôm nay:** tờ lịch với ngày dương, âm, Can Chi, tiết khí, giờ hoàng đạo; trăng vẽ đúng pha của ngày. Sang ngày sau thì tờ lịch bị xé bay, lùi ngày thì tờ được đặt lại; điện thoại vuốt trái/phải, máy tính dùng phím ←/→. Bên dưới là danh sách 60 ngày tới.
-- **Lịch tháng:** ngày dương và âm song song, mùng 1 và Rằm tô vàng (Rằm có trăng), Chủ nhật và ngày nghỉ lễ tô đỏ.
+- **Lịch tháng:** ngày dương và âm song song, mùng 1 và Rằm tô vàng (Rằm có trăng), Chủ nhật và ngày nghỉ lễ tô đỏ. Vạch vàng là ngày đẹp, vạch xám là ngày nên tránh việc lớn; chọn một ngày để xem nên làm gì, kiêng gì, xung tuổi nào.
+- **Ngày tốt:** chọn việc (cưới hỏi, động thổ, về nhà mới, khai trương, ký hợp đồng, mua xe, đi xa, cúng lễ, cải táng), chọn người trong gia phả; KOTES gợi ý những ngày hợp nhất kèm lý do, bấm một cái là thành sự kiện có nhắc.
 - **Đổi ngày âm ↔ dương:** tính hoàn toàn trên máy, không cần mạng, không cần đăng nhập.
 - **Âm lịch Việt Nam chuẩn:** thuật toán thiên văn của Hồ Ngọc Đức theo múi giờ UTC+7 (khác lịch Trung Quốc UTC+8, nên Tết 1985, 2007, 2030… lệch ngày), hỗ trợ 1900–2100, có tháng nhuận, Can Chi, 24 tiết khí.
 - **Ngày lễ Việt Nam:** lễ nghỉ theo luật, lễ truyền thống, mùng 1/Rằm; bật/tắt từng ngày. Từ năm 2027 có thêm ngày nghỉ 27/7 và 24/11 theo luật sửa đổi thông qua ngày 21/11/2026.
@@ -109,12 +110,12 @@ Muốn địa chỉ cố định thì triển khai lên VPS ([DEPLOY.md](DEPLOY.
 
 Tính toán do code làm, có test; AI (hoặc lời giải soạn sẵn khi không có AI) chỉ diễn giải. Luôn gắn nhãn giải trí/tham khảo, không phán bệnh tật hay tai nạn, không khuyên đầu tư, **không bao giờ đưa số lô đề, xổ số**.
 
-| Nhóm     | Hệ                                                                                                                                                             |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Việt Nam | Ngày giờ tốt xấu, Tuổi và hạn (Tam Tai, Kim Lâu, Hoang Ốc, Cửu Diệu), Xem tuổi hợp, Tử Vi Đẩu Số, Bát Trạch, Xin xăm, Bói Kiều (toàn văn 3.254 câu), Giải mộng |
-| Quốc tế  | Tarot, Kinh Dịch (xu, Mai Hoa), Thần số học, Chiêm tinh phương Tây, Bát tự/Saju, Cửu Tinh, Jyotish, Maya Tzolk'in, Chaldean, Lenormand, Rune, Omikuji          |
-| Qua ảnh  | Chỉ tay, bã trà/cà phê, tướng mặt (phải đồng ý riêng; ảnh không được lưu)                                                                                      |
-| Gói JSON | Thả file vào `divination-packs/`, app tự nạp, không cần build                                                                                                  |
+| Nhóm     | Hệ                                                                                                                                                                                                                                          |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Việt Nam | Ngày giờ tốt xấu (nên/kiêng, 28 sao, Tam Nương, Nguyệt Kỵ), Tuổi và hạn (Tam Tai, Kim Lâu, Hoang Ốc, Cửu Diệu), Xem tuổi hợp, Tử Vi Đẩu Số, Bát Trạch, Xin xăm (100 thẻ Quan Âm), Bói Kiều (toàn văn 3.254 câu), Giải mộng (114 biểu tượng) |
+| Quốc tế  | Tarot (tranh gốc 1909), Kinh Dịch (xu, Mai Hoa; 384 hào từ bản Ngô Tất Tố), Thần số học, Chiêm tinh phương Tây, Bát tự/Saju, Cửu Tinh, Jyotish, Maya Tzolk'in, Chaldean, Lenormand, Rune, Omikuji                                           |
+| Qua ảnh  | Chỉ tay, bã trà/cà phê, tướng mặt (phải đồng ý riêng; ảnh không được lưu)                                                                                                                                                                   |
+| Gói JSON | Thả file vào `divination-packs/`, app tự nạp, không cần build                                                                                                                                                                               |
 
 Nơi sinh tìm trong 54.000 địa danh của GeoNames (mọi nơi từ 5.000 dân và mọi thị xã, thị trấn ở Việt Nam), gõ có dấu, không dấu, tên cũ (Sài Gòn) hay chữ Hán đều ra; không thấy thì máy chủ tra thêm OpenStreetMap. Ngày, giờ chọn trên lịch có ngày âm và bảng 12 canh giờ, hoặc gõ tay.
 
@@ -122,7 +123,7 @@ Kết quả bói tải được thành ảnh để chia sẻ (không kèm câu h
 
 ### Kho tri thức offline
 
-11 gói tri thức về lịch pháp, phong tục, Tử Vi, Bát tự, Kinh Dịch, Tarot, phong thủy, thần số học, văn học dân gian, toàn văn Truyện Kiều, thuật ngữ xem qua ảnh. Làm theo KOLF Knowledge Engineering Standard V1.0:
+16 gói tri thức, 476 mục về lịch pháp, lịch vạn niên, phong tục, Tử Vi, Bát tự, Kinh Dịch, Tarot, phong thủy, thần số học, văn học dân gian, toàn văn Truyện Kiều, thuật ngữ xem qua ảnh. Làm theo KOLF Knowledge Engineering Standard V1.0:
 
 - Mỗi mục có nguồn hoặc ghi rõ là KOTES biên soạn, kèm nhãn độ tin cậy. Bảng tra được test đối chiếu với code.
 - Tra ở trang **Tra cứu**. Trợ lý chat tra kho này, nêu nguồn và báo thiếu dữ liệu thay vì bịa.
