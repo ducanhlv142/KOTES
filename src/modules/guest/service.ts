@@ -88,6 +88,9 @@ export async function mergeGuest(guestId: string, userId: string): Promise<numbe
           treeTitle: user.treeTitle ?? guest.treeTitle,
         },
       });
+    // Tài khoản AI: mỗi người một hãng đang dùng, nên chỉ chuyển sang khi bên kia chưa nối gì.
+    if (!(await tx.aiConnection.count({ where: { userId } })))
+      await tx.aiConnection.updateMany(own);
     await tx.assignment.updateMany({
       where: { assigneeId: guestId },
       data: { assigneeId: userId },

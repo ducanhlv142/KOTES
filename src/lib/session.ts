@@ -3,8 +3,9 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { todayIn } from "@/lib/dates";
-import { aiConfigured, emailConfigured, guestAi } from "@/lib/env";
+import { emailConfigured } from "@/lib/env";
 import { isGuestEmail } from "@/lib/guest";
+import { canUseAI } from "@/modules/ai/quota";
 
 /** Người dùng hiện tại cho Server Components; chưa đăng nhập thì chuyển sang /signin. */
 export const currentUser = cache(async () => {
@@ -32,7 +33,7 @@ export const currentUser = cache(async () => {
     /** Nhận được email nhắc: có địa chỉ thật và máy chủ gửi được mail. */
     canEmail: !guest && emailConfigured,
     today: todayIn(user.timezone),
-    ai: aiConfigured && user.aiEnabled && (!guest || guestAi),
+    ai: await canUseAI(user),
     telegramLinked: Boolean(user.telegram),
   };
 });

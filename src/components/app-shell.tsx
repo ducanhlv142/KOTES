@@ -21,7 +21,7 @@ export async function AppShell({
     email: string | null;
     guest: boolean;
     today: SolarDate;
-    ai: boolean;
+    aiEnabled: boolean;
   } | null;
   divination?: boolean;
 }) {
@@ -34,7 +34,7 @@ export async function AppShell({
   };
   return (
     <Shell
-      flags={{ divination, ai: user?.ai ?? false }}
+      flags={{ divination, ai: user?.aiEnabled ?? false }}
       today={today}
       footer={
         <div className="mt-2 border-t border-line px-1 pt-2 text-sm text-muted">

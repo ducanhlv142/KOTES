@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 import { todayIn } from "@/lib/dates";
 import { handle, requireUserId } from "@/lib/http";
-import { aiConfigured, guestAi } from "@/lib/env";
+import { canUseAI } from "@/modules/ai/quota";
 import { isGuestEmail } from "@/lib/guest";
 import { z } from "zod";
 import { LOCALES } from "@/core/i18n";
@@ -19,7 +19,7 @@ export const GET = handle(async () => {
       ...u,
       email: guest ? null : u.email,
       guest,
-      ai: aiConfigured && u.aiEnabled && (!guest || guestAi),
+      ai: await canUseAI(u),
     },
     today: todayIn(u.timezone),
   });

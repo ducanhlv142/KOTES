@@ -83,7 +83,6 @@ export const vi = {
       "Xóa hết sự kiện, người thân và cài đặt đã nhập trên trình duyệt này? Không khôi phục được.",
     tooMany:
       "Có quá nhiều lượt mở mới từ mạng này. Thử lại sau ít phút, hoặc đăng nhập bằng email.",
-    aiNeedsLogin: "Trợ lý AI cần đăng nhập.",
     merged: "Đã chuyển dữ liệu của bạn vào tài khoản này.",
   },
   account: {
@@ -204,6 +203,47 @@ export const vi = {
     childrenOf: "Con (đã có trong gia phả)",
     childrenHint: "Đánh dấu những người là con. Họ sẽ nằm thành nhánh dưới người này.",
     dateHint: "Nhớ được phần nào ghi phần đó. Chỗ bỏ trống sẽ hiện dấu ?.",
+  },
+  aiAccount: {
+    title: "Đăng nhập AI của bạn",
+    intro: "Chọn một nơi để đăng nhập. Xong là dùng được ngay, không phải sửa gì trong máy chủ.",
+    introShared:
+      "Máy chủ này đã có sẵn AI, bạn cứ dùng. Muốn dùng tài khoản riêng thì đăng nhập ở đây.",
+    openrouter: "Đăng nhập OpenRouter",
+    openrouterHint:
+      "Một tài khoản dùng được Claude, GPT, Gemini, DeepSeek… Có mô hình miễn phí, không cần thẻ.",
+    chatgpt: "Tiếp tục với ChatGPT",
+    chatgptHint: "Dùng luôn gói Plus hoặc Pro bạn đang trả tiền.",
+    chatgptLocal:
+      "OpenAI chỉ cho nối khi bạn mở KOTES ngay trên máy tính đang chạy nó, bằng địa chỉ http://localhost. Nối xong, điện thoại dùng cùng tài khoản KOTES cũng xài được.",
+    haveKey: "Tôi có khoá Gemini, Claude hoặc OpenAI",
+    keyWhy:
+      "Các hãng này chưa cho app khác đăng nhập thẳng, nên phải lấy khoá rồi dán vào. Khoá tính tiền riêng, không dùng chung với gói Claude hay Gemini hằng tháng.",
+    getKey: "Lấy khoá {name}",
+    keyProvider: "Hãng AI",
+    key: "Dán khoá vào đây",
+    keySave: "Nối",
+    safe: "Khoá được mã hoá trước khi lưu và chỉ dùng cho riêng bạn. Người khác trong nhà không thấy.",
+    using: "Đang dùng {name}",
+    usingPlan: "Đang dùng gói ChatGPT",
+    disconnect: "Ngắt kết nối",
+    disconnectConfirm: "Ngắt tài khoản AI này? KOTES sẽ xoá khoá đã lưu.",
+    model: "Mô hình",
+    modelSave: "Đổi",
+    freeAuto: "Miễn phí (tự chọn)",
+    freeNote:
+      "Mô hình miễn phí có giới hạn lượt mỗi ngày, và nơi cung cấp có thể giữ nội dung để cải thiện mô hình. Chuyện riêng tư thì nên chọn mô hình khác.",
+    manageUsage: "Xem và quản lý lượt dùng",
+    result: {
+      ok: "Đã nối. Trợ lý AI sẵn sàng.",
+      denied: "Bạn đã hủy đăng nhập AI.",
+      retry: "Phiên đăng nhập đã hết hạn. Bấm đăng nhập lại nhé.",
+      error: "Chưa nối được. Thử lại sau ít phút.",
+      plan: "Tài khoản ChatGPT này chưa cho KOTES dùng gói. Cần gói Plus hoặc Pro và tích đồng ý lúc đăng nhập.",
+      https:
+        "Địa chỉ này không nối được. Mở KOTES bằng link https hoặc bằng http://localhost rồi thử lại.",
+      local: "ChatGPT chỉ nối được khi mở KOTES ngay trên máy tính đang chạy nó.",
+    },
   },
   dashboard: {
     upcoming: "Sắp tới",
@@ -448,7 +488,6 @@ export const vi = {
     aiOff: "Đang tắt",
     aiTurnOff: "Tắt AI",
     aiTurnOn: "Bật AI",
-    aiNotConfigured: "Máy chủ chưa cấu hình AI. Đặt ANTHROPIC_API_KEY trong .env.",
     appsTitle: "Ứng dụng đã kết nối",
     appsDesc: "App KOTES trên điện thoại và máy tính. Thu hồi nếu mất máy hoặc không dùng nữa.",
     appsNone: "Chưa có app nào.",
@@ -632,7 +671,7 @@ export const vi = {
   assistant: {
     title: "Trợ lý",
     intro: "Hỏi về lịch của bạn, đổi ngày âm dương, phong tục cúng giỗ, lễ Tết.",
-    off: "Trợ lý AI đang tắt. Bật lại trong {link} (máy chủ cũng cần cấu hình ANTHROPIC_API_KEY).",
+    off: "Trợ lý AI đang tắt. Bật lại trong {link}.",
     settings: "Cài đặt",
     starter1: "Tháng sau nhà mình có giỗ ai?",
     starter2: "Rằm tháng Giêng năm sau là thứ mấy?",
@@ -691,7 +730,7 @@ export const vi = {
     choose: "Chọn",
     unknown: "Không rõ",
     imageNote: "Ảnh chỉ gửi cho AI xem một lần, không được lưu.",
-    needsAi: "Hệ này cần trợ lý AI. Bật AI trong Cài đặt (máy chủ cần ANTHROPIC_API_KEY).",
+    needsAi: "Mục này cần AI. Vào Cài đặt, mục AI để đăng nhập.",
     aiLooking: "AI đang xem…",
     computing: "Đang tính…",
     draw: "Rút",

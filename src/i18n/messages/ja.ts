@@ -82,7 +82,6 @@ export const ja: Messages = {
     exitConfirm: "このブラウザで入力した予定、家族、設定をすべて削除しますか？元に戻せません。",
     tooMany:
       "このネットワークからの新規利用が多すぎます。数分後にもう一度試すか、メールでログインしてください。",
-    aiNeedsLogin: "AI アシスタントはログインすると使えます。",
     merged: "データをこのアカウントに移しました。",
   },
   account: {
@@ -204,6 +203,47 @@ export const ja: Messages = {
     childrenOf: "子（登録済みの人）",
     childrenHint: "この人の子にチェックを入れてください。下の枝に並びます。",
     dateHint: "わかる部分だけで大丈夫です。空欄は ? と表示されます。",
+  },
+  aiAccount: {
+    title: "自分の AI にログイン",
+    intro: "ログイン先を選ぶとすぐ使えます。サーバーの変更は不要です。",
+    introShared:
+      "このサーバーには AI があるので、そのまま使えます。自分のアカウントを使う場合はここでログインします。",
+    openrouter: "OpenRouter にログイン",
+    openrouterHint:
+      "1 つのアカウントで Claude、GPT、Gemini、DeepSeek などが使えます。無料モデルあり、カード不要。",
+    chatgpt: "ChatGPT で続ける",
+    chatgptHint: "契約中の Plus または Pro プランをそのまま使います。",
+    chatgptLocal:
+      "OpenAI の決まりで、KOTES を動かしているパソコンで http://localhost を開いたときだけ接続できます。接続後は、同じ KOTES アカウントのスマホでも使えます。",
+    haveKey: "Gemini、Claude、OpenAI のキーを持っている",
+    keyWhy:
+      "これらの会社は他のアプリからの直接ログインに対応していないため、キーを取得して貼り付けます。キーの料金は Claude や Gemini の月額プランとは別です。",
+    getKey: "{name} のキーを取得",
+    keyProvider: "AI の会社",
+    key: "キーを貼り付け",
+    keySave: "接続",
+    safe: "キーは暗号化して保存し、あなただけが使います。家族には見えません。",
+    using: "{name} を使用中",
+    usingPlan: "ChatGPT プランを使用中",
+    disconnect: "接続を解除",
+    disconnectConfirm: "この AI アカウントの接続を解除しますか？保存したキーは削除されます。",
+    model: "モデル",
+    modelSave: "変更",
+    freeAuto: "無料（自動選択）",
+    freeNote:
+      "無料モデルには 1 日の回数制限があり、提供元が内容を改善に使うことがあります。個人的な内容には別のモデルを選んでください。",
+    manageUsage: "使用量の確認と管理",
+    result: {
+      ok: "接続しました。AI アシスタントを使えます。",
+      denied: "AI のログインをキャンセルしました。",
+      retry: "ログインの有効期限が切れました。もう一度お試しください。",
+      error: "接続できませんでした。しばらくしてからお試しください。",
+      plan: "この ChatGPT アカウントは KOTES にプランの利用を許可していません。Plus か Pro と、ログイン時の同意が必要です。",
+      https:
+        "このアドレスでは接続できません。https のリンクか http://localhost で KOTES を開いてお試しください。",
+      local: "ChatGPT は KOTES を動かしているパソコンでのみ接続できます。",
+    },
   },
   dashboard: {
     upcoming: "これから",
@@ -449,8 +489,6 @@ export const ja: Messages = {
     aiOff: "オフ",
     aiTurnOff: "AI をオフ",
     aiTurnOn: "AI をオン",
-    aiNotConfigured:
-      "サーバーに AI が設定されていません。.env に ANTHROPIC_API_KEY を設定してください。",
     appsTitle: "接続中のアプリ",
     appsDesc:
       "スマホやパソコンの KOTES アプリ。端末をなくしたときや使わなくなったら解除してください。",
@@ -634,7 +672,7 @@ export const ja: Messages = {
   assistant: {
     title: "アシスタント",
     intro: "あなたの予定、旧暦・新暦の変換、法要や行事の風習について聞けます。",
-    off: "AI アシスタントはオフです。{link}でオンにできます（サーバーにも ANTHROPIC_API_KEY の設定が必要です）。",
+    off: "AI アシスタントはオフです。{link}でオンにできます。",
     settings: "設定",
     starter1: "来月、家族のだれかの命日はある？",
     starter2: "来年の小正月は何曜日？",
@@ -693,8 +731,7 @@ export const ja: Messages = {
     choose: "選ぶ",
     unknown: "不明",
     imageNote: "写真は AI が一度見るだけで、保存しません。",
-    needsAi:
-      "この占いには AI アシスタントが必要です。設定で AI をオンにしてください（サーバーに ANTHROPIC_API_KEY が必要）。",
+    needsAi: "この占いには AI が必要です。設定の AI からログインしてください。",
     aiLooking: "AI が見ています…",
     computing: "計算中…",
     draw: "引く",

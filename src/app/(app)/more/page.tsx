@@ -14,7 +14,7 @@ export const generateMetadata = titleOf("more");
 export default async function MorePage() {
   const user = await currentUser();
   const { t } = await getI18n();
-  const groups = navGroups({ divination: await divinationEnabled(user.id), ai: user.ai })
+  const groups = navGroups({ divination: await divinationEnabled(user.id), ai: user.aiEnabled })
     .map((g) => g.filter((i) => !["/dashboard", "/calendar", "/events"].includes(i.href)))
     .filter((g) => g.length > 0);
   groups.push([{ href: "/settings", key: "settings", icon: Settings }]);

@@ -1,5 +1,6 @@
 import { ZodError, type ZodType, type z } from "zod";
 import { auth } from "@/auth";
+import { AIError } from "@/modules/ai/provider";
 
 export class HttpError extends Error {
   constructor(
@@ -66,6 +67,9 @@ export function handle<A extends unknown[]>(fn: (...args: A) => Promise<Response
           { error: say(err.message), details: err.details },
           { status: err.status },
         );
+      }
+      if (err instanceof AIError) {
+        return Response.json({ error: say(err.message) }, { status: err.status });
       }
       if (err instanceof ZodError) {
         return Response.json(

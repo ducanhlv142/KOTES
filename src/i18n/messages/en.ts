@@ -86,7 +86,6 @@ export const en: Messages = {
       "Delete all events, people and settings entered in this browser? This can't be undone.",
     tooMany:
       "Too many new starts from this network. Try again in a few minutes, or sign in with email.",
-    aiNeedsLogin: "Sign in to use the AI assistant.",
     merged: "Your data has been moved into this account.",
   },
   account: {
@@ -207,6 +206,47 @@ export const en: Messages = {
     childrenOf: "Children (already in the tree)",
     childrenHint: "Tick everyone who is a child of this person. They'll sit in a branch below.",
     dateHint: "Fill in what you know. Anything left blank shows as ?.",
+  },
+  aiAccount: {
+    title: "Sign in to your AI",
+    intro: "Pick where to sign in. It works right away, with nothing to change on the server.",
+    introShared:
+      "This server already has AI, so you can just use it. To use your own account, sign in here.",
+    openrouter: "Sign in with OpenRouter",
+    openrouterHint:
+      "One account for Claude, GPT, Gemini, DeepSeek and more. Free models included, no card needed.",
+    chatgpt: "Continue with ChatGPT",
+    chatgptHint: "Use the Plus or Pro plan you already pay for.",
+    chatgptLocal:
+      "OpenAI only allows this when you open KOTES on the computer that runs it, at http://localhost. Once connected, your phone can use it too with the same KOTES account.",
+    haveKey: "I have a Gemini, Claude or OpenAI key",
+    keyWhy:
+      "These companies don't let other apps sign you in directly, so you need to get a key and paste it. Keys are billed separately from a monthly Claude or Gemini plan.",
+    getKey: "Get a {name} key",
+    keyProvider: "AI company",
+    key: "Paste your key",
+    keySave: "Connect",
+    safe: "Your key is encrypted before it is saved and is used only for you. Others in your family can't see it.",
+    using: "Using {name}",
+    usingPlan: "Using ChatGPT plan",
+    disconnect: "Disconnect",
+    disconnectConfirm: "Disconnect this AI account? KOTES will delete the saved key.",
+    model: "Model",
+    modelSave: "Change",
+    freeAuto: "Free (picked automatically)",
+    freeNote:
+      "Free models have a daily limit, and the provider may keep what you send to improve its models. Choose another model for private matters.",
+    manageUsage: "See and manage usage",
+    result: {
+      ok: "Connected. The AI assistant is ready.",
+      denied: "You cancelled the AI sign-in.",
+      retry: "That sign-in expired. Please try again.",
+      error: "Couldn't connect. Try again in a few minutes.",
+      plan: "This ChatGPT account hasn't let KOTES use its plan. You need Plus or Pro, and to agree while signing in.",
+      https:
+        "This address can't be used to connect. Open KOTES with an https link or http://localhost and try again.",
+      local: "ChatGPT can only be connected on the computer that runs KOTES.",
+    },
   },
   dashboard: {
     upcoming: "Coming up",
@@ -455,7 +495,6 @@ export const en: Messages = {
     aiOff: "Off",
     aiTurnOff: "Turn AI off",
     aiTurnOn: "Turn AI on",
-    aiNotConfigured: "The server hasn't set up AI. Set ANTHROPIC_API_KEY in .env.",
     appsTitle: "Connected apps",
     appsDesc:
       "KOTES apps on your phone and computer. Revoke one if you lose the device or stop using it.",
@@ -643,7 +682,7 @@ export const en: Messages = {
     title: "Assistant",
     intro:
       "Ask about your calendar, convert lunar and solar dates, or learn about Vietnamese customs and festivals.",
-    off: "The AI assistant is off. Turn it back on in {link} (the server also needs ANTHROPIC_API_KEY).",
+    off: "The AI assistant is off. Turn it back on in {link}.",
     settings: "Settings",
     starter1: "Whose death anniversary is next month?",
     starter2: "What weekday is the Lantern Festival next year?",
@@ -703,8 +742,7 @@ export const en: Messages = {
     choose: "Choose",
     unknown: "Unknown",
     imageNote: "The photo is shown to the AI once and never stored.",
-    needsAi:
-      "This system needs the AI assistant. Turn AI on in Settings (the server needs ANTHROPIC_API_KEY).",
+    needsAi: "This one needs AI. Sign in under Settings, AI.",
     aiLooking: "AI is looking…",
     computing: "Calculating…",
     draw: "Draw",

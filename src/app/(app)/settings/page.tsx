@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
-import { aiConfigured, env, guestAi, pushConfigured, telegramConfigured } from "@/lib/env";
+import { env, pushConfigured, telegramConfigured } from "@/lib/env";
+import { AiConnect } from "@/components/settings/ai-connect";
 import { makeLinkCode } from "@/modules/notifications/telegram-link";
 import { currentUser } from "@/lib/session";
 import { HOLIDAYS, type Holiday } from "@/core/holidays";
@@ -90,9 +91,16 @@ const chip = (on: boolean) =>
 const ghostBtn =
   "rounded-lg border border-line px-4 py-2 text-sm font-medium transition-colors hover:border-ink/40";
 
-export default async function SettingsPage() {
+export default async function SettingsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ ai?: string }>;
+}) {
   const user = await currentUser();
   const { t, locale } = await getI18n();
+  const { ai } = await searchParams;
+  const aiResult =
+    ai && Object.hasOwn(t.aiAccount.result, ai) ? (ai as keyof typeof t.aiAccount.result) : null;
   const s = t.settings;
   const dateFmt = (d: Date) => d.toLocaleDateString(locale === "vi" ? "vi-VN" : locale);
   const [digest, holidayPrefs, icsTokens, telegram] = await Promise.all([
@@ -467,15 +475,18 @@ export default async function SettingsPage() {
             title={s.aiTitle}
             description={s.aiDesc}
           >
-            {aiConfigured && user.guest && !guestAi ? (
-              <p className="text-sm text-muted">{t.guest.aiNeedsLogin}</p>
-            ) : aiConfigured ? (
-              <SettingRow label={user.aiEnabled ? s.aiOn : s.aiOff}>
-                <SwitchForm action={toggleAiAction} on={user.aiEnabled} label={s.aiTitle} />
-              </SettingRow>
-            ) : (
-              <p className="text-sm text-muted">{s.aiNotConfigured}</p>
-            )}
+            {aiResult ? (
+              <p
+                role={aiResult === "ok" ? "status" : "alert"}
+                className={`text-sm ${aiResult === "ok" ? "text-accent-ink" : "text-son"}`}
+              >
+                {t.aiAccount.result[aiResult]}
+              </p>
+            ) : null}
+            <SettingRow label={user.aiEnabled ? s.aiOn : s.aiOff}>
+              <SwitchForm action={toggleAiAction} on={user.aiEnabled} label={s.aiTitle} />
+            </SettingRow>
+            {user.aiEnabled ? <AiConnect user={user} /> : null}
           </SettingsSection>
 
           <SettingsSection

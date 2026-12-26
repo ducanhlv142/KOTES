@@ -132,7 +132,8 @@ Chi tiết: [docs/knowledge/](docs/knowledge/README.md).
 
 ### Trợ lý AI
 
-- Chạy bằng Claude (`ANTHROPIC_API_KEY`) hoặc mô hình chạy trên máy qua API kiểu OpenAI như Ollama (`AI_PROVIDER=local`). Không có AI thì mọi tính năng chính vẫn chạy.
+- **Đăng nhập AI của bạn** ngay trong Cài đặt → AI, không phải sửa file nào: OpenRouter (Claude, GPT, Gemini, DeepSeek… và mô hình miễn phí), ChatGPT Plus/Pro (khi mở KOTES trên chính máy đang chạy nó), hoặc dán khoá Gemini, Claude, OpenAI. Người dùng không đăng nhập KOTES cũng nối được. Khoá mã hoá bằng `AUTH_SECRET` trước khi lưu.
+- Chủ máy chủ cũng có thể đặt AI chung bằng Claude (`ANTHROPIC_API_KEY`) hoặc mô hình chạy trên máy như Ollama (`AI_PROVIDER=local`). Không có AI thì mọi tính năng chính vẫn chạy.
 - **Trợ lý chat** tra dữ liệu thật của người dùng (lịch, sự kiện, đổi ngày, kho tri thức) thay vì tự đoán.
 - Theo từng sự kiện: checklist chuẩn bị, lời nhắn, gợi ý quà.
 - Giới hạn lượt dùng theo giờ/ngày; người dùng tắt được AI trong Cài đặt.

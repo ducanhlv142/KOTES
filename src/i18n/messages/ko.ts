@@ -82,7 +82,6 @@ export const ko: Messages = {
     exitConfirm: "이 브라우저에 입력한 일정, 가족, 설정을 모두 삭제할까요? 되돌릴 수 없습니다.",
     tooMany:
       "이 네트워크에서 새로 시작한 횟수가 너무 많습니다. 몇 분 뒤 다시 시도하거나 이메일로 로그인하세요.",
-    aiNeedsLogin: "AI 도우미는 로그인 후 사용할 수 있습니다.",
     merged: "데이터를 이 계정으로 옮겼습니다.",
   },
   account: {
@@ -202,6 +201,47 @@ export const ko: Messages = {
     childrenOf: "자녀(이미 등록된 사람)",
     childrenHint: "이 사람의 자녀를 선택하세요. 아래 가지로 연결됩니다.",
     dateHint: "아는 만큼만 적으세요. 빈칸은 ?로 표시됩니다.",
+  },
+  aiAccount: {
+    title: "내 AI에 로그인",
+    intro: "로그인할 곳을 고르면 바로 쓸 수 있습니다. 서버를 고칠 필요가 없습니다.",
+    introShared:
+      "이 서버에는 이미 AI가 있어 바로 쓰면 됩니다. 내 계정을 쓰려면 여기서 로그인하세요.",
+    openrouter: "OpenRouter로 로그인",
+    openrouterHint:
+      "계정 하나로 Claude, GPT, Gemini, DeepSeek 등을 씁니다. 무료 모델이 있고 카드가 필요 없습니다.",
+    chatgpt: "ChatGPT로 계속하기",
+    chatgptHint: "이미 결제 중인 Plus 또는 Pro 요금제를 그대로 씁니다.",
+    chatgptLocal:
+      "OpenAI 정책상 KOTES를 실행 중인 컴퓨터에서 http://localhost로 열었을 때만 연결할 수 있습니다. 연결한 뒤에는 같은 KOTES 계정의 휴대폰에서도 쓸 수 있습니다.",
+    haveKey: "Gemini, Claude, OpenAI 키가 있어요",
+    keyWhy:
+      "이 회사들은 다른 앱에서 바로 로그인하는 것을 허용하지 않아 키를 받아 붙여넣어야 합니다. 키 요금은 Claude나 Gemini 월 요금제와 별도입니다.",
+    getKey: "{name} 키 받기",
+    keyProvider: "AI 회사",
+    key: "키 붙여넣기",
+    keySave: "연결",
+    safe: "키는 암호화해 저장하고 본인만 씁니다. 가족은 볼 수 없습니다.",
+    using: "{name} 사용 중",
+    usingPlan: "ChatGPT 요금제 사용 중",
+    disconnect: "연결 끊기",
+    disconnectConfirm: "이 AI 계정 연결을 끊을까요? 저장된 키가 삭제됩니다.",
+    model: "모델",
+    modelSave: "변경",
+    freeAuto: "무료 (자동 선택)",
+    freeNote:
+      "무료 모델은 하루 사용량이 제한되고, 제공사가 내용을 개선에 쓸 수 있습니다. 사적인 내용은 다른 모델을 고르세요.",
+    manageUsage: "사용량 보기 및 관리",
+    result: {
+      ok: "연결했습니다. AI 도우미를 쓸 수 있습니다.",
+      denied: "AI 로그인을 취소했습니다.",
+      retry: "로그인이 만료되었습니다. 다시 시도하세요.",
+      error: "연결하지 못했습니다. 잠시 뒤 다시 시도하세요.",
+      plan: "이 ChatGPT 계정이 KOTES의 요금제 사용을 허용하지 않았습니다. Plus 또는 Pro와 로그인 시 동의가 필요합니다.",
+      https:
+        "이 주소로는 연결할 수 없습니다. https 링크나 http://localhost로 KOTES를 열어 다시 시도하세요.",
+      local: "ChatGPT는 KOTES를 실행 중인 컴퓨터에서만 연결할 수 있습니다.",
+    },
   },
   dashboard: {
     upcoming: "다가오는 일정",
@@ -446,7 +486,6 @@ export const ko: Messages = {
     aiOff: "꺼짐",
     aiTurnOff: "AI 끄기",
     aiTurnOn: "AI 켜기",
-    aiNotConfigured: "서버에 AI가 설정되지 않았습니다. .env에 ANTHROPIC_API_KEY를 넣으세요.",
     appsTitle: "연결된 앱",
     appsDesc: "휴대폰과 컴퓨터의 KOTES 앱입니다. 기기를 잃어버렸거나 더 쓰지 않으면 해지하세요.",
     appsNone: "연결된 앱이 없습니다.",
@@ -629,7 +668,7 @@ export const ko: Messages = {
   assistant: {
     title: "도우미",
     intro: "내 일정, 음력·양력 변환, 제사와 명절 풍습에 대해 물어보세요.",
-    off: "AI 도우미가 꺼져 있습니다. {link}에서 다시 켜세요 (서버에도 ANTHROPIC_API_KEY 설정이 필요합니다).",
+    off: "AI 도우미가 꺼져 있습니다. {link}에서 다시 켜세요.",
     settings: "설정",
     starter1: "다음 달에 우리 집 기일이 있어?",
     starter2: "내년 정월대보름은 무슨 요일이야?",
@@ -687,8 +726,7 @@ export const ko: Messages = {
     choose: "선택",
     unknown: "모름",
     imageNote: "사진은 AI가 한 번만 보고 저장하지 않습니다.",
-    needsAi:
-      "이 운세에는 AI 도우미가 필요합니다. 설정에서 AI를 켜세요 (서버에 ANTHROPIC_API_KEY 필요).",
+    needsAi: "이 항목에는 AI가 필요합니다. 설정의 AI에서 로그인하세요.",
     aiLooking: "AI가 보는 중…",
     computing: "계산 중…",
     draw: "뽑기",

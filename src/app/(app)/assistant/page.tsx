@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { currentUser } from "@/lib/session";
 import { AssistantChat } from "@/components/assistant-chat";
+import { AiConnect } from "@/components/settings/ai-connect";
 import { getI18n, titleOf } from "@/i18n/server";
 
 export const generateMetadata = titleOf("assistant");
@@ -14,17 +15,15 @@ export default async function AssistantPage() {
       <p className="mb-6 text-sm text-muted">{t.assistant.intro}</p>
       {user.ai ? (
         <AssistantChat />
-      ) : user.guest ? (
-        <p className="rounded-xl bg-surface p-5 text-sm">
-          {t.guest.aiNeedsLogin}{" "}
-          <Link href="/signin?next=/assistant" className="text-son underline underline-offset-4">
-            {t.common.signIn}
-          </Link>
-        </p>
+      ) : user.aiEnabled ? (
+        <section className="glass rounded-2xl p-5 sm:p-6">
+          <h2 className="mb-1 font-semibold">{t.aiAccount.title}</h2>
+          <AiConnect user={user} />
+        </section>
       ) : (
         <p className="rounded-xl bg-surface p-5 text-sm">
           {t.assistant.off.split("{link}")[0]}
-          <Link href="/settings" className="text-son underline underline-offset-4">
+          <Link href="/settings#ai" className="text-son underline underline-offset-4">
             {t.assistant.settings}
           </Link>
           {t.assistant.off.split("{link}")[1]}

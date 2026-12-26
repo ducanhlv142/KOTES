@@ -1,7 +1,8 @@
 import { db } from "@/lib/db";
-import { guestAi } from "@/lib/env";
+import { aiConfigured, guestAi } from "@/lib/env";
 import { isGuestEmail } from "@/lib/guest";
 import { HttpError } from "@/lib/http";
+import { activeConnection, ownProvider } from "./accounts/service";
 import { getProvider, type AIProvider } from "./provider";
 import { quotaExceeded } from "./limits";
 
@@ -10,18 +11,29 @@ export { quotaExceeded };
 export type AIFeature =
   "parse" | "vision" | "chat" | "suggest" | "greeting" | "gift" | "divination";
 
-/** Kiểm tra AI đã cấu hình, người dùng chưa tắt AI, còn lượt; trả provider để dùng. */
+/** Người này dùng được AI không: đã tự nối tài khoản AI, hoặc máy chủ có sẵn và cho phép. */
+export async function canUseAI(u: { id: string; email: string; aiEnabled: boolean }) {
+  if (!u.aiEnabled) return false;
+  if (aiConfigured && (guestAi || !isGuestEmail(u.email))) return true;
+  return Boolean(await activeConnection(u.id));
+}
+
+/**
+ * Trả về provider để dùng. Ai đã nối tài khoản AI riêng thì dùng tài khoản đó, hãng AI tự tính
+ * hạn mức; còn lại dùng AI của máy chủ, có giới hạn lượt vì tiền là của chủ máy chủ.
+ */
 export async function guardAI(userId: string): Promise<AIProvider> {
-  const provider = getProvider();
-  if (!provider)
-    throw new HttpError(503, "Máy chủ chưa cấu hình AI (ANTHROPIC_API_KEY hoặc mô hình cục bộ).");
   const user = await db.user.findUnique({
     where: { id: userId },
     select: { aiEnabled: true, email: true },
   });
   if (!user?.aiEnabled) throw new HttpError(403, "Bạn đã tắt AI trong Cài đặt.");
+  const own = await ownProvider(userId);
+  if (own) return own;
+  const provider = getProvider();
+  if (!provider) throw new HttpError(503, "Chưa có AI. Vào Cài đặt, mục AI để đăng nhập.");
   if (isGuestEmail(user.email) && !guestAi)
-    throw new HttpError(403, "Đăng nhập để dùng trợ lý AI.");
+    throw new HttpError(403, "Vào Cài đặt, mục AI để đăng nhập AI của bạn.");
   const now = Date.now();
   const [hour, day] = await Promise.all([
     db.aIUsage.count({ where: { userId, createdAt: { gte: new Date(now - 3600_000) } } }),

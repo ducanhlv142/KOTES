@@ -1,7 +1,7 @@
 // Tầng AI trừu tượng. Mặc định gọi Claude API qua fetch (không phụ thuộc SDK) — đổi nhà cung cấp chỉ cần implement AIProvider.
 
 import { env } from "@/lib/env";
-import { LocalProvider } from "./local-provider";
+import { LocalProvider, providerError } from "./local-provider";
 
 export type ContentBlock =
   | { type: "text"; text: string }
@@ -53,6 +53,8 @@ export class AnthropicProvider implements AIProvider {
     private apiKey: string,
     private model: string,
     private timeoutMs = 45_000,
+    /** Khoá do người dùng tự nối: lỗi khoá thì chỉ họ chỗ nối lại. */
+    private own = false,
   ) {}
 
   async complete(req: AIRequest): Promise<AIResponse> {
@@ -83,10 +85,13 @@ export class AnthropicProvider implements AIProvider {
       );
     }
     if (!res.ok) {
+      if (this.own) throw providerError("Claude", res.status);
       const detail = await res.text().catch(() => "");
       if (res.status === 429)
         throw new AIError("Dịch vụ AI đang quá tải, thử lại sau ít phút", 503);
-      throw new AIError(`Dịch vụ AI lỗi ${res.status}${detail ? `: ${detail.slice(0, 200)}` : ""}`);
+      // Chi tiết lỗi của khoá máy chủ chỉ ghi vào nhật ký, không gửi xuống trình duyệt.
+      console.error(`Claude API ${res.status}: ${detail.slice(0, 300)}`);
+      throw new AIError("Dịch vụ AI lỗi, thử lại sau ít phút");
     }
     const json = (await res.json()) as {
       content: ContentBlock[];

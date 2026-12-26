@@ -118,7 +118,8 @@ The content is in Vietnamese. Details: [docs/knowledge/](docs/knowledge/README.m
 
 ### AI assistant
 
-- Runs on Claude (`ANTHROPIC_API_KEY`) or on a local model through an OpenAI-compatible API such as Ollama (`AI_PROVIDER=local`). Without AI, every core feature still works.
+- **Sign in to your own AI** under Settings → AI, with no files to edit: OpenRouter (Claude, GPT, Gemini, DeepSeek and free models), ChatGPT Plus/Pro (when KOTES is opened on the computer that runs it), or paste a Gemini, Claude or OpenAI key. It also works without a KOTES sign-in. Keys are encrypted with `AUTH_SECRET` before they are saved.
+- The server owner can also provide shared AI through Claude (`ANTHROPIC_API_KEY`) or a local model such as Ollama (`AI_PROVIDER=local`). Without AI, every core feature still works.
 - The **chat assistant** looks up the user's real data (calendar, events, date conversion, knowledge base) instead of guessing.
 - Per event: preparation checklists, messages, gift ideas.
 - Hourly/daily usage limits; users can turn AI off in Settings.
