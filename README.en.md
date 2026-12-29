@@ -48,6 +48,10 @@ Press Ctrl+C to stop.
 
 No account needed: the sign-in page has **Use it now, no sign-in needed**; data belongs to that browser and can be moved into an account later. If you do sign in without email configured, the 6-digit code and link are printed in the running window. The script keeps its state in `.kotes-local/` (not committed).
 
+## Put it online for the family
+
+`kotes.bat` only runs while your computer is on. For an `https://` link that stays up, rent an Ubuntu VPS and double-click **`Phat-hanh.bat`**. It asks for the IP and domain (optional), copies your existing data if you agree, installs everything and prints the link. Double-click again to publish updates. Details (in Vietnamese): [DEPLOY.md](DEPLOY.md).
+
 ## Install on iPhone
 
 No Mac needed.
@@ -264,7 +268,7 @@ The Docker setup in [DEPLOY.md](DEPLOY.md) uses PostgreSQL out of the box.
 
 ## More documentation
 
-- [DEPLOY.md](DEPLOY.md): deploy to a VPS with Docker Compose and HTTPS.
+- [DEPLOY.md](DEPLOY.md): deploy to a VPS with `Phat-hanh.bat` or Docker Compose, with HTTPS.
 - [docs/INSTALL_IPHONE.md](docs/INSTALL_IPHONE.md): install on iPhone (web app, EAS, Expo Go).
 - [docs/knowledge/](docs/knowledge/README.md): architecture, sources, licenses, coverage report and how to update the knowledge base.
 

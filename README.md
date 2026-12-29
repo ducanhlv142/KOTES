@@ -62,6 +62,10 @@ Ctrl+C để tắt.
 
 Không cần tài khoản: trang đăng nhập có nút **Dùng luôn, không cần đăng nhập**, dữ liệu gắn với trình duyệt đó và chuyển được vào tài khoản sau này. Muốn đăng nhập mà chưa cấu hình email thì mã 6 số và link in ra ngay trong cửa sổ đang chạy. Trạng thái của script lưu ở `.kotes-local/` (không commit).
 
+## Đưa lên mạng cho cả nhà dùng
+
+`kotes.bat` chỉ chạy khi máy đang bật. Muốn có link `https://` chạy cả khi tắt máy: thuê một VPS Ubuntu, rồi bấm đúp **`Phat-hanh.bat`**. Nó hỏi IP, tên miền (chưa mua cũng được), chép dữ liệu đang có lên, tự cài và hiện link. Có bản mới thì bấm đúp lại. Chi tiết: [DEPLOY.md](DEPLOY.md).
+
 ## Cài lên iPhone
 
 Không cần máy Mac.
@@ -250,7 +254,7 @@ Repo là pnpm workspace: web ở gốc, `packages/core` dùng chung, `apps/mobil
 - App chạy được không cần máy chủ: `packages/core/src/local/book.ts` trả lời đúng các đường dẫn API mà app gọi, dữ liệu lưu trong file trên điện thoại (`apps/mobile/src/lib/book.ts`). Máy chủ tắt thì app xem bằng bản lưu (`snapshot.ts`).
 - App đăng nhập qua trang `/connect` của máy chủ; máy chủ cấp token `kt_…` (chỉ lưu bản băm), thu hồi được ở Cài đặt → Ứng dụng đã kết nối.
 - Thông báo cho app đi qua Expo push. iOS phát âm thanh theo tên file trong push, Android dùng kênh riêng cho từng âm thanh.
-- GitHub Actions: **CI** (lint, typecheck, test, build, E2E, Docker, dựng lại kho tri thức), **Mobile (Expo)** (typecheck, đóng gói; build EAS khi chạy tay), **Desktop (Tauri)** (build Windows và macOS khi chạy tay hoặc đẩy tag `v*`).
+- GitHub Actions: **CI** (lint, typecheck, test, build, E2E, Docker, dựng lại kho tri thức), **Mobile (Expo)** (typecheck, đóng gói; build EAS khi chạy tay), **VPS** (thử `Phat-hanh.bat` và cài thật lên Ubuntu khi các file đó đổi), **Desktop (Tauri)** (build Windows và macOS khi chạy tay hoặc đẩy tag `v*`).
 
 ### Bảo mật
 
@@ -279,7 +283,7 @@ Bản Docker trong [DEPLOY.md](DEPLOY.md) dùng sẵn PostgreSQL.
 
 ## Tài liệu khác
 
-- [DEPLOY.md](DEPLOY.md): triển khai lên VPS bằng Docker Compose, có HTTPS.
+- [DEPLOY.md](DEPLOY.md): đưa lên VPS bằng `Phat-hanh.bat` hoặc Docker Compose, có HTTPS.
 - [docs/INSTALL_IPHONE.md](docs/INSTALL_IPHONE.md): cài lên iPhone (web app, EAS, Expo Go).
 - [docs/knowledge/](docs/knowledge/README.md): kiến trúc, nguồn, giấy phép, báo cáo bao phủ, cách cập nhật kho tri thức.
 

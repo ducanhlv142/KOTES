@@ -91,6 +91,7 @@ jobs:
         run: node scripts/vps/deploy.mjs --yes
       - name: Kiểm tra
         run: |
+          set -x
           c() { sudo docker compose --project-directory /opt/kotes --env-file /opt/kotes/site.env -f /opt/kotes/app/deploy/vps/compose.yml "$@"; }
           curl -skf https://kotes.localhost/api/health
           curl -sk -o /dev/null -w '%{http_code}\n' https://kotes.localhost/signin | grep 200
@@ -113,7 +114,13 @@ jobs:
         run: |
           sudo sqlite3 /opt/kotes/data/kotes.db "update User set name='Sửa trên máy chủ'"
           sed -i 's/bi-mat-tren-may/khac/' .env
+          # Ép cả máy còn cỡ một VPS 2 GB RAM (có swap) để biết build nổi không.
+          free -m
+          sudo systemctl set-property --runtime system.slice MemoryMax=1700M
           node scripts/vps/deploy.mjs --yes
+          for f in memory.max memory.peak memory.swap.peak; do echo "$f $(cat /sys/fs/cgroup/system.slice/$f)"; done
+          sudo docker stats --no-stream
+          sudo systemctl set-property --runtime system.slice MemoryMax=infinity
           sudo sqlite3 /opt/kotes/data/kotes.db 'select distinct name from User' | grep 'Sửa trên máy chủ'
           sudo grep AUTH_SECRET=bi-mat-tren-may /opt/kotes/kotes.env > /dev/null
           ls -l .kotes-local/sao-luu

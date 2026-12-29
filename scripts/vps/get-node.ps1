@@ -21,10 +21,14 @@ try {
   $line = Get-Content $sums | Where-Object { $_ -match "^([0-9a-f]{64})\s+$([regex]::Escape("$name.zip"))$" } | Select-Object -First 1
   if (-not $line) { throw 'Khong thay ma SHA256 cua file' }
   $want = $line.Substring(0, 64)
-  $got = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+  # Goi thang .NET: Get-FileHash, Expand-Archive co the khong nap duoc khi may cai them PowerShell 7.
+  $sha = [Security.Cryptography.SHA256]::Create()
+  $stream = [IO.File]::OpenRead($zip)
+  try { $got = [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '').ToLower() } finally { $stream.Dispose() }
   if ($got -ne $want) { throw 'File tai ve sai ma SHA256, da bo' }
   Write-Host '       Ma SHA256 dung'
-  Expand-Archive $zip -DestinationPath $work
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  [IO.Compression.ZipFile]::ExtractToDirectory($zip, $work)
   if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
   Move-Item (Join-Path $work $name) $dest
 } catch {
