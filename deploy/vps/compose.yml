@@ -1,0 +1,52 @@
+# KOTES trên một máy chủ nhỏ cho gia đình: web, tiến trình nhắc, Caddy (HTTPS), dữ liệu SQLite.
+# install.sh gọi file này với --project-directory /opt/kotes, nên đường dẫn ./ là /opt/kotes.
+# Chỉ Caddy mở cổng ra ngoài (80, 443); web không mở cổng nào.
+name: kotes-vps
+
+x-app: &app
+  image: kotes-vps:latest
+  restart: unless-stopped
+  env_file:
+    # raw: giữ nguyên từng ký tự, mật khẩu có dấu $ hay # vẫn đúng.
+    - path: ./kotes.env
+      format: raw
+  environment:
+    DATABASE_URL: file:/data/kotes.db
+    AUTH_URL: https://${DOMAIN}
+    AUTH_TRUST_HOST: "true"
+  volumes:
+    - ./data:/data
+    - ./backups:/backups
+  logging: &log
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  web:
+    <<: *app
+    build:
+      context: ./app
+      args: { DB_PROVIDER: sqlite }
+
+  worker:
+    <<: *app
+    command: ["node_modules/.bin/tsx", "src/worker/index.ts"]
+    healthcheck: { disable: true }
+
+  # Chạy một lần rồi thoát: cập nhật bảng, sao lưu.
+  tools:
+    <<: *app
+    profiles: ["tools"]
+    restart: "no"
+    healthcheck: { disable: true }
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./app/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy:/data
+    logging: *log

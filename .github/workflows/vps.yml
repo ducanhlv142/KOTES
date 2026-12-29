@@ -1,0 +1,142 @@
+# Thử Phat-hanh.bat: (1) phần .bat trên Windows thật, (2) cài thật lên một máy Ubuntu qua SSH.
+name: VPS
+
+on:
+  push:
+    paths:
+      - "Phat-hanh.bat"
+      - "scripts/vps/**"
+      - "deploy/vps/**"
+      - "Dockerfile"
+      - "Caddyfile"
+      - ".github/workflows/vps.yml"
+  workflow_dispatch:
+
+jobs:
+  bat:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      KOTES_DRY_RUN: "1"
+      KOTES_NO_PAUSE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Đường dẫn có dấu cách và dấu tiếng Việt, máy chưa có Node
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'Thư mục của Đức\KOTES (thử)'
+          New-Item -ItemType Directory -Force (Split-Path $dir) | Out-Null
+          git clone -q -c core.autocrlf=true . $dir
+          $bytes = [IO.File]::ReadAllBytes("$dir\Phat-hanh.bat")
+          if (-not ($bytes -contains 13)) { throw 'Phat-hanh.bat mất CRLF' }
+          # Chỉ để lại Windows và Git trong PATH, như máy chưa cài Node.
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\WindowsPowerShell\v1.0;$env:SystemRoot\System32\OpenSSH;$env:ProgramFiles\Git\cmd"
+          Set-Location $env:SystemRoot
+          $out = & cmd /c "`"$dir\Phat-hanh.bat`"" 2>&1 | Out-String
+          $code = $LASTEXITCODE
+          $out
+          if ($code -ne 0) { throw "mã $code" }
+          if ($out -notmatch 'Ma SHA256 dung') { throw 'không tải và đối chiếu Node' }
+          # Lần hai dùng lại Node đã tải.
+          $out = & cmd /c "`"$dir\Phat-hanh.bat`"" 2>&1 | Out-String
+          if ($LASTEXITCODE -ne 0 -or $out -match 'Dang tai Node') { $out; throw 'lần hai lại tải Node' }
+          Get-Command ssh, ssh-keygen | Select-Object Source
+      - name: Gói gửi đi không bị đổi xuống dòng, không có thứ riêng tư
+        shell: bash
+        run: |
+          mkdir out && tar -xzf "$(cygpath "$LOCALAPPDATA")/Temp/kotes-thu.tgz" -C out
+          for f in deploy/vps/install.sh knowledge-packs/k05-chu-dich.json package.json; do
+            if grep -q $'\r' "out/$f"; then echo "$f bị CRLF"; exit 1; fi
+          done
+          if find out -name '.env' -o -name '*.db' -o -name '.git' -o -name node_modules | grep .; then exit 1; fi
+      - name: Lỗi thì trả mã lỗi
+        shell: cmd
+        env:
+          KOTES_REF: khong-co-nhanh-nay
+        run: |
+          call Phat-hanh.bat
+          if errorlevel 1 (exit /b 0) else (exit /b 1)
+
+  may-chu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      KOTES_REF: HEAD
+      KOTES_VPS_HOST: 127.0.0.1
+      KOTES_VPS_USER: runner
+      KOTES_VPS_DOMAIN: kotes.localhost
+      # Tên miền *.localhost: Caddy tự ký chứng chỉ nội bộ.
+      NODE_TLS_REJECT_UNAUTHORIZED: "0"
+      DATABASE_URL: file:./dev.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter "kotes..."
+      - name: Máy chủ giả (SSH vào chính máy này) và dữ liệu trên máy m
+        run: |
+          sudo systemctl start ssh
+          mkdir -p ~/.ssh && chmod 755 ~ && chmod 700 ~/.ssh
+          ssh-keygen -q -t ed25519 -N "" -f ~/.ssh/kotes_vps
+          cat ~/.ssh/kotes_vps.pub >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys
+          printf 'AUTH_SECRET="bi-mat-tren-may"\nEMAIL_FROM="KOTES <a@b.vn>"\nLOCAL_AI_KEY="khong-duoc-gui"\nTELEGRAM_BOT_USERNAME="a$b#c d"\nDATABASE_URL="file:./dev.db"\n' > .env
+          pnpm exec prisma migrate deploy
+          pnpm db:seed
+          sqlite3 dev.db 'select count(*) from Event' | tee /tmp/events
+          test "$(cat /tmp/events)" -gt 0
+      - name: Cài lần đầu, chép dữ liệu lên
+        run: node scripts/vps/deploy.mjs --yes
+      - name: Kiểm tra
+        run: |
+          c() { sudo docker compose --project-directory /opt/kotes --env-file /opt/kotes/site.env -f /opt/kotes/app/deploy/vps/compose.yml "$@"; }
+          curl -skf https://kotes.localhost/api/health
+          curl -sk -o /dev/null -w '%{http_code}\n' https://kotes.localhost/signin | grep 200
+          curl -s -o /dev/null -w '%{redirect_url}\n' http://kotes.localhost/ | grep https
+          if curl -s -m 3 http://127.0.0.1:3000/api/health; then echo "cổng 3000 lộ ra ngoài"; exit 1; fi
+          test "$(sudo sqlite3 /opt/kotes/data/kotes.db 'select count(*) from Event')" = "$(cat /tmp/events)"
+          test "$(c exec -T web printenv AUTH_SECRET)" = bi-mat-tren-may
+          test "$(c exec -T web printenv TELEGRAM_BOT_USERNAME)" = 'a$b#c d'
+          test "$(c exec -T web printenv AUTH_URL)" = https://kotes.localhost
+          test -n "$(c exec -T web printenv VAPID_PRIVATE_KEY)"
+          if sudo grep -q LOCAL_AI_KEY /opt/kotes/kotes.env; then exit 1; fi
+          test "$(sudo stat -c %a /opt/kotes/kotes.env)" = 600
+          sudo systemctl start kotes-backup.service
+          sudo ls -l /opt/kotes/backups
+          systemctl list-timers kotes-backup.timer --no-pager
+          sudo docker stats --no-stream
+          sudo docker image ls; df -h /
+          ls /tmp | grep '^kotes\.' && exit 1 || true
+      - name: Đưa bản mới lên, dữ liệu trên máy chủ giữ nguyên
+        run: |
+          sudo sqlite3 /opt/kotes/data/kotes.db "update User set name='Sửa trên máy chủ'"
+          sed -i 's/bi-mat-tren-may/khac/' .env
+          node scripts/vps/deploy.mjs --yes
+          sudo sqlite3 /opt/kotes/data/kotes.db 'select distinct name from User' | grep 'Sửa trên máy chủ'
+          sudo grep AUTH_SECRET=bi-mat-tren-may /opt/kotes/kotes.env > /dev/null
+          ls -l .kotes-local/sao-luu
+      - name: Bản hỏng thì quay về bản cũ
+        run: |
+          git config user.name ci && git config user.email ci@example.com
+          sed -i '1i throw new Error("bản hỏng");' src/worker/index.ts
+          git commit -qam "bản hỏng"
+          if node scripts/vps/deploy.mjs --yes; then echo "đáng lẽ phải báo lỗi"; exit 1; fi
+          curl -skf https://kotes.localhost/api/health
+          if sudo head -1 /opt/kotes/app/src/worker/index.ts | grep "bản hỏng"; then exit 1; fi
+          sleep 5
+          sudo docker ps --format '{{.Names}} {{.Status}}' | tee /tmp/ps
+          grep 'worker.*Up' /tmp/ps
+          sudo sqlite3 /opt/kotes/data/kotes.db 'select distinct name from User' | grep 'Sửa trên máy chủ'
+          git reset -q --hard HEAD~1
+      - name: Khôi phục từ bản sao lưu
+        run: |
+          f=$(ls .kotes-local/sao-luu/*.db | head -1)
+          sudo sqlite3 /opt/kotes/data/kotes.db "update User set name='Sẽ bị thay'"
+          node scripts/vps/deploy.mjs --yes --restore "$f"
+          test "$(sudo sqlite3 /opt/kotes/data/kotes.db 'select count(*) from Event')" = "$(cat /tmp/events)"
+          if sudo sqlite3 /opt/kotes/data/kotes.db 'select name from User' | grep 'Sẽ bị thay'; then exit 1; fi
+      - name: Nhật ký khi lỗi
+        if: failure()
+        run: sudo docker ps -a; for c in $(sudo docker ps -aq); do sudo docker logs --tail 50 $c; done
