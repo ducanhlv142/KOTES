@@ -1,3 +1,5 @@
 *.bat text eol=crlf
 *.sh text eol=lf
 *.ps1 text eol=crlf
+# Hai liên kết node_modules lỡ có trong git: không đưa vào gói gửi lên máy chủ.
+node_modules export-ignore

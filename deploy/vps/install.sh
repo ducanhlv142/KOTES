@@ -112,6 +112,7 @@ fi
 write_env() (
   umask 077
   for k in "${!CFG[@]}"; do printf '%s=%s\n' "$k" "${CFG[$k]}"; done | sort >"$HOME_DIR/kotes.env.tmp"
+  chmod 600 "$HOME_DIR/kotes.env.tmp"
   mv "$HOME_DIR/kotes.env.tmp" "$HOME_DIR/kotes.env"
 )
 write_env
