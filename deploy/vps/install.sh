@@ -156,6 +156,18 @@ if [ -z "${CFG[VAPID_PUBLIC_KEY]:-}" ] || [ -z "${CFG[VAPID_PRIVATE_KEY]:-}" ]; 
 fi
 
 # ---------------------------------------------------------------- dữ liệu
+wait_web() { # chờ web trả lời, tối đa 2 phút
+  local _
+  for _ in $(seq 1 60); do
+    if compose exec -T web node -e \
+      "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" 2>/dev/null; then
+      return 0
+    fi
+    sleep 2
+  done
+  return 1
+}
+
 rollback() {
   printf '\n  ! %s. Đang quay về bản cũ…\n' "$1" >&2
   compose logs --tail 40 web worker >&2 || true
@@ -168,6 +180,7 @@ rollback() {
       cp -p "$before" "$HOME_DIR/data/kotes.db"
     fi
     compose up -d >&2 || true
+    wait_web || fail "Bản mới không chạy được, bản cũ cũng chưa lên lại. Dữ liệu còn ở $HOME_DIR/backups."
     fail "Bản mới không chạy được, đã quay về bản cũ. Dữ liệu còn nguyên."
   fi
   fail "KOTES chưa chạy được. Chép đoạn chữ ở trên gửi cho người làm KOTES."
@@ -197,16 +210,7 @@ step "Khởi động"
 compose up -d --remove-orphans || rollback "Không khởi động được"
 # Đổi tên miền hoặc Caddyfile thì Caddy phải nạp lại.
 compose up -d --force-recreate --no-deps caddy >/dev/null 2>&1 || rollback "Caddy không khởi động được"
-healthy=0
-for _ in $(seq 1 60); do
-  if compose exec -T web node -e \
-    "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" 2>/dev/null; then
-    healthy=1
-    break
-  fi
-  sleep 2
-done
-[ "$healthy" = 1 ] || rollback "Web không trả lời sau 2 phút"
+wait_web || rollback "Web không trả lời sau 2 phút"
 # Hỏng thì container cứ tắt rồi bật lại: phải chạy liền một mạch, chưa khởi động lại lần nào.
 sleep 8
 [ "$(docker inspect -f '{{.State.Status}} {{.RestartCount}}' "$(compose ps -aq worker)")" = "running 0" ] ||

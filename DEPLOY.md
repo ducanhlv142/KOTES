@@ -11,7 +11,7 @@ KOTES cần **HTTPS** để thông báo đẩy, cài PWA trên iPhone và webhoo
 
 | Thứ | Ghi chú |
 | --- | --- |
-| VPS trống, **Ubuntu 24.04**, RAM 2 GB, ổ đĩa 20 GB trở lên | RAM 1 GB thì script tự thêm swap, build chậm hơn |
+| VPS trống, **Ubuntu 24.04**, RAM 2 GB, ổ đĩa 20 GB trở lên | RAM 1 GB chưa thử; script tự thêm swap |
 | Tên miền | Chưa mua thì bấm Enter khi được hỏi, dùng tạm `<ip>.sslip.io` miễn phí |
 
 Có tên miền thì vào trang quản lý DNS nơi mua, thêm bản ghi loại **A**, tên **@**, giá trị là IP của VPS.
@@ -52,7 +52,7 @@ CI (`.github/workflows/vps.yml`) chạy thử phần `.bat` trên Windows và c�
 
 ## Cách 2: Docker Compose tự tay
 
-Một VPS (1 vCPU, 1 GB RAM là đủ để chạy; build cần thêm swap) chạy Docker Compose, Caddy tự cấp chứng chỉ.
+Một VPS (2 GB RAM) chạy Docker Compose, Caddy tự cấp chứng chỉ.
 
 ### 1. Chuẩn bị
 
